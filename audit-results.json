@@ -1,5 +1,5 @@
 {
-  "total": 824,
+  "total": 828,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -17,8 +17,10 @@
     },
     "duplicate_venue_date": {
       "title": "同日・同会場で別slug(名称の表記ゆれによる二重掲載の疑い)",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "2026-12-20 SBSマイホームセンター静岡展示場: nbgarden-festa-shizuoka-2026-12 / shumatsu-botanical-shizuoka-2026-12"
+      ],
       "note": "同一回なら片方を削除し、残す側に一次情報を寄せる。本当に同会場で別イベントなら名称で区別できるようにする",
       "severity": "urgent"
     },
@@ -220,7 +222,7 @@
     },
     "upcoming_with_image": {
       "title": "開催予定でimageUrlがある",
-      "count": 103,
+      "count": 104,
       "items": [
         "agave-de-kanpai-kito-osaka-2026-11",
         "aichin-shokusai-new-year-party-2027",
@@ -268,7 +270,7 @@
     },
     "events_with_image": {
       "title": "imageUrlがある全イベント",
-      "count": 453,
+      "count": 454,
       "items": [
         "agabase-2nd-tomisato-2026-09",
         "agave-de-kanpai-kito-osaka-2026-11",
@@ -588,8 +590,10 @@
     },
     "duplicate_event_same_source": {
       "title": "同日の別slugが同じ出典URLを指している",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "2026-12-20: nbgarden-festa-shizuoka-2026-12, shumatsu-botanical-shizuoka-2026-12 が同じ出典 sbs-mhc.co.jp/e-event/42570 を持つ"
+      ],
       "note": "表記違い(ローマ字/カタカナ)や会場名の1字違いで duplicate_event_entry をすり抜けた二重登録の候補。同じ回なら情報量の多い側に寄せて片方を消す。同じ主催が同じ会場で併催する別イベントは正常に出るのでゼロにはならず info。urgent にすると併催のたびに鳴る。**「併催の実例」として第6回 天下一植物界 と BORDER BREAK!! 6th を挙げていたが、これは誤りだった(2026-09-12 訂正)。**no1plantae.com は「BORDER BREAK!! は13年を迎え」「次回イベント 第六回 天下一植物界」と書いており、改称した同じ回。border-break-6th-2026 を削除して tenkaichi-2026 に寄せた。併催と決める前に必ず出典を開くこと",
       "severity": "info"
     },

@@ -2013,9 +2013,12 @@
   },
   {
    "date": "2026-11-29",
-   "urgent": {},
+   "urgent": {
+    "duplicate_venue_date": 1
+   },
    "info": {
     "series_organizer_ig_missing": 1,
+    "duplicate_event_same_source": 1,
     "coverage_gap_stale": 1,
     "organizer_unlisted_dates": 1,
     "organizer_unlisted_rejected_post": 1,
@@ -2024,15 +2027,15 @@
    "metric": {
     "thin_past_with_source": 33,
     "thin_archived": 49,
-    "upcoming_with_image": 103,
-    "events_with_image": 453,
+    "upcoming_with_image": 104,
+    "events_with_image": 454,
     "upcoming_no_image": 70,
     "ongoing_events": 30,
     "workflow_secrets": 7,
     "eyecatch_backlog": 70
    },
-   "events": 848,
-   "upcoming": 173
+   "events": 849,
+   "upcoming": 174
   }
  ]
 }

@@ -1,10 +1,10 @@
 {
- "generated": "2026-11-29 07:19 JST",
+ "generated": "2026-11-29 07:21 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
   "igAccounts": 445,
-  "awaitingNextEdition": 556,
-  "officialSiteCandidates": 90,
+  "awaitingNextEdition": 555,
+  "officialSiteCandidates": 91,
   "unresolvedIgHandles": 0,
   "igNeedsBrowser": 103,
   "igDead": 7
@@ -546,6 +546,16 @@
    "eventCount": 2,
    "lastEventName": "多肉感謝祭2026（多肉屋GPK）",
    "lastEventDate": "2026-12-19",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "shizuoka.botanical",
+   "url": "https://www.instagram.com/shizuoka.botanical/",
+   "eventCount": 2,
+   "lastEventName": "週末ボタニカル in 静岡展示場",
+   "lastEventDate": "2026-12-20",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -3798,16 +3808,6 @@
    "apiStatus": "personal"
   },
   {
-   "handle": "shizuoka.botanical",
-   "url": "https://www.instagram.com/shizuoka.botanical/",
-   "eventCount": 1,
-   "lastEventName": "週末ボタニカル in 御殿場展示場",
-   "lastEventDate": "2026-11-01",
-   "hasUpcoming": false,
-   "priority": 2,
-   "apiStatus": "api"
-  },
-  {
    "handle": "santaanagarden",
    "url": "https://www.instagram.com/santaanagarden/",
    "eventCount": 1,
@@ -4976,6 +4976,12 @@
    "eventDate": "2026-12-19"
   },
   {
+   "domain": "sbs-mhc.co.jp",
+   "url": "https://www.sbs-mhc.co.jp/e-event/42570/",
+   "eventName": "週末ボタニカル in 静岡展示場",
+   "eventDate": "2026-12-20"
+  },
+  {
    "domain": "note.com",
    "url": "https://note.com/mandara_medaka/n/n52786d54e55c",
    "eventName": "曼荼羅多肉まつり（響灘ビオトープ・2026年12月）",
@@ -5093,12 +5099,6 @@
    "domain": "flarie.jp",
    "url": "https://www.flarie.jp/news/jungle-marche-2026.html",
    "eventName": "ジャングルマルシェ2026",
-   "eventDate": "2026-06-06"
-  },
-  {
-   "domain": "event.joyfulhonda.com",
-   "url": "https://event.joyfulhonda.com/single-exp.php?id=12921&store=hitachinaka",
-   "eventName": "Happy Joyful",
    "eventDate": "2026-06-06"
   }
  ],
