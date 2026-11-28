@@ -1,7 +1,21 @@
 {
   "description": "要人間判断キュー。各スケジュールタスクが自動修正できない事項を積み、解消時に自ら削除する。健全性メール(health.yml)が毎日集約して通知する。idは source:キー 形式で重複積み上げ禁止。 1件の項目: id(source:キー)、source、addedOn(YYYY-MM-DD)、question(問い)、facts(根拠。文字列の配列)、whyHuman(人の判断が要る理由)、proposal(listing-policy への追記案などの提案)。日次メールは sitelib.judgment_fields で読む。",
-  "items": [],
-  "updated": "2026-11-17",
+  "items": [
+    {
+      "id": "agave-event-update:date-only-prefecture-unknown",
+      "source": "agave-event-update",
+      "addedOn": "2026-11-29",
+      "question": "主催が次回の日付だけを出し、会場も県も出ていない回を tbd で載せるか",
+      "facts": [
+        "@tokimeki_marche の DgPaqGah100 は『次回→2027.3.14』とだけ書く",
+        "シリーズは埼玉(古代蓮の里)と群馬(県庁前)の2会場で、どちらの県かが分からない",
+        "venueUnannounced は会場未発表の tbd 掲載を定めるが、県が未発表の場合を書いていない。prefecture と region が無いと一覧と地域の頁に出せない"
+      ],
+      "whyHuman": "venueUnannounced の適用範囲を広げるか狭めるかの決定で、listing-policy に無い",
+      "proposal": "listing-policy.venueUnannounced に追記: 『県も未発表なら掲載しない。rejected-events に reasonType=undisclosed / revisit=true / eventDate で記録し、県か会場が出た日に tbd で載せる』。今回はこの形で記録した"
+    }
+  ],
+  "updated": "2026-11-29",
   "resolved": [
     {
       "id": "agave-navi-eyecatch:flyer-with-child-photo",

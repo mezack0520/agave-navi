@@ -2,24 +2,6 @@
  "_note": "日次メールの項目を朝のタスクが直した記録。scripts/log-fix.py が書き、build-health-mail.py が未送信分を「今日直したもの」に出して mailedOn を付ける",
  "items": [
   {
-   "on": "2026-10-29",
-   "task": "event-monitor",
-   "kind": "time_vs_organizer_post",
-   "target": "enjoy-place-outside-2nd-2026-11",
-   "action": "fixed",
-   "detail": "主催 @taniten_kengo202 の告知 DfCWDMJuNUf に 11/7 10:00〜16:00。timeを補完",
-   "mailedOn": "2026-10-29"
-  },
-  {
-   "on": "2026-10-29",
-   "task": "event-monitor",
-   "kind": "needs_browser",
-   "target": "organizer-official-index",
-   "action": "skipped",
-   "detail": "ブラウザ要: 手でやる巡回が最終10-14から15日。主催公式サイトのイベント一覧を回し manual-sweeps.json を更新",
-   "mailedOn": "2026-10-29"
-  },
-  {
    "on": "2026-10-31",
    "task": "event-monitor",
    "kind": "organizer_ig_unknown_soon",
@@ -1881,6 +1863,30 @@
    "action": "reviewed",
    "detail": "公式は 2027/1/17 のまま。中止の語は荒天中止の条件文だけ。cancel-reviewed.json に記録",
    "mailedOn": "2026-11-28"
+  },
+  {
+   "on": "2026-11-29",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "いい多肉の日！！／GREEN FEEL 29の日!!! (2026-11-29)",
+   "action": "rejected",
+   "detail": "主催 @greenfeel_fukukaen の店頭の月例『29の日』。storeSale.recurringShopHours で見送り(seriesWide)"
+  },
+  {
+   "on": "2026-11-29",
+   "task": "agave-event-update",
+   "kind": "organizer_unlisted_dates",
+   "target": "@aobouzu_caudex 2026-12-18",
+   "action": "rejected",
+   "detail": "THE YEAR は既存の見送り aobouzu-osaka-group-ten-2026-12 と同じ回(琉球盆栽中心)。DgR0rSOkzBh を理由に追記"
+  },
+  {
+   "on": "2026-11-29",
+   "task": "agave-event-update",
+   "kind": "organizer_unlisted_dates",
+   "target": "@the_factory_otto 2027-01-24",
+   "action": "listed",
+   "detail": "familiar(THE FACTORY × コキリノ)を主催告知 DgPTd7rzjXm で掲載"
   }
  ]
 }

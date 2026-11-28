@@ -388,9 +388,10 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
   const html = await (await fetch('/p/<code>/embed/captioned/', {credentials:'include'})).text();
   let seg = html.slice(html.indexOf('edge_sidecar_to_children'), html.indexOf('edge_sidecar_to_children') + 40000);
   for (let k = 0; k < 6; k++) seg = seg.replace(/\\\\/g, '\\').replace(/\\"/g, '"').replace(/\\\//g, '/');
-  seg = seg.replace(/\\u0026/g, '&').replace(/u00253D/g, '%3D').replace(/u0026/g, '&');
+  seg = seg.split('\x5cu0026').join('&').replace(/u00253D/g, '%3D').replace(/u0026/g, '&');
   [...seg.matchAll(/"display_url"\s*:\s*"([^"]+)"/g)].map(m => m[1]);
   ```
+  `javascript_tool` は入力に `\u` で始まるエスケープがあると実行を拒むので、`\x5c` で書く。
 - 主催の handle は名前から topsearch で引ける。未ログインの日は 404 になる。
   ```js
   fetch('/api/v1/web/search/topsearch/?context=blended&query='+encodeURIComponent('<名前>'),
