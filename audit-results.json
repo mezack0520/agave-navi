@@ -1,5 +1,5 @@
 {
-  "total": 817,
+  "total": 824,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -101,8 +101,10 @@
     },
     "series_organizer_ig_missing": {
       "title": "同じシリーズの他の回に主催のIGがあるのに、この回だけ organizerIg が無い(主催の頁から漏れる)",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "taniku-midori-marche-nabana-2026-10 (2026-10-23): 同じシリーズの回は @nagashima_marche"
+      ],
       "note": "organizerIg にシリーズの handle を入れ、updatedAt を今日にする",
       "severity": "info"
     },
@@ -314,7 +316,7 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 67,
+      "count": 70,
       "items": [
         "bizarrefarm-spring-fes-10th-2027-03",
         "border-break-11th-2026-12",
@@ -331,9 +333,11 @@
         "enjoy-place-6th-2027-02",
         "enjoy-place-bangaihen-2026-12",
         "enjoy-place-outside-3rd-2027-05",
+        "familiar-factory-otto-kokirino-sagamihara-2027-01",
         "fujisan-garden-marche-2027-04",
         "gamagori-taniku-festa-7th-2027-03",
         "gamagori-taniku-festa-hyogo-5th-2027-04",
+        "heartplants-backplain77-toyonaka-2027-02",
         "isij-big-bazaar-2027-03-14",
         "isij-big-bazaar-2027-05-23",
         "isij-big-bazaar-2027-07-11",
@@ -353,9 +357,7 @@
         "lier-taniku-festival-natori-2026-12",
         "lier-taniku-festival-niihama-2026-12",
         "lier-taniku-festival-oda-2027-01",
-        "lier-taniku-festival-shimizu-2026-12",
-        "lier-taniku-festival-tamana-2027-01",
-        "lier-taniku-festival-tokorozawa-2026-12"
+        "lier-taniku-festival-shimizu-2026-12"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -961,17 +963,17 @@
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "2026-11-29 いい多肉の日！！／GREEN FEEL 29の日!!!(見送り)"
+      ],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 1,
-      "items": [
-        "2026-11-29 いい多肉の日！！／GREEN FEEL 29の日!!!"
-      ],
+      "count": 0,
+      "items": [],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -998,7 +1000,7 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 67,
+      "count": 70,
       "items": [
         "2026-11-28 spine-note-vol2-geek-of-fools-shimonoseki-2026-11",
         "2026-11-29 botanoichi-senju-2026-11",
@@ -1033,13 +1035,13 @@
         "2027-01-17 chinki-plants-flea-market-2027-01",
         "2027-01-17 yamaokuya-tandoku-hanbaikai-nirasaki-2027-01",
         "2027-01-23 lier-taniku-festival-ube-2027-01",
+        "2027-01-24 familiar-factory-otto-kokirino-sagamihara-2027-01",
         "2027-01-24 lier-taniku-festival-oda-2027-01",
         "2027-01-25 lier-taniku-festival-fukuyama-2027-01",
+        "2027-02-06 heartplants-backplain77-toyonaka-2027-02",
         "2027-02-20 enjoy-place-6th-2027-02",
         "2027-02-20 reptiles-fever-hentai-shokubutsu-fes-vol1-intex-osaka-2027-02",
-        "2027-02-20 santafe-shunensai-2027-02",
-        "2027-02-27 picnic-garden-plaza-hana-fukushima-2027-02",
-        "2027-02-27 shokubutsu-chudoku-vol3-2027-02"
+        "2027-02-20 santafe-shunensai-2027-02"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
@@ -1179,18 +1181,19 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 2,
+      "count": 1,
       "items": [
-        "@aobouzu_caudex 2026-12-18: aobouzu group exhibition -THE YEAR- 🗓️2026/12/18,19,20 ⏰12:0 https://www.instagram.com/p/DgR0rSOkzBh/",
-        "@the_factory_otto 2027-01-24: 2027年ファースト販売会🌱そしてスペシャルな販売会のお知らせです💁‍♂️ まずは概要から⬇️ ⁡ 【日時】1月24日( https://www.instagram.com/p/DgPTd7rzjXm/"
+        "@aobouzu_caudex 2026-12-18: aobouzu group exhibition -THE YEAR- 🗓️2026/12/18,19,20 ⏰12:0 https://www.instagram.com/p/DgR0rSOkzBh/"
       ],
       "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら掲載し、出店告知なら何もしない",
       "severity": "info"
     },
     "organizer_unlisted_rejected_post": {
       "title": "見送り済みの投稿の日付が、主催の見張りの取りこぼし候補に残っている",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "@aobouzu_caudex 2026-12-18: 見送り aobouzu-osaka-group-ten-2026-12 が同じ投稿 DgR0rSOkzBh を挙げている"
+      ],
       "note": "ig-organizer-watch.known_elsewhere が見送りと投稿を突き合わせていない。写しより前に決めた見送りだけを数える",
       "severity": "info"
     },

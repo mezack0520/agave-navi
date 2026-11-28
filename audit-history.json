@@ -2015,8 +2015,10 @@
    "date": "2026-11-29",
    "urgent": {},
    "info": {
-    "coverage_gaps": 1,
-    "organizer_unlisted_dates": 2,
+    "series_organizer_ig_missing": 1,
+    "coverage_gap_stale": 1,
+    "organizer_unlisted_dates": 1,
+    "organizer_unlisted_rejected_post": 1,
     "eyecatch_candidates_pending": 12
    },
    "metric": {
@@ -2024,13 +2026,13 @@
     "thin_archived": 49,
     "upcoming_with_image": 103,
     "events_with_image": 453,
-    "upcoming_no_image": 67,
+    "upcoming_no_image": 70,
     "ongoing_events": 30,
     "workflow_secrets": 7,
-    "eyecatch_backlog": 67
+    "eyecatch_backlog": 70
    },
-   "events": 845,
-   "upcoming": 170
+   "events": 848,
+   "upcoming": 173
   }
  ]
 }

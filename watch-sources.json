@@ -1,9 +1,9 @@
 {
- "generated": "2026-11-29 06:40 JST",
+ "generated": "2026-11-29 07:19 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
   "igAccounts": 445,
-  "awaitingNextEdition": 557,
+  "awaitingNextEdition": 556,
   "officialSiteCandidates": 90,
   "unresolvedIgHandles": 0,
   "igNeedsBrowser": 103,
@@ -311,6 +311,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "heart_plants",
+   "url": "https://www.instagram.com/heart_plants/",
+   "eventCount": 3,
+   "lastEventName": "Heartplants. × backplain77 育成場イベント（大阪育成場）",
+   "lastEventDate": "2027-02-06",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
+  },
+  {
    "handle": "greensanta2020",
    "url": "https://www.instagram.com/greensanta2020/",
    "eventCount": 3,
@@ -571,6 +581,16 @@
    "apiStatus": "personal"
   },
   {
+   "handle": "the_factory_otto",
+   "url": "https://www.instagram.com/the_factory_otto/",
+   "eventCount": 2,
+   "lastEventName": "familiar（ファミリア） THE FACTORY × コキリノ 販売会",
+   "lastEventDate": "2027-01-24",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
+  },
+  {
    "handle": "urinchi2026",
    "url": "https://www.instagram.com/urinchi2026/",
    "eventCount": 2,
@@ -619,6 +639,16 @@
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
+  },
+  {
+   "handle": "nagashima_marche",
+   "url": "https://www.instagram.com/nagashima_marche/",
+   "eventCount": 2,
+   "lastEventName": "多肉とみどりのマルシェ in なばなの里 (第14回・春)",
+   "lastEventDate": "2027-04-09",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "personal"
   },
   {
    "handle": "fujisan_gardenmarche",
@@ -1179,16 +1209,6 @@
    "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "personal"
-  },
-  {
-   "handle": "heart_plants",
-   "url": "https://www.instagram.com/heart_plants/",
-   "eventCount": 2,
-   "lastEventName": "Heartplants. × KASUGADOU コラボイベント（大阪育成場）",
-   "lastEventDate": "2026-11-22",
-   "hasUpcoming": false,
-   "priority": 1,
-   "apiStatus": "api"
   },
   {
    "handle": "kagoshima_volcano_market",
@@ -2618,16 +2638,6 @@
    "apiStatus": "api"
   },
   {
-   "handle": "the_factory_otto",
-   "url": "https://www.instagram.com/the_factory_otto/",
-   "eventCount": 1,
-   "lastEventName": "Succulent1987 in Country Park KUMAMOTO 2026",
-   "lastEventDate": "2026-09-12",
-   "hasUpcoming": false,
-   "priority": 2,
-   "apiStatus": "api"
-  },
-  {
    "handle": "greennuts_yokohama",
    "url": "https://www.instagram.com/greennuts_yokohama/",
    "eventCount": 1,
@@ -3506,16 +3516,6 @@
    "hasUpcoming": false,
    "priority": 2,
    "apiStatus": "api"
-  },
-  {
-   "handle": "nagashima_marche",
-   "url": "https://www.instagram.com/nagashima_marche/",
-   "eventCount": 1,
-   "lastEventName": "多肉とみどりのマルシェ in なばなの里 (第13回・秋)",
-   "lastEventDate": "2026-10-23",
-   "hasUpcoming": false,
-   "priority": 2,
-   "apiStatus": "personal"
   },
   {
    "handle": "happa_san0412",
@@ -4656,17 +4656,6 @@
    "apiStatus": "personal"
   },
   {
-   "series": "Plant Freaks in オリナス錦糸町 2026（11月）",
-   "lastSlug": "plant-freaks-olinas-2026-11",
-   "lastDate": "2026-11-28",
-   "lastEnd": "2026-11-28",
-   "monthsSinceLast": 0,
-   "igHandle": "plant_fks",
-   "officialUrl": "https://www.instagram.com/plant_fks/",
-   "recurring": true,
-   "apiStatus": "api"
-  },
-  {
    "series": "KAGOSHIMA VOLCANO MARKET ボルマ vol.4",
    "lastSlug": "kagoshima-volcano-market-vol4-2026-11",
    "lastDate": "2026-11-28",
@@ -4674,6 +4663,17 @@
    "monthsSinceLast": 0,
    "igHandle": "kagoshima_volcano_market",
    "officialUrl": "https://www.instagram.com/kagoshima_volcano_market/",
+   "recurring": true,
+   "apiStatus": "api"
+  },
+  {
+   "series": "Plant Freaks in オリナス錦糸町 2026（11月）",
+   "lastSlug": "plant-freaks-olinas-2026-11",
+   "lastDate": "2026-11-28",
+   "lastEnd": "2026-11-28",
+   "monthsSinceLast": 0,
+   "igHandle": "plant_fks",
+   "officialUrl": "https://www.instagram.com/plant_fks/",
    "recurring": true,
    "apiStatus": "api"
   },
@@ -4764,17 +4764,6 @@
    "officialUrl": "https://www.instagram.com/p/DdUkzhfzENs/",
    "recurring": true,
    "apiStatus": "api"
-  },
-  {
-   "series": "多肉とみどりのマルシェ in なばなの里 (第13回・秋)",
-   "lastSlug": "taniku-midori-marche-nabana-2026-10",
-   "lastDate": "2026-10-23",
-   "lastEnd": "2026-10-25",
-   "monthsSinceLast": 1,
-   "igHandle": "nagashima_marche",
-   "officialUrl": "https://www.instagram.com/nagashima_marche/",
-   "recurring": true,
-   "apiStatus": "personal"
   },
   {
    "series": "多肉植物即売会 10月25日（ポケットファームどきどき茨城町店）",
@@ -4916,6 +4905,17 @@
    "monthsSinceLast": 0,
    "igHandle": "hugcoffee_minamicho",
    "officialUrl": "https://www.instagram.com/p/DeMGt2iEnHK/",
+   "recurring": false,
+   "apiStatus": "api"
+  },
+  {
+   "series": "縁日（IMAMA・神楽坂）",
+   "lastSlug": "imama-ennichi-kagurazaka-2026-10",
+   "lastDate": "2026-10-24",
+   "lastEnd": "2026-11-01",
+   "monthsSinceLast": 0,
+   "igHandle": "imama.jp",
+   "officialUrl": "https://www.instagram.com/p/DdwCbdqNuax/",
    "recurring": false,
    "apiStatus": "api"
   }
