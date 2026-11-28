@@ -269,7 +269,7 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
 - 既存とは slug、名称、aliases に加えて、日付と会場、主催IGの±45日、日付の重なりと県で当てる。
   アグリゲータは会場名やブランド名で名前を付けるので、名前だけでは当たらない。3字以下の短い名前も名前では当たらない。
 - 見送り(`rejected-events.json`)にも当てる。理由が「回が無い」「休会」の記録に当たったら、会場公式か主催の一覧で、その日付に回があるかを確かめ直す。
-- 略称や別名で当たったら、既存の回の `aliases` に足す。
+- 略称や別名で当たったら、既存の回の `aliases` に足す。既存の aliases に当たる呼び名、同じ出典頁・同日・同会場の回は sanity-check が重複として黙って落とす。sync-events のログに `REJECT` が出たら既存の回を直す。
 - 同じ会場、同じ日に別の主催が並べて開く回は二重掲載ではない。主催と告知の投稿が別なら、併催として `coexistsWith` を書く。
 - 2会場の回と巡業は、会場ごとに別の回にする。同じ name の開催予定が並ぶときは name に日か会場を足す(`same_name_upcoming`)。
 - 載せたら、同じ回の見送り記録を消す(`rejected_but_listed`)。

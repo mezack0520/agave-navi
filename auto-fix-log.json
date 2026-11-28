@@ -1887,6 +1887,22 @@
    "target": "@the_factory_otto 2027-01-24",
    "action": "listed",
    "detail": "familiar(THE FACTORY × コキリノ)を主催告知 DgPTd7rzjXm で掲載"
+  },
+  {
+   "on": "2026-11-29",
+   "task": "event-monitor",
+   "kind": "duplicate_venue_date",
+   "target": "週末ボタニカル in 静岡展示場 (2026-12-20)",
+   "action": "fixed",
+   "detail": "既存 nbgarden-festa-shizuoka-2026-12(aliases に同名あり・同じ出典頁)と二重。新しい回を消し、呼び名と塊根植物タグを既存へ統合。前の回の画像は image-rejected に記録。sanity-check に呼び名・出典頁の重複判定を追加"
+  },
+  {
+   "on": "2026-11-29",
+   "task": "event-monitor",
+   "kind": "series_organizer_ig_missing",
+   "target": "多肉とみどりのマルシェ in なばなの里 (第13回・秋)",
+   "action": "fixed",
+   "detail": "url の @nagashima_marche を organizerIg に入れた"
   }
  ]
 }

@@ -47,6 +47,13 @@ def _normalize(s):
     return s
 
 
+def _norm_url(u):
+    """出典の照合用。scheme・www・末尾の / と ? 以降を落とす"""
+    u = (u or '').strip().lower()
+    u = re.sub(r'^https?://(www\.)?', '', u).split('?')[0].split('#')[0].rstrip('/')
+    return u
+
+
 def _existing_events():
     """events.json をロードして既存event一覧を返す(重複検出用キャッシュ)"""
     import json, os
@@ -109,6 +116,20 @@ def reasons(ev):
         # 告知前の仮称で載せた回は、正式名で来ると名前の照合をすり抜ける。
         # 実例: 「愿×ぼっち植堂 秋のボタニカルマーケット」(仮称)に
         # 「叢宴 秋のボタニカルマーケット in 富士市中央公園」を重ねて立てかけた
+        # 呼び名(name と aliases)が既存の呼び名に当たる、または同じ出典頁 + 同日 + 同会場 → 同じ回。
+        # 巡業(同じ頁に別会場の同日)は会場で分ける
+        # 既存の回の aliases に入っている呼び名で新しく立てた回は、name の照合をすり抜ける
+        new_names = {_normalize(x) for x in [ev.get('name')] + list(ev.get('aliases') or [])} - {''}
+        ex_names = {_normalize(x) for x in [ee.get('name')] + list(ee.get('aliases') or [])} - {''}
+        if new_date and ex_date == new_date and new_names & ex_names:
+            rs.append(f'likely-duplicate (alias+date matches slug={ee.get("slug")})')
+            break
+        new_src = _norm_url(ev.get('sourceUrl'))
+        if (new_src and new_date and ex_date == new_date
+                and new_src == _norm_url(ee.get('sourceUrl'))
+                and new_venue_norm and new_venue_norm == ex_venue_norm):
+            rs.append(f'likely-duplicate (sourceUrl+date matches slug={ee.get("slug")})')
+            break
         new_ig = (ev.get('organizerIg') or '').strip().lower()
         if (new_ig and new_ig == (ee.get('organizerIg') or '').strip().lower()
                 and new_date and ex_date == new_date
