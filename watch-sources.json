@@ -1,12 +1,12 @@
 {
- "generated": "2026-11-28 15:38 JST",
+ "generated": "2026-11-29 06:40 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
   "igAccounts": 445,
-  "awaitingNextEdition": 551,
+  "awaitingNextEdition": 557,
   "officialSiteCandidates": 90,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 102,
+  "igNeedsBrowser": 103,
   "igDead": 7
  },
  "igAccounts": [
@@ -156,16 +156,6 @@
    "eventCount": 5,
    "lastEventName": "enjoy place outside 3rd",
    "lastEventDate": "2027-05-22",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "plant_fks",
-   "url": "https://www.instagram.com/plant_fks/",
-   "eventCount": 4,
-   "lastEventName": "Plant Freaks in オリナス錦糸町 2026（11月）",
-   "lastEventDate": "2026-11-28",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -439,16 +429,6 @@
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "personal"
-  },
-  {
-   "handle": "kagoshima_volcano_market",
-   "url": "https://www.instagram.com/kagoshima_volcano_market/",
-   "eventCount": 2,
-   "lastEventName": "KAGOSHIMA VOLCANO MARKET ボルマ vol.4",
-   "lastEventDate": "2026-11-28",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
   },
   {
    "handle": "d.plants.s",
@@ -799,6 +779,16 @@
    "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "personal"
+  },
+  {
+   "handle": "plant_fks",
+   "url": "https://www.instagram.com/plant_fks/",
+   "eventCount": 4,
+   "lastEventName": "Plant Freaks in オリナス錦糸町 2026（11月）",
+   "lastEventDate": "2026-11-28",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
   },
   {
    "handle": "sakura_shokubutsuen",
@@ -1201,6 +1191,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "kagoshima_volcano_market",
+   "url": "https://www.instagram.com/kagoshima_volcano_market/",
+   "eventCount": 2,
+   "lastEventName": "KAGOSHIMA VOLCANO MARKET ボルマ vol.4",
+   "lastEventDate": "2026-11-28",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
    "handle": "kito_osaka",
    "url": "https://www.instagram.com/kito_osaka/",
    "eventCount": 1,
@@ -1211,40 +1211,10 @@
    "apiStatus": "api"
   },
   {
-   "handle": "bingo_botanical_base_official",
-   "url": "https://www.instagram.com/bingo_botanical_base_official/",
-   "eventCount": 1,
-   "lastEventName": "BOTANICAL JOURNEY",
-   "lastEventDate": "2026-11-28",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
    "handle": "_plants_dealer_",
    "url": "https://www.instagram.com/_plants_dealer_/",
    "eventCount": 1,
    "lastEventName": "PLANTS SWAP MEET 9th",
-   "lastEventDate": "2026-11-28",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "taniku.pot",
-   "url": "https://www.instagram.com/taniku.pot/",
-   "eventCount": 1,
-   "lastEventName": "至福の多肉物語（仮称）",
-   "lastEventDate": "2026-11-28",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "tonysplantsnakano",
-   "url": "https://www.instagram.com/tonysplantsnakano/",
-   "eventCount": 1,
-   "lastEventName": "年忘れTony'sFES2026",
    "lastEventDate": "2026-11-28",
    "hasUpcoming": true,
    "priority": 1,
@@ -1588,7 +1558,7 @@
    "lastEventDate": "2026-12-20",
    "hasUpcoming": true,
    "priority": 1,
-   "apiStatus": "unchecked"
+   "apiStatus": "personal"
   },
   {
    "handle": "bakyuu.kitchen",
@@ -4475,6 +4445,36 @@
    "lastEventDate": "2026-11-23",
    "hasUpcoming": false,
    "priority": 2,
+   "apiStatus": "personal"
+  },
+  {
+   "handle": "bingo_botanical_base_official",
+   "url": "https://www.instagram.com/bingo_botanical_base_official/",
+   "eventCount": 1,
+   "lastEventName": "BOTANICAL JOURNEY",
+   "lastEventDate": "2026-11-28",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "taniku.pot",
+   "url": "https://www.instagram.com/taniku.pot/",
+   "eventCount": 1,
+   "lastEventName": "至福の多肉物語（仮称）",
+   "lastEventDate": "2026-11-28",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "tonysplantsnakano",
+   "url": "https://www.instagram.com/tonysplantsnakano/",
+   "eventCount": 1,
+   "lastEventName": "年忘れTony'sFES2026",
+   "lastEventDate": "2026-11-28",
+   "hasUpcoming": false,
+   "priority": 2,
    "apiStatus": "api"
   }
  ],
@@ -4654,6 +4654,28 @@
    "officialUrl": "https://www.instagram.com/plants_dive/",
    "recurring": true,
    "apiStatus": "personal"
+  },
+  {
+   "series": "Plant Freaks in オリナス錦糸町 2026（11月）",
+   "lastSlug": "plant-freaks-olinas-2026-11",
+   "lastDate": "2026-11-28",
+   "lastEnd": "2026-11-28",
+   "monthsSinceLast": 0,
+   "igHandle": "plant_fks",
+   "officialUrl": "https://www.instagram.com/plant_fks/",
+   "recurring": true,
+   "apiStatus": "api"
+  },
+  {
+   "series": "KAGOSHIMA VOLCANO MARKET ボルマ vol.4",
+   "lastSlug": "kagoshima-volcano-market-vol4-2026-11",
+   "lastDate": "2026-11-28",
+   "lastEnd": "2026-11-28",
+   "monthsSinceLast": 0,
+   "igHandle": "kagoshima_volcano_market",
+   "officialUrl": "https://www.instagram.com/kagoshima_volcano_market/",
+   "recurring": true,
+   "apiStatus": "api"
   },
   {
    "series": "第10回 珍奇植物フリーマーケット",
@@ -4894,28 +4916,6 @@
    "monthsSinceLast": 0,
    "igHandle": "hugcoffee_minamicho",
    "officialUrl": "https://www.instagram.com/p/DeMGt2iEnHK/",
-   "recurring": false,
-   "apiStatus": "api"
-  },
-  {
-   "series": "縁日（IMAMA・神楽坂）",
-   "lastSlug": "imama-ennichi-kagurazaka-2026-10",
-   "lastDate": "2026-10-24",
-   "lastEnd": "2026-11-01",
-   "monthsSinceLast": 0,
-   "igHandle": "imama.jp",
-   "officialUrl": "https://www.instagram.com/p/DdwCbdqNuax/",
-   "recurring": false,
-   "apiStatus": "api"
-  },
-  {
-   "series": "第9回 サボテン・多肉植物展（富山県中央植物園）",
-   "lastSlug": "toyama-saboten-taniku-9th-2026-10",
-   "lastDate": "2026-10-30",
-   "lastEnd": "2026-11-01",
-   "monthsSinceLast": 0,
-   "igHandle": "botanicgardenstoyama_official",
-   "officialUrl": "https://www.bgtym.org/event/13014/",
    "recurring": false,
    "apiStatus": "api"
   }

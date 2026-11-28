@@ -1,6 +1,6 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2026-11-28",
+  "sweptOn": "2026-11-29",
   "sweptSources": {
     "leafla": {
       "ok": true,
@@ -31,45 +31,37 @@
   "daysAhead": 45,
   "stats": {
     "fetched": 45,
-    "candidates": 798,
-    "in_scope": 216,
-    "covered": 153,
-    "known_rejected": 59,
-    "truncated_resolved": 45,
-    "truncated_unresolved": 5,
+    "candidates": 748,
+    "in_scope": 188,
+    "covered": 136,
+    "known_rejected": 51,
+    "truncated_resolved": 0,
+    "truncated_unresolved": 6,
     "fetched_nextmeet": 4,
     "fetched_matome": 1,
     "fetched_organizer_index": 5,
     "fetched_pukubook": 13,
-    "in_scope_leafla": 77,
-    "truncated_unresolved_hits": 225,
-    "in_scope_nextmeet": 102,
-    "in_scope_matome-blog": 3,
+    "in_scope_leafla": 68,
+    "truncated_unresolved_hits": 270,
+    "in_scope_nextmeet": 86,
+    "in_scope_matome-blog": 2,
     "in_scope_organizer-index": 3,
-    "in_scope_pukubook": 31,
-    "gaps_raw": 4
+    "in_scope_pukubook": 29,
+    "gaps_raw": 1
   },
   "errors": [],
   "truncatedUnresolved": [
-    "11/27 追加 第2回 がまごおり多肉フェスタ in 浜松が2...",
-    "11/27 追加 関根京子展覧会がgardens umekita...",
-    "11/27 追加 麋角植物作業室 TOUR 2026が沖縄那覇で...",
-    "11/27 追加 世界の路地裏マルシェin東京が12月5日に開催...",
-    "11/27 追加 城下のMACHIBITO 2026が愛媛県大洲..."
+    "11/28 追加 第2回 奈良来て！マルシェ ～植物と雑貨のマル...",
+    "11/28 追加 プロトリーフ二子玉川本店がオリジナル寄せ植えワ...",
+    "11/28 追加 青山ファーマーズマーケットが11月28日・29...",
+    "11/28 追加 農マル園芸吉備路農園で矢澤秀成先生 シクラメン...",
+    "11/28 追加 2026 駒沢ファンタジアが11月28日・29...",
+    "11/28 追加 「冬の幻光」―空が描く、光の情景―が南青山のF..."
   ],
   "gaps": [
     {
-      "date": "2026-11-28",
-      "lastSeen": "2026-11-29",
-      "days": 2,
-      "title": "AMONG PLANTS - 植物を愛でる -",
-      "source": "leafla"
-    },
-    {
-      "date": "2026-12-12",
-      "lastSeen": "2026-12-13",
-      "days": 2,
-      "title": "麋角植物作業室 TOUR 2026",
+      "date": "2026-11-29",
+      "title": "いい多肉の日！！／GREEN FEEL 29の日!!!",
       "source": "leafla"
     }
   ]
