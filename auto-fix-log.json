@@ -1932,6 +1932,46 @@
    "target": "shumatsu-botanical-shizuoka-2026-12",
    "action": "fixed",
    "detail": "既存回へ統合して消えた回の掲載記録を更新欄から外した。track-updates.py が統合(name が他の回の name/aliases)を merged として扱い記録を外すように修正"
+  },
+  {
+   "on": "2026-11-30",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "SPECIES NURSERY × Yocto plants スペシャル販売イベント (2026-12-19)",
+   "action": "listed",
+   "detail": "主催 @thegarden_kouhoku.nt の告知 DgCsMXbB9G3 で裏取り"
+  },
+  {
+   "on": "2026-11-30",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "第39回アガベ好きの集い (2026-12-13)",
+   "action": "rejected",
+   "detail": "@welcome_showhey DgCqOotj5nq。交流会で販売会ではない(closedGatherings.openMeetupPrecedent)。seriesWide"
+  },
+  {
+   "on": "2026-11-30",
+   "task": "agave-event-update",
+   "kind": "organizer_unlisted_dates",
+   "target": "@yamaokuya_ta29 2026-12-20",
+   "action": "listed",
+   "detail": "主催告知 DgTrnyVAZoa で掲載(和光市わぴあ)"
+  },
+  {
+   "on": "2026-11-30",
+   "task": "agave-event-update",
+   "kind": "organizer_unlisted_dates",
+   "target": "@sabosabostore.jp 2027-04-29",
+   "action": "listed",
+   "detail": "KISARAZU C&S FAIR 10th を告知 DgT-LezSmg6 で掲載"
+  },
+  {
+   "on": "2026-11-30",
+   "task": "agave-event-update",
+   "kind": "organizer_unlisted_dates",
+   "target": "@plants2306.fe 2026-12-13",
+   "action": "reviewed",
+   "detail": "DgUoZZayN3h はご褒美マルシェ(12/5-6、既に見送り)と店の12月案内"
   }
  ]
 }
