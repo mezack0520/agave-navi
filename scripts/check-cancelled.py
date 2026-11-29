@@ -700,7 +700,8 @@ def main():
         pages[slug]['imageOnlyChanges'] = img_noisy
 
         _b_len, _a_len = bsig.get('textLen'), cmp_sig.get('textLen')
-        grown_only = body_change_benign(changed, res, _b_len, _a_len)
+        grown_only = body_change_benign(changed, res, _b_len, _a_len,
+                                        bsig.get('imageCount'), sig.get('imageCount'))
         if grown_only:
             stats['grownSkipped'] = stats.get('grownSkipped', 0) + 1
             stats.setdefault('grownSkippedSlugs', []).append(slug)
@@ -768,14 +769,17 @@ def main():
 
 SMALL_SHRINK_CHARS = 20
 SMALL_SHRINK_PCT = 2
+ROLLOFF_SHRINK_PCT = 10
 
 
-def body_change_benign(changed, res, b_len, a_len):
+def body_change_benign(changed, res, b_len, a_len, b_imgs=None, a_imgs=None):
     """本文の変化を「公式ページが変わった」に数えないか。
     この回の開催日がまだ頁に出ていて、中止の語も弱い語も無いことが前提。
     - 本文が増えた: 告知の追記(出演・体験・地図・タイムテーブル)。画像が一緒に変わってもよい
     - 本文だけが20字か2%以内で減った: 記事の外の新着欄・メニューの揺れ。
-      中止の告知は語で拾う(strong / weak)ので、語の無い小さな減りは中止の証拠にならない"""
+      中止の告知は語で拾う(strong / weak)ので、語の無い小さな減りは中止の証拠にならない
+    - 本文が10%以内で減り、画像の枚数も減った: 新着欄の記事がサムネイルごと1件押し出された形。
+      新しい画像が足されていないので、画像だけの中止告知も入っていない"""
     if not changed or '本文' not in changed or res.get('strong') or res.get('weak'):
         return False
     if res.get('eventDateSeen') is not True:
@@ -783,6 +787,9 @@ def body_change_benign(changed, res, b_len, a_len):
     if not isinstance(b_len, int) or not isinstance(a_len, int):
         return False
     if a_len >= b_len:
+        return True
+    if (isinstance(b_imgs, int) and isinstance(a_imgs, int) and a_imgs < b_imgs
+            and b_len - a_len <= b_len * ROLLOFF_SHRINK_PCT // 100):
         return True
     return (changed == ['本文']
             and b_len - a_len <= max(SMALL_SHRINK_CHARS, b_len * SMALL_SHRINK_PCT // 100))
@@ -1203,6 +1210,12 @@ def self_test(verbose=True):
     chk('2%減った(2396→2385) → 数えない', body_change_benign(['本文'], _ok, 2396, 2385), True)
     chk('大きく減った(3041→1334) → 数える', body_change_benign(['本文'], _ok, 3041, 1334), False)
     chk('画像も変わって減った → 数える', body_change_benign(['本文', '画像'], _ok, 1346, 1344), False)
+    chk('新着欄が画像ごと押し出された(花友 1229→1109字・44→43枚) → 数えない',
+        body_change_benign(['本文', '画像'], _ok, 1229, 1109, 44, 43), True)
+    chk('画像が減っても本文が大きく減った → 数える',
+        body_change_benign(['本文', '画像'], _ok, 1229, 900, 44, 43), False)
+    chk('画像が同じ枚数で差し替わって減った → 数える',
+        body_change_benign(['本文', '画像'], _ok, 1229, 1109, 44, 44), False)
     chk('開催日が消えた → 数える', body_change_benign(
         ['本文'], dict(_ok, eventDateSeen=False), 1346, 1344), False)
     chk('弱い語がある → 数える', body_change_benign(
