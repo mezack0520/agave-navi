@@ -1,20 +1,6 @@
 {
   "description": "要人間判断キュー。各スケジュールタスクが自動修正できない事項を積み、解消時に自ら削除する。健全性メール(health.yml)が毎日集約して通知する。idは source:キー 形式で重複積み上げ禁止。 1件の項目: id(source:キー)、source、addedOn(YYYY-MM-DD)、question(問い)、facts(根拠。文字列の配列)、whyHuman(人の判断が要る理由)、proposal(listing-policy への追記案などの提案)。日次メールは sitelib.judgment_fields で読む。",
-  "items": [
-    {
-      "id": "agave-event-update:date-only-prefecture-unknown",
-      "source": "agave-event-update",
-      "addedOn": "2026-11-29",
-      "question": "主催が次回の日付だけを出し、会場も県も出ていない回を tbd で載せるか",
-      "facts": [
-        "@tokimeki_marche の DgPaqGah100 は『次回→2027.3.14』とだけ書く",
-        "シリーズは埼玉(古代蓮の里)と群馬(県庁前)の2会場で、どちらの県かが分からない",
-        "venueUnannounced は会場未発表の tbd 掲載を定めるが、県が未発表の場合を書いていない。prefecture と region が無いと一覧と地域の頁に出せない"
-      ],
-      "whyHuman": "venueUnannounced の適用範囲を広げるか狭めるかの決定で、listing-policy に無い",
-      "proposal": "listing-policy.venueUnannounced に追記: 『県も未発表なら掲載しない。rejected-events に reasonType=undisclosed / revisit=true / eventDate で記録し、県か会場が出た日に tbd で載せる』。今回はこの形で記録した"
-    }
-  ],
+  "items": [],
   "updated": "2026-11-29",
   "resolved": [
     {
@@ -205,6 +191,23 @@
       "resolveWhen": "search-demand.json が repo にできたら resolved へ移す",
       "decision": "2026-11-17 設定した。Google Cloud は目崎の個人アカウントの既存プロジェクト agave-navi で Search Console API を有効にし、サービスアカウント agave-navi-gsc をロール無しで作った。Search Console の https://agave-navi.com/(URL プレフィックスのプロパティ)に制限付きで追加。鍵は1本だけ有効(最初に作った鍵は使う前に削除した)。目崎が GSC_SA_KEY に貼り、search-request.json の push で初回を回した。28日で表示 44,416・語句 1,713。初回の出力で、回の頁に着地した語句(富士山フェスタ など)を未掲載の手がかりに、名前を含まない語句(植物イベント 関東 2026 など)を特定の回・シリーズに数えていたので、search-demand.py の照合を直して取り直した",
       "resolvedOn": "2026-11-17"
+    },
+    {
+      "id": "agave-event-update:date-only-prefecture-unknown",
+      "source": "agave-event-update",
+      "addedOn": "2026-11-29",
+      "question": "主催が次回の日付だけを出し、会場も県も出ていない回を tbd で載せるか",
+      "facts": [
+        "@tokimeki_marche の DgPaqGah100 は『次回→2027.3.14』とだけ書く",
+        "シリーズは埼玉(古代蓮の里)と群馬(県庁前)の2会場で、どちらの県かが分からない",
+        "venueUnannounced は会場未発表の tbd 掲載を定めるが、県が未発表の場合を書いていない。prefecture と region が無いと一覧と地域の頁に出せない"
+      ],
+      "whyHuman": "venueUnannounced の適用範囲を広げるか狭めるかの決定で、listing-policy に無い",
+      "proposal": "listing-policy.venueUnannounced に追記: 『県も未発表なら掲載しない。rejected-events に reasonType=undisclosed / revisit=true / eventDate で記録し、県か会場が出た日に tbd で載せる』。今回はこの形で記録した",
+      "approvedOn": "2026-11-29",
+      "approvedBy": "会話の Claude(目崎がキューを貼って渡した)",
+      "decision": "2026-11-29、提案どおり listing-policy.venueUnannounced に prefectureUnknown を足した。県が決まらない回は載せず、rejected-events に undisclosed・revisit=true・eventDate で保留し、県か会場が出たら tbd で載せる。シリーズが1つの県でしか開かない場合は県が決まっているので tbd で載せる、を併せて書いた。今回の tokimeki-marche-2027-03 はタスクが記録した保留のまま",
+      "resolvedOn": "2026-11-29"
     }
   ]
 }
