@@ -1,5 +1,5 @@
 {
-  "total": 773,
+  "total": 770,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -1046,10 +1046,8 @@
     },
     "updates_section_drift": {
       "title": "更新のお知らせがsite-updates.jsonと不一致",
-      "count": 1,
-      "items": [
-        "最新の更新 shumatsu-botanical-shizuoka-2026-12 がTOPに出ていない"
-      ],
+      "count": 0,
+      "items": [],
       "note": "index.html の更新欄は生成物。scripts/sync-index-cards.py がsite-updates.json から貼り替える。手で書かない。差分の記録は scripts/track-updates.py が build-all.sh の先頭で積む",
       "severity": "urgent"
     },
@@ -1552,11 +1550,8 @@
     },
     "rejected_revisit_expired": {
       "title": "再評価待ちの見送りが開催日を過ぎている",
-      "count": 2,
-      "items": [
-        "lala-botaniq-vol2-2026-11: 開催日 2026-11-29 を過ぎた（保留 2026-09-07）",
-        "niku-palette-festival-marugame-2026-11: 開催日 2026-11-29 を過ぎた（保留 2026-09-22）"
-      ],
+      "count": 0,
+      "items": [],
       "note": "開催日を過ぎた回はもう掲載できない。revisit を外してreasonType を確定させる（一次情報が出ないまま終わったなら unverified のまま revisit=false）。同じシリーズの次回が告知されていれば新規エントリとして扱う",
       "severity": "urgent"
     },
