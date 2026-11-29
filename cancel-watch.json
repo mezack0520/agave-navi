@@ -3,37 +3,11 @@
   "sweptOn": "2026-11-30",
   "stats": {
     "targets": 13,
-    "fetched": 13,
-    "grownSkipped": 1,
-    "grownSkippedSlugs": [
-      "toki-no-rinkaku-qusamura-samukawa-2026-11"
-    ]
+    "fetched": 13
   },
   "errors": [],
   "logicErrors": [],
-  "suspects": [
-    {
-      "slug": "botanical-garden-hokoten-nishigawa-2026-12",
-      "name": "ボタニカルガーデン in ホコテン！ 2026",
-      "date": "2026-12-13",
-      "url": "https://www.city.okayama.jp/kankou/0000007281.html",
-      "why": "公式ページが変わった(本文: 1732→1671字 -4%)",
-      "changed": [
-        "本文"
-      ]
-    },
-    {
-      "slug": "hanatomofesta-2026",
-      "name": "第9回 花友フェスタ",
-      "date": "2026-12-19",
-      "url": "https://hanatomofesta.com/",
-      "why": "公式ページが変わった(本文・画像)",
-      "changed": [
-        "本文",
-        "画像"
-      ]
-    }
-  ],
+  "suspects": [],
   "pages": {
     "toki-no-rinkaku-qusamura-samukawa-2026-11": {
       "url": "https://qusamura.com/information/exhibition/3802/",
@@ -44,7 +18,7 @@
         "textLen": 2409,
         "imageCount": 1
       },
-      "prevTextLen": 2390,
+      "prevTextLen": 2409,
       "sigScope": "article",
       "sigRule": 2,
       "imgRule": 1,
@@ -157,7 +131,7 @@
         "textLen": 1671,
         "imageCount": 9
       },
-      "prevTextLen": 1732,
+      "prevTextLen": 1671,
       "sigScope": "article",
       "sigRule": 2,
       "imgRule": 1,
@@ -211,7 +185,7 @@
         "textLen": 1109,
         "imageCount": 43
       },
-      "prevTextLen": 1229,
+      "prevTextLen": 1109,
       "sigScope": "page",
       "sigRule": 2,
       "imgRule": 1,

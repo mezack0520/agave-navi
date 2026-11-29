@@ -1,5 +1,5 @@
 {
-  "total": 764,
+  "total": 760,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -756,7 +756,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 2 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 1 件を見た(親が手元に無い 1 件は判定していない)",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -933,10 +933,8 @@
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 1,
-      "items": [
-        "2026-12-19 SPECIES NURSERY × Yocto plants スペシャル販売イベント(掲載済み)"
-      ],
+      "count": 0,
+      "items": [],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
@@ -1053,11 +1051,8 @@
     },
     "cancel_suspects": {
       "title": "載せた回に中止・延期の兆候がある",
-      "count": 2,
-      "items": [
-        "2026-12-13 botanical-garden-hokoten-nishigawa-2026-12: 公式ページが変わった(本文: 1732→1671字 -4%)",
-        "2026-12-19 hanatomofesta-2026: 公式ページが変わった(本文・画像)"
-      ],
+      "count": 0,
+      "items": [],
       "note": "一次情報を確認する。中止なら events.json の eventStatus を cancelled にして cancelledOn / cancelReason を入れる。**削除しない。**URLを消すと共有リンクを踏んだ人に何も伝わらないまま当日を迎える。兆候が空振りだったときは何もしなくてよい(翌日の署名が基準になる)",
       "severity": "info"
     },
@@ -1154,11 +1149,8 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 2,
-      "items": [
-        "@greenfarmkanazawa 2026-12-01,2026-12-11: 12月11日(金)開催 「葉牡丹の迎春ハンギング」教室のお知らせです🎍✨ お正月の玄関を華やかに彩る、 葉牡丹を使ったハ https://www.instagram.com/p/DgRsBMGy_QU/",
-        "@plants2306.fe 2026-12-13: 【12月のお知らせ】 いつも当店をご利用頂きありがとうございます。 12月のイベントやお知らせのご案内です🚩 【私へ贈る https://www.instagram.com/p/DgUoZZayN3h/"
-      ],
+      "count": 0,
+      "items": [],
       "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら掲載し、出店告知なら何もしない",
       "severity": "info"
     },
@@ -1206,8 +1198,10 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "2026-12-19 chie-gotoh-taniku-yoseue-hachi-shironeko-kamakura-2026-12: https://www.instagram.com/p/Df0xvMAGHyI/（sourcePost）"
+      ],
       "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
       "severity": "info"
     },
