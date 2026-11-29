@@ -142,9 +142,18 @@ def diff(prev, cur, today=None):
                 and not same_place(venue_of(was), venue_of(now)) and not done:
             out.append(('venue', now, f'{venue_of(was)} → {venue_of(now)}'))
 
+    # 二重掲載を既存の回へ統合して消した slug は「取り消し」ではない。
+    # 消えた回の name が残った回の name か aliases にあれば merged にし、
+    # main() がその slug の掲載の記録を更新欄から外す
+    names = {}
+    for s2, e2 in c.items():
+        for n in [e2.get('name')] + list(e2.get('aliases') or []):
+            if n:
+                names.setdefault(n.strip(), s2)
     for slug, e in p.items():
         if slug not in c:
-            out.append(('removed', e, ''))
+            into = names.get((e.get('name') or '').strip())
+            out.append(('merged', e, into) if into else ('removed', e, ''))
     return out
 
 
@@ -189,6 +198,12 @@ def main():
 
     changes = diff(prev, cur)
     log = load_log()
+    merged = {e.get('slug') for k, e, _ in changes if k == 'merged'}
+    if merged:
+        before = len(log['items'])
+        log['items'] = [i for i in log['items'] if i.get('slug') not in merged]
+        print(f'統合で消えた {len(merged)} 回の記録 {before - len(log["items"])} 件を外した')
+    changes = [x for x in changes if x[0] != 'merged']
     seen = {(i.get('on'), i.get('kind'), i.get('slug')) for i in log['items']}
     today = today_jst()
     added = []
@@ -205,7 +220,7 @@ def main():
             'detail': detail,
         })
 
-    if not added:
+    if not added and not merged:
         print('新しい差分は無し')
         return 0
 
@@ -253,6 +268,9 @@ def self_test():
     print('--- 採るもの ---')
     chk('新しいslug → listed', [k for k, _ in one([], [base])], ['listed'])
     chk('消えたslug → removed', [k for k, _ in one([base], [])], ['removed'])
+    dup = dict(base, slug='b', name='イベントB')
+    chk('既存の aliases に統合して消えた → merged',
+        one([base, dup], [dict(base, aliases=['イベントB'])]), [('merged', 'a')])
     cx = dict(base, eventStatus='cancelled', cancelReason='台風')
     chk('中止になった → cancelled', one([base], [cx]), [('cancelled', '台風')])
     px = dict(base, eventStatus='postponed')

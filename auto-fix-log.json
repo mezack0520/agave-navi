@@ -1908,6 +1908,30 @@
    "action": "fixed",
    "detail": "url の @nagashima_marche を organizerIg に入れた",
    "mailedOn": "2026-11-29"
+  },
+  {
+   "on": "2026-11-30",
+   "task": "agave-event-update",
+   "kind": "rejected_revisit_expired",
+   "target": "lala-botaniq-vol2-2026-11",
+   "action": "fixed",
+   "detail": "開催日を過ぎたので revisit=false、見送りを確定"
+  },
+  {
+   "on": "2026-11-30",
+   "task": "agave-event-update",
+   "kind": "rejected_revisit_expired",
+   "target": "niku-palette-festival-marugame-2026-11",
+   "action": "fixed",
+   "detail": "開催日を過ぎたので revisit=false、見送りを確定"
+  },
+  {
+   "on": "2026-11-30",
+   "task": "agave-event-update",
+   "kind": "updates_section_drift",
+   "target": "shumatsu-botanical-shizuoka-2026-12",
+   "action": "fixed",
+   "detail": "既存回へ統合して消えた回の掲載記録を更新欄から外した。track-updates.py が統合(name が他の回の name/aliases)を merged として扱い記録を外すように修正"
   }
  ]
 }
