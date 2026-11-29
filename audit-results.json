@@ -1,5 +1,5 @@
 {
-  "total": 776,
+  "total": 764,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -218,7 +218,7 @@
     },
     "upcoming_with_image": {
       "title": "開催予定でimageUrlがある",
-      "count": 78,
+      "count": 81,
       "items": [
         "aichin-shokusai-new-year-party-2027",
         "asamiya-tanikusai-xmas-market-2026-12",
@@ -266,7 +266,7 @@
     },
     "events_with_image": {
       "title": "imageUrlがある全イベント",
-      "count": 453,
+      "count": 456,
       "items": [
         "agabase-2nd-tomisato-2026-09",
         "agave-de-kanpai-kito-osaka-2026-11",
@@ -314,7 +314,7 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 72,
+      "count": 69,
       "items": [
         "bizarrefarm-spring-fes-10th-2027-03",
         "border-break-11th-2026-12",
@@ -346,7 +346,6 @@
         "kasamajuku-tanikusai-2026-12",
         "kimtaro-sakura-christmas-event-2026-12",
         "king-plants-sunday-oroshimachi-2026-12",
-        "kisarazu-cs-fair-10th-2027-04",
         "lier-taniku-festival-fukuyama-2026-12",
         "lier-taniku-festival-fukuyama-2027-01",
         "lier-taniku-festival-hyuga-2027-01",
@@ -355,7 +354,8 @@
         "lier-taniku-festival-nagasaki-2027-01",
         "lier-taniku-festival-natori-2026-12",
         "lier-taniku-festival-niihama-2026-12",
-        "lier-taniku-festival-oda-2027-01"
+        "lier-taniku-festival-oda-2027-01",
+        "lier-taniku-festival-shimizu-2026-12"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -970,7 +970,7 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 72,
+      "count": 69,
       "items": [
         "2026-12-04 lier-taniku-festival-niihama-2026-12",
         "2026-12-05 border-break-11th-2026-12",
@@ -989,10 +989,8 @@
         "2026-12-19 botanical-style-fukuoka-minato-2026-12",
         "2026-12-19 chie-gotoh-taniku-yoseue-hachi-shironeko-kamakura-2026-12",
         "2026-12-19 kimtaro-sakura-christmas-event-2026-12",
-        "2026-12-19 species-nursery-yocto-plants-the-garden-kohoku-2026-12",
         "2026-12-20 isij-tokyo-reikai-2026-12-20",
         "2026-12-20 nbgarden-festa-shizuoka-2026-12",
-        "2026-12-20 yamaokuya-tandoku-hanbaikai-wako-2026-12",
         "2026-12-26 enjoy-place-bangaihen-2026-12",
         "2026-12-26 lier-taniku-festival-tokorozawa-2026-12",
         "2026-12-27 lier-taniku-festival-natori-2026-12",
@@ -1011,7 +1009,9 @@
         "2027-01-25 lier-taniku-festival-fukuyama-2027-01",
         "2027-02-06 heartplants-backplain77-toyonaka-2027-02",
         "2027-02-20 enjoy-place-6th-2027-02",
-        "2027-02-20 reptiles-fever-hentai-shokubutsu-fes-vol1-intex-osaka-2027-02"
+        "2027-02-20 reptiles-fever-hentai-shokubutsu-fes-vol1-intex-osaka-2027-02",
+        "2027-02-20 santafe-shunensai-2027-02",
+        "2027-02-27 picnic-garden-plaza-hana-fukushima-2027-02"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
@@ -1206,21 +1206,8 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 12,
-      "items": [
-        "2026-12-04 lier-taniku-festival-niihama-2026-12: https://www.instagram.com/reel/DgPod8ihpXy/（caption）",
-        "2026-12-05 lier-taniku-festival-tokushima-2026-12: https://www.instagram.com/reel/DgPod8ihpXy/（caption）",
-        "2026-12-05 king-plants-sunday-oroshimachi-2026-12: https://www.instagram.com/reel/DgUkEOIy-2x/（caption）",
-        "2026-12-06 lier-taniku-festival-fukuyama-2026-12: https://www.instagram.com/reel/DgPod8ihpXy/（caption）",
-        "2026-12-10 lier-taniku-festival-kariya-2026-12: https://www.instagram.com/reel/DgPod8ihpXy/（caption）",
-        "2026-12-11 lier-taniku-festival-shimizu-2026-12: https://www.instagram.com/reel/DgPod8ihpXy/（caption）",
-        "2026-12-19 kimtaro-sakura-christmas-event-2026-12: https://www.instagram.com/p/DgUZ2a6HwXL/（caption）",
-        "2026-12-26 lier-taniku-festival-tokorozawa-2026-12: https://www.instagram.com/reel/DgPod8ihpXy/（caption）",
-        "2026-12-27 lier-taniku-festival-natori-2026-12: https://www.instagram.com/reel/DgPod8ihpXy/（caption）",
-        "2027-01-08 lier-taniku-festival-hyuga-2027-01: https://www.instagram.com/reel/DgPod8ihpXy/（caption）",
-        "2027-01-09 lier-taniku-festival-tamana-2027-01: https://www.instagram.com/reel/DgPod8ihpXy/（caption）",
-        "2027-01-10 lier-taniku-festival-nagasaki-2027-01: https://www.instagram.com/reel/DgPod8ihpXy/（caption）"
-      ],
+      "count": 0,
+      "items": [],
       "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
       "severity": "info"
     },
