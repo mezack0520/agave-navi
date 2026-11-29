@@ -1,9 +1,9 @@
 {
- "generated": "2026-11-29 17:30 JST",
+ "generated": "2026-11-30 06:40 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
   "igAccounts": 445,
-  "awaitingNextEdition": 556,
+  "awaitingNextEdition": 580,
   "officialSiteCandidates": 90,
   "unresolvedIgHandles": 0,
   "igNeedsBrowser": 103,
@@ -121,16 +121,6 @@
    "apiStatus": "personal"
   },
   {
-   "handle": "grace.succulents",
-   "url": "https://www.instagram.com/grace.succulents/",
-   "eventCount": 5,
-   "lastEventName": "Grace succulents 多肉植物販売会（福島市街なか交流館）",
-   "lastEventDate": "2026-11-28",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
    "handle": "felicita_plants",
    "url": "https://www.instagram.com/felicita_plants/",
    "eventCount": 5,
@@ -161,16 +151,6 @@
    "apiStatus": "api"
   },
   {
-   "handle": "greensnap.jp",
-   "url": "https://www.instagram.com/greensnap.jp/",
-   "eventCount": 4,
-   "lastEventName": "GreenSnap Marche お台場 2026",
-   "lastEventDate": "2026-11-28",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
    "handle": "protoleaf.shop_futakotamagawa",
    "url": "https://www.instagram.com/protoleaf.shop_futakotamagawa/",
    "eventCount": 4,
@@ -196,16 +176,6 @@
    "eventCount": 4,
    "lastEventName": "Green marché 花の湯（2027年6月）",
    "lastEventDate": "2027-06-06",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "botanoichi",
-   "url": "https://www.instagram.com/botanoichi/",
-   "eventCount": 3,
-   "lastEventName": "ボタの市 年内ファイナル",
-   "lastEventDate": "2026-11-29",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -416,56 +386,6 @@
    "eventCount": 2,
    "lastEventName": "金岡みどりのマルシェ（2026年11月）",
    "lastEventDate": "2026-11-25",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "global_botanical_jam",
-   "url": "https://www.instagram.com/global_botanical_jam/",
-   "eventCount": 2,
-   "lastEventName": "植祭 植物で暮らしを楽しくする（2026年11月）",
-   "lastEventDate": "2026-11-28",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "spine_note_official",
-   "url": "https://www.instagram.com/spine_note_official/",
-   "eventCount": 2,
-   "lastEventName": "SPINE NOTE Vol.2「GEEK OF FOOLS」",
-   "lastEventDate": "2026-11-28",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "personal"
-  },
-  {
-   "handle": "d.plants.s",
-   "url": "https://www.instagram.com/d.plants.s/",
-   "eventCount": 2,
-   "lastEventName": "多肉のまつり in 万葉公園",
-   "lastEventDate": "2026-11-29",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "tokimeki_marche",
-   "url": "https://www.instagram.com/tokimeki_marche/",
-   "eventCount": 2,
-   "lastEventName": "多肉と雑貨のときめきマルシェ（群馬県庁前）",
-   "lastEventDate": "2026-11-29",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "engeiyatanaka",
-   "url": "https://www.instagram.com/engeiyatanaka/",
-   "eventCount": 2,
-   "lastEventName": "飯塚農園 出張販売会（園芸屋たなか）",
-   "lastEventDate": "2026-11-29",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -761,6 +681,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "grace.succulents",
+   "url": "https://www.instagram.com/grace.succulents/",
+   "eventCount": 5,
+   "lastEventName": "Grace succulents 多肉植物販売会（福島市街なか交流館）",
+   "lastEventDate": "2026-11-28",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
    "handle": "sapporo.cactus.club",
    "url": "https://www.instagram.com/sapporo.cactus.club/",
    "eventCount": 4,
@@ -809,6 +739,16 @@
    "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "personal"
+  },
+  {
+   "handle": "greensnap.jp",
+   "url": "https://www.instagram.com/greensnap.jp/",
+   "eventCount": 4,
+   "lastEventName": "GreenSnap Marche お台場 2026",
+   "lastEventDate": "2026-11-28",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
   },
   {
    "handle": "plant_fks",
@@ -876,6 +816,16 @@
    "eventCount": 3,
    "lastEventName": "第4回 ハートンフェス（平田ナーセリー小戸店）",
    "lastEventDate": "2026-11-22",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "botanoichi",
+   "url": "https://www.instagram.com/botanoichi/",
+   "eventCount": 3,
+   "lastEventName": "ボタの市 年内ファイナル",
+   "lastEventDate": "2026-11-29",
    "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "api"
@@ -1211,6 +1161,26 @@
    "apiStatus": "personal"
   },
   {
+   "handle": "global_botanical_jam",
+   "url": "https://www.instagram.com/global_botanical_jam/",
+   "eventCount": 2,
+   "lastEventName": "植祭 植物で暮らしを楽しくする（2026年11月）",
+   "lastEventDate": "2026-11-28",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "spine_note_official",
+   "url": "https://www.instagram.com/spine_note_official/",
+   "eventCount": 2,
+   "lastEventName": "SPINE NOTE Vol.2「GEEK OF FOOLS」",
+   "lastEventDate": "2026-11-28",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "personal"
+  },
+  {
    "handle": "kagoshima_volcano_market",
    "url": "https://www.instagram.com/kagoshima_volcano_market/",
    "eventCount": 2,
@@ -1221,142 +1191,32 @@
    "apiStatus": "api"
   },
   {
-   "handle": "kito_osaka",
-   "url": "https://www.instagram.com/kito_osaka/",
-   "eventCount": 1,
-   "lastEventName": "AGAVE DE KANPAI",
-   "lastEventDate": "2026-11-27",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "_plants_dealer_",
-   "url": "https://www.instagram.com/_plants_dealer_/",
-   "eventCount": 1,
-   "lastEventName": "PLANTS SWAP MEET 9th",
-   "lastEventDate": "2026-11-28",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "gallery.space_popeye",
-   "url": "https://www.instagram.com/gallery.space_popeye/",
-   "eventCount": 1,
-   "lastEventName": "サボテン展示即売会 第3回（Gallery space Popeye・新居浜）",
-   "lastEventDate": "2026-11-28",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "kodo_haru",
-   "url": "https://www.instagram.com/kodo_haru/",
-   "eventCount": 1,
-   "lastEventName": "鼓動 vol.5",
-   "lastEventDate": "2026-11-28",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "aeonmall.kagoshima.bay",
-   "url": "https://www.instagram.com/aeonmall.kagoshima.bay/",
-   "eventCount": 1,
-   "lastEventName": "多肉植物 POPUP（イオンモールKAGOSHIMA BAY）",
-   "lastEventDate": "2026-11-28",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "chinki_syokubutu_5",
-   "url": "https://www.instagram.com/chinki_syokubutu_5/",
-   "eventCount": 1,
-   "lastEventName": "第四回 珍奇植物フェア",
+   "handle": "d.plants.s",
+   "url": "https://www.instagram.com/d.plants.s/",
+   "eventCount": 2,
+   "lastEventName": "多肉のまつり in 万葉公園",
    "lastEventDate": "2026-11-29",
-   "hasUpcoming": true,
+   "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "api"
   },
   {
-   "handle": "kktsucculentfes",
-   "url": "https://www.instagram.com/kktsucculentfes/",
-   "eventCount": 1,
-   "lastEventName": "KKT多肉FES vol.6",
+   "handle": "tokimeki_marche",
+   "url": "https://www.instagram.com/tokimeki_marche/",
+   "eventCount": 2,
+   "lastEventName": "多肉と雑貨のときめきマルシェ（群馬県庁前）",
    "lastEventDate": "2026-11-29",
-   "hasUpcoming": true,
+   "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "api"
   },
   {
-   "handle": "tanikumarche.kumamoto",
-   "url": "https://www.instagram.com/tanikumarche.kumamoto/",
-   "eventCount": 1,
-   "lastEventName": "第3回 つながる輪多肉MARCHE",
+   "handle": "engeiyatanaka",
+   "url": "https://www.instagram.com/engeiyatanaka/",
+   "eventCount": 2,
+   "lastEventName": "飯塚農園 出張販売会（園芸屋たなか）",
    "lastEventDate": "2026-11-29",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "personal"
-  },
-  {
-   "handle": "bizarrebotanicalsbazaar_rn",
-   "url": "https://www.instagram.com/bizarrebotanicalsbazaar_rn/",
-   "eventCount": 1,
-   "lastEventName": "Bizarre Botanicals Bazaar in Snow Peak MIYAKONOJO Campfield",
-   "lastEventDate": "2026-11-29",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "vandaka_plants",
-   "url": "https://www.instagram.com/vandaka_plants/",
-   "eventCount": 1,
-   "lastEventName": "ばんだか植物動物園",
-   "lastEventDate": "2026-11-29",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "ki_ji_muna",
-   "url": "https://www.instagram.com/ki_ji_muna/",
-   "eventCount": 1,
-   "lastEventName": "kijimuna × BOTANY 植物販売会（丸十家具）",
-   "lastEventDate": "2026-11-29",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "hidaka_sange",
-   "url": "https://www.instagram.com/hidaka_sange/",
-   "eventCount": 1,
-   "lastEventName": "ひだかさんげ（2026年11月）",
-   "lastEventDate": "2026-11-29",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "personal"
-  },
-  {
-   "handle": "tae_aomidori_3",
-   "url": "https://www.instagram.com/tae_aomidori_3/",
-   "eventCount": 1,
-   "lastEventName": "カドーレde多肉マルシェ",
-   "lastEventDate": "2026-11-29",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "personal"
-  },
-  {
-   "handle": "everybodymilktea_okinawa",
-   "url": "https://www.instagram.com/everybodymilktea_okinawa/",
-   "eventCount": 1,
-   "lastEventName": "everybody plants",
-   "lastEventDate": "2026-11-29",
-   "hasUpcoming": true,
+   "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "api"
   },
@@ -4448,6 +4308,56 @@
    "apiStatus": "personal"
   },
   {
+   "handle": "kito_osaka",
+   "url": "https://www.instagram.com/kito_osaka/",
+   "eventCount": 1,
+   "lastEventName": "AGAVE DE KANPAI",
+   "lastEventDate": "2026-11-27",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "_plants_dealer_",
+   "url": "https://www.instagram.com/_plants_dealer_/",
+   "eventCount": 1,
+   "lastEventName": "PLANTS SWAP MEET 9th",
+   "lastEventDate": "2026-11-28",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "gallery.space_popeye",
+   "url": "https://www.instagram.com/gallery.space_popeye/",
+   "eventCount": 1,
+   "lastEventName": "サボテン展示即売会 第3回（Gallery space Popeye・新居浜）",
+   "lastEventDate": "2026-11-28",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "kodo_haru",
+   "url": "https://www.instagram.com/kodo_haru/",
+   "eventCount": 1,
+   "lastEventName": "鼓動 vol.5",
+   "lastEventDate": "2026-11-28",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "aeonmall.kagoshima.bay",
+   "url": "https://www.instagram.com/aeonmall.kagoshima.bay/",
+   "eventCount": 1,
+   "lastEventName": "多肉植物 POPUP（イオンモールKAGOSHIMA BAY）",
+   "lastEventDate": "2026-11-28",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
    "handle": "bingo_botanical_base_official",
    "url": "https://www.instagram.com/bingo_botanical_base_official/",
    "eventCount": 1,
@@ -4473,6 +4383,96 @@
    "eventCount": 1,
    "lastEventName": "年忘れTony'sFES2026",
    "lastEventDate": "2026-11-28",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "chinki_syokubutu_5",
+   "url": "https://www.instagram.com/chinki_syokubutu_5/",
+   "eventCount": 1,
+   "lastEventName": "第四回 珍奇植物フェア",
+   "lastEventDate": "2026-11-29",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "kktsucculentfes",
+   "url": "https://www.instagram.com/kktsucculentfes/",
+   "eventCount": 1,
+   "lastEventName": "KKT多肉FES vol.6",
+   "lastEventDate": "2026-11-29",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "tanikumarche.kumamoto",
+   "url": "https://www.instagram.com/tanikumarche.kumamoto/",
+   "eventCount": 1,
+   "lastEventName": "第3回 つながる輪多肉MARCHE",
+   "lastEventDate": "2026-11-29",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "personal"
+  },
+  {
+   "handle": "bizarrebotanicalsbazaar_rn",
+   "url": "https://www.instagram.com/bizarrebotanicalsbazaar_rn/",
+   "eventCount": 1,
+   "lastEventName": "Bizarre Botanicals Bazaar in Snow Peak MIYAKONOJO Campfield",
+   "lastEventDate": "2026-11-29",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "vandaka_plants",
+   "url": "https://www.instagram.com/vandaka_plants/",
+   "eventCount": 1,
+   "lastEventName": "ばんだか植物動物園",
+   "lastEventDate": "2026-11-29",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "ki_ji_muna",
+   "url": "https://www.instagram.com/ki_ji_muna/",
+   "eventCount": 1,
+   "lastEventName": "kijimuna × BOTANY 植物販売会（丸十家具）",
+   "lastEventDate": "2026-11-29",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "hidaka_sange",
+   "url": "https://www.instagram.com/hidaka_sange/",
+   "eventCount": 1,
+   "lastEventName": "ひだかさんげ（2026年11月）",
+   "lastEventDate": "2026-11-29",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "personal"
+  },
+  {
+   "handle": "tae_aomidori_3",
+   "url": "https://www.instagram.com/tae_aomidori_3/",
+   "eventCount": 1,
+   "lastEventName": "カドーレde多肉マルシェ",
+   "lastEventDate": "2026-11-29",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "personal"
+  },
+  {
+   "handle": "everybodymilktea_okinawa",
+   "url": "https://www.instagram.com/everybodymilktea_okinawa/",
+   "eventCount": 1,
+   "lastEventName": "everybody plants",
+   "lastEventDate": "2026-11-29",
    "hasUpcoming": false,
    "priority": 2,
    "apiStatus": "api"

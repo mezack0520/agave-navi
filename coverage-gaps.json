@@ -1,6 +1,6 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2026-11-29",
+  "sweptOn": "2026-11-30",
   "sweptSources": {
     "leafla": {
       "ok": true,
@@ -31,37 +31,40 @@
   "daysAhead": 45,
   "stats": {
     "fetched": 45,
-    "candidates": 748,
-    "in_scope": 188,
-    "covered": 136,
-    "known_rejected": 51,
-    "truncated_resolved": 0,
-    "truncated_unresolved": 6,
+    "candidates": 765,
+    "in_scope": 149,
+    "covered": 104,
+    "known_rejected": 43,
+    "truncated_resolved": 45,
+    "truncated_unresolved": 7,
     "fetched_nextmeet": 4,
     "fetched_matome": 1,
     "fetched_organizer_index": 5,
     "fetched_pukubook": 13,
-    "in_scope_leafla": 68,
-    "truncated_unresolved_hits": 270,
-    "in_scope_nextmeet": 86,
-    "in_scope_matome-blog": 2,
-    "in_scope_organizer-index": 3,
-    "in_scope_pukubook": 29,
-    "gaps_raw": 1
+    "in_scope_leafla": 51,
+    "truncated_unresolved_hits": 315,
+    "in_scope_nextmeet": 74,
+    "in_scope_matome-blog": 1,
+    "in_scope_organizer-index": 2,
+    "in_scope_pukubook": 21,
+    "gaps_raw": 2
   },
   "errors": [],
   "truncatedUnresolved": [
-    "11/28 追加 第2回 奈良来て！マルシェ ～植物と雑貨のマル...",
-    "11/28 追加 プロトリーフ二子玉川本店がオリジナル寄せ植えワ...",
-    "11/28 追加 青山ファーマーズマーケットが11月28日・29...",
-    "11/28 追加 農マル園芸吉備路農園で矢澤秀成先生 シクラメン...",
-    "11/28 追加 2026 駒沢ファンタジアが11月28日・29...",
-    "11/28 追加 「冬の幻光」―空が描く、光の情景―が南青山のF..."
+    "11/29 追加 Oita Plants Farmがチランジア着...",
+    "11/29 追加 第39回アガベ好きの集い（年内ラスト）がアメリ...",
+    "11/29 追加 ローズセミナー（土づくり寒肥講習）をDraw ...",
+    "11/29 追加 ジョイフルエーケー屯田店が秋植え球根 FINA...",
+    "11/29 追加 自然石ガーデンツアーをおしゃ楽 世田谷展示場で...",
+    "NEW 11月29日追加 Oita Plants Farmがチランジア着生ワークショップを開催、流木と植物を組み合わせた吊り飾りを制作 大分県大分市金谷迫のOita Plants Farmは2026年12月6日（日）、チランジア着生ワークショップを開...",
+    "NEW 11月29日追加 第39回アガベ好きの集い（年内ラスト）がアメリカン ザッカ ウェルカムで開催予定、アガベの交流と販売を実施 2026年12月13日（日）、愛知県春日井市春日井上ノ町割畑38-2のアメリカン ザッカ ウェルカムで第39回アガ..."
   ],
   "gaps": [
     {
-      "date": "2026-11-29",
-      "title": "いい多肉の日！！／GREEN FEEL 29の日!!!",
+      "date": "2026-12-19",
+      "lastSeen": "2026-12-20",
+      "days": 2,
+      "title": "SPECIES NURSERY × Yocto plants スペシャル販売イベント",
       "source": "leafla"
     }
   ]
