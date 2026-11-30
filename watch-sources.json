@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-01 06:42 JST",
+ "generated": "2026-12-01 07:14 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
-  "igAccounts": 446,
-  "awaitingNextEdition": 581,
+  "igAccounts": 447,
+  "awaitingNextEdition": 579,
   "officialSiteCandidates": 90,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 105,
+  "igNeedsBrowser": 106,
   "igDead": 7
  },
  "igAccounts": [
@@ -66,6 +66,16 @@
    "eventCount": 8,
    "lastEventName": "第5回 がまごおり多肉フェスタ in 兵庫",
    "lastEventDate": "2027-04-18",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "joyfulak_gardencenter",
+   "url": "https://www.instagram.com/joyfulak_gardencenter/",
+   "eventCount": 7,
+   "lastEventName": "はなみちるさんの多肉販売会（ジョイフルエーケー屯田店）",
+   "lastEventDate": "2026-12-05",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -251,6 +261,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "global_botanical_jam",
+   "url": "https://www.instagram.com/global_botanical_jam/",
+   "eventCount": 3,
+   "lastEventName": "植祭2027 新春初売り",
+   "lastEventDate": "2027-01-09",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
+  },
+  {
    "handle": "en_joy_unite_69",
    "url": "https://www.instagram.com/en_joy_unite_69/",
    "eventCount": 3,
@@ -316,6 +336,16 @@
    "eventCount": 3,
    "lastEventName": "園日 Vol.19",
    "lastEventDate": "2027-03-14",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "plants_fes_ehime",
+   "url": "https://www.instagram.com/plants_fes_ehime/",
+   "eventCount": 3,
+   "lastEventName": "PLANTS FES vol.5",
+   "lastEventDate": "2027-03-21",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -531,6 +561,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "kktsucculentfes",
+   "url": "https://www.instagram.com/kktsucculentfes/",
+   "eventCount": 2,
+   "lastEventName": "KKT多肉FES vol.7",
+   "lastEventDate": "2027-03-28",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
+  },
+  {
    "handle": "the_botanical_show",
    "url": "https://www.instagram.com/the_botanical_show/",
    "eventCount": 2,
@@ -629,16 +669,6 @@
    "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "personal"
-  },
-  {
-   "handle": "joyfulak_gardencenter",
-   "url": "https://www.instagram.com/joyfulak_gardencenter/",
-   "eventCount": 6,
-   "lastEventName": "はなみちるさんの多肉即売会（ジョイフルエーケー大麻店）",
-   "lastEventDate": "2026-11-21",
-   "hasUpcoming": false,
-   "priority": 1,
-   "apiStatus": "api"
   },
   {
    "handle": "_myoko_plants_market_",
@@ -991,16 +1021,6 @@
    "apiStatus": "api"
   },
   {
-   "handle": "plants_fes_ehime",
-   "url": "https://www.instagram.com/plants_fes_ehime/",
-   "eventCount": 2,
-   "lastEventName": "PLANTS FES vol.4",
-   "lastEventDate": "2026-11-01",
-   "hasUpcoming": false,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
    "handle": "botariba.event",
    "url": "https://www.instagram.com/botariba.event/",
    "eventCount": 2,
@@ -1181,16 +1201,6 @@
    "apiStatus": "api"
   },
   {
-   "handle": "global_botanical_jam",
-   "url": "https://www.instagram.com/global_botanical_jam/",
-   "eventCount": 2,
-   "lastEventName": "植祭 植物で暮らしを楽しくする（2026年11月）",
-   "lastEventDate": "2026-11-28",
-   "hasUpcoming": false,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
    "handle": "d.plants.s",
    "url": "https://www.instagram.com/d.plants.s/",
    "eventCount": 2,
@@ -1309,6 +1319,16 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "api"
+  },
+  {
+   "handle": "tanitomo2022",
+   "url": "https://www.instagram.com/tanitomo2022/",
+   "eventCount": 1,
+   "lastEventName": "タニトモフェス2026",
+   "lastEventDate": "2026-12-06",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "tanikurevolution",
@@ -4408,16 +4428,6 @@
    "apiStatus": "api"
   },
   {
-   "handle": "kktsucculentfes",
-   "url": "https://www.instagram.com/kktsucculentfes/",
-   "eventCount": 1,
-   "lastEventName": "KKT多肉FES vol.6",
-   "lastEventDate": "2026-11-29",
-   "hasUpcoming": false,
-   "priority": 2,
-   "apiStatus": "api"
-  },
-  {
    "handle": "tanikumarche.kumamoto",
    "url": "https://www.instagram.com/tanikumarche.kumamoto/",
    "eventCount": 1,
@@ -4497,17 +4507,6 @@
    "monthsSinceLast": 1,
    "igHandle": "botanical.botanical",
    "officialUrl": "https://www.instagram.com/p/DejXu0xJU4F/",
-   "recurring": true,
-   "apiStatus": "api"
-  },
-  {
-   "series": "PLANTS FES vol.4",
-   "lastSlug": "plants-fes-vol4-ehime-2026-11",
-   "lastDate": "2026-11-01",
-   "lastEnd": "2026-11-01",
-   "monthsSinceLast": 1,
-   "igHandle": "plants_fes_ehime",
-   "officialUrl": "https://www.instagram.com/plants_fes_ehime/",
    "recurring": true,
    "apiStatus": "api"
   },
@@ -4926,6 +4925,17 @@
    "monthsSinceLast": 1,
    "igHandle": "hugcoffee_minamicho",
    "officialUrl": "https://www.instagram.com/p/DeMGt2iEnHK/",
+   "recurring": false,
+   "apiStatus": "api"
+  },
+  {
+   "series": "縁日（IMAMA・神楽坂）",
+   "lastSlug": "imama-ennichi-kagurazaka-2026-10",
+   "lastDate": "2026-10-24",
+   "lastEnd": "2026-11-01",
+   "monthsSinceLast": 1,
+   "igHandle": "imama.jp",
+   "officialUrl": "https://www.instagram.com/p/DdwCbdqNuax/",
    "recurring": false,
    "apiStatus": "api"
   }

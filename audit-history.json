@@ -2022,8 +2022,10 @@
    "date": "2026-12-01",
    "urgent": {},
    "info": {
-    "coverage_gaps": 2,
+    "coverage_gap_stale": 1,
+    "coverage_gaps": 1,
     "organizer_unlisted_dates": 1,
+    "organizer_unlisted_rejected_post": 1,
     "eyecatch_candidates_pending": 7
    },
    "metric": {
@@ -2031,13 +2033,13 @@
     "thin_archived": 49,
     "upcoming_with_image": 79,
     "events_with_image": 449,
-    "upcoming_no_image": 69,
+    "upcoming_no_image": 74,
     "ongoing_events": 1,
     "workflow_secrets": 7,
-    "eyecatch_backlog": 69
+    "eyecatch_backlog": 74
    },
-   "events": 845,
-   "upcoming": 148
+   "events": 850,
+   "upcoming": 153
   }
  ]
 }
