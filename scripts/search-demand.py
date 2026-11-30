@@ -399,7 +399,9 @@ def analyze_demand(rows, events, rejected):
         if 1 <= len(hits) <= 2 and is_hub(q['page']):
             hub_landed.append(dict(q, events=hits))
         elif 3 <= len(hits) <= 10 and is_hub(q['page']):
-            series.append(dict(q, events=hits))
+            # 主催の頁がシリーズの頁。そこに着地していれば頁はある(順位は opportunities で見る)
+            if not _path(q['page']).startswith('/organizer/'):
+                series.append(dict(q, events=hits))
         elif not hits and EVENTISH.search(q['query']) \
                 and any(name_part(t) not in generic for t in specific(q['query'])) \
                 and not match_rejected(q['query']):
@@ -522,6 +524,8 @@ def _self_test():
          'clicks': 0, 'impressions': 30, 'position': 30},
         {'query': 'ボタニカルイベント 2026', 'page': 'https://agave-navi.com/', 'clicks': 0, 'impressions': 76,
          'position': 30},
+        {'query': 'ボタニカルマルシェ 主催', 'page': 'https://agave-navi.com/organizer/botamarche/', 'clicks': 0,
+         'impressions': 40, 'position': 30},
     ]
     out = analyze_demand(rows, ev, rej)
     bad = []

@@ -424,7 +424,7 @@ def main():
             render(f'{r}の多肉植物・アガベイベント一覧({today_str[:4]}年)', f'{r}地方で開催される多肉植物・アガベ・塊根植物のイベント(即売会・マルシェ・展示会)情報。{len(evs)}件掲載。',
                    f'{r},アガベ,イベント', f'{DOMAIN}/region/{sl}/',
                    [sitelib.CRUMB_ROOT, (r, None)],
-                   f'{r}地方のイベント', f'{r}地方で開催される植物イベント一覧。', upcoming_then_past(evs), '../../',
+                   f'{r}地方の植物イベント', f'{r}地方で開催される植物イベント一覧。', upcoming_then_past(evs), '../../',
                    noindex=(len(evs) < THIN_THRESHOLD), intro_html=intro_html,
                    fallback_evs=fallback5, rel_path=f'region/{sl}/index.html',
                    canonical_of=canonical_of, feed_href=f'/feeds/region-{sl}.xml',

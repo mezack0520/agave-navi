@@ -312,6 +312,55 @@
    "by": "agave-event-update",
    "change": "植栽イベント は造園・植栽の一般語で、対象の植物の催しに当たる告知が無い",
    "noChange": true
+  },
+  {
+   "id": "page:/guides/adenium-wintering.html@2026-11-30",
+   "action": "page:/guides/adenium-wintering.html",
+   "type": "page",
+   "page": "/guides/adenium-wintering.html",
+   "queries": [
+    "アデニウム 耐寒温度"
+   ],
+   "takenOn": "2026-11-30",
+   "by": "site-health-check",
+   "change": "題名『アデニウム(砂漠の薔薇)の冬越し完全ガイド: 種類別の温度管理』→『アデニウムの耐寒温度は10℃: 砂漠の薔薇の種類別の冬越しと温度管理』。description の書き出しを『アデニウム(Adenium)はアフリカ・アラビア半島原産の夏型塊根植物。』→『アデニウム(砂漠の薔薇)の耐寒温度は最低10℃、理想は15℃以上。』、lead の冒頭に耐寒温度の一文、見出し『種類別の耐寒下限』→『種類別の耐寒温度』"
+  },
+  {
+   "id": "page:/region/tokai/@2026-11-30",
+   "action": "page:/region/tokai/",
+   "type": "page",
+   "page": "/region/tokai/",
+   "queries": [
+    "植物イベント 2026 東海"
+   ],
+   "takenOn": "2026-11-30",
+   "by": "site-health-check",
+   "change": "地方頁の h1 の生成『{地方}地方のイベント』→『{地方}地方の植物イベント』(9地方に効く)。題名と description は 11-23 の変更を評価中のため触らず"
+  },
+  {
+   "id": "series_page:多肉園おひさま@2026-11-30",
+   "action": "series_page:多肉園おひさま",
+   "type": "series_page",
+   "page": "/organizer/tanikuen_ohisama/",
+   "queries": [
+    "多肉園おひさま"
+   ],
+   "takenOn": "2026-11-30",
+   "by": "site-health-check",
+   "change": "主催の頁 /organizer/tanikuen_ohisama/ は 11-09 からあり、語句はそこに着地している。search-demand.py が /organizer/ を一覧扱いして series_page を出していた誤りを直した(平田ナーセリー・山奥屋も同じ)",
+   "noChange": true
+  },
+  {
+   "id": "event_page:midorigakuen-mini-akashi-2027-05@2026-11-30",
+   "action": "event_page:midorigakuen-mini-akashi-2027-05",
+   "type": "event_page",
+   "page": "/events/midorigakuen-mini-akashi-2027-05.html",
+   "queries": [
+    "緑楽宴"
+   ],
+   "takenOn": "2026-11-30",
+   "by": "site-health-check",
+   "change": "description の書き出し『加古川市のビカクシダ専門店・穂ノ花が主催する植物イベント緑楽宴の小規模版。』→『緑楽宴miniは、加古川市のビカクシダ専門店・穂ノ花が主催する植物イベント「緑楽宴」の小規模版。』。aliases は前回の name『緑楽宴』と重なるため足さず"
   }
  ]
 }
