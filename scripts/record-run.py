@@ -53,9 +53,22 @@ def load(path):
         return json.load(f)
 
 
+def _indent(path):
+    # 元の字下げを保つ。new-inquiries.json は GAS が indent 2 で書くので、1 で書き戻すと全行が差分になる
+    try:
+        with open(path, encoding='utf-8') as f:
+            f.readline()
+            line = f.readline()
+        n = len(line) - len(line.lstrip(' '))
+        return n if n else 1
+    except OSError:
+        return 1
+
+
 def save(path, data):
+    ind = _indent(path)
     with open(path, 'w', encoding='utf-8') as f:
-        json.dump(data, f, ensure_ascii=False, indent=1)
+        json.dump(data, f, ensure_ascii=False, indent=ind)
         f.write('\n')
 
 
