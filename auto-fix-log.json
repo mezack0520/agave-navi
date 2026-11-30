@@ -2,42 +2,6 @@
  "_note": "日次メールの項目を朝のタスクが直した記録。scripts/log-fix.py が書き、build-health-mail.py が未送信分を「今日直したもの」に出して mailedOn を付ける",
  "items": [
   {
-   "on": "2026-10-31",
-   "task": "event-monitor",
-   "kind": "organizer_ig_unknown_soon",
-   "target": "chuushokushobutsusai-2026",
-   "action": "fixed",
-   "detail": "公式告知頁のリンクから organizerIg=helisgarden",
-   "mailedOn": "2026-10-31"
-  },
-  {
-   "on": "2026-10-31",
-   "task": "event-monitor",
-   "kind": "organizer_ig_unknown_soon",
-   "target": "tokiwa-museum-plant-sale-ube-2026-11",
-   "action": "fixed",
-   "detail": "tokiwapark.jp トップのリンクから organizerIg=tokiwapark.official",
-   "mailedOn": "2026-10-31"
-  },
-  {
-   "on": "2026-10-31",
-   "task": "event-monitor",
-   "kind": "organizer_ig_unknown_soon",
-   "target": "botanical-life-kasama-2026-11",
-   "action": "skipped",
-   "detail": "ブラウザ要: 笠間工芸の丘の公式IGを確認。出典頁は出店者のIGのみで主催のものが無い",
-   "mailedOn": "2026-10-31"
-  },
-  {
-   "on": "2026-10-31",
-   "task": "event-monitor",
-   "kind": "venue_key_split",
-   "target": "インテックス大阪 / ときわミュージアム",
-   "action": "fixed",
-   "detail": "location を施設名＋住所に揃えた(区画は venue に既存)",
-   "mailedOn": "2026-10-31"
-  },
-  {
    "on": "2026-11-01",
    "task": "event-monitor",
    "kind": "region_mismatch",
@@ -2025,6 +1989,54 @@
    "action": "rejected",
    "detail": "主催は housecraft.jp で PLANTS2306 は出店者の告知(vendorAnnouncementsOnly)。unverified・revisit で記録。DgUoZZayN3h",
    "mailedOn": "2026-11-30"
+  },
+  {
+   "on": "2026-12-01",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "PLANTS FES vol.5 (2027-03-21)",
+   "action": "listed",
+   "detail": "主催 @plants_fes_ehime の告知 DgKRYiBN7hk で裏取り(3/21・22 ニンジニアスタジアム)"
+  },
+  {
+   "on": "2026-12-01",
+   "task": "agave-event-update",
+   "kind": "organizer_unlisted_dates",
+   "target": "はなみちるさんの多肉販売会 屯田店 (2026-12-05)",
+   "action": "listed",
+   "detail": "主催 @joyfulak_gardencenter DgWjTm8E9BK"
+  },
+  {
+   "on": "2026-12-01",
+   "task": "agave-event-update",
+   "kind": "organizer_unlisted_dates",
+   "target": "植祭2027 新春初売り (2027-01-09)",
+   "action": "listed",
+   "detail": "主催 @global_botanical_jam DgX5Unjy3yk"
+  },
+  {
+   "on": "2026-12-01",
+   "task": "agave-event-update",
+   "kind": "organizer_unlisted_dates",
+   "target": "KKT多肉FES vol.7 (2027-03-28)",
+   "action": "listed",
+   "detail": "主催 @kktsucculentfes DgXwgfHzhZ8。会場未発表のため tbd"
+  },
+  {
+   "on": "2026-12-01",
+   "task": "agave-event-update",
+   "kind": "organizer_unlisted_dates",
+   "target": "タニトモフェス2026 (2026-12-06)",
+   "action": "listed",
+   "detail": "出店者 @temo2929 の投稿から主催 @tanitomo2022 DfBDosFnzc8 で裏取り"
+  },
+  {
+   "on": "2026-12-01",
+   "task": "agave-event-update",
+   "kind": "organizer_unlisted_dates",
+   "target": "HAMACHO MIDORI MARKET (2026-12-05)",
+   "action": "reviewed",
+   "detail": "見送り記録(breakdownPublished、対象の植物を主に扱う店なし)どおり。新投稿 DgW9RZ0EwK9 の出店者紹介も同じ"
   }
  ]
 }
