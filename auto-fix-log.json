@@ -2045,6 +2045,14 @@
    "target": "オキボタ with 緑ノ風 2027 (2027-03-19)",
    "action": "reviewed",
    "detail": "掲載済み okibota-march-2027-sunshine と同じ回(同日・同会場、緑ノ風との共催)。NextMeet と緑ノ風の募集頁の呼び名を aliases に足した"
+  },
+  {
+   "on": "2026-12-01",
+   "task": "event-monitor",
+   "kind": "organizer_unlisted_rejected_post",
+   "target": "HAMACHO MIDORI MARKET (2026-12-05)",
+   "action": "fixed",
+   "detail": "見送りの見直し日を revisitedOn に反映し、監査が記録を動かした日で写しの前後を判定するよう修正(rejected_touch_undated を追加)"
   }
  ]
 }

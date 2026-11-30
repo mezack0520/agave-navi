@@ -306,6 +306,7 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
   - 毎月同じ型で開くシリーズ(交換会など)を1件で見送るときは `seriesWide: true` を付ける。coverage-sweep と主催の見張り(`known_elsewhere`)が日付で絞らずに当てる。
   - 保留(`revisit=true`)は開催10日前に一度見て、掲載か見送りを確定する(`rejected_revisit_due`)。
     決められなければ `revisitedOn` と、理由の末尾に見たことを一文書く。開催日を過ぎたら `revisit=false`(`rejected_revisit_expired`)。
+  - 理由に見直しを書き足したら、revisit の有無にかかわらず `revisitedOn` をその日にする。主催の見張りの突き合わせは記録を動かした日で写しの前後を決める(`rejected_touch_undated`)。
   - 会期の長い常設の掲載(PUKUBOOK の「注目イベント」など)は、1回の見送りでは毎回候補に出る。`listing-policy.json` の `precedents` に置く。
 - 規則が無い類型に出会ったら `pending-judgments.json` に積み、`listing-policy.json` への追記案を添える。同じ問いを翌日も投げないため。
   項目の形はファイルの description にある。facts は文字列の配列で、文字列1つで書くとメールに1文字ずつ出る(`json_field_shape`)。

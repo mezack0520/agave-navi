@@ -3582,10 +3582,14 @@ def main():
     # 巡回の後(decided >= 写しの checkedOn)に見送った投稿も対応済み。見張りが見送りを読めるのは次の取得から
     _rej_items = (load_json('rejected-events.json', {}) or {}).get('items') or []
 
+    def _rej_touched(_r):
+        # 見送りの記録を最後に動かした日。理由に投稿を書き足した見直しは revisitedOn に出る
+        return max(str(_r.get('decided') or ''), str(_r.get('revisitedOn') or ''))
+
     def _ow_rejected_after(_u):
         _m = re.search(r'/(?:p|reel|tv)/([A-Za-z0-9_-]{8,})', _u.get('permalink') or '')
         return bool(_m and _ow_on) and any(
-            (_r.get('decided') or '') >= _ow_on and _m.group(1) in json.dumps(_r, ensure_ascii=False)
+            _rej_touched(_r) >= _ow_on and _m.group(1) in json.dumps(_r, ensure_ascii=False)
             for _r in _rej_items)
     _ow_unl_all = (_ow.get('signals') or {}).get('unlisted') or []
     _ow_unl = [f"@{_u.get('username','')} {','.join(_u.get('dates') or [])}: "
@@ -3601,7 +3605,7 @@ def main():
     # 見送りの記録が出典に挙げた投稿が、その日付のまま取りこぼし候補に残っている。
     # 見張りが見送りと投稿を突き合わせられていない(ig-organizer-watch.known_elsewhere)。
     # 写しより後の見送りは見張りがまだ読んでいないので数えない
-    _rej_items = [_r for _r in _rej_items if not _ow_on or (_r.get('decided') or '') < _ow_on]
+    _rej_items = [_r for _r in _rej_items if not _ow_on or _rej_touched(_r) < _ow_on]
     _ow_rej_left = []
     for _u in ((_ow.get('signals') or {}).get('unlisted') or []):
         _m = re.search(r'/(?:p|reel|tv)/([A-Za-z0-9_-]{8,})', _u.get('permalink') or '')
@@ -5692,6 +5696,18 @@ def main():
         '今回も判断できなければ revisitedOn に実行日を書いて窓を開き直す'
         '（見たことの記録が無いと、見ていないのと区別が付かない）。'
         '日付が未確定の回はここでしか表に出ない（eventDate が無く期限を持てないため）',
+        severity='info')
+    # 理由に「YYYY-MM-DD に」と見直しを書き足したのに decided / revisitedOn が古いまま。
+    # 主催の見張りの突き合わせ(organizer_unlisted_*)は記録を動かした日で写しの前後を決める
+    rej_touch_undated = []
+    for _it in (load_json('rejected-events.json', {}) or {}).get('items') or []:
+        _t = max(str(_it.get('decided') or ''), str(_it.get('revisitedOn') or ''))
+        _late = sorted(d for d in re.findall(r'(20\d\d-\d\d-\d\d)\s*(?:\([^)]*\))?\s*に', _it.get('reason') or '') if d > _t)
+        if _late:
+            rej_touch_undated.append(f"{_it.get('key')}: 理由に {_late[-1]} の見直し、decided {_it.get('decided') or '-'} / revisitedOn {_it.get('revisitedOn') or '-'}")
+    add('rejected_touch_undated', '見送りの理由に書き足した見直しの日が revisitedOn に出ていない',
+        sorted(rej_touch_undated),
+        '理由に見直しを書き足したら revisitedOn をその日にする。古いままだと主催の見張りの突き合わせが写しの前後を取り違える',
         severity='info')
 
     # 見送りの eventDate が、name に書いた開始日と食い違っていないか (2026-10-02)。
