@@ -1,5 +1,5 @@
 {
-  "total": 760,
+  "total": 752,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -218,7 +218,7 @@
     },
     "upcoming_with_image": {
       "title": "開催予定でimageUrlがある",
-      "count": 81,
+      "count": 80,
       "items": [
         "aichin-shokusai-new-year-party-2027",
         "asamiya-tanikusai-xmas-market-2026-12",
@@ -266,7 +266,7 @@
     },
     "events_with_image": {
       "title": "imageUrlがある全イベント",
-      "count": 456,
+      "count": 449,
       "items": [
         "agabase-2nd-tomisato-2026-09",
         "agave-de-kanpai-kito-osaka-2026-11",
@@ -756,7 +756,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 5 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た(親が手元に無い 1 件は判定していない)",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -1406,6 +1406,13 @@
       "count": 0,
       "items": [],
       "note": "回の頁(build-detail-pages.py)かトップ(sitelib の絞り込みのチップ)から、その頁への <a> を張る。絞り込みのURL(/?region= など)へ張っても評価は渡らない",
+      "severity": "urgent"
+    },
+    "optout_organizer_listed": {
+      "title": "掲載の取り下げを求めた主催の回が載っている",
+      "count": 0,
+      "items": [],
+      "note": "events.json から消し、images/events の画像も消す(listing-policy.organizerOptOut)",
       "severity": "urgent"
     },
     "param_url_link": {
