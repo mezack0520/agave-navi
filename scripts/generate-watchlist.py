@@ -19,6 +19,7 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sitelib import normalize_series_name, today_jst, now_jst
+import sitelib  # noqa: E402  取り下げた主催の名簿(optout_organizers)
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EVENTS_JSON = os.path.join(REPO_ROOT, 'events.json')
@@ -129,9 +130,11 @@ def main():
 
     # --- 1. Instagramアカウント(=主催者)の集計 ---
     by_handle = defaultdict(list)
+    # 掲載の取り下げを求めた主催は見張らない(listing-policy.organizerOptOut。2026-11-30)
+    optout = {str(o.get('ig') or '').strip().lower() for o in sitelib.optout_organizers()} - {''}
     for e in events:
         h = ig_handle(e)
-        if h:
+        if h and h not in optout:
             by_handle[h].append(e)
 
     ig_accounts = []
@@ -158,7 +161,7 @@ def main():
     seen_handles = {a['handle'] for a in ig_accounts}
     for sd in load_seeds():
         h = (sd.get('handle') or '').strip().lstrip('@').lower()
-        if not h or h in seen_handles:
+        if not h or h in seen_handles or h in optout:
             continue
         seen_handles.add(h)
         ig_accounts.append({

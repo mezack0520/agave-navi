@@ -1,6 +1,6 @@
 {
  "_note": "掲載基準の機械可読版。agave-event-update が判断に使う。about.html の掲載基準と整合させること。ここに書いていない類型に出会ったときだけ pending-judgments に積む(同じ問いを繰り返し人間に投げないため)。",
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "primarySource": {
   "rule": "主催者の公式サイト・公式SNSに当該回の告知があることを必須とする",
   "insufficient": [
@@ -380,5 +380,23 @@
   "decidedBy": "目崎(要判断キューで「採る」を選択)",
   "precedent": "Kyoto midorino marche BANGAIHEN vol.10 (2026-11-28) の主催告知 instagram.com/p/DYtFh54ASy-/ は中央に幼児の写真 → 採る",
   "doNotEscalate": true
+ },
+ "organizerOptOut": {
+  "rule": "主催から掲載の取り下げを求められたら、その主催の回をすべて取り下げ、以後は載せない。依頼が1回分の頁を指していても、主催の回すべてに当てる",
+  "why": "取り下げの理由は、許可なく載せたこと・サイトの読者と来場者の層が合わないことで、回ごとの事情ではない。1回分だけ消すと、次の回を巡回が拾ってまた載せる",
+  "how": "events.json から主催の回を消し、images/events の画像も消す。organizers に足す(removed は消した回の数。監査 event_set_shrunk が差し引く)。新しい回は sanity-check-new-events が止め、載ってしまった回は監査 optout_organizer_listed が urgent で出す。見張り(watch-sources・organizer-posts・crawl-sources)から外す。rejected-events に seriesWide の見送りを1件入れ、取りこぼし巡回にも出さない。更新のお知らせにも名前を出さない(track-updates)。問い合わせの処理記録は action=removed",
+  "notThis": "誤りの訂正や画像だけの差し替えの依頼は取り下げではない。その回を直す",
+  "decided": "2026-11-30",
+  "organizers": [
+   {
+    "ig": "tanikuen_ohisama",
+    "names": [
+     "多肉園おひさま"
+    ],
+    "since": "2026-11-30",
+    "removed": 7,
+    "request": "問い合わせフォーム 2026/11/30 23:11:16 記事の削除"
+   }
+  ]
  }
 }

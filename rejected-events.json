@@ -3770,14 +3770,27 @@
    "eventDate": "2026-12-13",
    "decided": "2026-11-30",
    "reason": "主催の見張りで @plants2306.fe DgUoZZayN3h(12月のお知らせ)から出た。主催は housecraft.jp で、PLANTS2306 は出店者としての告知(vendorAnnouncementsOnly)。主催の告知と植物の出店の割合は未確認"
+  },
+  {
+   "key": "optout-tanikuen-ohisama",
+   "name": "多肉園おひさま 多肉イベント(主催の全回)",
+   "aliases": [
+    "多肉園おひさま"
+   ],
+   "reasonType": "optout",
+   "revisit": false,
+   "decided": "2026-11-30",
+   "seriesWide": true,
+   "reason": "主催が問い合わせフォーム(2026/11/30 23:11:16 記事の削除)で取り下げを求めた。許可なく載せたこと、アガベを探す来場者が来ても困ることが理由。掲載していた7回と画像を消し、以後は主催の回を載せない(listing-policy.organizerOptOut)。巡業で毎月各地の商業施設に出るので、取りこぼし巡回に出さないよう seriesWide にした"
   }
  ],
  "_reasonTypes": {
   "policy": "掲載基準に照らして載せないと決めた。再提案しない",
   "unverified": "植物軸はあるが一次情報が確認できず今は載せない。revisit=true なら一次情報が出たら再評価する",
   "undisclosed": "一次情報はあるが判断材料(出店内訳など)が非公開で基準に当てはめられない。内訳が公開されたら再評価する",
-  "cancelled": "主催者の一次情報で中止・休会が確認できた回。アグリゲータが掲載を続けていても再提案しない"
+  "cancelled": "主催者の一次情報で中止・休会が確認できた回。アグリゲータが掲載を続けていても再提案しない",
+  "optout": "主催が掲載の取り下げを求めた(listing-policy.organizerOptOut)。主催の回をすべて載せない。再提案しない"
  },
- "updated": "2026-11-27",
+ "updated": "2026-11-30",
  "_note": "1件の形: {key, name, decided, reason, reasonType, revisit?, eventDate?, revisitedOn?}。eventDate は開催日(名称に書いてある回だけ。日付未確定が見送り理由の回は空でよい)。revisit=true は「一次情報が出たら再評価する」保留。再評価したら revisitedOn に実行日を書く。監査の rejected_revisit_expired が eventDate を過ぎた保留を、rejected_revisit_stale が最終評価から30日以上動いていない保留を拾う。reasonType は _reasonTypes の語彙だけを使う(監査 rejected_reason_vocab)。"
 }

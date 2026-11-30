@@ -204,6 +204,21 @@ def main():
         log['items'] = [i for i in log['items'] if i.get('slug') not in merged]
         print(f'統合で消えた {len(merged)} 回の記録 {before - len(log["items"])} 件を外した')
     changes = [x for x in changes if x[0] != 'merged']
+    # 掲載の取り下げを求めた主催(listing-policy.organizerOptOut)は、「掲載取り消し」も
+    # 過去の「掲載」も更新欄とフィードに出さない。取り消しを並べると名前をまた載せることになる(2026-11-30)
+    purged = 0
+    try:
+        import sitelib as _sl
+        _gone = {e.get('slug') for k, e, _ in changes if k == 'removed' and _sl.is_optout_event(e)}
+        changes = [x for x in changes if x[1].get('slug') not in _gone]
+        _before = len(log['items'])
+        log['items'] = [i for i in log['items']
+                        if i.get('slug') not in _gone and not _sl.is_optout_event(i)]
+        purged = _before - len(log['items'])
+        if purged:
+            print(f'取り下げた主催の記録 {purged} 件を外した')
+    except Exception as _ex:                       # noqa: BLE001
+        print(f'::warning::取り下げた主催の判定に失敗: {_ex}')
     seen = {(i.get('on'), i.get('kind'), i.get('slug')) for i in log['items']}
     today = today_jst()
     added = []
@@ -220,7 +235,7 @@ def main():
             'detail': detail,
         })
 
-    if not added and not merged:
+    if not added and not merged and not purged:
         print('新しい差分は無し')
         return 0
 

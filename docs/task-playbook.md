@@ -446,7 +446,8 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
 
 - フォームが送信されると、GAS(`scripts/google-apps-script.js`。Apps Script「agave-navi フォーム→GitHub連携」)が通知メールを送り、`new-inquiries.json` の `items` に追記する。
 - タスクは `items` を処理して `inquiries-processed.json` に移し、`items` を空にする。
-  `processed` に加えて `outcomes` に `{timestamp, type, eventName, action, detail, verifiedOn}` を書く。action は `listed`、`rejected`、`queued`、`no-action`(`inquiry_outcome_event_mismatch`)。
+  `processed` に加えて `outcomes` に `{timestamp, type, eventName, action, detail, verifiedOn}` を書く。action は `listed`、`rejected`、`queued`、`removed`、`no-action`(`inquiry_outcome_event_mismatch`)。
+- 主催からの取り下げ依頼(「記事の削除」で、誤りの訂正ではないもの)は `listing-policy.organizerOptOut` のとおり、その主催の回をすべて消して名簿に足す。依頼の頁だけを消さない。
 - 起動記録(§1 の 5)が `reviewedOn` と `reviewedHistory` を書く。これがタスクの生存確認になるので、新着ゼロの日も push する(`inquiry_check_stale`、`inquiry_review_gap`)。
   `lastChecked` は GAS が書くので触らない。
 - 回答シートを毎回数える。Google Sheets コネクタの `get_values` で spreadsheetId `1iTWAAbd5FV4NkNyt186H8wR6KqTPOLcFWSvHghZMDvI`、range `フォームの回答 1!A1:A500` を読み、

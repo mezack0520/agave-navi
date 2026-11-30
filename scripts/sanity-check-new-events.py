@@ -82,6 +82,9 @@ def reasons(ev):
         if d in full:
             rs.append(f'aggregator-domain: {d}')
             break
+    # 掲載の取り下げを求めた主催の回は載せない(listing-policy.organizerOptOut。2026-11-30)
+    if sitelib.is_optout_event(ev):
+        rs.append('optout-organizer: 掲載の取り下げを求めた主催')
     if not ev.get('slug'):
         rs.append('missing slug')
     if not ev.get('name'):

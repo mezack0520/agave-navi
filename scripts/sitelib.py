@@ -2502,8 +2502,8 @@ def is_generic_image_url(u):
 
 # --- 時刻の範囲 (単一情報源) ------------------------------------------------
 # 告知本文と events.json の time を同じ物差しで読むためのもの(2026-10-07)。
-# 多肉園おひさま イオンモール下妻(10/17-18)の time に、sync-events の enrich が
-# イオンの施設頁(aeon.jp/sc/shimotsuma/)から営業時間 10:00〜21:00 を書き、主催の告知
+# 生産者の巡業の回(商業施設・10/17-18)の time に、sync-events の enrich が
+# 施設の頁から営業時間 10:00〜21:00 を書き、主催の告知
 # 「⏰ 10:00〜18:00（2日目17:00終了）」と食い違ったまま載っていた。同じ回の告知本文は
 # organizer-posts.json に入っていたので、照合すれば機械で分かった。
 # 書き方の揺れを全部ここで吸う: 全角(NFKC)・「10時半」「10時〜16時」・「から」・
@@ -2635,7 +2635,7 @@ def _single_month_day(text):
 
 # --- 告知の日付の行の、月を省いた2日目以降 (2026-10-16) ------------------------
 # 告知の日付の行は「📅 10月24日(土)・25日(日)」のように2日目以降の月を省く。find_month_days は
-# 月の無い「25日」を拾わないので、多肉園おひさまのアピタ足利(10/24-25)・イオンモール下妻(10/17-18)の
+# 月の無い「25日」を拾わないので、生産者の巡業の2回(10/24-25・10/17-18)の
 # 告知は「会期の全日を書いた投稿」に入らず、organizer_post_hours_missing の照合の外に居た。
 # また日付の行に2日を並べ、その下の行に「⏰ 10:00〜17:00」を1つだけ書く形(イオンモール日吉津
 # 10/31-11/1)は、見出しの日付が1つに決まらないので時刻がどの日にも紐づかなかった。
@@ -2884,11 +2884,11 @@ def _self_test_dated_hours_multi():
         got = announced_dated_hours(cap, md)
         if got != want:
             bad.append((label, got, want))
-    ev = {'slug': 't', 'name': '多肉園おひさま 多肉イベント in アピタ足利店', 'date': '2026-10-24',
-          'dateEnd': '2026-10-25', 'organizerIg': 'tanikuen_ohisama'}
-    posts = {'tanikuen_ohisama': [{'timestamp': '2026-10-15T16:11:15+0000', 'permalink': 'u1',
-                                   'caption': '🪴✨ 10月24日(土)・25日(日) 栃木県足利市にて多肉イベント開催 ✨🪴多肉園おひさま☀️\n\n'
-                                              '📅 10月24日(土)・25日(日)\n⏰ 10:00〜18:00（2日目17:00終了）\n📍 アピタ足利'}]}
+    ev = {'slug': 't', 'name': '生産者A 多肉イベント in アピタ足利店', 'date': '2026-10-24',
+          'dateEnd': '2026-10-25', 'organizerIg': 'grower_a'}
+    posts = {'grower_a': [{'timestamp': '2026-10-15T16:11:15+0000', 'permalink': 'u1',
+                           'caption': '生産者A 多肉イベント開催 10月24日(土)・25日(日) 栃木県足利市\n\n'
+                                      '📅 10月24日(土)・25日(日)\n⏰ 10:00〜18:00（2日目17:00終了）\n📍 アピタ足利'}]}
     if len(organizer_post_hours_missing(ev, posts)) != 2:
         bad.append(('time が空なら両日を出す', organizer_post_hours_missing(ev, posts)))
     ev2 = dict(ev, time='10:00〜18:00（最終日は17:00まで）')
@@ -3868,6 +3868,24 @@ def listing_policy():
         with open(p, encoding='utf-8') as f:
             _LISTING_POLICY = json.load(f)
     return _LISTING_POLICY
+
+
+def optout_organizers():
+    """掲載の取り下げを求めた主催(listing-policy.organizerOptOut.organizers)。[{ig, names, since, request}]"""
+    return (listing_policy().get('organizerOptOut') or {}).get('organizers') or []
+
+
+def is_optout_event(ev):
+    """取り下げを求めた主催の回か(2026-11-30)。主催の IG が名簿にあるか、主催名・回の名前・会場に
+    名簿の呼び名が入っていれば当てる。新しい回を止める sanity-check-new-events、載ってしまった回を
+    出す監査 optout_organizer_listed、更新のお知らせから名前を外す track-updates が同じ判定を使う"""
+    orgs = optout_organizers()
+    igs = {str(o.get('ig') or '').strip().lower() for o in orgs} - {''}
+    if str(ev.get('organizerIg') or '').strip().lstrip('@').lower() in igs:
+        return True
+    # 会場も見る。主催の店・ハウスを借りて別の主催が開く回(「◯◯ハウスオープン」)も、主催の場所の回
+    text = name_key_text(' '.join(str(ev.get(k) or '') for k in ('organizer', 'name', 'venue', 'location')))
+    return any(k and k in text for k in (name_key_text(n) for o in orgs for n in (o.get('names') or [])))
 
 
 _LISTING_POLICY = None

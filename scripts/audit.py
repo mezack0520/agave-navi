@@ -776,8 +776,8 @@ def main():
             time_odd.append(f"{e['slug']}: time=\"{e.get('time')}\" は{dur}分"
                             + (f"(会期{days}日)" if days > 1 else ''))
         elif a < 6 * 60:
-            # 6時前の開始(2026-10-07)。多肉園おひさま イオンモール盛岡に、enrich が
-            # 別の商業施設の頁(aeon.jp/sc/moriokaminami/)から 5:00〜9:00 を書いていた。
+            # 6時前の開始(2026-10-07)。生産者の巡業の回(商業施設)に、enrich が
+            # 別の商業施設の頁から 5:00〜9:00 を書いていた。
             # 幅は4時間あるので上の条件では鳴らない。掲載済み559件で6時前の開始はこの1件だけ
             time_odd.append(f"{e['slug']}: time=\"{e.get('time')}\" は{a // 60}時台の開始")
     add('time_implausible', '開催時間がありえない(幅2時間未満・6時前の開始。別データの貼り付けの疑い)',
@@ -3663,9 +3663,9 @@ def main():
         severity='info' if not _ow_on else 'urgent')
 
     # 16z1b. time が、その回の主催の告知投稿に書かれた時刻と食い違う(2026-10-07)。
-    #        多肉園おひさま イオンモール下妻(10/17-18)の time は 10:00〜21:00 だったが、
-    #        告知(imageSource の DeKMBFDs-dw)は「⏰ 10:00〜18:00（2日目17:00終了）」。
-    #        21:00 はイオンの施設頁の営業時間で、sync-events の enrich が書いた
+    #        生産者の巡業の回(商業施設・10/17-18)の time は 10:00〜21:00 だったが、
+    #        告知は「⏰ 10:00〜18:00（2日目17:00終了）」。
+    #        21:00 は施設の頁の営業時間で、sync-events の enrich が書いた
     #        (10-07 に enrich は出典の頁以外から time を採らなくなったが、それ以前に
     #        書かれた値は残る)。告知本文は organizer-posts.json に入っており、照合すれば
     #        機械で分かったのに、誰も照合していなかった。
@@ -3703,7 +3703,7 @@ def main():
     for _bad in sitelib._self_test_dated_hours_place():
         _time_post_bad.append(f"自己テスト失敗(sitelib._self_test_dated_hours_place): {_bad}")
     # 2026-10-16。告知の日付の行の「10月24日(土)・25日(日)」(月を省いた2日目)と、2日を並べた見出しの下の
-    # 「⏰ 10:00〜17:00」を読めず、多肉園おひさまのアピタ足利・イオンモール日吉津は告知に時刻があるのに
+    # 「⏰ 10:00〜17:00」を読めず、生産者の巡業の2回は告知に時刻があるのに
     # time が空のまま通っていた。日だけの見出し(「▶︎ 5日(土) 17:00-22:00」)と、会期の中の1晩の企画
     # (OPENING EVENT)の時刻も同じ規則で読む。organizer-posts.json の50版(09-23〜10-16)に当てて、
     # 増えたのは5回分(開催前3・開催済み1・後で直った1)ですべて実際の欠け・食い違い。消えた行は0
@@ -5041,6 +5041,13 @@ def main():
     add('hub_unlinked', 'インデックスさせる一覧の頁に、トップと回の頁からリンクが無い', _hub_bad,
         '回の頁(build-detail-pages.py)かトップ(sitelib の絞り込みのチップ)から、その頁への <a> を張る。'
         '絞り込みのURL(/?region= など)へ張っても評価は渡らない')
+    # --- 掲載の取り下げを求めた主催(2026-11-30) ----------------------------------
+    # listing-policy.organizerOptOut の主催の回は載せない。新しい回は sanity-check-new-events が
+    # 止めるが、タスクが events.json を直に書く経路もあるので、載ってしまった回をここで出す
+    _optout_bad = [f"{e.get('slug')}: {e.get('name')}" for e in events if sitelib.is_optout_event(e)]
+    add('optout_organizer_listed', '掲載の取り下げを求めた主催の回が載っている', _optout_bad,
+        'events.json から消し、images/events の画像も消す(listing-policy.organizerOptOut)')
+
     add('param_url_link', 'サイト内リンクがトップの絞り込みのURLを指している',
         sorted(f'{k}= ← {len(v)}頁 (例 {sorted(v)[0]})' for k, v in param_links.items()),
         'canonical がトップなので、リンクの評価が地域・県・今週末の頁に渡らない。'
@@ -6594,11 +6601,17 @@ def main():
     # 削除は方針(contradictoryData)に沿った意図的なもので、履歴19回で最大1件。
     # 3件以上まとめて減ったら、意図した削除かどうかを人が見る。
     _shrunk = []
-    _prev_ev = next((r.get('events') for r in reversed(_prev_runs)
-                     if isinstance(r.get('events'), int)), None)
-    if _prev_ev and _prev_ev - len(events) >= 3:
+    _prev_row = next((r for r in reversed(_prev_runs) if isinstance(r.get('events'), int)), None)
+    _prev_ev = _prev_row.get('events') if _prev_row else None
+    # 掲載の取り下げを求めた主催の回をまとめて消したぶんは差し引く(2026-11-30)。
+    # listing-policy.organizerOptOut の名簿に、消した日(since)と件数(removed)を書いてある
+    _optout_removed = sum(int(o.get('removed') or 0) for o in sitelib.optout_organizers()
+                          if _prev_row and str(o.get('since') or '') > str(_prev_row.get('date') or ''))
+    if _prev_ev and _prev_ev - len(events) - _optout_removed >= 3:
         _shrunk.append(f'掲載イベントが {_prev_ev} → {len(events)} 件に減った'
-                       f'（{len(events) - _prev_ev:+d}）')
+                       f'（{len(events) - _prev_ev:+d}'
+                       + (f'。取り下げた主催の {_optout_removed} 件を除いても減っている' if _optout_removed else '')
+                       + '）')
     # imageUrl の消失を実数で見る。
     # metric_moved は「相対30%以上かつ絶対10件以上」でしか鳴らないので、
     # 母数が小さいと全滅しても届かない(2026-09-01 の upcoming_with_image は30。

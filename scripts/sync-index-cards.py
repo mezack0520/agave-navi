@@ -217,10 +217,11 @@ def new_card_html(ev):
     dd = ev.get('dateDisplay') or compact_date(ev)
     pref = ev.get('prefecture', '')
     region = ev.get('region', '')
+    e = html_attr_escape
+    # e を先に置く。中止の回で e を定義の前に呼んで落ちていた
     badge = ('<span class="event-cancel-badge">'
              + e(cancel_label(ev)) + '</span>') if is_cancelled(ev) else ''
     heart = HEART_SVG
-    e = html_attr_escape
     return (
         f'<div class="event-card{" event-cancelled" if is_cancelled(ev) else ""}"'
         f' data-tags="{e(tags_csv)}" data-status="upcoming"'
@@ -247,7 +248,7 @@ def new_card_html(ev):
 
 
 def insert_missing_cards(html, events):
-    """events.json にあって index.html に無い開催予定のカードを足す。
+    """events.json にあって index.html に無い開催予定(と直近に終わった回)のカードを足す。
 
     2026-08-31まで、この処理は sync-events.yml のYAML内にPythonで直書き
     されていた。ローカルのビルドチェーンでは走らないので、手で足した回は
@@ -255,9 +256,18 @@ def insert_missing_cards(html, events):
     再実行する」と案内していても直らなかった。スクリプト側に持ってくる。
     """
     have = set(re.findall(r'data-slug="([^"]+)"', html))
+    # 直近に終わった回も、監査 index_card_drift と同じ規則(終わった順に PAST_KEEP_MAX 件)で足す。
+    # 回を消すと、上限で外れていた次の回が残す側に繰り上がるが、ここは開催予定しか足さず、
+    # 監査の想定とずれたまま直せなかった(2026-11-30。取り下げで 11/28 の回を消して発生)
+    today = today_jst()
+    ended = sorted(((event_span(e)[1] or e.get('date') or '', e.get('slug')) for e in events
+                    if e.get('slug') and (event_span(e)[1] or e.get('date') or '') < today),
+                   reverse=True)
+    by_slug = {e.get('slug'): e for e in events}
+    recent = [sl for _, sl in ended if is_recent_past(by_slug[sl], today)][:PAST_KEEP_MAX]
     add = [e for e in events
-           if e.get('slug') and e['slug'] not in have
-           and e.get('status') == 'upcoming' and e.get('date')]
+           if e.get('slug') and e['slug'] not in have and e.get('date')
+           and (e.get('status') == 'upcoming' or e['slug'] in recent)]
     if not add:
         return html, []
     marker = '</div><!-- /eventsGrid -->'
