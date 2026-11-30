@@ -1,5 +1,5 @@
 {
-  "total": 752,
+  "total": 759,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -218,7 +218,7 @@
     },
     "upcoming_with_image": {
       "title": "開催予定でimageUrlがある",
-      "count": 80,
+      "count": 79,
       "items": [
         "aichin-shokusai-new-year-party-2027",
         "asamiya-tanikusai-xmas-market-2026-12",
@@ -256,10 +256,10 @@
         "isij-big-bazaar-2027-01-10",
         "itoshima-bariyoka-taniku-ichi-7th-2026-12",
         "jusai-10th-anniversary-nagoya-2027-03",
-        "kanaoka-midori-marche-2026-11",
         "kasai-plants-market-2026-12",
         "kasamajuku-tanikusai-2027-01",
-        "kasamajuku-tanikusai-2027-02"
+        "kasamajuku-tanikusai-2027-02",
+        "kasamajuku-tanikusai-2027-03"
       ],
       "note": "開催予定の母数と一緒に暦で減る。消失の検出は event_image_lost が行う",
       "severity": "metric"
@@ -756,7 +756,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た(親が手元に無い 1 件は判定していない)",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 5 件を見た",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -782,9 +782,8 @@
     },
     "ongoing_events": {
       "title": "現在開催中のイベント(会期4日以上は一覧の「開催中」枠)",
-      "count": 2,
+      "count": 1,
       "items": [
-        "kanaoka-midori-marche-2026-11(2026-11-25〜2026-11-30/6日/長期)",
         "toki-no-rinkaku-qusamura-samukawa-2026-11(2026-11-29〜2026-12-06/8日/長期)"
       ],
       "note": "status は upcoming のままでよい。past にすると一覧から消える。開催期間中は必ず出るので、減らす対象ではない",
@@ -940,8 +939,11 @@
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 0,
-      "items": [],
+      "count": 2,
+      "items": [
+        "2027-03-19 オキボタ with 緑ノ風 2027",
+        "2027-03-21 PLANTS FES vol.5"
+      ],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -1149,8 +1151,10 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "@greensnap.jp 2026-12-05: 今週末はいよいよ 🌿HAMACHO MIDORI MARKET 🌿 \\2日間とも会える出店者さん / スワイプしてチェッ https://www.instagram.com/p/DgW9RZ0EwK9/"
+      ],
       "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら掲載し、出店告知なら何もしない",
       "severity": "info"
     },
@@ -1198,9 +1202,15 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 1,
+      "count": 7,
       "items": [
-        "2026-12-19 chie-gotoh-taniku-yoseue-hachi-shironeko-kamakura-2026-12: https://www.instagram.com/p/Df0xvMAGHyI/（sourcePost）"
+        "2026-12-05 king-plants-sunday-oroshimachi-2026-12: https://www.instagram.com/p/DgXEUFkEmX9/（caption）",
+        "2026-12-19 chie-gotoh-taniku-yoseue-hachi-shironeko-kamakura-2026-12: https://www.instagram.com/p/Df0xvMAGHyI/（sourcePost）",
+        "2026-12-19 kimtaro-sakura-christmas-event-2026-12: https://www.instagram.com/p/DgXaCh-nw42/（caption）",
+        "2027-01-24 familiar-factory-otto-kokirino-sagamihara-2027-01: https://www.instagram.com/p/DgPTd7rzjXm/（sourcePost）",
+        "2027-02-06 heartplants-backplain77-toyonaka-2027-02: https://www.instagram.com/reel/DgPUuqAt1dz/（sourcePost）",
+        "2027-03-21 roots-market-inage-2027-03: https://www.instagram.com/reel/DgR8OUMSw4_/（caption）",
+        "2027-05-02 midorigakuen-mini-akashi-2027-05: https://www.instagram.com/p/DgEd9OCAOM0/（sourcePost）"
       ],
       "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
       "severity": "info"
