@@ -15,6 +15,7 @@ workflow の `run: |` に直書きされていて、ローカルで実行も検�
 - 新規で status / eventStatus / addedDate / updatedAt が無ければ取り込みの入口で埋める
 - region は prefecture から決め直す(定義と違う手書きの値は直す)
 - 並びは 開催予定を先、その中は日付昇順
+- 新規の location が既存の施設名に区画を足した形なら、既存の施設名に揃える(align_new_venues)
 
 Usage:
   python3 scripts/merge-new-events.py [--in new-events.json]
@@ -30,7 +31,8 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, 'scripts'))
 from sitelib import (is_quality_image_url, pref_to_region,   # noqa: E402
-                     is_vague_venue, venue_key, venue_split_groups)
+                     is_vague_venue, venue_key, venue_split_groups,
+                     venue_display, VENUE_SPLIT_OK)
 
 
 def fix_region(e):
@@ -129,6 +131,44 @@ def merge(events, new_events):
     return events, added, updated
 
 
+def align_new_venues(events, slugs):
+    """新規の回の location が既存の施設名＋区画なら既存の施設名に揃える。[(slug, 前, 後)]
+
+    location に区画まで書くと会場ページが割れる(audit venue_key_split)。
+    同じ県で、既存のキー(4字以上)が新規のキーの先頭にあり、VENUE_SPLIT_OK に無いときだけ直す。
+    住所の括弧書きは新規の値から残す。
+    """
+    slugs = set(slugs)
+    olds = {}
+    for e in events:
+        if e.get('slug') in slugs:
+            continue
+        loc = (e.get('location') or '').strip()
+        if loc and not is_vague_venue(loc):
+            olds.setdefault((e.get('prefecture') or '', venue_key(loc)), venue_display(loc))
+    out = []
+    for e in events:
+        if e.get('slug') not in slugs:
+            continue
+        loc = (e.get('location') or '').strip()
+        if not loc or is_vague_venue(loc):
+            continue
+        pref = e.get('prefecture') or ''
+        k = venue_key(loc)
+        cands = [(pk, disp) for (pp, pk), disp in olds.items()
+                 if pp == pref and len(pk) >= 4 and pk != k and k.startswith(pk)
+                 and (pk, k) not in VENUE_SPLIT_OK]
+        if not cands:
+            continue
+        pk, disp = max(cands, key=lambda c: len(c[0]))
+        paren = loc[len(venue_display(loc)):].strip()
+        new = disp + paren
+        if new != loc:
+            e['location'] = new
+            out.append((e.get('slug'), loc, new))
+    return out
+
+
 def venue_splits_by(events, slugs):
     """slugs の回が既存の回と会場ページで割れる組(audit venue_key_split と同じ判定)。"""
     slugs = set(slugs)
@@ -221,6 +261,15 @@ def self_test():
     chk('新規の region は prefecture から決め直す', rout[0]['region'], '九州')
 
     chk('終了は後ろ', [e['slug'] for e in out], ['u', 'p'])
+
+    vev = [{'slug': 'o1', 'prefecture': '東京', 'location': 'オリナス錦糸町'},
+           {'slug': 'n1', 'prefecture': '東京',
+            'location': 'オリナス錦糸町 2F/3F連絡通路（東京都墨田区太平4-1-2）'},
+           {'slug': 'n2', 'prefecture': '大阪', 'location': 'オリナス錦糸町 2F'}]
+    got = align_new_venues(vev, ['n1', 'n2'])
+    chk('新規の区画付き location を既存の施設名に揃える', vev[1]['location'],
+        'オリナス錦糸町（東京都墨田区太平4-1-2）')
+    chk('県が違えば揃えない', [g[0] for g in got], ['n1'])
     print('\n結果:', 'すべて通過' if not bad else f'{bad}件 失敗')
     return 1 if bad else 0
 
@@ -246,6 +295,8 @@ def main():
         new_events = json.load(f)
 
     events, added, updated = merge(events, new_events)
+    for slug, old, new in align_new_venues(events, added):
+        print(f'VENUE-ALIGNED: {slug}: {old} → {new}')
     if not args.dry_run:
         with open(evp, 'w', encoding='utf-8') as f:
             json.dump(events, f, indent=2, ensure_ascii=False)

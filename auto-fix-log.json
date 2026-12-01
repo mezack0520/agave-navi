@@ -2100,6 +2100,14 @@
    "target": "Plant Freaks in オリナス錦糸町 (2026-12-19)",
    "action": "listed",
    "detail": "Google 検索で発見、主催 @plant_fks DgYsYUTSW3A で裏取り"
+  },
+  {
+   "on": "2026-12-02",
+   "task": "event-monitor",
+   "kind": "venue_key_split",
+   "target": "plant-freaks-olinas-2026-12",
+   "action": "fixed",
+   "detail": "location の区画(2F/3F連絡通路)を外し、既存4回と同じ「オリナス錦糸町」に揃えた。取り込み(merge-new-events.py)で同じ形を自動で揃えるようにした"
   }
  ]
 }
