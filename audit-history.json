@@ -2023,11 +2023,9 @@
   },
   {
    "date": "2026-12-02",
-   "urgent": {
-    "rejected_revisit_due": 1
-   },
+   "urgent": {},
    "info": {
-    "coverage_gaps": 1,
+    "coverage_gap_stale": 1,
     "eyecatch_candidates_pending": 6
    },
    "metric": {
@@ -2035,13 +2033,13 @@
     "thin_archived": 49,
     "upcoming_with_image": 81,
     "events_with_image": 451,
-    "upcoming_no_image": 72,
+    "upcoming_no_image": 77,
     "ongoing_events": 1,
     "workflow_secrets": 7,
-    "eyecatch_backlog": 72
+    "eyecatch_backlog": 77
    },
-   "events": 850,
-   "upcoming": 153
+   "events": 855,
+   "upcoming": 158
   }
  ]
 }

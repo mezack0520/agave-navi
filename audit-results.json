@@ -1,5 +1,5 @@
 {
-  "total": 767,
+  "total": 776,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -314,11 +314,13 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 72,
+      "count": 77,
       "items": [
+        "agave-coffee-tokidoki-watashi-fujioka-2026-12",
         "bizarrefarm-spring-fes-10th-2027-03",
         "border-break-11th-2026-12",
         "botanical-garden-hokoten-nishigawa-2026-12",
+        "botanical-plaza-hana-fukushima-2026-12",
         "botanical-style-fukuoka-minato-2026-12",
         "botanical-x-2027-03",
         "botanical-x-2027-09",
@@ -327,6 +329,7 @@
         "chie-gotoh-taniku-yoseue-hachi-shironeko-kamakura-2026-12",
         "chinki-plants-flea-market-2027-01",
         "chinki-plants-flea-market-2027-04",
+        "cominical-fatday-takasaki-2026-12",
         "enichi-vol19-2027-03",
         "enjoy-place-6th-2027-02",
         "enjoy-place-bangaihen-2026-12",
@@ -334,6 +337,7 @@
         "fujisan-garden-marche-2027-04",
         "gamagori-taniku-festa-7th-2027-03",
         "gamagori-taniku-festa-hyogo-5th-2027-04",
+        "hachiawase-fes-utazu-2027-01",
         "hanamichiru-taniku-hanbaikai-joyfulak-tonden-2026-12",
         "heartplants-backplain77-toyonaka-2027-02",
         "isij-big-bazaar-2027-03-14",
@@ -351,11 +355,7 @@
         "lier-taniku-festival-fukuyama-2027-01",
         "lier-taniku-festival-hyuga-2027-01",
         "lier-taniku-festival-kariya-2026-12",
-        "lier-taniku-festival-kitakyushu-2027-01",
-        "lier-taniku-festival-nagasaki-2027-01",
-        "lier-taniku-festival-natori-2026-12",
-        "lier-taniku-festival-niihama-2026-12",
-        "lier-taniku-festival-oda-2027-01"
+        "lier-taniku-festival-kitakyushu-2027-01"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -932,17 +932,17 @@
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "2026-12-05 COMINICAL(掲載済み)"
+      ],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 1,
-      "items": [
-        "2026-12-05 COMINICAL"
-      ],
+      "count": 0,
+      "items": [],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -969,10 +969,11 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 72,
+      "count": 77,
       "items": [
         "2026-12-04 lier-taniku-festival-niihama-2026-12",
         "2026-12-05 border-break-11th-2026-12",
+        "2026-12-05 cominical-fatday-takasaki-2026-12",
         "2026-12-05 hanamichiru-taniku-hanbaikai-joyfulak-tonden-2026-12",
         "2026-12-05 king-plants-sunday-oroshimachi-2026-12",
         "2026-12-05 lier-taniku-festival-tokushima-2026-12",
@@ -982,6 +983,8 @@
         "2026-12-06 lier-taniku-festival-fukuyama-2026-12",
         "2026-12-10 lier-taniku-festival-kariya-2026-12",
         "2026-12-11 lier-taniku-festival-shimizu-2026-12",
+        "2026-12-12 agave-coffee-tokidoki-watashi-fujioka-2026-12",
+        "2026-12-12 botanical-plaza-hana-fukushima-2026-12",
         "2026-12-12 love-green-market-vol3-ichihara-2026-12",
         "2026-12-12 plant-guild-popup-vol6-fukuchiyama-2026-12",
         "2026-12-12 the-taniku-expo-osanbashi-2026-12",
@@ -989,6 +992,7 @@
         "2026-12-19 botanical-style-fukuoka-minato-2026-12",
         "2026-12-19 chie-gotoh-taniku-yoseue-hachi-shironeko-kamakura-2026-12",
         "2026-12-19 kimtaro-sakura-christmas-event-2026-12",
+        "2026-12-19 plant-freaks-olinas-2026-12",
         "2026-12-20 isij-tokyo-reikai-2026-12-20",
         "2026-12-20 nbgarden-festa-shizuoka-2026-12",
         "2026-12-26 enjoy-place-bangaihen-2026-12",
@@ -1003,14 +1007,10 @@
         "2027-01-11 lier-taniku-festival-kitakyushu-2027-01",
         "2027-01-16 yurutto-taniku-marche-3rd-2027-01",
         "2027-01-17 chinki-plants-flea-market-2027-01",
+        "2027-01-17 hachiawase-fes-utazu-2027-01",
         "2027-01-17 yamaokuya-tandoku-hanbaikai-nirasaki-2027-01",
         "2027-01-23 lier-taniku-festival-ube-2027-01",
-        "2027-01-24 lier-taniku-festival-oda-2027-01",
-        "2027-01-25 lier-taniku-festival-fukuyama-2027-01",
-        "2027-02-06 heartplants-backplain77-toyonaka-2027-02",
-        "2027-02-20 enjoy-place-6th-2027-02",
-        "2027-02-20 reptiles-fever-hentai-shokubutsu-fes-vol1-intex-osaka-2027-02",
-        "2027-02-20 santafe-shunensai-2027-02"
+        "2027-01-24 lier-taniku-festival-oda-2027-01"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
@@ -1549,10 +1549,8 @@
     },
     "rejected_revisit_due": {
       "title": "再評価待ちの見送りが開催10日前を切ったのに見ていない",
-      "count": 1,
-      "items": [
-        "agave-coffee-junkmen-goudou-2026-12: 開催 2026-12-12・最終評価 2026-11-29"
-      ],
+      "count": 0,
+      "items": [],
       "note": "出店者の一覧・施設の告知など、保留の理由に書いた一次情報が出ていないかを見て、掲載するか見送りを確定する。決められなければ revisitedOn に実行日を書き、理由の末尾に見たことを一文足す(その回は開催日まで出ない)。開催日を過ぎると rejected_revisit_expired に移り、もう掲載できない",
       "severity": "urgent"
     },
