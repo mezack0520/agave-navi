@@ -2,15 +2,6 @@
  "_note": "日次メールの項目を朝のタスクが直した記録。scripts/log-fix.py が書き、build-health-mail.py が未送信分を「今日直したもの」に出して mailedOn を付ける",
  "items": [
   {
-   "on": "2026-11-01",
-   "task": "event-monitor",
-   "kind": "region_mismatch",
-   "target": "vabudo-3sha-popup-shizuoka-2026-11",
-   "action": "fixed",
-   "detail": "region 中部→東海(静岡は東海)",
-   "mailedOn": "2026-11-01"
-  },
-  {
    "on": "2026-11-02",
    "task": "agave-event-update",
    "kind": "coverage_gaps",
@@ -2061,6 +2052,14 @@
    "action": "fixed",
    "detail": "見送りの見直し日を revisitedOn に反映し、監査が記録を動かした日で写しの前後を判定するよう修正(rejected_touch_undated を追加)",
    "mailedOn": "2026-12-01"
+  },
+  {
+   "on": "2026-12-02",
+   "task": "agave-event-update",
+   "kind": "time_vs_organizer_post",
+   "target": "the-taniku-expo-osanbashi-2026-12",
+   "action": "fixed",
+   "detail": "主催 @lier_succulent DgJYbbpAeaY の予定表の 12:00〜16:00 を time に入れ、sourceUrl を同投稿に替えた"
   }
  ]
 }
