@@ -1,5 +1,5 @@
 {
-  "total": 780,
+  "total": 784,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -939,8 +939,10 @@
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "2026-12-19 MS_kyoto_plants 販売会 SHOP OPEN DAY"
+      ],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -962,7 +964,7 @@
       "title": "巡回すべき情報源を誰も見ていない",
       "count": 1,
       "items": [
-        "pukubook(PUKUBOOK の全国イベント一覧(トップと地域別の頁)): 自動巡回に出ていない / 手動台帳 pukubook-events も 2026-11-05 / https://pukubook.jp/events/area/北海道: 札を1件も抽出できなかった(頁の作りが変わった可能性 / 49541バイト)"
+        "pukubook(PUKUBOOK の全国イベント一覧(トップと地域別の頁)): 自動巡回に出ていない / 手動台帳 pukubook-events も 2026-11-05 / https://pukubook.jp/events/area/甲信越: 札を1件も抽出できなかった(頁の作りが変わった可能性 / 58151バイト)"
       ],
       "note": "listing-policy.json の coverageSources が要求する情報源のうち、coverage-sweep.py の自動巡回にも manual-sweeps.json の台帳にも出ていないものがある。1社では取りこぼすので、coverage_gaps が0件でも取りこぼしが無い証拠にならない",
       "severity": "urgent"
@@ -1150,8 +1152,11 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 0,
-      "items": [],
+      "count": 2,
+      "items": [
+        "@honoka.kakogawa 2027-04-16: 加古川市 穂ノ花の店長です🤭 12月突入!!️ 本日から9時〜20時Openしています。 日程:12月6日 名前:加西P https://www.instagram.com/p/DgYrHkvgDSf/",
+        "@tkc.2nd.life 2026-12-13: 今年はダブルエントリーで楽しませて頂きます✨ 車両エントリー:85エルカミーノ キッチンカー:FOOD TRUCK SS https://www.instagram.com/p/DgbxVCAkXLI/"
+      ],
       "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら掲載し、出店告知なら何もしない",
       "severity": "info"
     },
@@ -1171,8 +1176,10 @@
     },
     "time_vs_organizer_post": {
       "title": "time が主催の告知投稿に書かれた時刻と食い違う・欠けている",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "midorigakuen-mini-akashi-2027-05: time「10:00〜16:00」/ 告知に 5/2 10:00〜20:00 がある (DgYrHkvgDSf)"
+      ],
       "note": "告知の時刻に直す(日ごとに違えば「10:00〜18:00（最終日は17:00まで）」の形)。告知が後から時刻を変えたなら新しいほうに合わせる。出典がプロフィールや古い速報なら、時刻を書いた告知の投稿に sourceUrl を差し替える(紐づいた投稿と食い違って鳴り直すため)。enrich が書いた値なら、出所は sync-events / weekly-enrichment のログの Found: の行で分かる",
       "severity": "urgent"
     },
