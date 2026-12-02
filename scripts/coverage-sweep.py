@@ -841,6 +841,13 @@ def sweep_pukubook(sleep=0.7):
                 continue
         cards = extract_pukubook(html)
         if not cards:
+            # 地方の頁は札が全部「3月」「仮予定」のような日付の無い予測のことがある(甲信越 2026-12)。
+            # 札そのものが読めていれば頁は壊れていない
+            raw = len(_PK_CARD.findall(html))
+            if raw:
+                print(f'  pukubook: {u}: 札 {raw} 件はどれも年月日が無い(予測のみ)', file=sys.stderr)
+                fetched += 1
+                continue
             notes.append(f'{u}: 札を1件も抽出できなかった(頁の作りが変わった可能性 / {len(html)}バイト)')
             continue
         fetched += 1

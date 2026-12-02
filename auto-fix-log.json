@@ -2,42 +2,6 @@
  "_note": "日次メールの項目を朝のタスクが直した記録。scripts/log-fix.py が書き、build-health-mail.py が未送信分を「今日直したもの」に出して mailedOn を付ける",
  "items": [
   {
-   "on": "2026-11-02",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "URBAN JUNGLE WEEKS (2026-11-04)",
-   "action": "listed",
-   "detail": "主催 @hankyu_greenage の告知 De3NXGFo0Ju で裏取り。11/4〜24・9ブランド",
-   "mailedOn": "2026-11-02"
-  },
-  {
-   "on": "2026-11-02",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "雨林ノ市 第参陣 / Green marché 花の湯 (2027-02)",
-   "action": "skipped",
-   "detail": "主催の一次情報を検索で確認できず。次回待ち",
-   "mailedOn": "2026-11-02"
-  },
-  {
-   "on": "2026-11-02",
-   "task": "agave-event-update",
-   "kind": "rejected_revisit_expired",
-   "target": "saboten-misyonokai-plants-connection-fest-6th-2026-11",
-   "action": "fixed",
-   "detail": "開催日超過のため revisit=false",
-   "mailedOn": "2026-11-02"
-  },
-  {
-   "on": "2026-11-02",
-   "task": "event-monitor",
-   "kind": "venue_key_split",
-   "target": "阪急うめだ本店 GREEN AGE 4件",
-   "action": "fixed",
-   "detail": "location を施設名に揃え区画は venue へ。sitelib に hankyu-umeda-honten を登録",
-   "mailedOn": "2026-11-02"
-  },
-  {
    "on": "2026-11-05",
    "task": "event-monitor",
    "kind": "rejected_revisit_expired",
@@ -2115,6 +2079,150 @@
    "action": "fixed",
    "detail": "location の区画(2F/3F連絡通路)を外し、既存4回と同じ「オリナス錦糸町」に揃えた。取り込み(merge-new-events.py)で同じ形を自動で揃えるようにした",
    "mailedOn": "2026-12-02"
+  },
+  {
+   "on": "2026-12-03",
+   "task": "agave-event-update",
+   "kind": "rejected_revisit_due",
+   "target": "hamimoro-kitaharima-2026-12",
+   "action": "listed",
+   "detail": "主催 @taniku_moromoro_ichiba が DgHl-bRoEqS(12/13 9:00頃〜15:00 蔵出しメイン回)と出店者一覧 DgWmZH2yrVy を出した"
+  },
+  {
+   "on": "2026-12-03",
+   "task": "agave-event-update",
+   "kind": "rejected_revisit_due",
+   "target": "lahaina-rahachu-christmas-2026-12",
+   "action": "listed",
+   "detail": "主催 @lahainagarden の12月カレンダー DgN7zTtkgiG に 12/13 10:00~14:00。7周年記念祭と同じく日時の段階で掲載"
+  },
+  {
+   "on": "2026-12-03",
+   "task": "agave-event-update",
+   "kind": "rejected_revisit_due",
+   "target": "shiba-no-kaori-echeveria-agave-greenmarche-2026-12",
+   "action": "listed",
+   "detail": "主催 @tyutyu_ivt の12月スケジュール DgXXAUuk4I9 に 12/13 10:00-15:00。回のテーマがアガベ＆エケベリア"
+  },
+  {
+   "on": "2026-12-03",
+   "task": "agave-event-update",
+   "kind": "rejected_revisit_due",
+   "target": "kurashi-marche-housecraft-suzuka-2026-12",
+   "action": "reviewed",
+   "detail": "主催 @housecraft.jp の最新12投稿に告知なし。revisitedOn を更新"
+  },
+  {
+   "on": "2026-12-03",
+   "task": "agave-event-update",
+   "kind": "time_vs_organizer_post",
+   "target": "midorigakuen-mini-akashi-2027-05",
+   "action": "reviewed",
+   "detail": "12/01 の 10時〜20時は店の営業時間の書き写し。11/24 の予定表と緑楽宴実行委員会 DgIKY9LPvvM は 10時〜16時。scripts/time-reviewed.json を足して照合から外した"
+  },
+  {
+   "on": "2026-12-03",
+   "task": "agave-event-update",
+   "kind": "manual_sweep_stale",
+   "target": "pukubook-events",
+   "action": "fixed",
+   "detail": "甲信越の頁が年月日の無い札だけで巡回失敗扱いになっていた。sweep_pukubook を直し、今日の13頁を照合して取りこぼし0"
+  },
+  {
+   "on": "2026-12-03",
+   "task": "agave-event-update",
+   "kind": "coverage_source_missing",
+   "target": "pukubook",
+   "action": "fixed",
+   "detail": "同上。明日の daily から sweptSources に戻る"
+  },
+  {
+   "on": "2026-12-03",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "MS_kyoto_plants 販売会 SHOP OPEN DAY (2026-12-19)",
+   "action": "rejected",
+   "detail": "既存の見送り ms-kyoto-plants-open-day-2026-10 を seriesWide にした"
+  },
+  {
+   "on": "2026-12-03",
+   "task": "agave-event-update",
+   "kind": "organizer_unlisted_dates",
+   "target": "@honoka.kakogawa 2027-04-16",
+   "action": "reviewed",
+   "detail": "出店者としての予定表。がまごおり多肉フェスタ in 兵庫は主催の告知で 4/18(掲載済み)"
+  },
+  {
+   "on": "2026-12-03",
+   "task": "agave-event-update",
+   "kind": "organizer_unlisted_dates",
+   "target": "@tkc.2nd.life 2026-12-13",
+   "action": "rejected",
+   "detail": "US MOOD Vol.2 カーショー。compositeEvents で見送り記録"
+  },
+  {
+   "on": "2026-12-03",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "Grateful Days 11th (2026-12-12)",
+   "action": "listed",
+   "detail": "@arakawa_plants DgbfBcGx3Pq。投稿本文は 12/13(sat)・12/14(sun) と曜日が暦とずれ、チラシ画像の 12/12(sat)・12/13(sun) を採用"
+  },
+  {
+   "on": "2026-12-03",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "多肉植物即売会・ワークショップ グランテラス筑西 (2026-12-05)",
+   "action": "listed",
+   "detail": "@agave_adenium21 DgcgU6wE6Qr"
+  },
+  {
+   "on": "2026-12-03",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "2026FINAL多肉フェア ザ・ガーデン港北 (2026-12-05)",
+   "action": "listed",
+   "detail": "@thegarden_kouhoku.nt DgbxtfME_gZ。ina-hana の新着株の一斉放出"
+  },
+  {
+   "on": "2026-12-03",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "畑とアトリエ 多肉愛溢れる特別マルシェ (2026-12-27)",
+   "action": "listed",
+   "detail": "@tyutyu_ivt DgXXAUuk4I9"
+  },
+  {
+   "on": "2026-12-03",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "姫路カクタス 即売会 (2026-12-06)",
+   "action": "rejected",
+   "detail": "producerHouseMonthly"
+  },
+  {
+   "on": "2026-12-03",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "園芸屋たなか 44周年感謝祭 (2026-12-13)",
+   "action": "rejected",
+   "detail": "値引きのみ"
+  },
+  {
+   "on": "2026-12-03",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "Regalo 2026 (2026-12-05)",
+   "action": "rejected",
+   "detail": "vendorBoothInHostEvent"
+  },
+  {
+   "on": "2026-12-03",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "Plants For KUMAMOTO By KEEN JAPAN (2026-12-05)",
+   "action": "rejected",
+   "detail": "主催の告知なし。unverified で保留"
   }
  ]
 }

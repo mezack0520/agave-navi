@@ -3741,6 +3741,12 @@ def main():
     for e in events:
         for _acc in sitelib.organizer_ig_handles(e):
             _by_acc_ev.setdefault(_acc, []).append(e)
+    # 主催の投稿どうしで時刻が割れ、一次情報を見て掲載の時刻を残すと決めた投稿(slug, 投稿コード)。
+    # 投稿が最新12件から外れるまで毎日鳴るのを止める。決めた回と投稿だけに効く
+    _time_rv = {(str(_r.get('slug') or ''), str(_r.get('post') or ''))
+                for _r in (load_json(os.path.join('scripts', 'time-reviewed.json'), {}) or {}).get('items', [])
+                if isinstance(_r, dict)}
+    _time_rv_hit = 0
     for e in events:
         _t = e.get('time') or ''
         _end = e.get('dateEnd') or e.get('date')
@@ -3758,6 +3764,9 @@ def main():
                 _codes.add(e['instagramPostId'])
             _cap_r, _src = set(), []
             for _c in sorted(_codes):
+                if (e.get('slug'), _c) in _time_rv:
+                    _time_rv_hit += 1
+                    continue
                 if _c in _posts_by_code:
                     # 会期の外の日付にだけ紐づく時刻は比べない(2026-10-10。巡業日程の投稿の冒頭にある
                     # 別の催し 12/19 の時刻で、高知 10/18 の回が鳴った)。sitelib.announced_hours_for_event
@@ -3777,6 +3786,10 @@ def main():
                 continue
         _miss = sitelib.organizer_post_hours_missing(
             e, _posts_by_acc, [o for _acc in sitelib.organizer_ig_handles(e) for o in _by_acc_ev.get(_acc, [])])
+        _miss_all = len(_miss)
+        _miss = [m for m in _miss
+                 if (e.get('slug'), (sitelib.IG_POST_RE.search(m[2]) or [None, m[2]])[1]) not in _time_rv]
+        _time_rv_hit += _miss_all - len(_miss)
         if _miss:
             _links = sorted({(sitelib.IG_POST_RE.search(_l) or [None, _l])[1] for _, _, _l, _ in _miss})
             _time_post_bad.append(
@@ -3784,12 +3797,15 @@ def main():
                 f"{'・'.join(f'{_d[0]}/{_d[1]} {sitelib.format_time_range(_r)}' for _d, _r, _, _ in _miss)}"
                 f" がある ({', '.join(_links)})")
             _time_post_slugs.add(e.get('slug'))
+    if _time_rv_hit:
+        print(f'  time_vs_organizer_post: scripts/time-reviewed.json で外した照合 {_time_rv_hit} 件')
     add('time_vs_organizer_post', 'time が主催の告知投稿に書かれた時刻と食い違う・欠けている',
         sorted(_time_post_bad),
         '告知の時刻に直す(日ごとに違えば「10:00〜18:00（最終日は17:00まで）」の形)。'
         '告知が後から時刻を変えたなら新しいほうに合わせる。出典がプロフィールや古い速報なら、'
         '時刻を書いた告知の投稿に sourceUrl を差し替える(紐づいた投稿と食い違って鳴り直すため)。'
-        'enrich が書いた値なら、出所は sync-events / weekly-enrichment のログの Found: の行で分かる')
+        'enrich が書いた値なら、出所は sync-events / weekly-enrichment のログの Found: の行で分かる。'
+        '主催の投稿どうしで時刻が割れて掲載の値を残すなら、scripts/time-reviewed.json に slug と投稿コードを書く')
 
     # 16z1b. 主催の最新の告知が書く会期が、掲載の会期と1〜3日ずれている(2026-10-16)。
     #        hugcoffee 南町店の PLANTS and COFFEE は 10-15 の告知が「CHAM POP UP 10月23日(金)〜11月1日(日)」、
