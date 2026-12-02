@@ -1,5 +1,5 @@
 {
-  "total": 784,
+  "total": 789,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -314,7 +314,7 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 72,
+      "count": 79,
       "items": [
         "bizarrefarm-spring-fes-10th-2027-03",
         "border-break-11th-2026-12",
@@ -334,7 +334,11 @@
         "fujisan-garden-marche-2027-04",
         "gamagori-taniku-festa-7th-2027-03",
         "gamagori-taniku-festa-hyogo-5th-2027-04",
+        "granterrace-chikusei-taniku-sokubaikai-2026-12",
+        "grateful-days-11th-arakawa-engeiten-2026-12",
         "hachiawase-fes-utazu-2027-01",
+        "hamimoro-kitaharima-2026-12",
+        "hatake-to-atelier-taniku-marche-utsunomiya-2026-12",
         "heartplants-backplain77-toyonaka-2027-02",
         "isij-big-bazaar-2027-03-14",
         "isij-big-bazaar-2027-05-23",
@@ -347,15 +351,11 @@
         "kimtaro-sakura-christmas-event-2026-12",
         "king-plants-sunday-oroshimachi-2026-12",
         "kkt-taniku-fes-vol7-2027-03",
+        "lahaina-rahachu-christmas-2026-12",
         "lier-taniku-festival-fukuyama-2026-12",
         "lier-taniku-festival-fukuyama-2027-01",
         "lier-taniku-festival-hyuga-2027-01",
-        "lier-taniku-festival-kariya-2026-12",
-        "lier-taniku-festival-kitakyushu-2027-01",
-        "lier-taniku-festival-nagasaki-2027-01",
-        "lier-taniku-festival-natori-2026-12",
-        "lier-taniku-festival-niihama-2026-12",
-        "lier-taniku-festival-oda-2027-01"
+        "lier-taniku-festival-kariya-2026-12"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -932,17 +932,17 @@
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "2026-12-19 MS_kyoto_plants 販売会 SHOP OPEN DAY(見送り)"
+      ],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 1,
-      "items": [
-        "2026-12-19 MS_kyoto_plants 販売会 SHOP OPEN DAY"
-      ],
+      "count": 0,
+      "items": [],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -962,31 +962,35 @@
     },
     "coverage_source_missing": {
       "title": "巡回すべき情報源を誰も見ていない",
-      "count": 1,
-      "items": [
-        "pukubook(PUKUBOOK の全国イベント一覧(トップと地域別の頁)): 自動巡回に出ていない / 手動台帳 pukubook-events も 2026-11-05 / https://pukubook.jp/events/area/甲信越: 札を1件も抽出できなかった(頁の作りが変わった可能性 / 58151バイト)"
-      ],
+      "count": 0,
+      "items": [],
       "note": "listing-policy.json の coverageSources が要求する情報源のうち、coverage-sweep.py の自動巡回にも manual-sweeps.json の台帳にも出ていないものがある。1社では取りこぼすので、coverage_gaps が0件でも取りこぼしが無い証拠にならない",
       "severity": "urgent"
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 72,
+      "count": 79,
       "items": [
         "2026-12-04 lier-taniku-festival-niihama-2026-12",
         "2026-12-05 border-break-11th-2026-12",
+        "2026-12-05 granterrace-chikusei-taniku-sokubaikai-2026-12",
         "2026-12-05 king-plants-sunday-oroshimachi-2026-12",
         "2026-12-05 lier-taniku-festival-tokushima-2026-12",
         "2026-12-05 orais-party-2026-garden-messe-hachioji",
+        "2026-12-05 the-garden-kohoku-taniku-final-fair-2026-12",
         "2026-12-06 bsj-soukai-nishishinjuku-2026-12",
         "2026-12-06 kasamajuku-tanikusai-2026-12",
         "2026-12-06 lier-taniku-festival-fukuyama-2026-12",
         "2026-12-10 lier-taniku-festival-kariya-2026-12",
         "2026-12-11 lier-taniku-festival-shimizu-2026-12",
+        "2026-12-12 grateful-days-11th-arakawa-engeiten-2026-12",
         "2026-12-12 love-green-market-vol3-ichihara-2026-12",
         "2026-12-12 plant-guild-popup-vol6-fukuchiyama-2026-12",
         "2026-12-12 the-taniku-expo-osanbashi-2026-12",
         "2026-12-13 botanical-garden-hokoten-nishigawa-2026-12",
+        "2026-12-13 hamimoro-kitaharima-2026-12",
+        "2026-12-13 lahaina-rahachu-christmas-2026-12",
+        "2026-12-13 shiba-no-kaori-agave-echeveria-green-marche-2026-12",
         "2026-12-19 botanical-style-fukuoka-minato-2026-12",
         "2026-12-19 chie-gotoh-taniku-yoseue-hachi-shironeko-kamakura-2026-12",
         "2026-12-19 kimtaro-sakura-christmas-event-2026-12",
@@ -994,6 +998,7 @@
         "2026-12-20 nbgarden-festa-shizuoka-2026-12",
         "2026-12-26 enjoy-place-bangaihen-2026-12",
         "2026-12-26 lier-taniku-festival-tokorozawa-2026-12",
+        "2026-12-27 hatake-to-atelier-taniku-marche-utsunomiya-2026-12",
         "2026-12-27 lier-taniku-festival-natori-2026-12",
         "2027-01-08 lier-taniku-festival-hyuga-2027-01",
         "2027-01-09 lier-taniku-festival-tamana-2027-01",
@@ -1005,14 +1010,7 @@
         "2027-01-16 yurutto-taniku-marche-3rd-2027-01",
         "2027-01-17 chinki-plants-flea-market-2027-01",
         "2027-01-17 hachiawase-fes-utazu-2027-01",
-        "2027-01-17 yamaokuya-tandoku-hanbaikai-nirasaki-2027-01",
-        "2027-01-23 lier-taniku-festival-ube-2027-01",
-        "2027-01-24 lier-taniku-festival-oda-2027-01",
-        "2027-01-25 lier-taniku-festival-fukuyama-2027-01",
-        "2027-02-06 heartplants-backplain77-toyonaka-2027-02",
-        "2027-02-20 enjoy-place-6th-2027-02",
-        "2027-02-20 reptiles-fever-hentai-shokubutsu-fes-vol1-intex-osaka-2027-02",
-        "2027-02-20 santafe-shunensai-2027-02"
+        "2027-01-17 yamaokuya-tandoku-hanbaikai-nirasaki-2027-01"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
@@ -1152,11 +1150,8 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 2,
-      "items": [
-        "@honoka.kakogawa 2027-04-16: 加古川市 穂ノ花の店長です🤭 12月突入!!️ 本日から9時〜20時Openしています。 日程:12月6日 名前:加西P https://www.instagram.com/p/DgYrHkvgDSf/",
-        "@tkc.2nd.life 2026-12-13: 今年はダブルエントリーで楽しませて頂きます✨ 車両エントリー:85エルカミーノ キッチンカー:FOOD TRUCK SS https://www.instagram.com/p/DgbxVCAkXLI/"
-      ],
+      "count": 0,
+      "items": [],
       "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら掲載し、出店告知なら何もしない",
       "severity": "info"
     },
@@ -1176,11 +1171,9 @@
     },
     "time_vs_organizer_post": {
       "title": "time が主催の告知投稿に書かれた時刻と食い違う・欠けている",
-      "count": 1,
-      "items": [
-        "midorigakuen-mini-akashi-2027-05: time「10:00〜16:00」/ 告知に 5/2 10:00〜20:00 がある (DgYrHkvgDSf)"
-      ],
-      "note": "告知の時刻に直す(日ごとに違えば「10:00〜18:00（最終日は17:00まで）」の形)。告知が後から時刻を変えたなら新しいほうに合わせる。出典がプロフィールや古い速報なら、時刻を書いた告知の投稿に sourceUrl を差し替える(紐づいた投稿と食い違って鳴り直すため)。enrich が書いた値なら、出所は sync-events / weekly-enrichment のログの Found: の行で分かる",
+      "count": 0,
+      "items": [],
+      "note": "告知の時刻に直す(日ごとに違えば「10:00〜18:00（最終日は17:00まで）」の形)。告知が後から時刻を変えたなら新しいほうに合わせる。出典がプロフィールや古い速報なら、時刻を書いた告知の投稿に sourceUrl を差し替える(紐づいた投稿と食い違って鳴り直すため)。enrich が書いた値なら、出所は sync-events / weekly-enrichment のログの Found: の行で分かる。主催の投稿どうしで時刻が割れて掲載の値を残すなら、scripts/time-reviewed.json に slug と投稿コードを書く",
       "severity": "urgent"
     },
     "organizer_post_span_differs": {
@@ -1352,10 +1345,8 @@
     },
     "manual_sweep_stale": {
       "title": "手でやる巡回が止まっている",
-      "count": 1,
-      "items": [
-        "pukubook-events(PUKUBOOK の全国イベント一覧 /events/（注目 + 今後のイベント）): 最後に回ったのは 2026-11-05（28日前 / 上限7日）"
-      ],
+      "count": 0,
+      "items": [],
       "note": "manual-sweeps.json は agave-event-update が毎回書く台帳。自動巡回が読めなかった日の代わり(listing-policy.json coverageSources の manualSweepId)を残せるのはこのファイルだけ。coverage-gaps.json が0件でも、ここに残る情報源は見ていない。回った日に lastSweptOn / lastScope / history を更新する。回れなかった回は進めない。進めると回った回と区別が付かなくなる",
       "severity": "urgent"
     },
@@ -1557,13 +1548,8 @@
     },
     "rejected_revisit_due": {
       "title": "再評価待ちの見送りが開催10日前を切ったのに見ていない",
-      "count": 4,
-      "items": [
-        "hamimoro-kitaharima-2026-12: 開催 2026-12-13・最終評価 2026-11-24",
-        "kurashi-marche-housecraft-suzuka-2026-12: 開催 2026-12-13・最終評価 2026-11-30",
-        "lahaina-rahachu-christmas-2026-12: 開催 2026-12-13・最終評価 2026-11-27",
-        "shiba-no-kaori-echeveria-agave-greenmarche-2026-12: 開催 2026-12-13・最終評価 2026-11-29"
-      ],
+      "count": 0,
+      "items": [],
       "note": "出店者の一覧・施設の告知など、保留の理由に書いた一次情報が出ていないかを見て、掲載するか見送りを確定する。決められなければ revisitedOn に実行日を書き、理由の末尾に見たことを一文足す(その回は開催日まで出ない)。開催日を過ぎると rejected_revisit_expired に移り、もう掲載できない",
       "severity": "urgent"
     },
