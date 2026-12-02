@@ -196,7 +196,7 @@ push できなかった日の起動日は、パッチを当てた回が `task-ru
 | 同じシリーズの回で名称の表記が割れている(`series_name_variant`) | 主催の告知の表記に揃え、使わなくなった表記は aliases に残す。本当に別のイベントなら名前で区別が付くようにする | fixed |
 | 同じ主催の回で主催名の表記が割れている(`organizer_name_variant`) | 主催の告知か最新の回の表記に揃え、直した回の updatedAt を今日にする | fixed |
 | リンク切れ(開催前の回) | まず手元から HEAD と GET で引き直す。CI にだけ 204 や 429 を返す相手があり、生きていれば reviewed。切れていれば主催の新しい告知 URL に差し替える。サイトのトップも休止やメンテナンスの頁なら、主催の Instagram を url と organizerIg に入れ、画像がその告知頁のものなら告知頁を imageSource に残す。見つからなければ skipped に理由 | fixed / reviewed / skipped |
-| 詳細未定(TBD) | 主催の最新告知を見て、出ていれば埋めて `eventStatus` を外す | fixed / skipped |
+| 詳細未定のまま開催10日前を切り、7日以上見ていない(`tbd_start_near`) | 主催の最新告知を見て、出ていれば埋めて `eventStatus` を外し updatedAt を今日にする。出ていなければ同じ kind と slug で reviewed | fixed / reviewed |
 | 手でやる巡回が止まっている(`manual_sweep_stale`) | その巡回をやり、`manual-sweeps.json` を更新(§3.1) | fixed |
 | 参考値が急に動いた(`metric_moved`) | 項目に出た内訳を見る(§3.12)。upcoming_no_image は新規掲載と外した画像を引いた残りで鳴るので、addedDate が前回より前で画像の無い開催予定を `git diff` で探す。画像の消失なら event_image_lost も鳴り、鳴らなければ日付の更新で戻った回 | fixed / reviewed |
 | その他の urgent | 監査の note のとおり直す | fixed / skipped |

@@ -1111,6 +1111,37 @@ def main():
         '出ていなければ venue と location を「調整中」にする(前の回の会場を写さない)',
         severity='urgent')
 
+    # 9c-2b. 詳細未定(tbd)のまま開催10日前を切り、7日以上誰も見ていない
+    #        詳細未定は日次メールに出さないので、会場が出たかを見る契機が無い。
+    #        masappe多肉 2周年は会場が開催当日まで埋まらなかった(10/10 から 11/03 まで手つかず)。
+    #        見て変わらなかった回は log-fix.py --kind tbd_start_near --target <slug> --action reviewed。
+    import datetime as _dttbd
+    _tbd_seen = {}
+    for it in (load_json('auto-fix-log.json', {}).get('items') or []):
+        if it.get('kind') == 'tbd_start_near' and it.get('on'):
+            _k = str(it.get('target') or '')
+            _tbd_seen[_k] = max(_tbd_seen.get(_k, ''), str(it['on'])[:10])
+    _tbd_today = _dttbd.date.fromisoformat(today_s)
+    tbd_near = []
+    for e in events:
+        if e.get('eventStatus') != 'tbd' or not is_upcoming(e, today_s):
+            continue
+        try:
+            _left = (_dttbd.date.fromisoformat(e['date']) - _tbd_today).days
+        except (KeyError, ValueError):
+            continue
+        if _left > 10:
+            continue
+        _last = max(str(e.get('updatedAt') or '')[:10], _tbd_seen.get(e['slug'], ''))
+        if _last and (_tbd_today - _dttbd.date.fromisoformat(_last)).days < 7:
+            continue
+        tbd_near.append(f"{e['date']} {e['slug']}: あと{_left}日、最後に見たのは {_last or '記録なし'}")
+    add('tbd_start_near', '詳細未定(tbd)のまま開催10日前を切り、7日以上見ていない',
+        sorted(tbd_near),
+        '主催の最新の告知で会場と時刻を確かめて埋め、eventStatus を外す。出ていなければ '
+        'log-fix.py --kind tbd_start_near --target <slug> --action reviewed で見たことを残す',
+        severity='urgent')
+
     # 9c-3. 終わった回に仮置きの値(未定・調整中など)が残っている(2026-10-15)
     #       プランツジャンキー 12th(4/5)と 多肉もろもろ市場 2026春(4/15)は 2026-04 の取り込みから admission「未定」のままで、
     #       頁は半年間「入場料 未定」「入場料は『未定』です。…主催者の公式案内をご確認ください」と出していた。
