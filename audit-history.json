@@ -2,25 +2,6 @@
  "_note": "監査結果の推移。scripts/audit.py が追記する。直近90件のみ保持。改善/悪化の判断に使う。",
  "runs": [
   {
-   "date": "2026-09-04",
-   "urgent": {},
-   "info": {
-    "inquiry_review_gap": 1,
-    "task_run_gap": 2
-   },
-   "metric": {
-    "thin_past_with_source": 34,
-    "thin_archived": 48,
-    "upcoming_with_image": 30,
-    "events_with_image": 63,
-    "upcoming_no_image": 102,
-    "ongoing_events": 3,
-    "workflow_secrets": 6
-   },
-   "events": 377,
-   "upcoming": 132
-  },
-  {
    "date": "2026-09-05",
    "urgent": {},
    "info": {
@@ -2026,6 +2007,29 @@
    "urgent": {},
    "info": {
     "coverage_gap_stale": 1
+   },
+   "metric": {
+    "thin_past_with_source": 33,
+    "thin_archived": 49,
+    "upcoming_with_image": 86,
+    "events_with_image": 456,
+    "upcoming_no_image": 72,
+    "ongoing_events": 1,
+    "workflow_secrets": 7,
+    "eyecatch_backlog": 72
+   },
+   "events": 855,
+   "upcoming": 158
+  },
+  {
+   "date": "2026-12-03",
+   "urgent": {
+    "coverage_source_missing": 1,
+    "manual_sweep_stale": 1,
+    "rejected_revisit_due": 4
+   },
+   "info": {
+    "eyecatch_candidates_pending": 5
    },
    "metric": {
     "thin_past_with_source": 33,

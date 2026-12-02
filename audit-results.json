@@ -1,5 +1,5 @@
 {
-  "total": 770,
+  "total": 780,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -756,7 +756,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 3 件を見た(親が手元に無い 1 件は判定していない)",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -932,10 +932,8 @@
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 1,
-      "items": [
-        "2026-12-05 COMINICAL(掲載済み)"
-      ],
+      "count": 0,
+      "items": [],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
@@ -962,8 +960,10 @@
     },
     "coverage_source_missing": {
       "title": "巡回すべき情報源を誰も見ていない",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "pukubook(PUKUBOOK の全国イベント一覧(トップと地域別の頁)): 自動巡回に出ていない / 手動台帳 pukubook-events も 2026-11-05 / https://pukubook.jp/events/area/北海道: 札を1件も抽出できなかった(頁の作りが変わった可能性 / 49541バイト)"
+      ],
       "note": "listing-policy.json の coverageSources が要求する情報源のうち、coverage-sweep.py の自動巡回にも manual-sweeps.json の台帳にも出ていないものがある。1社では取りこぼすので、coverage_gaps が0件でも取りこぼしが無い証拠にならない",
       "severity": "urgent"
     },
@@ -1199,8 +1199,14 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 0,
-      "items": [],
+      "count": 5,
+      "items": [
+        "2026-12-05 king-plants-sunday-oroshimachi-2026-12: https://www.instagram.com/p/DgcGS04kika/（caption）",
+        "2026-12-19 kimtaro-sakura-christmas-event-2026-12: https://www.instagram.com/p/DgAQibIn7w3/（caption）",
+        "2027-01-17 hachiawase-fes-utazu-2027-01: https://www.instagram.com/p/DgYsRctTRoS/（sourcePost）",
+        "2027-02-06 heartplants-backplain77-toyonaka-2027-02: https://www.instagram.com/reel/DgcJb46trpV/（caption）",
+        "2027-03-21 roots-market-inage-2027-03: https://www.instagram.com/reel/DgcVMWHS3RM/（caption）"
+      ],
       "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
       "severity": "info"
     },
@@ -1339,8 +1345,10 @@
     },
     "manual_sweep_stale": {
       "title": "手でやる巡回が止まっている",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "pukubook-events(PUKUBOOK の全国イベント一覧 /events/（注目 + 今後のイベント）): 最後に回ったのは 2026-11-05（28日前 / 上限7日）"
+      ],
       "note": "manual-sweeps.json は agave-event-update が毎回書く台帳。自動巡回が読めなかった日の代わり(listing-policy.json coverageSources の manualSweepId)を残せるのはこのファイルだけ。coverage-gaps.json が0件でも、ここに残る情報源は見ていない。回った日に lastSweptOn / lastScope / history を更新する。回れなかった回は進めない。進めると回った回と区別が付かなくなる",
       "severity": "urgent"
     },
@@ -1542,8 +1550,13 @@
     },
     "rejected_revisit_due": {
       "title": "再評価待ちの見送りが開催10日前を切ったのに見ていない",
-      "count": 0,
-      "items": [],
+      "count": 4,
+      "items": [
+        "hamimoro-kitaharima-2026-12: 開催 2026-12-13・最終評価 2026-11-24",
+        "kurashi-marche-housecraft-suzuka-2026-12: 開催 2026-12-13・最終評価 2026-11-30",
+        "lahaina-rahachu-christmas-2026-12: 開催 2026-12-13・最終評価 2026-11-27",
+        "shiba-no-kaori-echeveria-agave-greenmarche-2026-12: 開催 2026-12-13・最終評価 2026-11-29"
+      ],
       "note": "出店者の一覧・施設の告知など、保留の理由に書いた一次情報が出ていないかを見て、掲載するか見送りを確定する。決められなければ revisitedOn に実行日を書き、理由の末尾に見たことを一文足す(その回は開催日まで出ない)。開催日を過ぎると rejected_revisit_expired に移り、もう掲載できない",
       "severity": "urgent"
     },
