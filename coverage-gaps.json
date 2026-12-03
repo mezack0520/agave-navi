@@ -1,10 +1,10 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2026-12-03",
+  "sweptOn": "2026-12-04",
   "sweptSources": {
     "leafla": {
       "ok": true,
-      "fetched": 42,
+      "fetched": 43,
       "unit": "day"
     },
     "nextmeet": {
@@ -30,41 +30,62 @@
   },
   "daysAhead": 45,
   "stats": {
-    "fetched": 42,
-    "candidates": 657,
-    "in_scope": 157,
-    "covered": 117,
-    "known_rejected": 39,
-    "truncated_resolved": 42,
-    "truncated_unresolved": 5,
-    "day_page_missing": 3,
+    "fetched": 43,
+    "candidates": 797,
+    "in_scope": 186,
+    "covered": 131,
+    "known_rejected": 43,
+    "truncated_resolved": 86,
+    "truncated_unresolved": 4,
+    "day_page_missing": 2,
     "fetched_nextmeet": 4,
     "fetched_matome": 1,
     "fetched_organizer_index": 5,
     "fetched_pukubook": 13,
-    "in_scope_leafla": 47,
-    "truncated_unresolved_hits": 210,
+    "in_scope_leafla": 76,
+    "truncated_unresolved_hits": 172,
     "in_scope_nextmeet": 87,
     "in_scope_matome-blog": 1,
     "in_scope_organizer-index": 2,
     "in_scope_pukubook": 20,
-    "gaps_raw": 1
+    "gaps_raw": 12
   },
   "errors": [],
   "truncatedUnresolved": [
-    "12/02 追加 Regalo 2026（レガロ）が12月5日・...",
-    "12/02 追加 DISASTER RELIEF - Plant...",
-    "12/02 追加 edenworks BEDROOMがworks...",
-    "12/02 追加 所沢園芸 シクラメン全品20％OFFセールを1...",
-    "12/02 追加 多肉植物即売会・ワークショップが道の駅グランテ..."
+    "12/03 追加 ODD SCAPE GRAND OPENが札幌...",
+    "12/03 追加 Roout by SAVO 年末SALEが千葉...",
+    "12/03 追加 清澄白河マルシェが12月13日に開催予定、盆栽...",
+    "12/03 追加 第19回 真冬のフラワーショーが宮交ボタニック..."
   ],
   "gaps": [
     {
+      "date": "2026-12-05",
+      "title": "Plants Peaked",
+      "source": "leafla"
+    },
+    {
+      "date": "2026-12-05",
+      "lastSeen": "2026-12-06",
+      "days": 2,
+      "title": "多肉植物・サボテン即売会",
+      "source": "leafla"
+    },
+    {
+      "date": "2026-12-12",
+      "title": "agavesan × SHIFT コラボLIVE・ON FIRE新作先行販売",
+      "source": "leafla"
+    },
+    {
       "date": "2026-12-13",
-      "title": "はみもろ 蔵出しメイン回",
-      "source": "nextmeet",
-      "pref": "兵庫",
-      "place": "道の駅北はりまエコミュージアム / 兵庫県西脇市寺内517-1"
+      "title": "MIFUNE PLANTS HYBRID AGAVE POPUP EVENT vo.1",
+      "source": "leafla"
+    },
+    {
+      "date": "2026-12-14",
+      "lastSeen": "2026-12-20",
+      "days": 7,
+      "title": "最終的にサボテン 5周年大感謝祭",
+      "source": "leafla"
     }
   ]
 }
