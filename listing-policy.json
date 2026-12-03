@@ -1,6 +1,6 @@
 {
  "_note": "掲載基準の機械可読版。agave-event-update が判断に使う。about.html の掲載基準と整合させること。ここに書いていない類型に出会ったときだけ pending-judgments に積む(同じ問いを繰り返し人間に投げないため)。",
- "updated": "2026-11-30",
+ "updated": "2026-12-04",
  "primarySource": {
   "rule": "主催者の公式サイト・公式SNSに当該回の告知があることを必須とする",
   "insufficient": [
@@ -123,7 +123,8 @@
   "plannedDatePrecedent": "珍奇植物フリーマーケット(@unique_plants.community DeGApJNyZW_)「冬は1/17予定 春は4/11予定」→ 2027-01-17 / 2027-04-11 を tbd で掲載(2026-10-08)",
   "prefectureUnknown": "主催の告知に会場も県も無く、シリーズが2つ以上の県で開くために県が決まらない回は載せない。prefecture と region が無いと一覧・地域・県の頁に出せない。rejected-events に reasonType=undisclosed・revisit=true・eventDate で記録し、県か会場が出た日に tbd で載せる(その後は rejected_revisit_* の監査が追う)。シリーズが1つの県でしか開かないなら県は決まっているので、その県で tbd に載せる",
   "prefectureUnknownDecided": "2026-11-29",
-  "prefectureUnknownPrecedent": "多肉と雑貨のときめきマルシェ(@tokimeki_marche DgPaqGah100)『次回→2027.3.14』のみ。シリーズは埼玉(古代蓮の里)と群馬(県庁前)の2会場 → rejected-events の tokimeki-marche-2027-03 に保留で記録(2026-11-29)"
+  "prefectureUnknownPrecedent": "多肉と雑貨のときめきマルシェ(@tokimeki_marche DgPaqGah100)『次回→2027.3.14』のみ。シリーズは埼玉(古代蓮の里)と群馬(県庁前)の2会場 → rejected-events の tokimeki-marche-2027-03 に保留で記録(2026-11-29)",
+  "onlineOnly": "Instagram LIVE や通販サイトだけで売る回は会場も県も無いので prefectureUnknown と同じく載せない。店舗とオンラインの同時開催は店舗の回として判断する。前例: agavesan × SHIFT コラボLIVE (2026-12-12) → 見送り(2026-12-04)"
  },
  "contradictoryData": {
   "rule": "名称・日付・statusが矛盾し、一次情報で実開催を確認できない回はエントリを削除する",
