@@ -286,6 +286,27 @@ def ig_posts_predating_edition(events, max_lead=IG_POST_MAX_LEAD_DAYS):
     return out
 
 
+# 埋め込みの投稿IDを写す元。imageSource、無ければ出典(instagramUrl → url → sourceUrl)。
+# 出典の投稿を instagramPostId に入れるのが規則(docs/event-data-prompt.md)だが、
+# 手で足した回は入れ忘れ、開催予定の24回で詳細頁に埋め込みが出ていなかった。
+# 出典は固定投稿のことがあるので、開催の1年以上前の投稿は写さない。
+IG_ID_SOURCE_FIELDS = ('instagramUrl', 'url', 'sourceUrl')
+
+
+def ig_post_id_to_sync(e):
+    """instagramPostId が空の回に写す投稿ID。写すものが無ければ None。"""
+    if (e.get('instagramPostId') or '').strip():
+        return None
+    m = IG_POST_RE.search(e.get('imageSource') or '')
+    if m:
+        return m.group(1)
+    for f in IG_ID_SOURCE_FIELDS:
+        m = IG_POST_RE.search(e.get(f) or '')
+        if m:
+            return None if ig_post_predates_edition(m.group(1), e) else m.group(1)
+    return None
+
+
 def _self_test_ig_post_time():
     """投稿IDの日時と、前の回の投稿の判定。ネットワークは張らない。"""
     bad = []
@@ -315,6 +336,13 @@ def _self_test_ig_post_time():
     got = [(s, f) for s, f, *_ in ig_posts_predating_edition(evs)]
     if got != [('a', 'instagramPostId')]:
         bad.append(('predating_edition', got))
+    for e, want in (({'imageSource': 'https://www.instagram.com/p/AAA/', 'url': 'https://www.instagram.com/p/BBB/'}, 'AAA'),
+                    ({'date': '2026-11-01', 'url': 'https://www.instagram.com/p/Dd8rprAS7MB/'}, 'Dd8rprAS7MB'),
+                    ({'date': '2026-11-22', 'sourceUrl': 'https://www.instagram.com/p/DJ6gP1RS1ye/'}, None),
+                    ({'url': 'https://www.instagram.com/p/X/', 'instagramPostId': 'Y'}, None),
+                    ({'url': 'https://www.instagram.com/someshop/'}, None)):
+        if ig_post_id_to_sync(e) != want:
+            bad.append(('ig_post_id_to_sync', e, want))
     return bad
 
 # 「会場」として意味をなさない曖昧値(venueページ・同会場セクションの対象外)

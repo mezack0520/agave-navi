@@ -5575,13 +5575,12 @@ def main():
             _ec_skip = {i.get('slug') for i in json.load(f).get('items', [])}
     except (OSError, ValueError):
         _ec_skip = set()
+    # 出典(url/sourceUrl)だけに投稿がある回も同じ(2026-12-04。開催予定24回で埋め込みが出ていなかった)
     ig_unsynced = sorted(
-        f"{e.get('slug')}: imageSource {(e.get('imageSource') or '')[:60]}"
+        f"{e.get('slug')}: {sitelib.ig_post_id_to_sync(e)}"
         for e in events
-        if not (e.get('instagramPostId') or '').strip()
-        and e.get('slug') not in _ec_skip
-        and sitelib.IG_POST_RE.search(e.get('imageSource') or ''))
-    add('instagram_id_unsynced', 'imageSourceの投稿IDがinstagramPostIdに写っていない',
+        if e.get('slug') not in _ec_skip and sitelib.ig_post_id_to_sync(e))
+    add('instagram_id_unsynced', 'imageSource・出典の投稿IDがinstagramPostIdに写っていない',
         ig_unsynced,
         'python3 scripts/sync-instagram-ids.py。'
         'build-all.sh の生成より前で呼ぶ。写さないと埋め込みが出ず、'

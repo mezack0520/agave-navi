@@ -2263,6 +2263,14 @@
    "target": "多肉植物・サボテン即売会 (2026-12-05)",
    "action": "listed",
    "detail": "掲載済み granterrace-chikusei-taniku-sokubaikai-2026-12 (LEAFLA topics7459)。aliases に足した"
+  },
+  {
+   "on": "2026-12-04",
+   "task": "event-monitor",
+   "kind": "instagram_id_unsynced",
+   "target": "出典だけに IG 投稿がある57回",
+   "action": "fixed",
+   "detail": "url/sourceUrl の投稿IDを instagramPostId に写し、詳細頁に埋め込みを出した(開催予定17回)。sync-instagram-ids.py が出典からも写すようにした"
   }
  ]
 }

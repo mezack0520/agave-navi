@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""sync-instagram-ids.py — imageSource の Instagram 投稿IDを instagramPostId に写す。
+"""sync-instagram-ids.py — imageSource(無ければ出典)の Instagram 投稿IDを instagramPostId に写す。
 
     python3 scripts/sync-instagram-ids.py            # 書く
     python3 scripts/sync-instagram-ids.py --dry-run  # 出すだけ
@@ -50,20 +50,14 @@ def excluded_slugs(path=REVIEW):
 
 
 def plan(events, skip):
-    """(slug, 投稿ID) の並びを返す。書かない。"""
+    """(slug, 投稿ID) の並びを返す。書かない。写す元は sitelib.ig_post_id_to_sync。"""
     out = []
     for ev in events:
-        if (ev.get('instagramPostId') or '').strip():
-            continue
-        src = (ev.get('imageSource') or '').strip()
-        if not src:
-            continue
-        m = sitelib.IG_POST_RE.search(src)
-        if not m:
-            continue
         if ev.get('slug') in skip:
             continue
-        out.append((ev.get('slug'), m.group(1)))
+        pid = sitelib.ig_post_id_to_sync(ev)
+        if pid:
+            out.append((ev.get('slug'), pid))
     return out
 
 
@@ -78,11 +72,13 @@ def self_test():
          'instagramPostId': 'ALREADY'},
         {'slug': 'ng', 'imageSource': 'https://www.instagram.com/p/JKL012/'},
         {'slug': 'f', 'imageSource': 'https://www.instagram.com/shop_name/'},
+        {'slug': 'g', 'date': '2026-11-01', 'url': 'https://www.instagram.com/p/Dd8rprAS7MB/'},
+        {'slug': 'h', 'date': '2026-11-22', 'url': 'https://www.instagram.com/p/DJ6gP1RS1ye/'},
     ]
     got = plan(events, skip)
-    assert got == [('a', 'ABC123'), ('b', 'DEF456')], got
+    assert got == [('a', 'ABC123'), ('b', 'DEF456'), ('g', 'Dd8rprAS7MB')], got
     assert plan(events, set()) == [('a', 'ABC123'), ('b', 'DEF456'),
-                                   ('ng', 'JKL012')]
+                                   ('ng', 'JKL012'), ('g', 'Dd8rprAS7MB')]
     # 同じ投稿を複数の回が出典にすることはある(1投稿で3か月分を告知する回)。
     same = [{'slug': 'x', 'imageSource': 'https://www.instagram.com/p/Z/'},
             {'slug': 'y', 'imageSource': 'https://www.instagram.com/p/Z/'}]

@@ -356,6 +356,7 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
   updatedAt が14日以内の回は enrich が説明文を上書きしない。
 - 日程が変わった回は slug を変えない。`eventStatus` を `rescheduled`、`previousStartDate` に当初の開始日を書く。
   書き忘れると `slug_date_mismatch` と `desc_date_mismatch` が鳴る。
+- `instagramPostId` は build-all の `sync-instagram-ids.py` が imageSource、無ければ出典の投稿から埋める(開催の1年以上前の投稿は写さない)。手で書かなくてよい。
 - アイキャッチを出典と別の投稿から採ったら、`instagramUrl` と `instagramPostId` も同じ投稿に揃えるか消す。
   前の回の投稿を入れない。投稿IDは投稿日時を持つ(`instagram_post_predates_edition`)。
 - 画像を外したら `scripts/image-rejected.json` の `items` に記録する。消すだけだと翌週 enrich が書き戻す。
