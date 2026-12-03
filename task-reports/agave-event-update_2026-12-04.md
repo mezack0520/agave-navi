@@ -31,3 +31,5 @@
 ## 日次メール
 - 作業前の build-health-mail: 反映2件のみ(event-monitor の前日修正)。直す項目なし
 - needs_browser の未処理 0件
+
+clone 削除済み
