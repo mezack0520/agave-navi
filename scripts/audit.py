@@ -5798,6 +5798,57 @@ def main():
         '本文が消える心配は無いが、以後この回を直したとき「最終更新」が動かない',
         severity='info')
 
+    # 人が既存の回の中身を直したのに updatedAt を動かしていない(プレイブック §3.5)。
+    # CI の checkout は fetch-depth: 10 なので、手元にある直近の人のコミットだけを見る。
+    # 親が手元に無いコミットは判定しない(上の ci_generated_paths_drift と同じ)。
+    _UPD_FIELDS = ('name', 'date', 'dateEnd', 'time', 'admission', 'venue', 'location',
+                   'url', 'sourceUrl', 'description', 'organizer', 'eventStatus')
+    _cur = {e.get('slug'): e for e in events}
+    _stale_upd, _upd_seen, _upd_shallow = {}, 0, 0
+
+    def _events_at(rev):
+        _r = subprocess.run(['git', 'show', f'{rev}:events.json'], cwd=REPO,
+                            capture_output=True, text=True)
+        if _r.returncode:
+            return None
+        _d = json.loads(_r.stdout)
+        return {x.get('slug'): x for x in (_d if isinstance(_d, list) else _d.get('events', []))}
+
+    try:
+        _log = subprocess.run(
+            ['git', 'log', '-10', '--format=%H|%ae|%cd', '--date=format-local:%Y-%m-%d',
+             '--', 'events.json'],
+            cwd=REPO, capture_output=True, text=True, env={**os.environ, 'TZ': 'Asia/Tokyo'}
+        ).stdout.split()
+        for _ln in _log:
+            _sha, _ae, _cd = _ln.split('|')
+            if 'github-actions' in _ae:
+                continue
+            _a, _b = _events_at(_sha + '~1'), _events_at(_sha)
+            if _a is None or _b is None:
+                _upd_shallow += 1
+                continue
+            _upd_seen += 1
+            for _sl, _e in _b.items():
+                _o = _a.get(_sl)
+                _now = _cur.get(_sl)
+                if not _o or not _now or _sl in _stale_upd:
+                    continue
+                _ch = [k for k in _UPD_FIELDS if _o.get(k) != _e.get(k)]
+                if _ch and str(_now.get('updatedAt') or '')[:10] < _cd:
+                    _stale_upd[_sl] = (f"{_sl}: {_sha[:8]}({_cd}) が {'/'.join(_ch)} を変更、"
+                                       f"updatedAt={_now.get('updatedAt') or 'なし'}")
+    except Exception as _ex:                        # noqa: BLE001
+        print(f'updated_at_not_bumped: 判定しない({_ex})')
+    if _upd_shallow:
+        print(f'updated_at_not_bumped: 親が手元に無いコミット {_upd_shallow}件を判定しなかった')
+    add('updated_at_not_bumped', '既存の回の中身を人が直したのに updatedAt が直した日より前',
+        sorted(_stale_upd.values()),
+        '直した回の updatedAt をそのコミットの日(JST)にする。updatedAt は「最終更新」の表示と、'
+        '週次エンリッチが14日間説明文を上書きしない保護の根拠。見るのは手元の履歴にある直近10件の'
+        'events.json のコミットのうち github-actions 以外のもの',
+        severity='info')
+
     # 日付の拠り所(addedDate / updatedAt / enrichedAt)が1つも無い開催予定(2026-10-21)。
     # 2026-10-20 に手書きの new-events.json から1件が status・eventStatus・addedDate・
     # updatedAt すべて無しで入った。updated_at_missing_on_new は addedDate が無い回を

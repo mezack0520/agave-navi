@@ -2343,6 +2343,14 @@
    "target": "vandaka plants CHRISTMAS POP-UP (2026-12-11)",
    "action": "fixed",
    "detail": "掲載の 10:00〜20:00 は告知どおり。監査が同じ投稿の京都・東京店の営業時間を読んでいた。sitelib.event_section が ▪️名前▪️ のような記号で挟んだ見出しでも節に分けるよう直した"
+  },
+  {
+   "on": "2026-12-05",
+   "task": "event-monitor",
+   "kind": "updated_at_not_bumped",
+   "target": "NBgardenフェスタ (2026-12-20)",
+   "action": "fixed",
+   "detail": "12/4 の sourceUrl 差し替えで updatedAt が 11/29 のまま。2026-12-04 にした。監査 updated_at_not_bumped を追加"
   }
  ]
 }

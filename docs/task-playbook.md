@@ -352,7 +352,7 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
 - 告知か説明文に時刻があれば、載せるときに time を入れる。空のまま入れると `time_vs_description` が鳴る。
 - 説明文は50字以上(`sitelib.DESC_MIN_CHARS`)。字数を埋めるために日時、会場、入場料を書き足さない。スペック表に出ている。
   足すのは出店数、扱う植物のジャンル、企画。「次回開催」の年は書かない。所在地の語は location の住所から写し、会期は日付欄と揃える。
-- `merge-new-events.py` が新規の status、eventStatus、addedDate、updatedAt を埋める。既存の回を直したら `updatedAt` を今日にする。
+- `merge-new-events.py` が新規の status、eventStatus、addedDate、updatedAt を埋める。既存の回を直したら `updatedAt` を今日にする(`updated_at_not_bumped`)。
   updatedAt が14日以内の回は enrich が説明文を上書きしない。
 - 日程が変わった回は slug を変えない。`eventStatus` を `rescheduled`、`previousStartDate` に当初の開始日を書く。
   書き忘れると `slug_date_mismatch` と `desc_date_mismatch` が鳴る。
