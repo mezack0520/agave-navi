@@ -763,7 +763,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 5 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -949,25 +949,28 @@
     },
     "coverage_gap_logged_but_open": {
       "title": "掲載済みと記録したのに取りこぼし候補に残っている回",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "2026-12-13 Garden Marche 4th ← 2026-12-05 に掲載済みと記録済み。名前が合わない。aliases に他所での呼び名を足す"
+      ],
       "note": "各行の末尾が外れている所。名前が合わないなら該当イベントの aliases に他所での呼び名を足す(coverage-sweep.matches が name と aliases を照合する)。名前が当たるのに残るなら、照合(judge)の側を直す。記録を書くだけでは翌日も候補に出る",
       "severity": "urgent"
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 0,
-      "items": [],
+      "count": 2,
+      "items": [
+        "2026-12-09 植物と楽しむ、クリスマスリース作り(見送り)",
+        "2027-02-22 クリスマスローズの世界展2027(見送り)"
+      ],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 3,
+      "count": 1,
       "items": [
-        "2026-12-09 植物と楽しむ、クリスマスリース作り",
-        "2026-12-13 Garden Marche 4th",
-        "2027-02-22 クリスマスローズの世界展2027"
+        "2026-12-13 Garden Marche 4th"
       ],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
@@ -1099,8 +1102,12 @@
     },
     "new_events_unmerged": {
       "title": "new-events.json が取り込まれずに残っている",
-      "count": 0,
-      "items": [],
+      "count": 3,
+      "items": [
+        "2026-12-13 garden-marche-4th-succulents-plant-niihama-2026-12: new-events.json に残ったまま events.json に無い",
+        "2026-12-13 necomoss-bikakushida-protoleaf-futako-2026-12: new-events.json に残ったまま events.json に無い",
+        "2027-04-24 botanical-market-bampaku-2027-04: new-events.json に残ったまま events.json に無い"
+      ],
       "note": "sync-events.yml は取り込んだらこのファイルを消す。残っているなら取り込みが走っていない。Actions で Sync New Events が cancelled になっていないか見る。**events.json と new-events.json を同じ push に入れないこと。**再実行の手段は new-events.json を単独で push し直すこと(workflow_dispatch は PAT でも403)",
       "severity": "urgent"
     },
@@ -1176,12 +1183,8 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 3,
-      "items": [
-        "@b.g_ozman 2026-12-05: リツアンAIコンペ2026 プロトタイプ部門 DEMO DAY 開催日:2026年12月5日(土) 会場:OZMAN(静 https://www.instagram.com/reel/Dghb33DPlD9/",
-        "@lahainagarden 2026-12-07: ★ 2026秋 寄せ植えphotoコンテスト📸5PLACE ⁡ 鳥取花回廊を スタートに 5会場にて 寄せ植えphoto https://www.instagram.com/p/DghYH0XktJp/",
-        "@neewave_odd 2026-12-13: ⠀ ⠀ \" 小野瀬 一 作陶展 \" 【information】 会期 | 2026年12月13日(日)〜20日(日) 在 https://www.instagram.com/p/DgBy41KE40-/"
-      ],
+      "count": 0,
+      "items": [],
       "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら掲載し、出店告知なら何もしない",
       "severity": "info"
     },
@@ -1201,10 +1204,8 @@
     },
     "time_vs_organizer_post": {
       "title": "time が主催の告知投稿に書かれた時刻と食い違う・欠けている",
-      "count": 1,
-      "items": [
-        "vandaka-plants-christmas-popup-ebisu-2026-12: time「10:00〜20:00」/ 告知 11:00〜17:00・11:00〜19:00・13:00〜20:00 (Dge3cqJzafh)"
-      ],
+      "count": 0,
+      "items": [],
       "note": "告知の時刻に直す(日ごとに違えば「10:00〜18:00（最終日は17:00まで）」の形)。告知が後から時刻を変えたなら新しいほうに合わせる。出典がプロフィールや古い速報なら、時刻を書いた告知の投稿に sourceUrl を差し替える(紐づいた投稿と食い違って鳴り直すため)。enrich が書いた値なら、出所は sync-events / weekly-enrichment のログの Found: の行で分かる。主催の投稿どうしで時刻が割れて掲載の値を残すなら、scripts/time-reviewed.json に slug と投稿コードを書く",
       "severity": "urgent"
     },
