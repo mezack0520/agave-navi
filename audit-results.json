@@ -1,5 +1,5 @@
 {
-  "total": 806,
+  "total": 830,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -314,7 +314,7 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 74,
+      "count": 73,
       "items": [
         "bizarrefarm-spring-fes-10th-2027-03",
         "border-break-11th-2026-12",
@@ -355,7 +355,7 @@
         "lier-taniku-festival-kitakyushu-2027-01",
         "lier-taniku-festival-nagasaki-2027-01",
         "lier-taniku-festival-natori-2026-12",
-        "lier-taniku-festival-niihama-2026-12"
+        "lier-taniku-festival-oda-2027-01"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -789,10 +789,25 @@
     },
     "ongoing_events": {
       "title": "現在開催中のイベント(会期4日以上は一覧の「開催中」枠)",
-      "count": 3,
+      "count": 18,
       "items": [
-        "lier-taniku-festival-niihama-2026-12(2026-12-04〜2026-12-04/1日)",
+        "bizarre-plants-night-day-2026-12(2026-12-05〜2026-12-06/2日)",
+        "border-break-11th-2026-12(2026-12-05〜2026-12-06/2日)",
+        "botanical-tamba-2026(2026-12-05〜2026-12-05/1日)",
+        "cape-bulb-popup-kakusen-en-ikebukuro-2026-12(2026-12-05〜2026-12-06/2日)",
+        "chinki-shokubutsu-ichiba-vol10-2026-12(2026-12-05〜2026-12-06/2日)",
+        "cominical-fatday-takasaki-2026-12(2026-12-05〜2026-12-06/2日)",
+        "granterrace-chikusei-taniku-sokubaikai-2026-12(2026-12-05〜2026-12-06/2日)",
+        "hanamichiru-taniku-hanbaikai-joyfulak-tonden-2026-12(2026-12-05〜2026-12-06/2日)",
+        "king-plants-sunday-oroshimachi-2026-12(2026-12-05〜2026-12-06/2日)",
+        "lier-taniku-festival-tokushima-2026-12(2026-12-05〜2026-12-05/1日)",
         "okibota-december-2026-sunshine(2026-12-04〜2026-12-06/3日)",
+        "orais-party-2026-garden-messe-hachioji(2026-12-05〜2026-12-05/1日)",
+        "plant-and-pot-solo-vol3-2026-12(2026-12-05〜2026-12-06/2日)",
+        "plants-peaked-n-basement-kitakyushu-2026-12(2026-12-05〜2026-12-06/2日)",
+        "plat-taniku-fes-4th-shibukawa-2026-12(2026-12-05〜2026-12-05/1日)",
+        "taniku-xmas-flarie-2026-12(2026-12-05〜2026-12-06/2日)",
+        "the-garden-kohoku-taniku-final-fair-2026-12(2026-12-05〜2026-12-06/2日)",
         "toki-no-rinkaku-qusamura-samukawa-2026-11(2026-11-29〜2026-12-06/8日/長期)"
       ],
       "note": "status は upcoming のままでよい。past にすると一覧から消える。開催期間中は必ず出るので、減らす対象ではない",
@@ -941,21 +956,19 @@
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 5,
-      "items": [
-        "2026-12-05 Plants Peaked(掲載済み)",
-        "2026-12-05 多肉植物・サボテン即売会(掲載済み)",
-        "2026-12-12 agavesan × SHIFT コラボLIVE・ON FIRE新作先行販売(見送り)",
-        "2026-12-13 MIFUNE PLANTS HYBRID AGAVE POPUP EVENT vo.1(掲載済み)",
-        "2026-12-14 最終的にサボテン 5周年大感謝祭(見送り)"
-      ],
+      "count": 0,
+      "items": [],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 0,
-      "items": [],
+      "count": 3,
+      "items": [
+        "2026-12-09 植物と楽しむ、クリスマスリース作り",
+        "2026-12-13 Garden Marche 4th",
+        "2027-02-22 クリスマスローズの世界展2027"
+      ],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -982,9 +995,8 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 74,
+      "count": 73,
       "items": [
-        "2026-12-04 lier-taniku-festival-niihama-2026-12",
         "2026-12-05 border-break-11th-2026-12",
         "2026-12-05 king-plants-sunday-oroshimachi-2026-12",
         "2026-12-05 lier-taniku-festival-tokushima-2026-12",
@@ -1023,7 +1035,8 @@
         "2027-01-24 lier-taniku-festival-oda-2027-01",
         "2027-01-25 lier-taniku-festival-fukuyama-2027-01",
         "2027-02-06 heartplants-backplain77-toyonaka-2027-02",
-        "2027-02-20 enjoy-place-6th-2027-02"
+        "2027-02-20 enjoy-place-6th-2027-02",
+        "2027-02-20 reptiles-fever-hentai-shokubutsu-fes-vol1-intex-osaka-2027-02"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
@@ -1163,8 +1176,12 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 0,
-      "items": [],
+      "count": 3,
+      "items": [
+        "@b.g_ozman 2026-12-05: リツアンAIコンペ2026 プロトタイプ部門 DEMO DAY 開催日:2026年12月5日(土) 会場:OZMAN(静 https://www.instagram.com/reel/Dghb33DPlD9/",
+        "@lahainagarden 2026-12-07: ★ 2026秋 寄せ植えphotoコンテスト📸5PLACE ⁡ 鳥取花回廊を スタートに 5会場にて 寄せ植えphoto https://www.instagram.com/p/DghYH0XktJp/",
+        "@neewave_odd 2026-12-13: ⠀ ⠀ \" 小野瀬 一 作陶展 \" 【information】 会期 | 2026年12月13日(日)〜20日(日) 在 https://www.instagram.com/p/DgBy41KE40-/"
+      ],
       "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら掲載し、出店告知なら何もしない",
       "severity": "info"
     },
@@ -1184,8 +1201,10 @@
     },
     "time_vs_organizer_post": {
       "title": "time が主催の告知投稿に書かれた時刻と食い違う・欠けている",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "vandaka-plants-christmas-popup-ebisu-2026-12: time「10:00〜20:00」/ 告知 11:00〜17:00・11:00〜19:00・13:00〜20:00 (Dge3cqJzafh)"
+      ],
       "note": "告知の時刻に直す(日ごとに違えば「10:00〜18:00（最終日は17:00まで）」の形)。告知が後から時刻を変えたなら新しいほうに合わせる。出典がプロフィールや古い速報なら、時刻を書いた告知の投稿に sourceUrl を差し替える(紐づいた投稿と食い違って鳴り直すため)。enrich が書いた値なら、出所は sync-events / weekly-enrichment のログの Found: の行で分かる。主催の投稿どうしで時刻が割れて掲載の値を残すなら、scripts/time-reviewed.json に slug と投稿コードを書く",
       "severity": "urgent"
     },
@@ -1212,8 +1231,18 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 0,
-      "items": [],
+      "count": 9,
+      "items": [
+        "2026-12-05 the-garden-kohoku-taniku-final-fair-2026-12: https://www.instagram.com/p/Dghth0uCdJq/（caption）",
+        "2026-12-05 orais-party-2026-garden-messe-hachioji: https://www.instagram.com/p/Dghu-s3vMV8/（caption）",
+        "2026-12-05 king-plants-sunday-oroshimachi-2026-12: https://www.instagram.com/p/DgdueSoEl_Z/（caption）",
+        "2026-12-19 kimtaro-sakura-christmas-event-2026-12: https://www.instagram.com/p/DghQf0UH5vV/（caption）",
+        "2026-12-26 fuji-taniku-plants-marche-2026-12: https://www.instagram.com/p/DgTXSHeEyh7/（sourcePost）",
+        "2027-01-01 plants-dealer-hatsuuri-2027-oita: https://www.instagram.com/p/DgcaWiPzNPd/（sourcePost）",
+        "2027-02-06 heartplants-backplain77-toyonaka-2027-02: https://www.instagram.com/reel/DghbEPRtsij/（caption）",
+        "2027-02-20 santafe-shunensai-2027-02: https://www.instagram.com/reel/DghyGCIylJf/（caption）",
+        "2027-03-21 roots-market-inage-2027-03: https://www.instagram.com/reel/DghlOzYOGTp/（caption）"
+      ],
       "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
       "severity": "info"
     },
