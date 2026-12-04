@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-05 07:16 JST",
+ "generated": "2026-12-05 07:17 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
-  "igAccounts": 456,
+  "igAccounts": 458,
   "awaitingNextEdition": 576,
-  "officialSiteCandidates": 90,
+  "officialSiteCandidates": 91,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 108,
+  "igNeedsBrowser": 110,
   "igDead": 7
  },
  "igAccounts": [
@@ -151,6 +151,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "protoleaf.shop_futakotamagawa",
+   "url": "https://www.instagram.com/protoleaf.shop_futakotamagawa/",
+   "eventCount": 5,
+   "lastEventName": "cham_plants 植物販売会（プロトリーフ ゆめが丘ソラトス店）",
+   "lastEventDate": "2026-12-20",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
+  },
+  {
    "handle": "unique_plants.community",
    "url": "https://www.instagram.com/unique_plants.community/",
    "eventCount": 5,
@@ -176,16 +186,6 @@
    "eventCount": 4,
    "lastEventName": "はみもろ（2026年12月）",
    "lastEventDate": "2026-12-13",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "protoleaf.shop_futakotamagawa",
-   "url": "https://www.instagram.com/protoleaf.shop_futakotamagawa/",
-   "eventCount": 4,
-   "lastEventName": "cham_plants 植物販売会（プロトリーフ ゆめが丘ソラトス店）",
-   "lastEventDate": "2026-12-20",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -1531,6 +1531,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "garden_marche.succupla",
+   "url": "https://www.instagram.com/garden_marche.succupla/",
+   "eventCount": 1,
+   "lastEventName": "Garden Marche 4th（サキュレントプラント・新居浜）",
+   "lastEventDate": "2026-12-13",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
+  },
+  {
    "handle": "shironekokamakura",
    "url": "https://www.instagram.com/shironekokamakura/",
    "eventCount": 1,
@@ -1679,6 +1689,16 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "api"
+  },
+  {
+   "handle": "botanicalmarket_bampaku",
+   "url": "https://www.instagram.com/botanicalmarket_bampaku/",
+   "eventCount": 1,
+   "lastEventName": "Botanical Market－暮らしを彩る緑の市－（万博記念公園）",
+   "lastEventDate": "2027-04-24",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "on_the_plants",
