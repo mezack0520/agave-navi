@@ -2295,6 +2295,54 @@
    "action": "fixed",
    "detail": "url/sourceUrl の投稿IDを instagramPostId に写し、詳細頁に埋め込みを出した(開催予定17回)。sync-instagram-ids.py が出典からも写すようにした",
    "mailedOn": "2026-12-04"
+  },
+  {
+   "on": "2026-12-05",
+   "task": "agave-event-update",
+   "kind": "dead_links",
+   "target": "NBgardenフェスタ (2026-12-20)",
+   "action": "fixed",
+   "detail": "sourceUrl を 404 の個別頁 42570 から静岡展示場のイベント一覧(200)へ差し替え済み(dd98716a)。check-results は差し替え前の値"
+  },
+  {
+   "on": "2026-12-05",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "Garden Marche 4th (2026-12-13)",
+   "action": "listed",
+   "detail": "主催 @garden_marche.succupla の告知 DgWm3FIE1FI で裏取り。サキュレントプラント主催、植物ブースに多肉・アガベ・ビカクシダ"
+  },
+  {
+   "on": "2026-12-05",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "植物と楽しむ、クリスマスリース作り (2026-12-09)",
+   "action": "rejected",
+   "detail": "workshopOnly"
+  },
+  {
+   "on": "2026-12-05",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "クリスマスローズの世界展2027 (2027-02-22)",
+   "action": "rejected",
+   "detail": "outOfScopeGenres(クリスマスローズ)"
+  },
+  {
+   "on": "2026-12-05",
+   "task": "agave-event-update",
+   "kind": "organizer_unlisted_dates",
+   "target": "@b.g_ozman / @lahainagarden / @neewave_odd",
+   "action": "rejected",
+   "detail": "AIコンペ・寄せ植え写真コンテスト・作陶展。植物の販売会ではないので投稿コード付きで見送りを記録"
+  },
+  {
+   "on": "2026-12-05",
+   "task": "agave-event-update",
+   "kind": "time_vs_organizer_post",
+   "target": "vandaka plants CHRISTMAS POP-UP (2026-12-11)",
+   "action": "fixed",
+   "detail": "掲載の 10:00〜20:00 は告知どおり。監査が同じ投稿の京都・東京店の営業時間を読んでいた。sitelib.event_section が ▪️名前▪️ のような記号で挟んだ見出しでも節に分けるよう直した"
   }
  ]
 }

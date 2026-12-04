@@ -2962,6 +2962,12 @@ def announced_hours_for_event(caption, event_days, min_minutes=120):
 
 # 複数の催しを見出しで並べた投稿(出店予定の一覧)で、見出しにする行。【名前】か、絵文字で挟んだ「名前」
 _SECTION_HEAD = re.compile(r'^\W{0,4}[【「『][^】」』\n]{2,60}[】」』]\W{0,4}$')
+# 同じ記号で両端を挟んだ見出し(▪️ 名前 ▪️、🌹名前🌹)
+_SECTION_HEAD_MARK = re.compile(r'^(?P<m>[^\w\s【「『(（]{1,3})\s*[^\n]{2,60}?\s*(?P=m)$')
+
+
+def _is_section_head(t):
+    return bool(_SECTION_HEAD.match(t) or _SECTION_HEAD_MARK.match(t)) and not _SECTION_RULE.match(t)
 # 節の区切り行(⭐︎⭐︎⭐︎…、━━━、-——— など同じ記号の並び)
 _SECTION_RULE = re.compile(r'^[\s⭐︎☆★＊*━─\-—–=_~〜・]{5,}$')
 
@@ -2975,7 +2981,7 @@ def event_section(caption, e):
     金岡の回(9:00〜15:00)が time_vs_organizer_post で鳴った(2026-11-17)。"""
     cap = caption or ''
     lines = cap.split('\n')
-    heads = [i for i, l in enumerate(lines) if _SECTION_HEAD.match(l.strip())]
+    heads = [i for i, l in enumerate(lines) if _is_section_head(l.strip())]
     if len(heads) < 2:
         return cap
     keys = event_name_keys(e)
@@ -2986,7 +2992,7 @@ def event_section(caption, e):
             out = [lines[i]]
             for l in lines[i + 1:]:
                 t = l.strip()
-                if _SECTION_HEAD.match(t) or _SECTION_RULE.match(t):
+                if _is_section_head(t) or _SECTION_RULE.match(t):
                     break
                 out.append(l)
             return '\n'.join(out)
@@ -3040,6 +3046,13 @@ def _self_test_event_section():
     ev2 = {'name': 'モロモロプランツ'}
     if not announced_hours(event_section(cap, ev2)):
         bad.append(('自分の節の時刻を落とした(検査が空振りする)',))
+    # 記号で挟んだ見出しも節に分ける。店の営業時間の節を読まない(2026-12-05、vandaka plants Dge3cqJzafh)
+    ev4 = {'name': 'vandaka plants CHRISTMAS POP-UP（恵比寿ガーデンプレイス）'}
+    cap4 = ('▪️ vandaka plants CHRISTMAS POP-UP ▪️\n\n会期：2026年12月11日(金)〜12月27日(日)\n時間：10:00〜20:00\n\n'
+            '▪️vandaka plants KYOTO▪️\n12/13(日)11:00-17:00\n\n▪️ vandaka plants TOKYO ▪️\n平日13:00-20:00\n土日祝11:00-19:00')
+    sec4 = event_section(cap4, ev4)
+    if 'KYOTO' in sec4 or 'TOKYO' in sec4 or '10:00〜20:00' not in sec4:
+        bad.append(('記号で挟んだ見出しで節に分けていない', sec4[:80]))
     one = '【金岡みどりのマルシェ】\n11月25日\n9:00〜15:00\n⭐︎⭐︎⭐︎⭐︎⭐︎\n10:00〜17:00'
     if event_section(one, ev) != one:
         bad.append(('見出しが1つの投稿は本文全体を読む',))
