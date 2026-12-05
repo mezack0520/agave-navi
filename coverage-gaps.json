@@ -1,10 +1,10 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2026-12-05",
+  "sweptOn": "2026-12-06",
   "sweptSources": {
     "leafla": {
       "ok": true,
-      "fetched": 42,
+      "fetched": 43,
       "unit": "day"
     },
     "nextmeet": {
@@ -30,55 +30,48 @@
   },
   "daysAhead": 45,
   "stats": {
-    "fetched": 42,
-    "candidates": 965,
-    "in_scope": 188,
-    "covered": 143,
-    "known_rejected": 42,
-    "truncated_resolved": 84,
-    "truncated_unresolved": 8,
-    "day_page_missing": 3,
+    "fetched": 43,
+    "candidates": 783,
+    "in_scope": 169,
+    "covered": 127,
+    "known_rejected": 37,
+    "truncated_resolved": 0,
+    "truncated_unresolved": 6,
+    "day_page_missing": 2,
     "fetched_nextmeet": 4,
     "fetched_matome": 1,
     "fetched_organizer_index": 5,
     "fetched_pukubook": 13,
-    "in_scope_leafla": 77,
-    "truncated_unresolved_hits": 336,
-    "in_scope_nextmeet": 89,
-    "in_scope_organizer-index": 2,
-    "in_scope_pukubook": 20,
-    "gaps_raw": 3
+    "in_scope_leafla": 70,
+    "truncated_unresolved_hits": 258,
+    "in_scope_nextmeet": 79,
+    "in_scope_organizer-index": 1,
+    "in_scope_pukubook": 19,
+    "gaps_raw": 5
   },
   "errors": [],
   "truncatedUnresolved": [
-    "12/04 追加 乳酸菌でみんなの暮らしを良くする試食会をGOO...",
-    "12/04 追加 植物と楽しむ、クリスマスリース作りをグラングリ...",
-    "12/04 追加 上野グリーンクラブで第2回 原種シクラメン販売...",
-    "12/04 追加 BULAGARDEN 冬の寄せ植え大会がハナサ...",
-    "NEW 12月04日追加 乳酸菌でみんなの暮らしを良くする試食会をGOOD NEWS STOREで開催、カモシベジを使用した料理を提供 東京都渋谷区上原のGOOD NEWS STOREで、2026年12月5日、6日、19日、20日に「乳酸菌でみんなの...",
-    "NEW 12月04日追加 STRATA ― 積層 ― Scapes Exhibition & POP UP STOREが伊勢丹新宿店で開催、盆栽を軸とした作品や限定プロダクトを展開 Scapesは2026年12月12日（土）から2027年1月6日（水）まで、伊勢丹新宿店 本館2階 ISETAN ...",
-    "NEW 12月04日追加 植物と楽しむ、クリスマスリース作りをグラングリーン大阪で開催、KEEP GREEN OSAKAが講師を担当 2026年12月9日（水）、グラングリーン大阪で「植物と楽しむ、クリスマスリース作り」が開催される予定だ。KEEP...",
-    "NEW 12月04日追加 上野グリーンクラブで第2回 原種シクラメン販売会を開催、常設売店歳末感謝祭も実施予定 上野グリーンクラブでは2026年12月19日（土）に、つるかめ山野草園主催の第2回 原種シクラメン販売会を3階で開..."
+    "12/05 追加 春色リースワークショップを日比谷公園で開催予定...",
+    "12/05 追加 地域循環共生圏フォーラム2026が東京ミッドタ...",
+    "12/05 追加 Platycerium Exhibition ...",
+    "12/05 追加 ACAO FORESTが「ACAO RAINY...",
+    "12/05 追加 市川孝個展 2026・展示会茶会がLEAFMA...",
+    "12/05 追加 ナーセリーズ本店がお正月のリースバスケット教室..."
   ],
   "gaps": [
     {
-      "date": "2026-12-09",
-      "title": "植物と楽しむ、クリスマスリース作り",
+      "date": "2026-12-11",
+      "lastSeen": "2026-12-13",
+      "days": 3,
+      "title": "ペットみたいに可愛い植物展",
       "source": "leafla"
     },
     {
-      "date": "2026-12-13",
-      "title": "Garden Marche 4th",
-      "source": "nextmeet",
-      "pref": "愛媛",
-      "place": "サキュレントプラント / 愛媛県新居浜市船木甲5434-1"
-    },
-    {
-      "date": "2027-02-22",
-      "title": "クリスマスローズの世界展2027",
-      "source": "nextmeet",
-      "pref": "東京",
-      "place": "サンシャインシティ 文化会館2F 展示ホールD / 東京都豊島区"
+      "date": "2026-12-24",
+      "lastSeen": "2026-12-25",
+      "days": 2,
+      "title": "クリスマスナイトガーデン＆夜まで多肉ショップ",
+      "source": "leafla"
     }
   ]
 }

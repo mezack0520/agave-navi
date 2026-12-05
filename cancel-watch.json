@@ -1,14 +1,9 @@
 {
   "_note": "開催予定の回について、主催者の出典に中止・延期の兆候が出ていないかを毎日見た結果。scripts/check-cancelled.py が書く。suspects は「人が見る理由がある」だけで、中止の証拠ではない。一次情報を確認して、中止なら events.json の eventStatus を cancelled にする(削除しない)。**画像の中の文字は読めない。**主催者が告知を画像で出す型は signature の変化でしか拾えないので、ノイズは織り込んでいる。errors が空でないときは巡回そのものが失敗しているので、suspects が0件でも「兆候なし」とは言えない。",
-  "sweptOn": "2026-12-05",
+  "sweptOn": "2026-12-06",
   "stats": {
-    "targets": 13,
-    "fetched": 13,
-    "grownSkipped": 2,
-    "grownSkippedSlugs": [
-      "toki-no-rinkaku-qusamura-samukawa-2026-11",
-      "botanical-garden-hokoten-nishigawa-2026-12"
-    ]
+    "targets": 14,
+    "fetched": 14
   },
   "errors": [],
   "logicErrors": [],
@@ -16,14 +11,14 @@
   "pages": {
     "toki-no-rinkaku-qusamura-samukawa-2026-11": {
       "url": "https://qusamura.com/information/exhibition/3802/",
-      "checkedOn": "2026-12-05",
+      "checkedOn": "2026-12-06",
       "signature": {
         "text": "979320f6923f9130",
         "images": "76a2cba022179a32",
         "textLen": 2409,
         "imageCount": 1
       },
-      "prevTextLen": 2400,
+      "prevTextLen": 2409,
       "sigScope": "article",
       "sigRule": 2,
       "imgRule": 1,
@@ -45,7 +40,7 @@
     },
     "okibota-december-2026-sunshine": {
       "url": "https://h27664.wixsite.com/orchidbotanical/en/blank-4/okibotadecember2026-in-sanshainshiti",
-      "checkedOn": "2026-12-05",
+      "checkedOn": "2026-12-06",
       "signature": {
         "text": "a02fd17bb94b4d2d",
         "images": "5aaa6f1f74b31d2f",
@@ -74,7 +69,7 @@
     },
     "border-break-11th-2026-12": {
       "url": "https://borderbreak121415.blogspot.com/2026/07/blog-post.html",
-      "checkedOn": "2026-12-05",
+      "checkedOn": "2026-12-06",
       "signature": {
         "text": "2dc8f0b75264992d",
         "images": "e3b0c44298fc1c14",
@@ -100,11 +95,11 @@
     },
     "bsj-soukai-nishishinjuku-2026-12": {
       "url": "https://bromeliads.jp/news/news-13496/",
-      "checkedOn": "2026-12-05",
+      "checkedOn": "2026-12-06",
       "signature": {
-        "text": "34619c324d299d9b",
+        "text": "3b8e7c35ddbb273f",
         "images": "4481156e5c3327bd",
-        "textLen": 1909,
+        "textLen": 1859,
         "imageCount": 6
       },
       "prevTextLen": 1909,
@@ -124,19 +119,19 @@
       ],
       "firstSeenOn": "2026-11-14",
       "badChars": 0,
-      "textOnlyChanges": 3,
+      "textOnlyChanges": 4,
       "imageOnlyChanges": 0
     },
     "botanical-garden-hokoten-nishigawa-2026-12": {
       "url": "https://www.city.okayama.jp/kankou/0000007281.html",
-      "checkedOn": "2026-12-05",
+      "checkedOn": "2026-12-06",
       "signature": {
         "text": "99bb45974eff8f14",
         "images": "169bcfe5f871ce9b",
         "textLen": 1750,
         "imageCount": 9
       },
-      "prevTextLen": 1723,
+      "prevTextLen": 1750,
       "sigScope": "article",
       "sigRule": 2,
       "imgRule": 1,
@@ -157,7 +152,7 @@
     },
     "botanical-lover-takadanobaba-2026-12": {
       "url": "https://www.threads.com/@felicita_plants/post/DgHkNrYkZ-1",
-      "checkedOn": "2026-12-05",
+      "checkedOn": "2026-12-06",
       "signature": {
         "text": "3e42e385075b9b56",
         "images": "e3b0c44298fc1c14",
@@ -183,7 +178,7 @@
     },
     "hanatomofesta-2026": {
       "url": "https://hanatomofesta.com/",
-      "checkedOn": "2026-12-05",
+      "checkedOn": "2026-12-06",
       "signature": {
         "text": "22726845c508343c",
         "images": "f3718db70247a3a5",
@@ -211,7 +206,7 @@
     },
     "tokai-okibota-2026": {
       "url": "https://h27664.wixsite.com/orchidbotanical/en/blank-4/tokaiokibota-2026",
-      "checkedOn": "2026-12-05",
+      "checkedOn": "2026-12-06",
       "signature": {
         "text": "fe4b7498d127fc87",
         "images": "49ed9e187652c51c",
@@ -239,7 +234,7 @@
     },
     "isij-tokyo-reikai-2026-12-20": {
       "url": "http://isij.net/event",
-      "checkedOn": "2026-12-05",
+      "checkedOn": "2026-12-06",
       "signature": {
         "text": "c0083f6638ebe041",
         "images": "68f1147f1ae141ea",
@@ -272,7 +267,7 @@
     },
     "mandara-taniku-matsuri-hibikinada-2026-12": {
       "url": "https://note.com/mandara_medaka/n/n52786d54e55c",
-      "checkedOn": "2026-12-05",
+      "checkedOn": "2026-12-06",
       "signature": {
         "text": "63de6d1f325df593",
         "images": "dd51ba6655db5fe5",
@@ -298,7 +293,7 @@
     },
     "isij-big-bazaar-2027-01-10": {
       "url": "http://isij.net/",
-      "checkedOn": "2026-12-05",
+      "checkedOn": "2026-12-06",
       "signature": {
         "text": "37ec63b94169a157",
         "images": "bbba9bbf0f8d244f",
@@ -327,7 +322,7 @@
     },
     "tanitopia-daiisshou-fukaya-2027-01": {
       "url": "https://www.threads.com/@youme_ta29_youme/post/DfsvWv0nDFU",
-      "checkedOn": "2026-12-05",
+      "checkedOn": "2026-12-06",
       "signature": {
         "text": "3e42e385075b9b56",
         "images": "e3b0c44298fc1c14",
@@ -353,7 +348,7 @@
     },
     "botanical-monsters-2027-okazaki": {
       "url": "https://botanical-monsters.chibigo-tokai.com/",
-      "checkedOn": "2026-12-05",
+      "checkedOn": "2026-12-06",
       "signature": {
         "text": "dfba9aa180294613",
         "images": "d352d53696eb1a2e",
@@ -375,6 +370,36 @@
         "愛知"
       ],
       "firstSeenOn": "2026-11-18",
+      "badChars": 0,
+      "textOnlyChanges": 0,
+      "imageOnlyChanges": 0
+    },
+    "necomoss-bikakushida-protoleaf-futako-2026-12": {
+      "url": "https://www.protoleaf.com/?p=24527",
+      "checkedOn": "2026-12-06",
+      "signature": {
+        "text": "a1c1c428862ddfd8",
+        "images": "f0c11813d8ff4ba0",
+        "textLen": 337,
+        "imageCount": 1
+      },
+      "prevTextLen": null,
+      "sigScope": "article",
+      "sigRule": 2,
+      "imgRule": 1,
+      "scopeSince": null,
+      "strong": [],
+      "weak": [],
+      "datesNamed": 11,
+      "eventDateSeen": true,
+      "startDateIsPageMeta": false,
+      "wrongPlace": false,
+      "pagePrefs": [
+        "京都",
+        "東京",
+        "神奈川"
+      ],
+      "firstSeenOn": "2026-12-06",
       "badChars": 0,
       "textOnlyChanges": 0,
       "imageOnlyChanges": 0
