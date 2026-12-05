@@ -763,7 +763,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 5 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た(親が手元に無い 1 件は判定していない)",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -964,11 +964,8 @@
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 2,
-      "items": [
-        "2026-12-11 ペットみたいに可愛い植物展(見送り)",
-        "2026-12-24 クリスマスナイトガーデン＆夜まで多肉ショップ(見送り)"
-      ],
+      "count": 0,
+      "items": [],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
@@ -1232,10 +1229,12 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 6,
+      "count": 8,
       "items": [
         "2026-12-05 the-garden-kohoku-taniku-final-fair-2026-12: https://www.instagram.com/p/DghrOmvCcwD/（caption）",
         "2026-12-05 king-plants-sunday-oroshimachi-2026-12: https://www.instagram.com/p/DgYzjf_Eo2V/（caption）",
+        "2026-12-12 iggy-popup-daidara-plants-fukui-2026-12: https://www.instagram.com/p/Dgg5Wqkz-Hd/（sourcePost）",
+        "2026-12-12 kashiwaya-shoten-farm-sale-takagi-2026-12: https://www.instagram.com/p/Dgj4_axn9gD/（sourcePost）",
         "2026-12-19 kimtaro-sakura-christmas-event-2026-12: https://www.instagram.com/reel/DgMrhnCNFF1/（caption）",
         "2027-03-14 isij-big-bazaar-2027-03-14: https://www.instagram.com/reel/DgkbtylzvXJ/（caption）",
         "2027-03-21 roots-market-inage-2027-03: https://www.instagram.com/reel/Dgd1n8YyFm2/（caption）",
