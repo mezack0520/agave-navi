@@ -2,69 +2,6 @@
  "_note": "日次メールの項目を朝のタスクが直した記録。scripts/log-fix.py が書き、build-health-mail.py が未送信分を「今日直したもの」に出して mailedOn を付ける",
  "items": [
   {
-   "on": "2026-11-05",
-   "task": "event-monitor",
-   "kind": "rejected_revisit_expired",
-   "target": "kesennuma-clubhouse-hanbaikai-2026-11",
-   "action": "fixed",
-   "detail": "開催日 11-03 を過ぎたため revisit=false",
-   "mailedOn": "2026-11-05"
-  },
-  {
-   "on": "2026-11-05",
-   "task": "event-monitor",
-   "kind": "datedisplay_format",
-   "target": "picnic-garden-michinoeki-yamagata-zao-2027-04",
-   "action": "fixed",
-   "detail": "dateDisplay 2027.04.03-4 → 2027.04.03-04",
-   "mailedOn": "2026-11-05"
-  },
-  {
-   "on": "2026-11-05",
-   "task": "event-monitor",
-   "kind": "instagram_post_predates_edition",
-   "target": "picnic-garden 2027年の5回",
-   "action": "fixed",
-   "detail": "2025-09-08 投稿 DOVkkAvk_hK の埋め込み(instagramPostId)を外した。url/sourceUrl の投稿が2027年の年間日程の出典かは未確認",
-   "mailedOn": "2026-11-05"
-  },
-  {
-   "on": "2026-11-05",
-   "task": "event-monitor",
-   "kind": "venue_key_split",
-   "target": "せんだい農業園芸センター",
-   "action": "fixed",
-   "detail": "初売りの回の location を みどりの杜 に揃えた",
-   "mailedOn": "2026-11-05"
-  },
-  {
-   "on": "2026-11-05",
-   "task": "event-monitor",
-   "kind": "venue_slug_romaji_candidates",
-   "target": "笠間宿・南国ちゃたん たにくった・花の湯",
-   "action": "fixed",
-   "detail": "ローマ字と旧hash→新の中継を足した。花の湯は location から1Fエントランスを外した",
-   "mailedOn": "2026-11-05"
-  },
-  {
-   "on": "2026-11-05",
-   "task": "event-monitor",
-   "kind": "needs_browser",
-   "target": "picnic-garden 2027年5回の出典(DOVkkAvk_hK)",
-   "action": "skipped",
-   "detail": "ブラウザ要: 組み込みブラウザで投稿を開き、2027年の日程が載っているか確認。無ければ url/sourceUrl を主催プロフィールにする",
-   "mailedOn": "2026-11-05"
-  },
-  {
-   "on": "2026-11-05",
-   "task": "event-monitor",
-   "kind": "needs_browser",
-   "target": "manual_sweep pukubook-events",
-   "action": "skipped",
-   "detail": "ブラウザ要: pukubook /events/ の巡回(10-28 以降未実施)",
-   "mailedOn": "2026-11-05"
-  },
-  {
    "on": "2026-11-06",
    "task": "agave-event-update",
    "kind": "coverage_gap",
@@ -2358,6 +2295,94 @@
    "action": "fixed",
    "detail": "12/4 の sourceUrl 差し替えで updatedAt が 11/29 のまま。2026-12-04 にした。監査 updated_at_not_bumped を追加",
    "mailedOn": "2026-12-05"
+  },
+  {
+   "on": "2026-12-06",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "ペットみたいに可愛い植物展 (2026-12-11)",
+   "action": "rejected",
+   "detail": "主催 @hikaru__orchids DghR1aOGoY- で裏取り。胡蝶蘭と観葉植物 → outOfScopeGenres"
+  },
+  {
+   "on": "2026-12-06",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "クリスマスナイトガーデン＆夜まで多肉ショップ (2026-12-24)",
+   "action": "rejected",
+   "detail": "主催 @ksfungarden Dgh2bAWEhJn で裏取り。庭のイルミネーションが主題 → plantCentric"
+  },
+  {
+   "on": "2026-12-06",
+   "task": "agave-event-update",
+   "kind": "organizer_unlisted_dates",
+   "target": "@robingarden02 2026-12-23",
+   "action": "rejected",
+   "detail": "門松づくり教室のみ DgeETEYBmSX → workshopOnly"
+  },
+  {
+   "on": "2026-12-06",
+   "task": "agave-event-update",
+   "kind": "organizer_unlisted_dates",
+   "target": "@taishodo_staff 2027-01-03",
+   "action": "rejected",
+   "detail": "初売りの福袋・特価・抽選のみ Dgj2pUnmcGT → storeSale.priceAndPrizeOnly"
+  },
+  {
+   "on": "2026-12-06",
+   "task": "agave-event-update",
+   "kind": "rejected_revisit_expired",
+   "target": "keen-plants-for-kumamoto-futakotamagawa-2026-12",
+   "action": "fixed",
+   "detail": "開催日を過ぎたので revisit=false、理由に一文"
+  },
+  {
+   "on": "2026-12-06",
+   "task": "agave-event-update",
+   "kind": "rejected_revisit_due",
+   "target": "natural-finkies-2nd-kitakyushu-2026-12",
+   "action": "listed",
+   "detail": "@ozco_event と共同の告知 DgcYydmTBNJ で会場(北九州市立総合農事センター)が出た → 掲載"
+  },
+  {
+   "on": "2026-12-06",
+   "task": "agave-event-update",
+   "kind": "rejected_revisit_due",
+   "target": "cosmo-fes-3rd-kobayashi-2027-02",
+   "action": "listed",
+   "detail": "主催 @cosmo_fes_official DgZ1-XcJpA9 で出店者一覧が公開、約40組中約25組が多肉・塊根(breakdownPublished) → 掲載"
+  },
+  {
+   "on": "2026-12-06",
+   "task": "agave-event-update",
+   "kind": "rejected_revisit_due",
+   "target": "saishuusaboten-5th-anniv-2026-12",
+   "action": "rejected",
+   "detail": "主催 DgepeCvB4-m は20%OFF・くじ・オンライン特典のみ → priceAndPrizeOnly で確定"
+  },
+  {
+   "on": "2026-12-06",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "Platycerium Exhibition 2nd (2027-03-27)",
+   "action": "listed",
+   "detail": "LEAFLA truncated。主催 @platycerium_exhibition と @baby_face_1107 の告知 DgkAFe9zHv7"
+  },
+  {
+   "on": "2026-12-06",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "柏屋商店 農場直売会 (2026-12-12)",
+   "action": "listed",
+   "detail": "LEAFLA topics7599。主催 @kashiwaya_shoten Dgj4_axn9gD"
+  },
+  {
+   "on": "2026-12-06",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "iggy pop up (2026-12-12)",
+   "action": "listed",
+   "detail": "LEAFLA topics7585。主催 @daidara.plants Dgg5Wqkz-Hd"
   }
  ]
 }
