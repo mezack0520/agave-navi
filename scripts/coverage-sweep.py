@@ -923,14 +923,17 @@ def build_index():
 REJECTED_SPAN_DAYS = 31
 
 
-def rejected_date_ok(start, end, days):
+def rejected_date_ok(start, end, days, stated=False):
     """見送りの記録(開始日 start・終了日 end)が、候補の日付 days のどれかと同じ回になりうるか。
-    日付の無い記録は従来どおり名前だけで当てる"""
+    日付の無い記録は従来どおり名前だけで当てる。
+    stated は days が見出し自身の書いた開催日のとき。終了日の無い記録にも REJECTED_SPAN_DAYS の幅を
+    取らず、開始日の前後1日だけで当てる。幅を取ると、同じ店の別の回の見送りに店名で当たって消える
+    (12/12 の『だいだら植物店がiggy pop upを12月12日に開催』が 11/23 の VESSEL meets だいだら植物店に)"""
     if not start:
         return True
     try:
         s0 = date.fromisoformat(start)
-        s1 = date.fromisoformat(end) if end else s0 + timedelta(days=REJECTED_SPAN_DAYS)
+        s1 = date.fromisoformat(end) if end else (s0 if stated else s0 + timedelta(days=REJECTED_SPAN_DAYS))
     except ValueError:
         return True
     for k in days:
@@ -1238,8 +1241,9 @@ def judge(t, key, source, by_day, rejected, days, ex=None):
     # 所在地の語「東京都江東区」が、主催公式の一覧の見出しの所在地に当たり、
     # 豊洲の「JUNGLE TO YOU」が夢の島公園の植物交換会の見送りに落ちていた。
     # 注記は場所の裏付けにだけ使う
+    stated = sorted(dates_in_title(t, key, horizon=days))
     rhit = next((n for n, d0, d1 in rejected
-                 if rejected_date_ok(d0, d1, look)
+                 if (rejected_date_ok(d0, d1, stated, stated=True) if stated else rejected_date_ok(d0, d1, look))
                  and any(matches(x, PAREN_SUFFIX_RE.sub('', n).strip() or n, bare=bare) for x in names)
                  and place_ok(n)), None)
     if rhit is not None:
@@ -1720,6 +1724,8 @@ def self_test(verbose=True):
         ('終了日の2日後は別の回', ('2026-10-01', '2026-10-05', ['2026-10-07']), False),
         ('日付の無い見送りは名前だけで当てる', (None, None, ['2026-11-08']), True),
         ('本文の日付のどれかが入れば当たる', ('2026-12-06', None, ['2026-10-26', '2026-12-06']), True),
+        ('見出しが書いた日付は終了日の無い見送りに幅を取らない', ('2026-11-23', None, ['2026-12-12'], True), False),
+        ('見出しが書いた日付が開始日なら当たる', ('2026-11-23', None, ['2026-11-23'], True), True),
     ]:
         got = rejected_date_ok(*args)
         if got != want:
