@@ -1467,6 +1467,23 @@ def main():
         '素の「無料 in admission」で書くと有料の回の但し書きに引っかかる。'
         '本文・JSON-LDの両方を見る。検出したら build-detail-pages.py を直して再生成する')
 
+    # 9k-3b. 説明文が入場料(金額か入場無料)を書いているのに admission が空。スペック表に入場料が出ない。
+    #     開催前の回だけを見る(終わった回は説明文の写しで足りる)。「告知待ち」の類は金額も無料も書かないので当たらない。
+    _ADM_IN_DESC = re.compile(r'入場(?:料|券)?(?:は|が)?[^。、]{0,12}?(?:\d[\d,]*円|無料)'
+                              r'|(?:入場|入園|入館)無料')
+    adm_desc_only = []
+    for e in events:
+        if (e.get('admission') or '').strip() or not is_upcoming(e, today_s):
+            continue
+        _d = unicodedata.normalize('NFKC', e.get('description') or '')
+        _m = _ADM_IN_DESC.search(_d)
+        if _m:
+            adm_desc_only.append(f"{e.get('slug')}: 説明文「…{_d[max(0, _m.start() - 8):_m.end() + 12]}…」")
+    add('admission_in_desc_only', '開催前の回で、説明文が入場料を書いているのに admission が空',
+        sorted(adm_desc_only),
+        '出典の告知で入場料を確かめて admission に入れる(先行入場などの条件も)。'
+        '出典に無ければ説明文の一文を消す', severity='info')
+
     # 9k-4. 上の食い違いを生む書き方そのものを止める。
     #     sitelib に単一情報源の関数があるのに、同じ判断を素の式で書いた行を拾う。
     #     `sitelib_rule_duplicated` は「同名の def / 定数を自前で持つ」ことしか見ない。
