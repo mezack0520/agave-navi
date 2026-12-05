@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-06 06:40 JST",
+ "generated": "2026-12-06 07:22 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
-  "igAccounts": 458,
+  "igAccounts": 464,
   "awaitingNextEdition": 579,
   "officialSiteCandidates": 91,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 108,
-  "igDead": 7
+  "igNeedsBrowser": 112,
+  "igDead": 9
  },
  "igAccounts": [
   {
@@ -1461,6 +1461,26 @@
    "apiStatus": "api"
   },
   {
+   "handle": "kashiwaya_shoten",
+   "url": "https://www.instagram.com/kashiwaya_shoten/",
+   "eventCount": 1,
+   "lastEventName": "柏屋商店 農場直売会",
+   "lastEventDate": "2026-12-12",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
+  },
+  {
+   "handle": "daidara.plants",
+   "url": "https://www.instagram.com/daidara.plants/",
+   "eventCount": 1,
+   "lastEventName": "iggy POP UP ビカクシダ販売会（だいだら植物店）",
+   "lastEventDate": "2026-12-12",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
+  },
+  {
    "handle": "sw__plants",
    "url": "https://www.instagram.com/sw__plants/",
    "eventCount": 1,
@@ -1529,6 +1549,16 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "api"
+  },
+  {
+   "handle": "ozco_event",
+   "url": "https://www.instagram.com/ozco_event/",
+   "eventCount": 1,
+   "lastEventName": "NATURAL FINKEES 2nd（ナチュラルフィンキーズ）",
+   "lastEventDate": "2026-12-19",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "nb_garden2015",
@@ -1661,6 +1691,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "cosmo_fes_official",
+   "url": "https://www.instagram.com/cosmo_fes_official/",
+   "eventCount": 1,
+   "lastEventName": "第3回 COSMOフェス",
+   "lastEventDate": "2027-02-21",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
+  },
+  {
    "handle": "shokubutsuchuudoku",
    "url": "https://www.instagram.com/shokubutsuchuudoku/",
    "eventCount": 1,
@@ -1669,6 +1709,16 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "api"
+  },
+  {
+   "handle": "platycerium_exhibition",
+   "url": "https://www.instagram.com/platycerium_exhibition/",
+   "eventCount": 1,
+   "lastEventName": "Platycerium Exhibition 2nd 〜第二回ビカクシダ展示会〜",
+   "lastEventDate": "2027-03-27",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "botanicalmarket_bampaku",
@@ -1751,6 +1801,18 @@
    "apiStatus": "api"
   },
   {
+   "handle": "syurea522",
+   "url": "https://www.instagram.com/syurea522/",
+   "eventCount": 0,
+   "lastEventName": "Syurea（多肉とガーデン雑貨の店・鹿児島県出水市）",
+   "lastEventDate": null,
+   "hasUpcoming": false,
+   "priority": 1,
+   "source": "seed",
+   "seedWhy": "『多肉と雑貨のマルシェ 2027』を春に開くと告知(DggvCqPBiR9)、日付は未発表",
+   "apiStatus": "unchecked"
+  },
+  {
    "handle": "kumagaya_taniku_fes",
    "url": "https://www.instagram.com/kumagaya_taniku_fes/",
    "eventCount": 1,
@@ -1758,7 +1820,8 @@
    "lastEventDate": "2026-02-14",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "personal"
+   "apiStatus": "dead",
+   "deadCheckedOn": "2026-12-06"
   },
   {
    "handle": "miyashita_park_popup",
@@ -1975,7 +2038,8 @@
    "lastEventDate": "2026-05-31",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "personal"
+   "apiStatus": "dead",
+   "deadCheckedOn": "2026-12-06"
   },
   {
    "handle": "gunma.parryi_freaks",
@@ -5088,6 +5152,12 @@
    "eventDate": "2026-12-13"
   },
   {
+   "domain": "protoleaf.com",
+   "url": "https://www.protoleaf.com/?p=24527",
+   "eventName": "necomoss ビカクシダ販売会（プロトリーフ二子玉川本店）",
+   "eventDate": "2026-12-13"
+  },
+  {
    "domain": "hanatomofesta.com",
    "url": "https://hanatomofesta.com/",
    "eventName": "第9回 花友フェスタ",
@@ -5116,6 +5186,12 @@
    "url": "https://jusai.link/news",
    "eventName": "樹祭 10 YEAR ANNIVERSARY",
    "eventDate": "2027-03-20"
+  },
+  {
+   "domain": "botanicalmarket.net",
+   "url": "https://botanicalmarket.net/",
+   "eventName": "Botanical Market－暮らしを彩る緑の市－（万博記念公園）",
+   "eventDate": "2027-04-24"
   },
   {
    "domain": "raflum.com",
@@ -5218,18 +5294,6 @@
    "url": "https://www.flarie.jp/news/jungle-marche-2026.html",
    "eventName": "ジャングルマルシェ2026",
    "eventDate": "2026-06-06"
-  },
-  {
-   "domain": "event.joyfulhonda.com",
-   "url": "https://event.joyfulhonda.com/single-exp.php?id=12921&store=hitachinaka",
-   "eventName": "Happy Joyful",
-   "eventDate": "2026-06-06"
-  },
-  {
-   "domain": "botanicbomb.studio.site",
-   "url": "https://botanicbomb.studio.site/",
-   "eventName": "BOTANIC BOMB 10TH（ボタニックボム）",
-   "eventDate": "2026-06-07"
   }
  ],
  "unresolvedIgHandles": []
