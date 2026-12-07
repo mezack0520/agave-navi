@@ -477,7 +477,7 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
 - 手で直した値をその夜の CI が戻すことがある。戻されたら、値を書く側のコードを直す。
 - 週次エンリッチのスケジュール実行は20件しか処理しない。
 - `enrich_events.py` は既定では回を消さない。消すのは `--remove` を付けたときだけ。
-- CI の push が衝突したら `ci-push.sh` が生成物を作り直し、events.json は `scripts/merge-events-3way.py` で回と項目の単位で合わせる。
+- CI の push が衝突したら `ci-push.sh` が生成物を作り直し、events.json と auto-fix-log.json は `scripts/merge-events-3way.py` で1件と項目の単位で合わせる。
   巡回の結果(`scripts/ci-snapshot-paths.txt`)は作り直しで捨てない。
   daily のログに出た件数が repo のファイルに無ければ、手元で `coverage-sweep.py --days 45` と `check-cancelled.py` を回して押す。
 - GitHub の schedule は時刻を当てにできない。朝の流れは合図の push で進め、schedule は保険(architecture §2)。

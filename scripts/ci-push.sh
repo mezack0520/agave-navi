@@ -120,6 +120,15 @@ for attempt in 1 2 3 4 5; do
     git show "HEAD:events.json" > "$EV_OURS"
     EXC+=(":(exclude)events.json")
   fi
+  # auto-fix-log.json も同じ。メールの回の mailedOn と朝のタスクの追記がテキストでは衝突する
+  FL_BASE=""; FL_OURS=""
+  if ! git diff --quiet "$BASE" HEAD -- auto-fix-log.json 2>/dev/null \
+      && git cat-file -e "$BASE:auto-fix-log.json" 2>/dev/null; then
+    FL_BASE="$(mktemp)"; FL_OURS="$(mktemp)"
+    git show "$BASE:auto-fix-log.json" > "$FL_BASE"
+    git show "HEAD:auto-fix-log.json" > "$FL_OURS"
+    EXC+=(":(exclude)auto-fix-log.json")
+  fi
   git diff --binary "$BASE" HEAD -- . "${EXC[@]}" > "$PATCH"
   # reset で消える前に、この回の巡回結果を退避する
   SNAP_DIR="$(save_snapshots "$BASE")"
@@ -147,6 +156,15 @@ for attempt in 1 2 3 4 5; do
       rm -f "$EV_BASE" "$EV_OURS"; exit 1
     fi
     rm -f "$EV_BASE" "$EV_OURS"
+  fi
+
+  if [ -n "$FL_OURS" ]; then
+    if ! python3 scripts/merge-events-3way.py --items on,kind,target \
+        "$FL_BASE" "$FL_OURS" auto-fix-log.json auto-fix-log.json; then
+      echo "::error::auto-fix-log.json の items 単位のマージに失敗した"
+      rm -f "$FL_BASE" "$FL_OURS"; exit 1
+    fi
+    rm -f "$FL_BASE" "$FL_OURS"
   fi
 
   restore_snapshots "$SNAP_DIR"

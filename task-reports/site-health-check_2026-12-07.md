@@ -5,6 +5,7 @@
 - アフィリエイト: tag=aganavi-22 のみ、旧ID agavenavi-22 なし。.aff-shop-btn は Amazon と Yahoo!。.rk-card は詳細3・ガイド3。.aff-mercari は詳細・ガイドで枠の先頭、pref・category は無しで仕様どおり。.aff-bar は 375幅で本文の枠を過ぎると is-shown(translateY 0)、1024幅では DOM に無い
 - コンソール: エラー 0(自分が開いた誤URLの404のみ)
 - Actions: 11-30 以降の220件で failure 0。cancelled は pages build のみ(後続 push による取り消し)
+- Actions(この回の push の後): Health Check 47732405975 が failure。ci-push.sh の再試行で auto-fix-log.json が remote(agave-event-update の log-fix 追記)と衝突し、生成物でないので止まった。メールは送られており、送信記録は event-monitor が fc784f850 で入れ直した。恒久化: merge-events-3way.py に --items を足し、ci-push.sh が auto-fix-log.json を (on, kind, target) の1件単位で3方向マージする。self-test 追加、実データで往復一致を確認。プレイブック §3.10 の該当行を更新
 - audit: daily 後で urgent 0。daily 前の手元実行で出た status_date_mismatch 26 ほかは暦の検査で、daily 後に0。info は coverage_gaps 3・cancel_suspects 1・cancel_watch_unreachable 2・organizer_unlisted_dates 2・eyecatch_candidates_pending 2(同時に走っている朝のタスクの担当)
 - 修正(search-demand の site-health-check 分、上位3件):
   - /guides/fourth-class-mail-plants.html(第四種郵便 日数): 題名の先頭を日数に、description と lead の書き出しで日数(翌々日か3日後、土日休日は配達なし)に答えた

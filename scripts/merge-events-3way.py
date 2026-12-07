@@ -2,7 +2,12 @@
 """merge-events-3way.py — events.json を回(slug)と項目の単位で3方向マージする。
 
     python3 scripts/merge-events-3way.py BASE OURS THEIRS OUT
+    python3 scripts/merge-events-3way.py --items on,kind,target BASE OURS THEIRS OUT
     python3 scripts/merge-events-3way.py --self-test
+
+--items は {"items": [...]} の形の運ぶデータ(auto-fix-log.json)を、挙げた項目の組で
+1件を見分けて同じ規則で合わせる。メールの回が mailedOn を付けるのと朝のタスクの追記が
+同時に入ると、テキストの差分では衝突して health が落ちる。
 
 なぜ要るか(2026-09-28):
   events.json と new-events.json を1つの push に入れると、daily(events.json の
@@ -35,15 +40,19 @@ def _load(p):
     return json.loads(raw), raw
 
 
-def merge3(base, ours, theirs):
+def _slug(e):
+    return e.get('slug')
+
+
+def merge3(base, ours, theirs, key=_slug):
     """(merged, conflicts)。conflicts は 'slug.field' の一覧"""
-    b = {e.get('slug'): e for e in base}
-    o = {e.get('slug'): e for e in ours}
-    t = {e.get('slug'): e for e in theirs}
+    b = {key(e): e for e in base}
+    o = {key(e): e for e in ours}
+    t = {key(e): e for e in theirs}
     conflicts = []
     out = []
     for ev in theirs:
-        sl = ev.get('slug')
+        sl = key(ev)
         be, oe = b.get(sl), o.get(sl)
         if oe is None:
             # OURS に無い。OURS が消したのか(BASE にある)、THEIRS が足したのか
@@ -69,7 +78,7 @@ def merge3(base, ours, theirs):
                 m[k] = v
         out.append(m)
     for ev in ours:
-        sl = ev.get('slug')
+        sl = key(ev)
         if sl in t:
             continue
         be = b.get(sl)
@@ -85,6 +94,8 @@ def merge3(base, ours, theirs):
 def main(argv):
     if argv[1:2] == ['--self-test']:
         return self_test()
+    if argv[1:2] == ['--items']:
+        return main_items(argv[2].split(','), argv[3:])
     if len(argv) != 5:
         print(__doc__)
         return 2
@@ -99,6 +110,40 @@ def main(argv):
         print(f'::warning::events.json の同じ項目を両方が変えた。こちらの値を採った: {c}',
               file=sys.stderr)
     print(f'events.json を項目単位でマージした(衝突 {len(conflicts)} 件)')
+    return 0
+
+
+def _indent(raw):
+    for line in raw.splitlines()[1:2]:
+        return len(line) - len(line.lstrip(' ')) or None
+    return None
+
+
+def merge_items(base, ours, theirs, fields):
+    """{"items": [...]} の3方向マージ。items の外の項目は THEIRS を採る"""
+    def key(e):
+        return tuple(str(e.get(f)) for f in fields)
+    items, conflicts = merge3(base.get('items') or [], ours.get('items') or [],
+                              theirs.get('items') or [], key)
+    out = dict(theirs)
+    out['items'] = items
+    return out, conflicts
+
+
+def main_items(fields, paths):
+    if len(paths) != 4:
+        print(__doc__)
+        return 2
+    base, _ = _load(paths[0])
+    ours, _ = _load(paths[1])
+    theirs, traw = _load(paths[2])
+    merged, conflicts = merge_items(base, ours, theirs, fields)
+    txt = json.dumps(merged, ensure_ascii=False, indent=_indent(traw))
+    with open(paths[3], 'w', encoding='utf-8') as f:
+        f.write(txt + ('\n' if traw.endswith('\n') else ''))
+    for c in conflicts:
+        print(f'::warning::{paths[3]} の同じ項目を両方が変えた。こちらの値を採った: {c}', file=sys.stderr)
+    print(f'{paths[3]} を items の単位でマージした(衝突 {len(conflicts)} 件)')
     return 0
 
 
@@ -140,6 +185,16 @@ def self_test():
     ours2 = [base[0], {'slug': 'b', 'status': 'past'}]
     m, c = merge3(base, ours2, theirs2)
     chk('THEIRS が消したが OURS が変えた', [e['slug'] for e in m], ['a', 'b'])
+    # auto-fix-log: メールの回が mailedOn を付け、朝のタスクが追記した(2026-12-07 health の落ち方)
+    f = ['on', 'kind', 'target']  # log-fix.py が同じ日の同じ kind・target を1件にする
+    x = {'on': '2026-12-07', 'task': 't', 'kind': 'k', 'target': 'x', 'action': 'fixed'}
+    y = {'on': '2026-12-07', 'task': 't', 'kind': 'k', 'target': 'y', 'action': 'fixed'}
+    base = {'_note': 'n', 'items': [x]}
+    ours = {'_note': 'n', 'items': [dict(x, mailedOn='2026-12-07')]}
+    theirs = {'_note': 'n', 'items': [x, y]}
+    m, c = merge_items(base, ours, theirs, f)
+    chk('items 単位', (m['items'], c), ([dict(x, mailedOn='2026-12-07'), y], []))
+    chk('indent', (_indent('{\n "a": 1\n}'), _indent('[\n  {}\n]')), (1, 2))
     print('self-test OK' if ok else 'self-test NG')
     return 0 if ok else 1
 
