@@ -548,8 +548,17 @@ def main():
                       f'{sitelib.ext_link("https://www.instagram.com/" + h + "/", "@" + h)} で確かめられます。</p>')
         if facts:
             intro_html += f'<p>{facts}</p>'
+        # 主催の名前で検索する人は次回の日付と場所を探している。description の書き出しで答える
+        _on, _rest = split_ongoing([e for e in evs if is_upcoming(e, today_str)], today_str)
+        nxt = (_on + _rest)[0] if (_on or _rest) else None
+        desc = f'{nm}が主催する植物イベントの日程。'
+        if nxt:
+            where = nxt.get('venue') or nxt.get('prefecture') or ''
+            desc += (f"次回は{nxt.get('dateDisplay') or nxt.get('date', '')}の「{nxt.get('name', '')}」"
+                     + (f'({where})' if where else '') + '。')
+        desc += f'開催予定と過去の回を会場つきで{len(evs)}件まとめています。'
         write_page(os.path.join(REPO_ROOT, 'organizer', h, 'index.html'),
-            render(f'{nm}のイベント', f'{nm}が主催する植物イベントの予定と実績。{len(evs)}件。',
+            render(f'{nm}のイベント', desc,
                    f'{nm},アガベ,イベント', f'{DOMAIN}/organizer/{h}/',
                    [sitelib.CRUMB_ROOT, ('主催別', '/organizer/'), (nm, None)],
                    nm, f'{nm}が主催するイベントの予定と実績。', upcoming_then_past(evs), '../../',

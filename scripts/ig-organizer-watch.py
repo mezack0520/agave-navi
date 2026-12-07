@@ -1044,6 +1044,14 @@ def self_test():
     rej = {'other-slug': [{'post': c3, 'reason': '別回の告知'}]}
     got, _ = ec.pick_post(e2, posts, ec.rejected_posts_for(rej, 's'))
     chk('印の無い不採用はその回だけ', (got or {}).get('permalink'), c3)
+    evs = [{'slug': 'a', 'organizerIg': '@Shop'}, {'slug': 'b', 'organizerIg': 'shop'},
+           {'slug': 'c', 'organizerIg': 'other'}]
+    rej = {'a': [{'post': f'https://www.instagram.com/p/N{i}/', 'notFlyer': True, 'on': '2026-12-01'}
+                 for i in range(2)],
+           'b': [{'post': 'https://www.instagram.com/p/N9/', 'notFlyer': True, 'on': '2026-12-02'}],
+           'c': [{'post': f'https://www.instagram.com/p/M{i}/', 'notFlyer': True, 'on': '2026-10-01'}
+                 for i in range(5)]}
+    chk('告知でない投稿が続く主催(古い記録は数えない)', ec.noisy_accounts(rej, evs, '2026-12-07'), {'shop'})
     print('self-test', 'OK' if ok else 'NG')
     return ok
 

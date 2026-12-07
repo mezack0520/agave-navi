@@ -419,6 +419,7 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
 - ブラウザで開く回は `python3 scripts/list-missing-eyecatch.py --browser --limit 6` で出す。`hintRejected` の付いた回は同じ投稿を開き直さない。
   `ciSkipsSource` と `ciSourceOutOfRange` の回は、主催が api でも CI が候補に出さない。
   候補が出ていないことは告知が無い証拠にならない。staging は12件(`eyecatchlib.MAX_PENDING`)で頭打ちになる。
+  直近30日に `--not-flyer` を3件以上付けた主催は、出典の投稿でない候補を CI が出さない(`eyecatchlib.noisy_accounts`)。記録が古くなると候補が戻る。
 - 投稿ページで `igGrabHere`(`scripts/browser/ig-eyecatch.js`)を呼び、表示中のスライドと候補の数を確かめる。
   画像は `embed/captioned` の `EmbeddedMediaImage` の src をコンテナで curl し、`eyecatchlib.save_image` で保存する。
   og:image とグリッドのサムネイルは切り出し版なので使わない。`/reel/<code>` は `/p/<code>/` に読み替える。

@@ -46,6 +46,10 @@ JPEG_QUALITY = 82
 MAX_BYTES = 400 * 1024
 # 同時に置いておく候補の上限。見る人の手に余る数を積まない
 MAX_PENDING = 12
+# 直近 NOISY_DAYS 日に告知ではない投稿(notFlyer)を NOISY_POSTS 件以上捨てた主催は、
+# 本文の照合だけの候補を出さない。商品写真の表紙に販売会の予定を本文で貼る店が毎朝枠を使うため
+NOISY_POSTS = 3
+NOISY_DAYS = 30
 
 # 照合の役に立たない共通語(ig-eyecatch.js の GENERIC と同じ考え)
 _GENERIC = {'vol', '2026', '2027', 'the', 'and', 'plants', 'plant', 'popup', 'pop',
@@ -125,6 +129,24 @@ def rejected_posts_for(rejected_items, slug):
     everywhere = [r.get('post') for rows in rejected_items.values() for r in (rows or [])
                   if r.get('notFlyer')]
     return own + everywhere
+
+
+def noisy_accounts(rejected_items, events, today):
+    """本文の照合だけでは候補にしない主催(organizerIg)の集合。
+
+    見送った候補は記録されないので、NOISY_DAYS 経つと外れて候補が戻る。
+    """
+    ig = {e.get('slug'): (e.get('organizerIg') or '').strip().lstrip('@').lower() for e in events}
+    since = (datetime.strptime(today, '%Y-%m-%d') - timedelta(days=NOISY_DAYS)).strftime('%Y-%m-%d')
+    posts = {}
+    for sl, rows in rejected_items.items():
+        u = ig.get(sl)
+        if not u:
+            continue
+        for r in rows or []:
+            if r.get('notFlyer') and (r.get('on') or '') >= since:
+                posts.setdefault(u, set()).add(post_code(r.get('post')))
+    return {u for u, ps in posts.items() if len(ps) >= NOISY_POSTS}
 
 
 def pick_post(ev, posts, rejected_posts=()):
@@ -279,6 +301,8 @@ def stage_candidates(events, fresh_posts, today):
     except OSError:
         pass
     added = 0
+    noisy = noisy_accounts(rejected, events, today)
+    skipped_noisy = []
     for e in sorted(events, key=lambda x: sitelib.list_sort_key(x, today)):
         if len(items) >= MAX_PENDING:
             break
@@ -294,6 +318,9 @@ def stage_candidates(events, fresh_posts, today):
             continue
         p, why = pick_post(e, posts, rejected_posts_for(rejected, sl))
         if not p:
+            continue
+        if u.lower() in noisy and why.get('by') != 'sourcePost':
+            skipped_noisy.append(sl)
             continue
         dest = os.path.join(STAGE_DIR, f'{sl}.jpg')
         try:
@@ -311,5 +338,8 @@ def stage_candidates(events, fresh_posts, today):
                      'caption': _n(p.get('caption'))[:160], 'why': why,
                      'size': f'{w}x{h}', 'stagedOn': today}
         added += 1
+    if skipped_noisy:
+        print(f'  アイキャッチ候補: 告知でない投稿が続く主催の本文照合を {len(skipped_noisy)} 件見送り '
+              f'({", ".join(skipped_noisy[:8])})')
     write_json(STAGE_JSON, stage)
     return added
