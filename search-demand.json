@@ -373,23 +373,6 @@
  },
  "actions": [
   {
-   "id": "coverage:next:okibota-december-2026-sunshine",
-   "type": "coverage",
-   "page": "/events/okibota-december-2026-sunshine.html",
-   "queries": [
-    "オキボタ 2026 12 月"
-   ],
-   "impressions": 315,
-   "clicks": 11,
-   "position": 6.1,
-   "gain": 15.75,
-   "events": [
-    "okibota-december-2026-sunshine"
-   ],
-   "by": "agave-event-update",
-   "priority": 15.75
-  },
-  {
    "id": "page:/archive/2026/",
    "type": "page",
    "page": "/archive/2026/",
@@ -402,23 +385,6 @@
    "gain": 11.9,
    "by": "site-health-check",
    "priority": 11.9
-  },
-  {
-   "id": "coverage:next:granterrace-chikusei-tanikusai-2026-11",
-   "type": "coverage",
-   "page": "/events/granterrace-chikusei-tanikusai-2026-11.html",
-   "queries": [
-    "茨城県 多肉植物イベント 2026"
-   ],
-   "impressions": 197,
-   "clicks": 13,
-   "position": 5.0,
-   "gain": 9.85,
-   "events": [
-    "granterrace-chikusei-tanikusai-2026-11"
-   ],
-   "by": "agave-event-update",
-   "priority": 9.85
   },
   {
    "id": "series_page:みのり花木センター",
@@ -453,20 +419,6 @@
    "landed": "/organizer/gamagori_taniku_festa/",
    "by": "site-health-check",
    "priority": 1.4
-  },
-  {
-   "id": "coverage:坪井健樹園樹祭",
-   "type": "coverage",
-   "page": "/organizer/jusai_japan/",
-   "queries": [
-    "坪井健樹園 樹祭 2026"
-   ],
-   "impressions": 11,
-   "clicks": 0,
-   "position": 9.2,
-   "gain": 0.55,
-   "by": "agave-event-update",
-   "priority": 0.55
   },
   {
    "id": "coverage:next:hartn-fes-4th-hirata-odo-2026-11",
@@ -780,6 +732,32 @@
     "impressions": 181,
     "ctr": 0.0055,
     "position": 8.8
+   },
+   "after": {
+    "days": 0,
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": null,
+    "position": null
+   },
+   "reverted": false,
+   "revert": false
+  },
+  {
+   "id": "coverage:next:granterrace-chikusei-tanikusai-2026-11@2026-12-07",
+   "action": "coverage:next:granterrace-chikusei-tanikusai-2026-11",
+   "type": "coverage",
+   "page": "/events/granterrace-chikusei-tanikusai-2026-11.html",
+   "takenOn": "2026-12-07",
+   "change": "主催 @minicar_ya_san の次回は笠間宿 多肉祭(2027-01〜04 掲載済み)。茨城の新しい回として いばたま vol.10(2027-02-28)を掲載",
+   "verdict": "waiting",
+   "final": false,
+   "before": {
+    "days": 28,
+    "clicks": 12,
+    "impressions": 133,
+    "ctr": 0.0902,
+    "position": 3.9
    },
    "after": {
     "days": 0,
