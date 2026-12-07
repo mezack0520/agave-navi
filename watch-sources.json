@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-07 10:50 JST",
+ "generated": "2026-12-07 10:53 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
-  "igAccounts": 464,
+  "igAccounts": 465,
   "awaitingNextEdition": 602,
   "officialSiteCandidates": 91,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 109,
+  "igNeedsBrowser": 110,
   "igDead": 9
  },
  "igAccounts": [
@@ -441,6 +441,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "seiji4240",
+   "url": "https://www.instagram.com/seiji4240/",
+   "eventCount": 2,
+   "lastEventName": "多肉感謝祭2026（多肉屋GPK）",
+   "lastEventDate": "2026-12-19",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
+  },
+  {
    "handle": "thegarden_kouhoku.nt",
    "url": "https://www.instagram.com/thegarden_kouhoku.nt/",
    "eventCount": 2,
@@ -451,11 +461,11 @@
    "apiStatus": "api"
   },
   {
-   "handle": "seiji4240",
-   "url": "https://www.instagram.com/seiji4240/",
+   "handle": "driftwood.smokeywood",
+   "url": "https://www.instagram.com/driftwood.smokeywood/",
    "eventCount": 2,
-   "lastEventName": "多肉感謝祭2026（多肉屋GPK）",
-   "lastEventDate": "2026-12-19",
+   "lastEventName": "SPECIAL EVENT AZITO（SmokeyWood × NAKAYAMA PLANTS）",
+   "lastEventDate": "2026-12-20",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -509,6 +519,16 @@
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "personal"
+  },
+  {
+   "handle": "mt.fuji_plants",
+   "url": "https://www.instagram.com/mt.fuji_plants/",
+   "eventCount": 2,
+   "lastEventName": "Mt.Fuji Plants 5周年祭 5TH ANNIVERSARY — CHAPTER 2",
+   "lastEventDate": "2027-01-16",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "the_factory_otto",
@@ -1191,16 +1211,6 @@
    "apiStatus": "api"
   },
   {
-   "handle": "qusamura_official",
-   "url": "https://www.instagram.com/qusamura_official/",
-   "eventCount": 2,
-   "lastEventName": "時の輪郭 – 叢 と 寒川義雄",
-   "lastEventDate": "2026-11-29",
-   "hasUpcoming": false,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
    "handle": "d.plants.s",
    "url": "https://www.instagram.com/d.plants.s/",
    "eventCount": 2,
@@ -1215,6 +1225,16 @@
    "url": "https://www.instagram.com/engeiyatanaka/",
    "eventCount": 2,
    "lastEventName": "飯塚農園 出張販売会（園芸屋たなか）",
+   "lastEventDate": "2026-11-29",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "qusamura_official",
+   "url": "https://www.instagram.com/qusamura_official/",
+   "eventCount": 2,
+   "lastEventName": "時の輪郭 – 叢 と 寒川義雄",
    "lastEventDate": "2026-11-29",
    "hasUpcoming": false,
    "priority": 1,
@@ -1261,16 +1281,6 @@
    "apiStatus": "personal"
   },
   {
-   "handle": "tunpuku",
-   "url": "https://www.instagram.com/tunpuku/",
-   "eventCount": 2,
-   "lastEventName": "第4回 ツンツンぷくぷくワンダーランド！！",
-   "lastEventDate": "2026-12-06",
-   "hasUpcoming": false,
-   "priority": 1,
-   "apiStatus": "personal"
-  },
-  {
    "handle": "protoleaf.shop_yumegaoka",
    "url": "https://www.instagram.com/protoleaf.shop_yumegaoka/",
    "eventCount": 2,
@@ -1279,6 +1289,16 @@
    "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "api"
+  },
+  {
+   "handle": "tunpuku",
+   "url": "https://www.instagram.com/tunpuku/",
+   "eventCount": 2,
+   "lastEventName": "第4回 ツンツンぷくぷくワンダーランド！！",
+   "lastEventDate": "2026-12-06",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "personal"
   },
   {
    "handle": "tanikurevolution",
@@ -3662,16 +3682,6 @@
    "apiStatus": "api"
   },
   {
-   "handle": "driftwood.smokeywood",
-   "url": "https://www.instagram.com/driftwood.smokeywood/",
-   "eventCount": 1,
-   "lastEventName": "NIGHTWALKER",
-   "lastEventDate": "2026-10-31",
-   "hasUpcoming": false,
-   "priority": 2,
-   "apiStatus": "api"
-  },
-  {
    "handle": "arakogawa_p",
    "url": "https://www.instagram.com/arakogawa_p/",
    "eventCount": 1,
@@ -5116,30 +5126,6 @@
  ],
  "officialSiteCandidates": [
   {
-   "domain": "qusamura.com",
-   "url": "https://qusamura.com/information/exhibition/3802/",
-   "eventName": "時の輪郭 – 叢 と 寒川義雄",
-   "eventDate": "2026-11-29"
-  },
-  {
-   "domain": "h27664.wixsite.com",
-   "url": "https://h27664.wixsite.com/orchidbotanical/en/blank-4/okibotadecember2026-in-sanshainshiti",
-   "eventName": "オキボタ December 2026 in サンシャインシティ",
-   "eventDate": "2026-12-04"
-  },
-  {
-   "domain": "borderbreak121415.blogspot.com",
-   "url": "https://borderbreak121415.blogspot.com/2026/07/blog-post.html",
-   "eventName": "BORDER BREAK!! 11th",
-   "eventDate": "2026-12-05"
-  },
-  {
-   "domain": "bromeliads.jp",
-   "url": "https://bromeliads.jp/news/news-13496/",
-   "eventName": "日本ブロメリア協会「総会」2026",
-   "eventDate": "2026-12-06"
-  },
-  {
    "domain": "city.okayama.jp",
    "url": "https://www.city.okayama.jp/kankou/0000007281.html",
    "eventName": "ボタニカルガーデン in ホコテン！ 2026",
@@ -5161,6 +5147,12 @@
    "domain": "hanatomofesta.com",
    "url": "https://hanatomofesta.com/",
    "eventName": "第9回 花友フェスタ",
+   "eventDate": "2026-12-19"
+  },
+  {
+   "domain": "h27664.wixsite.com",
+   "url": "https://h27664.wixsite.com/orchidbotanical/en/blank-4/tokaiokibota-2026",
+   "eventName": "東海オキボタ 2026",
    "eventDate": "2026-12-19"
   },
   {
@@ -5294,6 +5286,24 @@
    "url": "https://www.flarie.jp/news/jungle-marche-2026.html",
    "eventName": "ジャングルマルシェ2026",
    "eventDate": "2026-06-06"
+  },
+  {
+   "domain": "event.joyfulhonda.com",
+   "url": "https://event.joyfulhonda.com/single-exp.php?id=12921&store=hitachinaka",
+   "eventName": "Happy Joyful",
+   "eventDate": "2026-06-06"
+  },
+  {
+   "domain": "botanicbomb.studio.site",
+   "url": "https://botanicbomb.studio.site/",
+   "eventName": "BOTANIC BOMB 10TH（ボタニックボム）",
+   "eventDate": "2026-06-07"
+  },
+  {
+   "domain": "himeji-kanko.jp",
+   "url": "https://www.himeji-kanko.jp/event/1620/",
+   "eventName": "姫路城 奇草天外な植物市",
+   "eventDate": "2026-06-07"
   }
  ],
  "unresolvedIgHandles": []

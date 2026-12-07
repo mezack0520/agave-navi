@@ -2011,9 +2011,12 @@
   },
   {
    "date": "2026-12-07",
-   "urgent": {},
+   "urgent": {
+    "required_field_empty": 3
+   },
    "info": {
-    "coverage_gaps": 3,
+    "coverage_gap_stale": 1,
+    "coverage_gaps": 2,
     "cancel_suspects": 1,
     "cancel_watch_unreachable": 2,
     "organizer_unlisted_dates": 2,
@@ -2024,13 +2027,13 @@
     "thin_archived": 49,
     "upcoming_with_image": 87,
     "events_with_image": 479,
-    "upcoming_no_image": 63,
+    "upcoming_no_image": 66,
     "ongoing_events": 0,
     "workflow_secrets": 7,
-    "eyecatch_backlog": 63
+    "eyecatch_backlog": 66
    },
-   "events": 878,
-   "upcoming": 150
+   "events": 881,
+   "upcoming": 153
   }
  ]
 }
