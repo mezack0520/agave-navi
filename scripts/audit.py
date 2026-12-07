@@ -1142,6 +1142,17 @@ def main():
         'log-fix.py --kind tbd_start_near --target <slug> --action reviewed で見たことを残す',
         severity='urgent')
 
+    # 9c-2c. 終わった回が詳細未定(tbd)のまま。tbd は開催前の印で、終わった回では
+    #        日付も会場も確かめないまま記録に残っていることを示す(JSON-LD は EventScheduled を出す)
+    past_tbd = [f"{e['date']} {e['slug']}: {(e.get('location') or '会場なし')[:20]}"
+                for e in events
+                if e.get('eventStatus') == 'tbd' and e.get('date') and not is_upcoming(e, today_s)]
+    add('past_tbd_status', '終わった回が詳細未定(tbd)のまま(開催したかを確かめていない)',
+        sorted(past_tbd),
+        '主催の告知で開催を確かめ、開催していれば会場を埋めて eventStatus を confirmed にする。'
+        '開催の跡が無ければ cancelled にするか、回ごと消して rejected-events.json に unverified で記録する',
+        severity='info')
+
     # 9c-3. 終わった回に仮置きの値(未定・調整中など)が残っている(2026-10-15)
     #       プランツジャンキー 12th(4/5)と 多肉もろもろ市場 2026春(4/15)は 2026-04 の取り込みから admission「未定」のままで、
     #       頁は半年間「入場料 未定」「入場料は『未定』です。…主催者の公式案内をご確認ください」と出していた。
