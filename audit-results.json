@@ -1,5 +1,5 @@
 {
-  "total": 798,
+  "total": 796,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -104,6 +104,18 @@
       "count": 0,
       "items": [],
       "note": "organizerIg にシリーズの handle を入れ、updatedAt を今日にする",
+      "severity": "info"
+    },
+    "series_organizer_ig_conflict": {
+      "title": "同じシリーズの回で、主催のIGと別の handle を出典にした回がある(主催の頁と見張りが割れる)",
+      "count": 4,
+      "items": [
+        "botanical-botanical-osaka (2026-03-28): 出典は @botanical_botanical__、同じシリーズの回は @botanical.botanical",
+        "enjoy-place-outside-tsukuba-2026 (2026-05-16): 出典は @enjoy_place_outside、同じシリーズの回は @taniten_kengo202",
+        "shokubutsu-chudoku-vol2-2026-07 (2026-07-25): 出典は @501plants、同じシリーズの回は @shokubutsuchuudoku",
+        "taniku-midori-marche-flarie-2026-10 (2026-10-10): 出典は @taniku_to_midori_no_marche、同じシリーズの回は @nagashima_marche"
+      ],
+      "note": "主催の告知でどちらが主催のアカウントかを確かめ、organizerIg を入れる。別の主催の催しなら名前で区別が付くようにする",
       "severity": "info"
     },
     "thin_fixable": {
@@ -539,15 +551,8 @@
     },
     "required_field_empty": {
       "title": "必須フィールドが空(キーは在るが値が無い)",
-      "count": 6,
-      "items": [
-        "ibatama-vol10-2027-02: dateDisplay が空",
-        "jss-taniku-ichi-takasaki-2027-04: dateDisplay が空",
-        "mellow-new-year-popup-toon-2027-01: dateDisplay が空",
-        "mt-fuji-plants-5th-anniversary-chapter1-kofu-2027-01: dateDisplay が空",
-        "mt-fuji-plants-5th-anniversary-chapter2-kofu-2027-01: dateDisplay が空",
-        "smokeywood-azito-nakayama-plants-higashiosaka-2026-12: dateDisplay が空"
-      ],
+      "count": 0,
+      "items": [],
       "note": "description が空だと meta/og/JSON-LD の説明が空文字で出る。一次情報から埋める。埋められないなら出典を外して薄頁(noindex)に落とす",
       "severity": "urgent"
     },
@@ -786,7 +791,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 5 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。**CIコミットが1件も見えない(shallow clone か履歴不足)。この検査は効いていない**(親が手元に無い 1 件は判定していない)",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {

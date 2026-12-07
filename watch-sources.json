@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-07 10:56 JST",
+ "generated": "2026-12-07 11:01 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
-  "igAccounts": 466,
+  "igAccounts": 465,
   "awaitingNextEdition": 601,
   "officialSiteCandidates": 91,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 111,
+  "igNeedsBrowser": 110,
   "igDead": 9
  },
  "igAccounts": [
@@ -579,6 +579,16 @@
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "personal"
+  },
+  {
+   "handle": "tanical2929",
+   "url": "https://www.instagram.com/tanical2929/",
+   "eventCount": 2,
+   "lastEventName": "いばたま vol.10",
+   "lastEventDate": "2027-02-28",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "roots_plus_livingwithstyle",
@@ -1609,16 +1619,6 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "api"
-  },
-  {
-   "handle": "tanical2929",
-   "url": "https://www.instagram.com/tanical2929/",
-   "eventCount": 1,
-   "lastEventName": "いばたま vol.10",
-   "lastEventDate": "2027-02-28",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "unchecked"
   },
   {
    "handle": "platycerium_exhibition",
@@ -3120,16 +3120,6 @@
    "hasUpcoming": false,
    "priority": 2,
    "apiStatus": "api"
-  },
-  {
-   "handle": "ibatama.ta29",
-   "url": "https://www.instagram.com/ibatama.ta29/",
-   "eventCount": 1,
-   "lastEventName": "いばたま vol.9",
-   "lastEventDate": "2026-10-11",
-   "hasUpcoming": false,
-   "priority": 2,
-   "apiStatus": "personal"
   },
   {
    "handle": "surf_plants",
