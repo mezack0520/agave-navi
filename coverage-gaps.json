@@ -1,10 +1,10 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2026-12-07",
+  "sweptOn": "2026-12-08",
   "sweptSources": {
     "leafla": {
       "ok": true,
-      "fetched": 44,
+      "fetched": 43,
       "unit": "day"
     },
     "nextmeet": {
@@ -30,50 +30,50 @@
   },
   "daysAhead": 45,
   "stats": {
-    "fetched": 44,
-    "candidates": 723,
-    "in_scope": 145,
-    "covered": 109,
-    "known_rejected": 33,
-    "truncated_resolved": 44,
-    "truncated_unresolved": 5,
-    "day_page_missing": 1,
+    "fetched": 43,
+    "candidates": 774,
+    "in_scope": 160,
+    "covered": 114,
+    "known_rejected": 43,
+    "truncated_resolved": 129,
+    "truncated_unresolved": 3,
+    "day_page_missing": 2,
     "fetched_nextmeet": 4,
     "fetched_matome": 1,
     "fetched_organizer_index": 5,
     "fetched_pukubook": 13,
-    "in_scope_leafla": 59,
-    "truncated_unresolved_hits": 220,
-    "in_scope_nextmeet": 70,
+    "in_scope_leafla": 70,
+    "truncated_unresolved_hits": 129,
+    "in_scope_nextmeet": 74,
     "in_scope_organizer-index": 1,
     "in_scope_pukubook": 15,
     "gaps_raw": 3
   },
   "errors": [],
   "truncatedUnresolved": [
-    "12/07 追加 スフェラベルデの忘年会を2026年12月26日...",
-    "12/07 追加 Cold Moon August POP-UP...",
-    "12/06 追加 大阪庭人塾・庭人ブリーダーズコレクション販売会...",
-    "12/06 追加 アール・ド・ヴィーヴル展が町立湯河原美術館のa...",
-    "12/06 追加 PASSAGE MARKET Vol.2（パッ..."
+    "12/07 追加 Coconimo SAIDAIJI マルシェが...",
+    "12/07 追加 ビニールハウス「農花」が多肉植物販売会の会場に...",
+    "12/07 追加 2nd BASEでA SPECIAL CHRI..."
   ],
   "gaps": [
     {
-      "date": "2026-12-07",
-      "title": "base plantz 年末限定クーポンキャンペーン",
+      "date": "2026-12-13",
+      "title": "RIBBON FROWERS +PLANTS POPUP",
       "source": "leafla"
     },
     {
       "date": "2026-12-20",
-      "title": "SPECIAL EVENT AZITO（PLATYCERIUM + SCINDAPSUS）",
-      "source": "leafla"
+      "title": "多肉と雑貨のビバマルシェ with 多肉ワンダーランド",
+      "source": "nextmeet",
+      "pref": "埼玉",
+      "place": "ビバモール本庄 / 埼玉県本庄市中央2丁目4-60"
     },
     {
-      "date": "2027-02-28",
-      "title": "いばたま vol.10",
+      "date": "2027-01-17",
+      "title": "多肉と雑貨のビバマルシェ 第1回",
       "source": "nextmeet",
-      "pref": "茨城",
-      "place": "共和電設とねミドリ館 / 茨城県古河市"
+      "pref": "埼玉",
+      "place": "ビバモール本庄 / 埼玉県本庄市中央2丁目4-60"
     }
   ]
 }

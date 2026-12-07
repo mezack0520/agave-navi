@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-07 16:23 JST",
+ "generated": "2026-12-08 06:39 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
   "igAccounts": 465,
   "awaitingNextEdition": 601,
   "officialSiteCandidates": 91,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 110,
+  "igNeedsBrowser": 109,
   "igDead": 9
  },
  "igAccounts": [
@@ -548,7 +548,7 @@
    "lastEventDate": "2027-01-16",
    "hasUpcoming": true,
    "priority": 0,
-   "apiStatus": "unchecked"
+   "apiStatus": "personal"
   },
   {
    "handle": "the_factory_otto",
@@ -588,7 +588,7 @@
    "lastEventDate": "2027-02-28",
    "hasUpcoming": true,
    "priority": 0,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "roots_plus_livingwithstyle",
@@ -1338,7 +1338,7 @@
    "lastEventDate": "2026-12-12",
    "hasUpcoming": true,
    "priority": 1,
-   "apiStatus": "personal"
+   "apiStatus": "api"
   },
   {
    "handle": "tante_tano_",
@@ -4599,7 +4599,7 @@
    "lastEventDate": "2026-12-05",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "personal"
   },
   {
    "handle": "ruchia_60",
