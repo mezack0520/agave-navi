@@ -481,7 +481,7 @@ def main():
         _k = sitelib.normalize_series_name(e.get('name') or '')
         if len(_k) >= 4:
             _sib.setdefault(_k, []).append(e)
-    _ser_ig_miss, _ser_ig_conflict = [], 0
+    _ser_ig_miss, _ser_ig_conflict = [], []
     for _k, _evs in _sib.items():
         _hs = {sitelib.organizer_key(e) for e in _evs} - {''}
         if len(_hs) != 1:
@@ -490,14 +490,19 @@ def main():
         for e in _evs:
             if sitelib.organizer_key(e) or e.get('organizerIgNone') is True:
                 continue
-            if sitelib.organizer_ig_handles(e) - {_h}:
-                _ser_ig_conflict += 1
+            _other = sitelib.organizer_ig_handles(e) - {_h}
+            if _other:
+                _ser_ig_conflict.append(f"{e.get('slug')} ({e.get('date')}): 出典は @{'/@'.join(sorted(_other))}、"
+                                        f"同じシリーズの回は @{_h}")
                 continue
             _ser_ig_miss.append(f"{e.get('slug')} ({e.get('date')}): 同じシリーズの回は @{_h}")
-    if _ser_ig_conflict:
-        print(f'series_organizer_ig_missing: url が別の handle を指す回 {_ser_ig_conflict}件を数えなかった')
     add('series_organizer_ig_missing', '同じシリーズの他の回に主催のIGがあるのに、この回だけ organizerIg が無い(主催の頁から漏れる)',
         sorted(_ser_ig_miss), 'organizerIg にシリーズの handle を入れ、updatedAt を今日にする', severity='info')
+    # 上の母集団から外した回。シリーズの主催の handle が回ごとに割れ、主催の頁と見張りが別々になる
+    add('series_organizer_ig_conflict', '同じシリーズの回で、主催のIGと別の handle を出典にした回がある(主催の頁と見張りが割れる)',
+        sorted(_ser_ig_conflict),
+        '主催の告知でどちらが主催のアカウントかを確かめ、organizerIg を入れる。'
+        '別の主催の催しなら名前で区別が付くようにする', severity='info')
 
     # 7. 薄い判定(noindex かつ収益枠なし)
     def is_thin(e):

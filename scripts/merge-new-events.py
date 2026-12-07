@@ -12,7 +12,7 @@ workflow の `run: |` に直書きされていて、ローカルで実行も検�
 - slug が無ければ追加する。**空のキーは落としてから積む**
 - slug が既にあれば、**値のあるキーだけ**上書きする。空で潰さない
 - imageUrl は `sitelib.is_quality_image_url` を通らなければ落とす
-- 新規で status / eventStatus / addedDate / updatedAt が無ければ取り込みの入口で埋める
+- 新規で status / eventStatus / addedDate / updatedAt / dateDisplay が無ければ取り込みの入口で埋める
 - region は prefecture から決め直す(定義と違う手書きの値は直す)
 - 並びは 開催予定を先、その中は日付昇順
 - 新規の location が既存の施設名に区画を足した形なら、既存の施設名に揃える(align_new_venues)
@@ -32,7 +32,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, 'scripts'))
 from sitelib import (is_quality_image_url, pref_to_region,   # noqa: E402
                      is_vague_venue, venue_key, venue_split_groups,
-                     venue_display, VENUE_SPLIT_OK)
+                     venue_display, VENUE_SPLIT_OK, compact_date)
 
 
 def fix_region(e):
@@ -107,6 +107,9 @@ def merge(events, new_events):
                 ne['addedDate'] = today
             if not ne.get('updatedAt'):
                 ne['updatedAt'] = ne['addedDate']
+            # dateDisplay は一覧・RSS・CSV がそのまま出す必須の項目で、書き手が付け忘れる
+            if not ne.get('dateDisplay') and ne.get('date'):
+                ne['dateDisplay'] = compact_date(ne)
             fix_region(ne)
             events.append(ne)
             existing.add(slug)
@@ -211,8 +214,13 @@ def self_test():
                             'tags': []}])
     got = sorted(k for e in out if e['slug'] == 'c' for k in e)
     chk('新規追加でも空のキーは持ち込まない', got,
-        ['addedDate', 'date', 'eventStatus', 'name', 'slug', 'status',
+        ['addedDate', 'date', 'dateDisplay', 'eventStatus', 'name', 'slug', 'status',
          'updatedAt'])
+    out, add, upd = merge([dict(x) for x in ev],
+                          [{'slug': 'g', 'name': 'G', 'date': '2027-01-30',
+                            'dateEnd': '2027-02-01'}])
+    chk('dateDisplay 無しの新規は会期から埋める',
+        next(e for e in out if e['slug'] == 'g').get('dateDisplay'), '2027.01.30-02.01')
     out, add, upd = merge([dict(x) for x in ev],
                           [{'slug': 'n', 'name': 'N', 'date': '2999-01-01'}])
     chk('status 無しの新規は開催日から埋める',
