@@ -4696,7 +4696,7 @@ def main():
             _pc_all.append(f'{_y} に PC の定期タスクが1本も動いていない'
                            f'({"・".join(_daily)}・event-listing-review。最後の記録 {_last})')
     add('pc_tasks_all_stopped', 'PC の定期タスクが前日1本も動いていない', _pc_all,
-        note='スケジューラが止まったか消えた(またはPCが前日ずっと止まっていた)。list_triggers で agave 系5本が有効のまま残っているか、last_run が前日に動いたかを見る。消えていれば会話から create_trigger で作り直す(時刻は docs/architecture-2026-07.md §2)。巡回とメールは CI の保険で続くが、掲載・修正・アイキャッチ・問い合わせの処理は止まっている',
+        note='スケジューラが止まったか消えた(またはPCが前日ずっと止まっていた)。list_triggers で「agave-navi 朝」(2026-12-07 に5本をまとめた1本)が有効のまま残っているか、last_run が前日に動いたかを見る。消えていれば会話から create_trigger で作り直す(時刻は docs/architecture-2026-07.md §2)。巡回とメールは CI の保険で続くが、掲載・修正・アイキャッチ・問い合わせの処理は止まっている',
         severity='urgent')
 
     add('task_run_gap', 'スケジュールタスクの実行が抜けた日', task_gap,

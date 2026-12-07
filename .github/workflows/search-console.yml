@@ -8,7 +8,7 @@ name: Search Console
 
 on:
   schedule:
-    - cron: '7 19 * * 0'    # 毎週日曜 19:07 UTC = 月曜 04:07 JST。週次点検(月曜 09:04)より前
+    - cron: '7 19 * * 0'    # 毎週日曜 19:07 UTC = 月曜 04:07 JST。週次点検(月曜 06:30 の agave-navi 朝の工程4)より前
   push:
     branches: [main]
     paths:

@@ -43,14 +43,28 @@
 
 4. プロンプトとこのファイルが食い違えば、このファイルが正。
 
-5. **起動直後に `python3 scripts/record-run.py <taskId>` を実行し、その変更を含めて push する。**
-   - 台帳に起動日(JST)が入る。台帳は `task-runs.json`、event-listing-review だけは `new-inquiries.json` の `reviewedOn` と `reviewedHistory`。冪等なので何度呼んでもよい。
-   - `<taskId>` は `agave-event-update`、`event-monitor`、`site-health-check`、`event-listing-review`、`agave-navi-eyecatch`。
+5. **起動直後に、同じ回が2本走っていないかを確かめてから、起動記録を書いて push する。**
+   ```
+   python3 scripts/record-run.py --claim agave-navi-morning
+   python3 scripts/record-run.py event-listing-review
+   ```
+   - `--claim` は `task-runs.json` の `locks` に、起動時刻と回の印(clone の場所から作る)を書く。
+     終了コード 3 は、別の回が4時間以内に起動してまだ終わっていない印。何も push せずに clone を消して終える。
+     2026-12-07、PC が 10:41 までつながらず、待たされていた朝のタスクが一斉に起動し、同じ event-monitor が2本並走した。
+     スケジューラは1回の予定で2本起こすことがある。
+   - 2つの変更を一緒に push する。**拒否されたら rebase しない。**`git fetch` と `git reset --hard origin/main` で合わせ直し、`--claim` からやり直す。
+     先に通った回の印が見えれば 3 で終わる。CI のコミットに先を越されただけなら印は無いので、そのまま押し直せる。
+     rebase で衝突を解くと、相手の印を自分の印で上書きして2本とも走る。
+   - 工程2からは、工程を始める前に `python3 scripts/record-run.py <taskId>` を実行する。`<taskId>` は工程の名前で、
+     `event-listing-review`、`agave-event-update`、`agave-navi-eyecatch`、`site-health-check`、`event-monitor`。
+   - 台帳には工程ごとに起動日(JST)が入る。台帳は `task-runs.json`、event-listing-review だけは `new-inquiries.json` の `reviewedOn` と `reviewedHistory`。冪等なので何度呼んでもよい。
    - 終わりではなく最初に書く。成果物が無い回は push されないので、終わりに書く設計だと記録だけが落ちる。
      完走したかどうかは成果物とレポートで分かる。
-   - 実行レポートは、record-run.py が出す行(`実行レポート: task-reports/<taskId>_<日付>.md`)の名前のまま保存して push する。
+   - 実行レポートは工程ごとに、record-run.py が出す行(`実行レポート: task-reports/<taskId>_<日付>.md`)の名前のまま保存して push する。
      日付は JST。実行環境の `date` は UTC なので、朝9時前は前日になる。
-   - プロンプトにはこの2つ(record-run.py の行とレポートの保存)が要る。無いタスクは監査 `task_run_never_recorded` に出る。
+   - 最後に `python3 scripts/record-run.py --release agave-navi-morning` で印を done にして push する。
+     落ちて release できなかった回の印は4時間で無視される。人が見ていて、前の回が落ちたと分かっているときだけ `--claim agave-navi-morning --force` で取り上げてよい。
+   - プロンプトにはこの3つ(`--claim`、工程ごとの record-run.py、レポートの保存)が要る。record-run.py を呼ばない工程は監査 `task_run_never_recorded` に出る。
 
 6. **shell が起動しない回は、起動記録を `work\task-runs-unpushed.json` に残す。**
    形は `{"runs": [{"taskId": ..., "date": ...}]}`。次に push できた回が最初に流し込む。
@@ -61,7 +75,9 @@
 
 7. **スケジュール済みタスクとプロンプト。**
    - 定期タスクは claude-code-remote の trigger で、`list_triggers` で一覧と最後の実行が見える。時刻は architecture §2。
-   - どれも「このPCが必要」で、PC 4750GE で動いている。フォルダはタスクの編集画面でしか付けられない。
+   - agave の定期タスクは「agave-navi 朝」の1本で、工程を順に回す。2026-12-07 に5本をまとめた。
+     event-listing-review の trigger を、名前とプロンプトを変えて引き継いだ。
+   - 「このPCが必要」で、PC 4750GE で動いている。フォルダはタスクの編集画面でしか付けられない。
    - プロンプトは、4750GE がリンクされている会話のセッションが `update_trigger` で書き換える(2026-11-11 に5本で確認)。
      結果に「prompt re-signed by 4750GE」と出れば反映済みで、フォルダ、承認の設定、スケジュール、実行の履歴はそのまま残る。
      呼ぶ前に `get_device_info` が deviceName `4750ge` を返すのを確かめ、返らないうちは呼ばない。
@@ -70,7 +86,7 @@
      何がリンクを有効にするのかは分かっていない。
      作り直し(`create_trigger` と削除)はしない。実行の履歴と PC の紐づけが消える。
    - プロンプトに置くのは起動の手順(clone の場所、record-run.py、このファイルを読む)と、そのタスクのやることだけにする。手順と規則はこのファイルに書く。
-     5本のプロンプトの正本は `docs/task-prompts.md`。変えるときはまずそこを直して push し、それから全文を当てる。
+     プロンプトの正本は `docs/task-prompts.md`。変えるときはまずそこを直して push し、それから全文を当てる。
    - 変えたいプロンプトは `pending-judgments.json` に提案として積む(対象のタスクと、置換前 → 置換後)。
      目崎が承認すると `approvedOn` が付き、日次メールの「承認済みのプロンプト変更」に出る。4750GE につながった会話のセッションが当てる。
      当てたら、戻り値か `list_triggers` の本文が `docs/task-prompts.md` と一致するのを確かめ、`resolved` に移して push する。
@@ -79,8 +95,9 @@
    - 動いたかどうかは成果物で見る。`last_run` の SUCCEEDED は会話が終わったことしか示さない。
      台帳に抜けがあれば、`task-reports/<taskId>_<日付>.md`、`git log` の成果物のコミット、`list_triggers` の順に見る。
      レポートがあれば記録の問題、コミットがあれば動いている、どちらも無ければタスクが止まっている。
-   - 全タスクが同じ日に揃って抜けたのは PC 側の停止で、repo にもタスクにも原因は無い(監査 `pc_tasks_all_stopped`)。
-     1タスクだけの抜けを追う。
+   - 全工程が同じ日に揃って抜けたのは、タスクが起動しなかった日(PC 側の停止かスケジューラ)で、repo にもタスクにも原因は無い(監査 `pc_tasks_all_stopped`)。
+     ある工程から後ろが揃って抜けたら、その回が途中で落ちている。`task-runs.json` の印が running のまま残る。
+     1工程だけの抜けを追う。
 
 8. **日次メールに出る項目は、報告する前に直す。**手順は「日次メールの項目は、報告する前に直す」の節。
 
@@ -162,15 +179,16 @@ push できなかった日の起動日は、パッチを当てた回が `task-ru
 ### 誰がいつ
 
 - 時刻は architecture §2。メールは9時までに届く。
-- **`agave-event-update`(07:00)が主担当。**本業(巡回と掲載)の後に、下の表を上から処理する。
-  その日の巡回結果は、最初のタスク(06:30 `event-listing-review`)の起動記録が出す合図(`crawl-request.json`)で 06:3x に出ている。
-- `event-monitor`(08:15)は残りを拾う。朝の回が届かなかった分と、朝以降に出た分。
+- **工程2 `agave-event-update` が主担当。**本業(巡回と掲載)の後に、下の表を上から処理する。
+  その日の巡回結果は、工程1の起動記録が出す合図(`crawl-request.json`)で 06:3x に出ている。
+- 工程5 `event-monitor` は残りを拾う。工程2が届かなかった分と、そのあとに出た分。
 - **メールは `event-monitor` の最後に送る。**直し終えたら `python3 scripts/request-run.py mail --task event-monitor` で
   `mail-request.json` を書き、他の変更と一緒に push する。health.yml が作り直して監査し直し、メールを送る(約10分)。
   忘れるとその日のメールは昼の保険(schedule)まで出ない。
 - 始める前に `python3 scripts/audit.py` と `python3 scripts/build-health-mail.py` で今日のメールに出る予定の一覧を作り、それを処理の入力にする。
   手元の audit に出る生成物の古さ(直した回の `index_card_body_drift` など)はメールに出ない。
-- event-monitor が直せずブラウザが要る項目は `log-fix.py --kind needs_browser --action skipped` で渡す。
+- event-monitor は同じ回の中なので組み込みブラウザを使える(2026-12-07 まではブラウザの無い別のタスクだった)。ブラウザが要る項目はその場で片づける。
+  片づかないものだけ `log-fix.py --kind needs_browser --action skipped` で翌朝に渡す。
   `--detail` は「ブラウザ要: 何をどこで確かめるか」。agave-event-update は本業の前に
   `python3 scripts/log-fix.py --open --kind needs_browser` を見て拾い、片づけたら同じ kind と target で fixed か reviewed を書く。
   event-monitor のレポートの「未対応」は翌朝のタスクに届かない。

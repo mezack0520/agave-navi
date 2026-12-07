@@ -31,22 +31,25 @@ GitHub の schedule は時刻を当てにできない(daily の 06:00 指定は 
 health の 00:00 指定は 11時台、03:00 指定は 18〜19時台に走り、health は 10/5・10/6 に走らなかった)。
 schedule はどちらも合図が来なかった日の保険で、合図で済んだ日は巡回もメールもしない。
 ```
-06:30  [Claude] event-listing-review
+06:30  [Claude] agave-navi 朝(1本で工程を順に回す。2026-12-07 に5本をまとめた。全体で1時間前後)
+       起動: record-run.py --claim で2本目を止める(プレイブック §1 の 5)
+       工程1 event-listing-review
        起動記録(record-run.py)がその日最初なら crawl-request.json を書く → 一緒に push
        回答シート(Google Form)を Sheets コネクタで読取 → 新着は種別問わず new-inquiries.json に書いてpush
        → 掲載リクエスト:裏取り→new-events.json+sync-events / 修正・訂正:キュー積み(自動書換なし)
 06:3x  [GitHub] daily.yml (crawl-request.json の push で起動。約8分)
        check_date_updates.py / coverage-sweep.py(未掲載) / check-cancelled.py(中止) /
        ig-organizer-watch.py(主催IG・アイキャッチ候補) → build-all.sh → push
-07:00  [Claude] agave-event-update (約10〜20分)
+       工程2 agave-event-update (約10〜20分。daily の後)
        直近14日カバレッジスイープ → watch-sources巡回 → 裏取り → new-events.json → sync-events
        → 日次メールに出る項目を報告前に直す(プレイブック「日次メールの項目は、報告する前に直す」)
-07:45  [Claude] agave-navi-eyecatch (約5分)
+       工程3 agave-navi-eyecatch (約5分)
        CIの候補(staging/eyecatch/)を目で見て採否 → 候補が無い回だけ組み込みブラウザで取る
-08:15  [Claude] agave-navi-event-monitor (約5〜10分)
+       工程4 site-health-check (月曜と、前回から7日以上たった日だけ。§3)
+       工程5 event-monitor (約5〜10分)
        events.json不整合検査 → 確定できるものは自動修正 → 確定不能はキューへ
        → 最後に request-run.py mail で mail-request.json を push(メールの合図)
-08:3x  [GitHub] health.yml (mail-request.json の push で起動。約10分) → 日次メール(9時までに届く)
+07:3x  [GitHub] health.yml (mail-request.json の push で起動。約10分) → 日次メール(9時までに届く)
        build-all.sh で作り直して監査し直す(メールの「残っていること」はこの監査)
        check_events.py: 本日開催/URL死活(終わっていない回のみ)/TBD(開催前のみ)/内容妥当性
        → 判断が必要なこと・サイトに反映したこと・直せず残ったことだけを送る。無い日は送らない
@@ -62,7 +65,8 @@ push毎  [GitHub] pages build and deployment → 本番反映(CDNキャッシュ
 
 ## 3. 週次
 ```
-月 09:04 [Claude] agave-navi-site-health-check
+月 06:30 [Claude] agave-navi 朝の工程4 site-health-check(2026-12-07 までは 09:04 の別タスク)
+         月曜に動けなかった週は、前回から7日以上たった日の朝に回る
          ページ構造(event-hero/eh-spec/status-auto.js等の現行基準)・Actions失敗検出
          → 失敗があれば dispatch(daily) で自動再ビルド / 提案系はキューへ(最大2件/週)
 日 10:00 [GitHub] weekly-enrichment.yml
