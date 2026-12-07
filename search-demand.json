@@ -373,20 +373,6 @@
  },
  "actions": [
   {
-   "id": "page:/guides/fourth-class-mail-plants.html",
-   "type": "page",
-   "page": "/guides/fourth-class-mail-plants.html",
-   "queries": [
-    "第四種郵便 日数"
-   ],
-   "impressions": 436,
-   "clicks": 2,
-   "position": 7.0,
-   "gain": 30.52,
-   "by": "site-health-check",
-   "priority": 30.52
-  },
-  {
    "id": "coverage:next:okibota-december-2026-sunshine",
    "type": "coverage",
    "page": "/events/okibota-december-2026-sunshine.html",
@@ -402,34 +388,6 @@
    ],
    "by": "agave-event-update",
    "priority": 15.75
-  },
-  {
-   "id": "event_page:hanatomofesta-10th-makuhari-2027-04",
-   "type": "event_page",
-   "page": "/events/hanatomofesta-10th-makuhari-2027-04.html",
-   "queries": [
-    "花友フェスタ 2027"
-   ],
-   "impressions": 257,
-   "clicks": 4,
-   "position": 5.7,
-   "gain": 15.42,
-   "by": "site-health-check",
-   "priority": 15.42
-  },
-  {
-   "id": "page:/organizer/taniku_moromoro_ichiba/",
-   "type": "page",
-   "page": "/organizer/taniku_moromoro_ichiba/",
-   "queries": [
-    "多肉もろもろ市場"
-   ],
-   "impressions": 185,
-   "clicks": 1,
-   "position": 8.9,
-   "gain": 14.8,
-   "by": "site-health-check",
-   "priority": 14.8
   },
   {
    "id": "page:/archive/2026/",
@@ -744,6 +702,84 @@
     "impressions": 22,
     "ctr": 0.0455,
     "position": 10.4
+   },
+   "after": {
+    "days": 0,
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": null,
+    "position": null
+   },
+   "reverted": false,
+   "revert": false
+  },
+  {
+   "id": "page:/guides/fourth-class-mail-plants.html@2026-12-07",
+   "action": "page:/guides/fourth-class-mail-plants.html",
+   "type": "page",
+   "page": "/guides/fourth-class-mail-plants.html",
+   "takenOn": "2026-12-07",
+   "change": "題名「第四種郵便で植物を送る: 料金、届くまでの日数、梱包と開封のルール」→「第四種郵便で植物を送る: 届くまでの日数(土日は配達なし)、料金、梱包と開封のルール」。description の書き出し「抜き苗のやり取りで定番の第四種郵便(…)の使い方。」→「第四種郵便(…)の届くまでの日数は定形外郵便と同じで、土日と休日は配達されません。」。lead の2文目に日数(翌々日か3日後、土日休日は配達なし)を足した",
+   "verdict": "waiting",
+   "final": false,
+   "before": {
+    "days": 28,
+    "clicks": 2,
+    "impressions": 163,
+    "ctr": 0.0123,
+    "position": 7.0
+   },
+   "after": {
+    "days": 0,
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": null,
+    "position": null
+   },
+   "reverted": false,
+   "revert": false
+  },
+  {
+   "id": "event_page:hanatomofesta-10th-makuhari-2027-04@2026-12-07",
+   "action": "event_page:hanatomofesta-10th-makuhari-2027-04",
+   "type": "event_page",
+   "page": "/events/hanatomofesta-10th-makuhari-2027-04.html",
+   "takenOn": "2026-12-07",
+   "change": "aliases に「花友フェスタ2027」「花友フェスタ 2027」を追加。description の書き出しに「花友フェスタ2027は、」と開催日「2027年4月29日に」を足した",
+   "verdict": "waiting",
+   "final": false,
+   "before": {
+    "days": 28,
+    "clicks": 4,
+    "impressions": 242,
+    "ctr": 0.0165,
+    "position": 5.7
+   },
+   "after": {
+    "days": 0,
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": null,
+    "position": null
+   },
+   "reverted": false,
+   "revert": false
+  },
+  {
+   "id": "page:/organizer/taniku_moromoro_ichiba/@2026-12-07",
+   "action": "page:/organizer/taniku_moromoro_ichiba/",
+   "type": "page",
+   "page": "/organizer/taniku_moromoro_ichiba/",
+   "takenOn": "2026-12-07",
+   "change": "主催の頁全体の description「{主催}が主催する植物イベントの予定と実績。N件。」→「{主催}が主催する植物イベントの日程。次回は{日付}の「{回名}」({会場})。開催予定と過去の回を会場つきでN件まとめています。」(generate-landing-pages.py)",
+   "verdict": "waiting",
+   "final": false,
+   "before": {
+    "days": 28,
+    "clicks": 1,
+    "impressions": 181,
+    "ctr": 0.0055,
+    "position": 8.8
    },
    "after": {
     "days": 0,
