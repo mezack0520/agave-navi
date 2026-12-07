@@ -2012,29 +2012,25 @@
   {
    "date": "2026-12-07",
    "urgent": {
-    "required_field_empty": 3
+    "required_field_empty": 6
    },
    "info": {
     "past_tbd_status": 1,
-    "coverage_gap_stale": 1,
-    "coverage_gaps": 2,
-    "cancel_suspects": 1,
-    "cancel_watch_unreachable": 2,
-    "organizer_unlisted_dates": 2,
-    "eyecatch_candidates_pending": 2
+    "coverage_gap_stale": 3,
+    "cancel_watch_unreachable": 2
    },
    "metric": {
     "thin_past_with_source": 33,
     "thin_archived": 49,
     "upcoming_with_image": 87,
     "events_with_image": 479,
-    "upcoming_no_image": 66,
+    "upcoming_no_image": 69,
     "ongoing_events": 0,
     "workflow_secrets": 7,
-    "eyecatch_backlog": 66
+    "eyecatch_backlog": 69
    },
-   "events": 881,
-   "upcoming": 153
+   "events": 884,
+   "upcoming": 156
   }
  ]
 }

@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-07 10:55 JST",
+ "generated": "2026-12-07 10:56 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
-  "igAccounts": 465,
-  "awaitingNextEdition": 602,
+  "igAccounts": 466,
+  "awaitingNextEdition": 601,
   "officialSiteCandidates": 91,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 110,
+  "igNeedsBrowser": 111,
   "igDead": 9
  },
  "igAccounts": [
@@ -291,6 +291,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "mellow_plants_coffee",
+   "url": "https://www.instagram.com/mellow_plants_coffee/",
+   "eventCount": 3,
+   "lastEventName": "MELLOW NEW YEAR POP UP",
+   "lastEventDate": "2027-01-01",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
+  },
+  {
    "handle": "global_botanical_jam",
    "url": "https://www.instagram.com/global_botanical_jam/",
    "eventCount": 3,
@@ -386,6 +396,16 @@
    "eventCount": 3,
    "lastEventName": "Bota Para 2027（2Days）",
    "lastEventDate": "2027-04-10",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "jss_event_info",
+   "url": "https://www.instagram.com/jss_event_info/",
+   "eventCount": 3,
+   "lastEventName": "JSS多肉市（2027年4月・高崎）",
+   "lastEventDate": "2027-04-18",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -1111,31 +1131,11 @@
    "apiStatus": "api"
   },
   {
-   "handle": "jss_event_info",
-   "url": "https://www.instagram.com/jss_event_info/",
-   "eventCount": 2,
-   "lastEventName": "JSS秋の多肉市",
-   "lastEventDate": "2026-11-14",
-   "hasUpcoming": false,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
    "handle": "morimizuki1187",
    "url": "https://www.instagram.com/morimizuki1187/",
    "eventCount": 2,
    "lastEventName": "宮川洋蘭 OPEN MARKET",
    "lastEventDate": "2026-11-14",
-   "hasUpcoming": false,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "mellow_plants_coffee",
-   "url": "https://www.instagram.com/mellow_plants_coffee/",
-   "eventCount": 2,
-   "lastEventName": "AGAVE POP-UP（MELLOW PLANTS・2026年11月）",
-   "lastEventDate": "2026-11-15",
    "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "api"
@@ -1609,6 +1609,16 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "api"
+  },
+  {
+   "handle": "tanical2929",
+   "url": "https://www.instagram.com/tanical2929/",
+   "eventCount": 1,
+   "lastEventName": "いばたま vol.10",
+   "lastEventDate": "2027-02-28",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "platycerium_exhibition",
