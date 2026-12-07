@@ -2,33 +2,6 @@
  "_note": "日次メールの項目を朝のタスクが直した記録。scripts/log-fix.py が書き、build-health-mail.py が未送信分を「今日直したもの」に出して mailedOn を付ける",
  "items": [
   {
-   "on": "2026-11-06",
-   "task": "agave-event-update",
-   "kind": "coverage_gap",
-   "target": "ばんだか植物動物園 / 環-わっか- / 富士多肉プランツマルシェ11月 / Plant & Pot SOLO Vol.3",
-   "action": "listed",
-   "detail": "主催IGで裏取り。new-events.json に追加",
-   "mailedOn": "2026-11-06"
-  },
-  {
-   "on": "2026-11-06",
-   "task": "agave-event-update",
-   "kind": "coverage_gap",
-   "target": "Green Daysと爽GO (2026-11-07)",
-   "action": "fixed",
-   "detail": "ceramall-hanbaikai-2026-11 と同一。aliases・出店者・時間・会場を追記",
-   "mailedOn": "2026-11-06"
-  },
-  {
-   "on": "2026-11-06",
-   "task": "agave-event-update",
-   "kind": "coverage_gap",
-   "target": "PUNAHELEマルシェ vol.3 / 和歌山サボテンクラブ12月例会 / 富士多肉12月",
-   "action": "rejected",
-   "detail": "ヤシ主題・例会で即売なし・12/26は主催告知なし。rejected-events.json に記録",
-   "mailedOn": "2026-11-06"
-  },
-  {
    "on": "2026-11-09",
    "task": "event-monitor",
    "kind": "rejected_revisit_expired",
@@ -2403,6 +2376,62 @@
    "action": "fixed",
    "detail": "説明文にだけあった入場料を admission に入れた。主催の告知 DeRq2TYhsce で裏取り",
    "mailedOn": "2026-12-06"
+  },
+  {
+   "on": "2026-12-07",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "mt-fuji-plants-5th-anniversary-chapter1-kofu-2027-01",
+   "action": "listed",
+   "detail": "主催 @mt.fuji_plants DglMdEdTnQB(LEAFLA topics7633)。植物専門店の周年祭に licence plants が出店(storeSale include)"
+  },
+  {
+   "on": "2026-12-07",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "mt-fuji-plants-5th-anniversary-chapter2-kofu-2027-01",
+   "action": "listed",
+   "detail": "主催 @mt.fuji_plants Dglufu8Ta6W。KANIK を招く(storeSale include)"
+  },
+  {
+   "on": "2026-12-07",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "smokeywood-azito-nakayama-plants-higashiosaka-2026-12",
+   "action": "listed",
+   "detail": "主催 @driftwood.smokeywood Dgl425tz-CK(LEAFLA topics7635)。ビカクシダ専門店の営業日に外部店 NAKAYAMA PLANTS"
+  },
+  {
+   "on": "2026-12-07",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "FLEA MARKET (2026-12-12)",
+   "action": "rejected",
+   "detail": "compositeEvents。衣類のフリマで植物は1組"
+  },
+  {
+   "on": "2026-12-07",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "Cold Moon August POP-UP (2026-12-19)",
+   "action": "rejected",
+   "detail": "園芸道具のポップアップ"
+  },
+  {
+   "on": "2026-12-07",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "スフェラベルデの忘年会 (2026-12-26)",
+   "action": "rejected",
+   "detail": "雑貨・プランターとガラポン"
+  },
+  {
+   "on": "2026-12-07",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "Mt.Fuji Plants 5周年祭 CHAPTER 3 (2027-01-23)",
+   "action": "rejected",
+   "detail": "陶芸家のみ"
   }
  ]
 }
