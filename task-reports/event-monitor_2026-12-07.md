@@ -7,3 +7,10 @@
 - 見た類型(異常なし): dateEnd<date、coexistsWith の参照先、cancel 系項目と eventStatus、organizerIgNone と organizerIg の併存、location・mapQuery の県、別シリーズに跨る aliases、previousStartDate。
 - pending-judgments: items 0。
 - 日次メールの合図(mail-request.json)を push。clone 削除済み。
+
+## 並走したもう1本(clone /tmp/tmp.sR1GMdjG2I)
+
+- アイキャッチ候補2件(heartplants-backplain77-toyonaka-2027-02、roots-market-inage-2027-03)はどちらもリールの表紙で告知ではないので `--not-flyer` で不採用。hanatomofesta-2026 の兆候は足された画像がステージスケジュールで、本文は不変。開催のまま `cancel-reviewed.json` に記録。
+- 悪化: `required_field_empty` 0→6。今日の新規6件(手書きの new-events.json)に dateDisplay が無かった。6件を compact_date で埋め、`merge-new-events.py` が新規で dateDisplay を埋めるようにした(self-test 追加・通過)。
+- 監査の拡張: `series_organizer_ig_conflict`(info)。`series_organizer_ig_missing` が件数だけ出して外していた「出典が別の handle の回」を一覧で出す。初回5件(いばたま vol.9 の @ibatama.ta29 と vol.10 の @tanical2929 など)。どちらが主催のアカウントかはブラウザ要。
+- clone 削除済み。
