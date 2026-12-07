@@ -791,7 +791,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 5 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -1365,7 +1365,7 @@
       "title": "PC の定期タスクが前日1本も動いていない",
       "count": 0,
       "items": [],
-      "note": "スケジューラが止まったか消えた(またはPCが前日ずっと止まっていた)。list_triggers で agave 系5本が有効のまま残っているか、last_run が前日に動いたかを見る。消えていれば会話から create_trigger で作り直す(時刻は docs/architecture-2026-07.md §2)。巡回とメールは CI の保険で続くが、掲載・修正・アイキャッチ・問い合わせの処理は止まっている",
+      "note": "スケジューラが止まったか消えた(またはPCが前日ずっと止まっていた)。list_triggers で「agave-navi 朝」(2026-12-07 に5本をまとめた1本)が有効のまま残っているか、last_run が前日に動いたかを見る。消えていれば会話から create_trigger で作り直す(時刻は docs/architecture-2026-07.md §2)。巡回とメールは CI の保険で続くが、掲載・修正・アイキャッチ・問い合わせの処理は止まっている",
       "severity": "urgent"
     },
     "task_run_gap": {
