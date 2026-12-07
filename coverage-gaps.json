@@ -1,10 +1,10 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2026-12-06",
+  "sweptOn": "2026-12-07",
   "sweptSources": {
     "leafla": {
       "ok": true,
-      "fetched": 43,
+      "fetched": 44,
       "unit": "day"
     },
     "nextmeet": {
@@ -30,33 +30,50 @@
   },
   "daysAhead": 45,
   "stats": {
-    "fetched": 43,
-    "candidates": 783,
-    "in_scope": 169,
-    "covered": 129,
-    "known_rejected": 40,
-    "truncated_resolved": 0,
-    "truncated_unresolved": 6,
-    "day_page_missing": 2,
+    "fetched": 44,
+    "candidates": 723,
+    "in_scope": 145,
+    "covered": 109,
+    "known_rejected": 33,
+    "truncated_resolved": 44,
+    "truncated_unresolved": 5,
+    "day_page_missing": 1,
     "fetched_nextmeet": 4,
     "fetched_matome": 1,
     "fetched_organizer_index": 5,
     "fetched_pukubook": 13,
-    "in_scope_leafla": 70,
-    "truncated_unresolved_hits": 258,
-    "in_scope_nextmeet": 79,
+    "in_scope_leafla": 59,
+    "truncated_unresolved_hits": 220,
+    "in_scope_nextmeet": 70,
     "in_scope_organizer-index": 1,
-    "in_scope_pukubook": 19,
-    "gaps_raw": 0
+    "in_scope_pukubook": 15,
+    "gaps_raw": 3
   },
   "errors": [],
   "truncatedUnresolved": [
-    "12/05 追加 garage YOKOHAMAがお正月の苔玉ワ...",
-    "12/05 追加 春色リースワークショップを日比谷公園で開催予定...",
-    "12/05 追加 地域循環共生圏フォーラム2026が東京ミッドタ...",
-    "12/05 追加 Platycerium Exhibition ...",
-    "12/05 追加 ACAO FORESTが「ACAO RAINY...",
-    "12/05 追加 市川孝個展 2026・展示会茶会がLEAFMA..."
+    "12/07 追加 スフェラベルデの忘年会を2026年12月26日...",
+    "12/07 追加 Cold Moon August POP-UP...",
+    "12/06 追加 大阪庭人塾・庭人ブリーダーズコレクション販売会...",
+    "12/06 追加 アール・ド・ヴィーヴル展が町立湯河原美術館のa...",
+    "12/06 追加 PASSAGE MARKET Vol.2（パッ..."
   ],
-  "gaps": []
+  "gaps": [
+    {
+      "date": "2026-12-07",
+      "title": "base plantz 年末限定クーポンキャンペーン",
+      "source": "leafla"
+    },
+    {
+      "date": "2026-12-20",
+      "title": "SPECIAL EVENT AZITO（PLATYCERIUM + SCINDAPSUS）",
+      "source": "leafla"
+    },
+    {
+      "date": "2027-02-28",
+      "title": "いばたま vol.10",
+      "source": "nextmeet",
+      "pref": "茨城",
+      "place": "共和電設とねミドリ館 / 茨城県古河市"
+    }
+  ]
 }

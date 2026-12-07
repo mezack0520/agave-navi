@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-06 17:43 JST",
+ "generated": "2026-12-07 10:50 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
   "igAccounts": 464,
-  "awaitingNextEdition": 579,
+  "awaitingNextEdition": 602,
   "officialSiteCandidates": 91,
   "unresolvedIgHandles": 0,
   "igNeedsBrowser": 109,
@@ -66,16 +66,6 @@
    "eventCount": 8,
    "lastEventName": "第5回 がまごおり多肉フェスタ in 兵庫",
    "lastEventDate": "2027-04-18",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "joyfulak_gardencenter",
-   "url": "https://www.instagram.com/joyfulak_gardencenter/",
-   "eventCount": 7,
-   "lastEventName": "はなみちるさんの多肉販売会（ジョイフルエーケー屯田店）",
-   "lastEventDate": "2026-12-05",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -226,16 +216,6 @@
    "eventCount": 4,
    "lastEventName": "Green marché 花の湯（2027年6月）",
    "lastEventDate": "2027-06-06",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "_and_plants",
-   "url": "https://www.instagram.com/_and_plants/",
-   "eventCount": 3,
-   "lastEventName": "Plant & Pot SOLO Vol.3",
-   "lastEventDate": "2026-12-05",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -439,56 +419,6 @@
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "personal"
-  },
-  {
-   "handle": "qusamura_official",
-   "url": "https://www.instagram.com/qusamura_official/",
-   "eventCount": 2,
-   "lastEventName": "時の輪郭 – 叢 と 寒川義雄",
-   "lastEventDate": "2026-11-29",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "tanikunchu",
-   "url": "https://www.instagram.com/tanikunchu/",
-   "eventCount": 2,
-   "lastEventName": "珍奇植物市場 Vol.10 ~BOTANICAL FACTORY~",
-   "lastEventDate": "2026-12-05",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "succulent_wonderland__",
-   "url": "https://www.instagram.com/succulent_wonderland__/",
-   "eventCount": 2,
-   "lastEventName": "多肉ワンダーランド 第2回",
-   "lastEventDate": "2026-12-06",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "personal"
-  },
-  {
-   "handle": "tunpuku",
-   "url": "https://www.instagram.com/tunpuku/",
-   "eventCount": 2,
-   "lastEventName": "第4回 ツンツンぷくぷくワンダーランド！！",
-   "lastEventDate": "2026-12-06",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "personal"
-  },
-  {
-   "handle": "protoleaf.shop_yumegaoka",
-   "url": "https://www.instagram.com/protoleaf.shop_yumegaoka/",
-   "eventCount": 2,
-   "lastEventName": "necomoss ビカクシダ販売会（プロトリーフ ゆめが丘ソラトス店）",
-   "lastEventDate": "2026-12-06",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
   },
   {
    "handle": "vandaka_plants",
@@ -751,6 +681,16 @@
    "apiStatus": "personal"
   },
   {
+   "handle": "joyfulak_gardencenter",
+   "url": "https://www.instagram.com/joyfulak_gardencenter/",
+   "eventCount": 7,
+   "lastEventName": "はなみちるさんの多肉販売会（ジョイフルエーケー屯田店）",
+   "lastEventDate": "2026-12-05",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
    "handle": "_myoko_plants_market_",
    "url": "https://www.instagram.com/_myoko_plants_market_/",
    "eventCount": 5,
@@ -896,6 +836,16 @@
    "eventCount": 3,
    "lastEventName": "ボタの市 年内ファイナル",
    "lastEventDate": "2026-11-29",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "_and_plants",
+   "url": "https://www.instagram.com/_and_plants/",
+   "eventCount": 3,
+   "lastEventName": "Plant & Pot SOLO Vol.3",
+   "lastEventDate": "2026-12-05",
    "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "api"
@@ -1241,6 +1191,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "qusamura_official",
+   "url": "https://www.instagram.com/qusamura_official/",
+   "eventCount": 2,
+   "lastEventName": "時の輪郭 – 叢 と 寒川義雄",
+   "lastEventDate": "2026-11-29",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
    "handle": "d.plants.s",
    "url": "https://www.instagram.com/d.plants.s/",
    "eventCount": 2,
@@ -1271,6 +1231,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "tanikunchu",
+   "url": "https://www.instagram.com/tanikunchu/",
+   "eventCount": 2,
+   "lastEventName": "珍奇植物市場 Vol.10 ~BOTANICAL FACTORY~",
+   "lastEventDate": "2026-12-05",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
    "handle": "garden_messe",
    "url": "https://www.instagram.com/garden_messe/",
    "eventCount": 2,
@@ -1281,124 +1251,34 @@
    "apiStatus": "api"
   },
   {
-   "handle": "goodthings.jp",
-   "url": "https://www.instagram.com/goodthings.jp/",
-   "eventCount": 1,
-   "lastEventName": "ビザールプランツナイト(&デイ)",
-   "lastEventDate": "2026-12-05",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "hisayaodori_garden_flarie",
-   "url": "https://www.instagram.com/hisayaodori_garden_flarie/",
-   "eventCount": 1,
-   "lastEventName": "多肉X'mas",
-   "lastEventDate": "2026-12-05",
-   "hasUpcoming": true,
+   "handle": "succulent_wonderland__",
+   "url": "https://www.instagram.com/succulent_wonderland__/",
+   "eventCount": 2,
+   "lastEventName": "多肉ワンダーランド 第2回",
+   "lastEventDate": "2026-12-06",
+   "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "personal"
   },
   {
-   "handle": "borderbreakbeyond",
-   "url": "https://www.instagram.com/borderbreakbeyond/",
-   "eventCount": 1,
-   "lastEventName": "BORDER BREAK!! 11th",
-   "lastEventDate": "2026-12-05",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "fatday_218",
-   "url": "https://www.instagram.com/fatday_218/",
-   "eventCount": 1,
-   "lastEventName": "COMINICAL（コミニカル）",
-   "lastEventDate": "2026-12-05",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "agave_adenium21",
-   "url": "https://www.instagram.com/agave_adenium21/",
-   "eventCount": 1,
-   "lastEventName": "多肉植物即売会・ワークショップ（道の駅グランテラス筑西 2026年12月）",
-   "lastEventDate": "2026-12-05",
-   "hasUpcoming": true,
+   "handle": "tunpuku",
+   "url": "https://www.instagram.com/tunpuku/",
+   "eventCount": 2,
+   "lastEventName": "第4回 ツンツンぷくぷくワンダーランド！！",
+   "lastEventDate": "2026-12-06",
+   "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "personal"
   },
   {
-   "handle": "plants_peaked",
-   "url": "https://www.instagram.com/plants_peaked/",
-   "eventCount": 1,
-   "lastEventName": "Plants Peaked（2026年12月）",
-   "lastEventDate": "2026-12-05",
-   "hasUpcoming": true,
+   "handle": "protoleaf.shop_yumegaoka",
+   "url": "https://www.instagram.com/protoleaf.shop_yumegaoka/",
+   "eventCount": 2,
+   "lastEventName": "necomoss ビカクシダ販売会（プロトリーフ ゆめが丘ソラトス店）",
+   "lastEventDate": "2026-12-06",
+   "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "api"
-  },
-  {
-   "handle": "ruchia_60",
-   "url": "https://www.instagram.com/ruchia_60/",
-   "eventCount": 1,
-   "lastEventName": "Cape Bulb POP-UP「来て見て聞いて」（鶴仙園池袋店）",
-   "lastEventDate": "2026-12-05",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "itoshima.bariyoka_tanikuichi",
-   "url": "https://www.instagram.com/itoshima.bariyoka_tanikuichi/",
-   "eventCount": 1,
-   "lastEventName": "第7回 糸島ばりよか多肉市",
-   "lastEventDate": "2026-12-06",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "personal"
-  },
-  {
-   "handle": "and.plants.flower",
-   "url": "https://www.instagram.com/and.plants.flower/",
-   "eventCount": 1,
-   "lastEventName": "BOTANICAL MARKET.MIE vol.11",
-   "lastEventDate": "2026-12-06",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "pepe__green",
-   "url": "https://www.instagram.com/pepe__green/",
-   "eventCount": 1,
-   "lastEventName": "PIECE POP UP PLANTS MARKET in EHIME MATSUYAMA",
-   "lastEventDate": "2026-12-06",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "succulentandflower.yui",
-   "url": "https://www.instagram.com/succulentandflower.yui/",
-   "eventCount": 1,
-   "lastEventName": "加西Plants Market 植物と雑貨と古いもの",
-   "lastEventDate": "2026-12-06",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "tanitomo2022",
-   "url": "https://www.instagram.com/tanitomo2022/",
-   "eventCount": 1,
-   "lastEventName": "タニトモフェス2026",
-   "lastEventDate": "2026-12-06",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "personal"
   },
   {
    "handle": "tanikurevolution",
@@ -4652,6 +4532,76 @@
    "apiStatus": "api"
   },
   {
+   "handle": "goodthings.jp",
+   "url": "https://www.instagram.com/goodthings.jp/",
+   "eventCount": 1,
+   "lastEventName": "ビザールプランツナイト(&デイ)",
+   "lastEventDate": "2026-12-05",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "hisayaodori_garden_flarie",
+   "url": "https://www.instagram.com/hisayaodori_garden_flarie/",
+   "eventCount": 1,
+   "lastEventName": "多肉X'mas",
+   "lastEventDate": "2026-12-05",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "personal"
+  },
+  {
+   "handle": "borderbreakbeyond",
+   "url": "https://www.instagram.com/borderbreakbeyond/",
+   "eventCount": 1,
+   "lastEventName": "BORDER BREAK!! 11th",
+   "lastEventDate": "2026-12-05",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "fatday_218",
+   "url": "https://www.instagram.com/fatday_218/",
+   "eventCount": 1,
+   "lastEventName": "COMINICAL（コミニカル）",
+   "lastEventDate": "2026-12-05",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "agave_adenium21",
+   "url": "https://www.instagram.com/agave_adenium21/",
+   "eventCount": 1,
+   "lastEventName": "多肉植物即売会・ワークショップ（道の駅グランテラス筑西 2026年12月）",
+   "lastEventDate": "2026-12-05",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "personal"
+  },
+  {
+   "handle": "plants_peaked",
+   "url": "https://www.instagram.com/plants_peaked/",
+   "eventCount": 1,
+   "lastEventName": "Plants Peaked（2026年12月）",
+   "lastEventDate": "2026-12-05",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "ruchia_60",
+   "url": "https://www.instagram.com/ruchia_60/",
+   "eventCount": 1,
+   "lastEventName": "Cape Bulb POP-UP「来て見て聞いて」（鶴仙園池袋店）",
+   "lastEventDate": "2026-12-05",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
    "handle": "botanical.tamba",
    "url": "https://www.instagram.com/botanical.tamba/",
    "eventCount": 1,
@@ -4670,9 +4620,70 @@
    "hasUpcoming": false,
    "priority": 2,
    "apiStatus": "personal"
+  },
+  {
+   "handle": "itoshima.bariyoka_tanikuichi",
+   "url": "https://www.instagram.com/itoshima.bariyoka_tanikuichi/",
+   "eventCount": 1,
+   "lastEventName": "第7回 糸島ばりよか多肉市",
+   "lastEventDate": "2026-12-06",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "personal"
+  },
+  {
+   "handle": "and.plants.flower",
+   "url": "https://www.instagram.com/and.plants.flower/",
+   "eventCount": 1,
+   "lastEventName": "BOTANICAL MARKET.MIE vol.11",
+   "lastEventDate": "2026-12-06",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "pepe__green",
+   "url": "https://www.instagram.com/pepe__green/",
+   "eventCount": 1,
+   "lastEventName": "PIECE POP UP PLANTS MARKET in EHIME MATSUYAMA",
+   "lastEventDate": "2026-12-06",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "succulentandflower.yui",
+   "url": "https://www.instagram.com/succulentandflower.yui/",
+   "eventCount": 1,
+   "lastEventName": "加西Plants Market 植物と雑貨と古いもの",
+   "lastEventDate": "2026-12-06",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "tanitomo2022",
+   "url": "https://www.instagram.com/tanitomo2022/",
+   "eventCount": 1,
+   "lastEventName": "タニトモフェス2026",
+   "lastEventDate": "2026-12-06",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "personal"
   }
  ],
  "awaitingNextEdition": [
+  {
+   "series": "多肉ワンダーランド 第2回",
+   "lastSlug": "succulent-wonderland-2nd-tatebayashi-2026-12",
+   "lastDate": "2026-12-06",
+   "lastEnd": "2026-12-06",
+   "monthsSinceLast": 0,
+   "igHandle": "succulent_wonderland__",
+   "officialUrl": "https://www.instagram.com/succulent_wonderland__/",
+   "recurring": true,
+   "apiStatus": "personal"
+  },
   {
    "series": "BOTANICAL BOTANICAL OSAKA",
    "lastSlug": "botanical-botanical-osaka-2026-10",
@@ -5101,17 +5112,6 @@
    "officialUrl": "https://www.instagram.com/p/Dd89OwXzddp/",
    "recurring": false,
    "apiStatus": "personal"
-  },
-  {
-   "series": "第8回 サボテン・多肉植物展 2026（掛川花鳥園）",
-   "lastSlug": "kakegawa-kachouen-saboten-taniku-ten-8th-2026-10",
-   "lastDate": "2026-10-10",
-   "lastEnd": "2026-11-01",
-   "monthsSinceLast": 1,
-   "igHandle": "kakegawa_kachouen",
-   "officialUrl": "https://www.instagram.com/p/Dd2rMaxE0JN/",
-   "recurring": false,
-   "apiStatus": "api"
   }
  ],
  "officialSiteCandidates": [
