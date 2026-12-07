@@ -443,6 +443,7 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
   会期の最終日に3回目を記録しない。
 - 主催の日程変更は新しい回ではない。`organizer_unlisted_dates` や `organizer_post_span_differs` に出たら、既存の回の date、dateDisplay、説明文、出典を直して `rescheduled` にする(§3.5)。
 - 主催が会期を後から動かすことがある。最新の投稿と食い違えば `organizer_post_span_differs` に出る。
+- personal の主催の当日中止は、API の信号にも自動中止にも出ない。`scan-organizer-posts.py` の末尾に出る「開催が前日〜2日後で主催を API で読めない回」は、主催のプロフィールを開いて中止・時短を見る。
 
 ### 3.9 問い合わせフォーム
 

@@ -2520,6 +2520,22 @@
    "target": "dateDisplay 欠落6件(ibatama-vol10-2027-02 ほか今日の新規)",
    "action": "fixed",
    "detail": "compact_date で埋めた。merge-new-events.py が新規で埋めるようにした"
+  },
+  {
+   "on": "2026-12-07",
+   "task": "agave-event-update",
+   "kind": "cancel_suspects",
+   "target": "第7回 糸島ばりよか多肉市 (2026-12-06)",
+   "action": "fixed",
+   "detail": "主催 @itoshima.bariyoka_tanikuichi DglYb7ZzVae が当日中止を告知。cancelled にした"
+  },
+  {
+   "on": "2026-12-07",
+   "task": "agave-event-update",
+   "kind": "series_organizer_ig_missing",
+   "target": "いばたま vol.9",
+   "action": "fixed",
+   "detail": "主催 @tanical2929(プロフィールの主催欄)を organizerIg に"
   }
  ]
 }

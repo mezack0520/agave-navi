@@ -123,6 +123,34 @@ def scan(days_back, ahead):
     return sorted(rows)
 
 
+def unwatched_near(back=1, ahead=2):
+    """開催が前日〜2日後で、主催の投稿を API で読めない回。
+
+    当日の中止は personal の主催だと organizer-posts.json に入らず、自動中止も信号も出ない
+    (第7回 糸島ばりよか多肉市は 12/6 当日の中止告知を翌日の検索で拾った)。
+    朝のタスクがこの回の主催のプロフィールを開いて中止・時短を見る。
+    """
+    today = datetime.strptime(sitelib.today_jst(), '%Y-%m-%d').date()
+    lo, hi = str(today - timedelta(days=back)), str(today + timedelta(days=ahead))
+    with open(os.path.join(REPO, 'watch-sources.json'), encoding='utf-8') as f:
+        ws = json.dumps(json.load(f), ensure_ascii=False)
+    api = set(re.findall(r'"handle": "([^"]+)"[^{}]*?"apiStatus": "api"', ws))
+    with open(os.path.join(REPO, 'events.json'), encoding='utf-8') as f:
+        events = json.load(f)
+    out = []
+    for e in events:
+        if e.get('eventStatus') in ('cancelled', 'postponed'):
+            continue
+        s, t = e.get('date') or '', e.get('dateEnd') or e.get('date') or ''
+        if not s or t < lo or s > hi:
+            continue
+        ig = e.get('organizerIg') or ''
+        if ig in api:
+            continue
+        out.append((s, e['slug'], ig or '(organizerIg なし)'))
+    return sorted(out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--days', type=int, default=14, help='投稿から何日以内を読むか')
@@ -133,6 +161,10 @@ def main():
         print(f'{first} {ci} @{user} {code} ({posted}) {",".join(d[5:] for d in dates)} | {excerpt}')
     print(f'scan-organizer-posts: {len(rows)} 投稿(うち CI の信号の対象 '
           f'{sum(1 for r in rows if r[5] == "CI")})', file=sys.stderr)
+    near = unwatched_near()
+    print(f'\n# 開催が前日〜2日後で主催を API で読めない回({len(near)}件): プロフィールで中止・時短を見る')
+    for s, slug, ig in near:
+        print(f'{s} @{ig} {slug}')
 
 
 if __name__ == '__main__':
