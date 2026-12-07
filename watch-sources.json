@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-08 06:39 JST",
+ "generated": "2026-12-08 06:46 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
-  "igAccounts": 465,
+  "igAccounts": 467,
   "awaitingNextEdition": 601,
   "officialSiteCandidates": 91,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 109,
+  "igNeedsBrowser": 111,
   "igDead": 9
  },
  "igAccounts": [
@@ -61,21 +61,21 @@
    "apiStatus": "api"
   },
   {
-   "handle": "gamagori_taniku_festa",
-   "url": "https://www.instagram.com/gamagori_taniku_festa/",
+   "handle": "king.plants.slugger",
+   "url": "https://www.instagram.com/king.plants.slugger/",
    "eventCount": 8,
-   "lastEventName": "第5回 がまごおり多肉フェスタ in 兵庫",
-   "lastEventDate": "2027-04-18",
+   "lastEventName": "キングプランツ in ホームセンターサンデー いわき泉店（2027年1月）",
+   "lastEventDate": "2027-01-16",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
   },
   {
-   "handle": "king.plants.slugger",
-   "url": "https://www.instagram.com/king.plants.slugger/",
-   "eventCount": 7,
-   "lastEventName": "BOTANICAL in ガーデンプラザ華 福島店",
-   "lastEventDate": "2026-12-12",
+   "handle": "gamagori_taniku_festa",
+   "url": "https://www.instagram.com/gamagori_taniku_festa/",
+   "eventCount": 8,
+   "lastEventName": "第5回 がまごおり多肉フェスタ in 兵庫",
+   "lastEventDate": "2027-04-18",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -181,6 +181,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "botalife_pachy",
+   "url": "https://www.instagram.com/botalife_pachy/",
+   "eventCount": 4,
+   "lastEventName": "焼津 植物忘年会 -PLANTS BONENKAI-",
+   "lastEventDate": "2026-12-26",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
+  },
+  {
    "handle": "yamaokuya_ta29",
    "url": "https://www.instagram.com/yamaokuya_ta29/",
    "eventCount": 4,
@@ -281,16 +291,6 @@
    "apiStatus": "api"
   },
   {
-   "handle": "botalife_pachy",
-   "url": "https://www.instagram.com/botalife_pachy/",
-   "eventCount": 3,
-   "lastEventName": "焼津 植物忘年会 -PLANTS BONENKAI-",
-   "lastEventDate": "2026-12-26",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
    "handle": "mellow_plants_coffee",
    "url": "https://www.instagram.com/mellow_plants_coffee/",
    "eventCount": 3,
@@ -349,6 +349,16 @@
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
+  },
+  {
+   "handle": "taniku.viva.marche",
+   "url": "https://www.instagram.com/taniku.viva.marche/",
+   "eventCount": 3,
+   "lastEventName": "多肉と雑貨のビバマルシェ 第2回",
+   "lastEventDate": "2027-02-28",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "bocchi_syokudou",
@@ -595,6 +605,16 @@
    "url": "https://www.instagram.com/roots_plus_livingwithstyle/",
    "eventCount": 2,
    "lastEventName": "Roots plus vol.2",
+   "lastEventDate": "2027-03-07",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "bo_plants",
+   "url": "https://www.instagram.com/bo_plants/",
+   "eventCount": 2,
+   "lastEventName": "春の金鯱祭（2027年3月）",
    "lastEventDate": "2027-03-07",
    "hasUpcoming": true,
    "priority": 0,
@@ -1449,6 +1469,16 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "api"
+  },
+  {
+   "handle": "piyosk01",
+   "url": "https://www.instagram.com/piyosk01/",
+   "eventCount": 1,
+   "lastEventName": "ビニールハウス「農花」多肉植物販売会",
+   "lastEventDate": "2026-12-13",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "shironekokamakura",
@@ -3356,16 +3386,6 @@
    "url": "https://www.instagram.com/tigerplants44/",
    "eventCount": 1,
    "lastEventName": "TIGER PLANTS HUNTERS",
-   "lastEventDate": "2026-10-18",
-   "hasUpcoming": false,
-   "priority": 2,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "bo_plants",
-   "url": "https://www.instagram.com/bo_plants/",
-   "eventCount": 1,
-   "lastEventName": "金鯱祭 VOL.6",
    "lastEventDate": "2026-10-18",
    "hasUpcoming": false,
    "priority": 2,
