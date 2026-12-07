@@ -2504,6 +2504,14 @@
    "target": "roots-market-inage-2027-03",
    "action": "fixed",
    "detail": "候補はリールの表紙(売り場の写真)で不採用"
+  },
+  {
+   "on": "2026-12-07",
+   "task": "event-monitor",
+   "kind": "needs_browser",
+   "target": "plant-freaks-4th-2026",
+   "action": "skipped",
+   "detail": "ブラウザ要: 監査 past_tbd_status。2026-02-28〜03-08 の PLANT FREAKS 4th が開催されたかを主催 @plant_fks(出典は @plant_freaks_official のプロフィール)のグリッドで確かめ、開催なら会場を埋めて confirmed、跡が無ければ回を消して rejected-events に unverified"
   }
  ]
 }
