@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-08 06:46 JST",
+ "generated": "2026-12-08 06:49 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
-  "igAccounts": 467,
+  "igAccounts": 466,
   "awaitingNextEdition": 601,
   "officialSiteCandidates": 91,
   "unresolvedIgHandles": 0,
   "igNeedsBrowser": 111,
-  "igDead": 9
+  "igDead": 8
  },
  "igAccounts": [
   {
@@ -101,6 +101,16 @@
    "apiStatus": "personal"
   },
   {
+   "handle": "plant_fks",
+   "url": "https://www.instagram.com/plant_fks/",
+   "eventCount": 6,
+   "lastEventName": "Plant Freaks in オリナス錦糸町 2026（12月）",
+   "lastEventDate": "2026-12-19",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
+  },
+  {
    "handle": "fuji_taniku",
    "url": "https://www.instagram.com/fuji_taniku/",
    "eventCount": 6,
@@ -126,16 +136,6 @@
    "eventCount": 5,
    "lastEventName": "BOTANICAL LOVER（ボタラバ）",
    "lastEventDate": "2026-12-13",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "plant_fks",
-   "url": "https://www.instagram.com/plant_fks/",
-   "eventCount": 5,
-   "lastEventName": "Plant Freaks in オリナス錦糸町 2026（12月）",
-   "lastEventDate": "2026-12-19",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -1783,17 +1783,6 @@
    "priority": 2,
    "apiStatus": "dead",
    "deadCheckedOn": "2026-10-06"
-  },
-  {
-   "handle": "plant_freaks_official",
-   "url": "https://www.instagram.com/plant_freaks_official/",
-   "eventCount": 1,
-   "lastEventName": "PLANT FREAKS 4th",
-   "lastEventDate": "2026-02-28",
-   "hasUpcoming": false,
-   "priority": 2,
-   "apiStatus": "dead",
-   "deadCheckedOn": "2026-10-05"
   },
   {
    "handle": "botanical_botanical__",

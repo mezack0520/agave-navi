@@ -1,5 +1,5 @@
 {
-  "total": 815,
+  "total": 813,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -127,7 +127,7 @@
     },
     "thin_past_with_source": {
       "title": "薄い判定で終了済み(出典あり)",
-      "count": 33,
+      "count": 32,
       "items": [
         "bop-with-needles-nagoya-2026-06(44字)",
         "botanical-botanical-osaka(46字)",
@@ -154,7 +154,6 @@
         "nagasaki-plants-classic-2026-06(44字)",
         "nara-botanical-garden-2026(46字)",
         "natsu-cactus-succulent-fair-sapporo-2026(28字)",
-        "plant-freaks-4th-2026(18字)",
         "plant-freaks-vol6-2026-07(49字)",
         "rhythms-of-life-2026(16字)",
         "shoku-sai-vol9-izumo-2026(40字)",
@@ -521,10 +520,8 @@
     },
     "past_tbd_status": {
       "title": "終わった回が詳細未定(tbd)のまま(開催したかを確かめていない)",
-      "count": 1,
-      "items": [
-        "2026-02-28 plant-freaks-4th-2026: 東京"
-      ],
+      "count": 0,
+      "items": [],
       "note": "主催の告知で開催を確かめ、開催していれば会場を埋めて eventStatus を confirmed にする。開催の跡が無ければ cancelled にするか、回ごと消して rejected-events.json に unverified で記録する",
       "severity": "info"
     },
@@ -791,7 +788,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 5 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 3 件を見た(親が手元に無い 1 件は判定していない)",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
