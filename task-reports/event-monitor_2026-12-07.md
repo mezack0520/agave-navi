@@ -14,3 +14,4 @@
 - 悪化: `required_field_empty` 0→6。今日の新規6件(手書きの new-events.json)に dateDisplay が無かった。6件を compact_date で埋め、`merge-new-events.py` が新規で dateDisplay を埋めるようにした(self-test 追加・通過)。
 - 監査の拡張: `series_organizer_ig_conflict`(info)。`series_organizer_ig_missing` が件数だけ出して外していた「出典が別の handle の回」を一覧で出す。初回5件(いばたま vol.9 の @ibatama.ta29 と vol.10 の @tanical2929 など)。どちらが主催のアカウントかはブラウザ要。
 - clone 削除済み。
+- health(10:59)はメールを送った後、auto-fix-log.json の衝突で push に失敗し、mail-state と mailedOn が残らなかった。送った17件に mailedOn、mail-state に今日を手で入れた。合図はもう1本が push 済みで、2通目は出さない。
