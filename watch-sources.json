@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-09 06:40 JST",
+ "generated": "2026-12-09 06:43 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
-  "igAccounts": 466,
+  "igAccounts": 467,
   "awaitingNextEdition": 601,
   "officialSiteCandidates": 91,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 110,
+  "igNeedsBrowser": 111,
   "igDead": 8
  },
  "igAccounts": [
@@ -556,6 +556,16 @@
    "eventCount": 2,
    "lastEventName": "Mt.Fuji Plants 5周年祭 5TH ANNIVERSARY — CHAPTER 2",
    "lastEventDate": "2027-01-16",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "personal"
+  },
+  {
+   "handle": "itoshima.bariyoka_tanikuichi",
+   "url": "https://www.instagram.com/itoshima.bariyoka_tanikuichi/",
+   "eventCount": 2,
+   "lastEventName": "第7回 糸島ばりよか多肉市（リベンジ開催）",
+   "lastEventDate": "2027-01-17",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "personal"
@@ -1619,6 +1629,16 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "api"
+  },
+  {
+   "handle": "yamaharu_engei",
+   "url": "https://www.instagram.com/yamaharu_engei/",
+   "eventCount": 1,
+   "lastEventName": "Succulent Party Vol.6（やまはる園芸）",
+   "lastEventDate": "2027-01-30",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "shokubutsu_club",
@@ -4636,16 +4656,6 @@
    "eventCount": 1,
    "lastEventName": "第4回 ぷらっと 多肉フェス！",
    "lastEventDate": "2026-12-05",
-   "hasUpcoming": false,
-   "priority": 2,
-   "apiStatus": "personal"
-  },
-  {
-   "handle": "itoshima.bariyoka_tanikuichi",
-   "url": "https://www.instagram.com/itoshima.bariyoka_tanikuichi/",
-   "eventCount": 1,
-   "lastEventName": "第7回 糸島ばりよか多肉市",
-   "lastEventDate": "2026-12-06",
    "hasUpcoming": false,
    "priority": 2,
    "apiStatus": "personal"

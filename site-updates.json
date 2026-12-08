@@ -1,7 +1,27 @@
 {
   "_note": "events.json の差分の記録。scripts/track-updates.py が build-all.sh の先頭で積む。TOPの更新欄と feeds/updates.xml の元。来場の判断が変わることだけを採る(掲載/中止/延期/取り消し/日程変更/会場変更)。status の upcoming→past、説明文・画像・タグの変化は採らない。広く採るとノイズで埋まって読まれなくなる。保持は直近120件。",
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "items": [
+    {
+      "on": "2026-12-09",
+      "kind": "listed",
+      "slug": "itoshima-bariyoka-taniku-ichi-7th-2027-01",
+      "name": "第7回 糸島ばりよか多肉市（リベンジ開催）",
+      "date": "2027-01-17",
+      "dateEnd": "2027-01-17",
+      "prefecture": "福岡",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-09",
+      "kind": "listed",
+      "slug": "succulent-party-vol6-yamaharu-hamamatsu-2027-01",
+      "name": "Succulent Party Vol.6（やまはる園芸）",
+      "date": "2027-01-30",
+      "dateEnd": "2027-01-30",
+      "prefecture": "静岡",
+      "detail": ""
+    },
     {
       "on": "2026-12-08",
       "kind": "listed",
@@ -1180,26 +1200,6 @@
       "date": "2026-12-12",
       "dateEnd": "2026-12-12",
       "prefecture": "宮崎",
-      "detail": ""
-    },
-    {
-      "on": "2026-11-12",
-      "kind": "listed",
-      "slug": "morino-tanikuen-hanbaikai-kagoshima-2026-12",
-      "name": "森の多肉園販売会 in 鹿児島",
-      "date": "2026-12-13",
-      "dateEnd": "2026-12-13",
-      "prefecture": "鹿児島",
-      "detail": ""
-    },
-    {
-      "on": "2026-11-12",
-      "kind": "listed",
-      "slug": "back-to-the-forest-vol2-uju-osaka-2026-12",
-      "name": "BACK TO THE FOREST vol.2",
-      "date": "2026-12-20",
-      "dateEnd": "2026-12-20",
-      "prefecture": "大阪",
       "detail": ""
     }
   ]
