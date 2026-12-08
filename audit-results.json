@@ -1,5 +1,5 @@
 {
-  "total": 821,
+  "total": 818,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -229,7 +229,7 @@
     },
     "upcoming_with_image": {
       "title": "開催予定でimageUrlがある",
-      "count": 101,
+      "count": 98,
       "items": [
         "agave-coffee-tokidoki-watashi-fujioka-2026-12",
         "aichin-shokusai-new-year-party-2027",
@@ -277,7 +277,7 @@
     },
     "events_with_image": {
       "title": "imageUrlがある全イベント",
-      "count": 493,
+      "count": 490,
       "items": [
         "agabase-2nd-tomisato-2026-09",
         "agave-coffee-tokidoki-watashi-fujioka-2026-12",
@@ -325,7 +325,7 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 68,
+      "count": 71,
       "items": [
         "bizarrefarm-spring-fes-10th-2027-03",
         "botanical-garden-hokoten-nishigawa-2026-12",
@@ -343,6 +343,9 @@
         "gamagori-taniku-festa-7th-2027-03",
         "gamagori-taniku-festa-hyogo-5th-2027-04",
         "heartplants-backplain77-toyonaka-2027-02",
+        "iimono-revolution-26winter-1st-chikushino-2026-12",
+        "iimono-revolution-26winter-2nd-chikushino-2027-01",
+        "iimono-revolution-26winter-3rd-chikushino-2027-01",
         "isij-big-bazaar-2027-05-23",
         "isij-big-bazaar-2027-07-11",
         "isij-big-bazaar-2027-09-26",
@@ -363,10 +366,7 @@
         "lier-taniku-festival-shimizu-2026-12",
         "lier-taniku-festival-tamana-2027-01",
         "lier-taniku-festival-tokorozawa-2026-12",
-        "lier-taniku-festival-ube-2027-01",
-        "love-green-market-vol3-ichihara-2026-12",
-        "mellow-new-year-popup-toon-2027-01",
-        "midorigakuen-mini-akashi-2027-05"
+        "lier-taniku-festival-ube-2027-01"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -788,7 +788,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 5 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 3 件を見た",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -997,7 +997,7 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 68,
+      "count": 71,
       "items": [
         "2026-12-10 lier-taniku-festival-kariya-2026-12",
         "2026-12-11 lier-taniku-festival-shimizu-2026-12",
@@ -1007,6 +1007,7 @@
         "2026-12-13 botanical-garden-hokoten-nishigawa-2026-12",
         "2026-12-13 lahaina-rahachu-christmas-2026-12",
         "2026-12-19 chie-gotoh-taniku-yoseue-hachi-shironeko-kamakura-2026-12",
+        "2026-12-19 iimono-revolution-26winter-1st-chikushino-2026-12",
         "2026-12-19 kimtaro-sakura-christmas-event-2026-12",
         "2026-12-19 natural-finkees-2nd-kitakyushu-2026-12",
         "2026-12-19 sumori-open-garden-natori-2026-12",
@@ -1017,6 +1018,7 @@
         "2026-12-27 lier-taniku-festival-natori-2026-12",
         "2027-01-01 mellow-new-year-popup-toon-2027-01",
         "2027-01-08 lier-taniku-festival-hyuga-2027-01",
+        "2027-01-09 iimono-revolution-26winter-2nd-chikushino-2027-01",
         "2027-01-09 lier-taniku-festival-tamana-2027-01",
         "2027-01-10 lier-taniku-festival-nagasaki-2027-01",
         "2027-01-10 picnic-garden-hatsuuri-sendai-2027-01",
@@ -1027,6 +1029,7 @@
         "2027-01-17 chinki-plants-flea-market-2027-01",
         "2027-01-17 taniku-viva-marche-1st-honjo-2027-01",
         "2027-01-17 yamaokuya-tandoku-hanbaikai-nirasaki-2027-01",
+        "2027-01-23 iimono-revolution-26winter-3rd-chikushino-2027-01",
         "2027-01-23 lier-taniku-festival-ube-2027-01",
         "2027-01-24 lier-taniku-festival-oda-2027-01",
         "2027-01-25 lier-taniku-festival-fukuyama-2027-01",
@@ -1035,10 +1038,7 @@
         "2027-02-20 enjoy-place-6th-2027-02",
         "2027-02-20 reptiles-fever-hentai-shokubutsu-fes-vol1-intex-osaka-2027-02",
         "2027-02-20 santafe-shunensai-2027-02",
-        "2027-02-27 picnic-garden-plaza-hana-fukushima-2027-02",
-        "2027-02-27 shokubutsu-chudoku-vol3-2027-02",
-        "2027-02-28 taniku-viva-marche-2nd-honjo-2027-02",
-        "2027-03-07 botanical-x-2027-03"
+        "2027-02-27 picnic-garden-plaza-hana-fukushima-2027-02"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
@@ -1624,12 +1624,8 @@
     },
     "image_host_unrelated": {
       "title": "開催予定の画像が、その回のどの頁とも別のホストにある",
-      "count": 3,
-      "items": [
-        "2026-12-19 iimono-revolution-26winter-1st-chikushino-2026-12: stat.ameba.jp（url=ameblo.jp / sourceUrl=ameblo.jp）",
-        "2027-01-09 iimono-revolution-26winter-2nd-chikushino-2027-01: stat.ameba.jp（url=ameblo.jp / sourceUrl=ameblo.jp）",
-        "2027-01-23 iimono-revolution-26winter-3rd-chikushino-2027-01: stat.ameba.jp（url=ameblo.jp / sourceUrl=ameblo.jp）"
-      ],
+      "count": 0,
+      "items": [],
       "note": "画像を開いてその回の告知かを見る。別物なら imageUrl を消し、scripts/image-rejected.json に {imageUrl, reason, on} を足す(enrich が書き戻さなくなる)。正しければそのままでよい",
       "severity": "info"
     },
