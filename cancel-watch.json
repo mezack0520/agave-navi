@@ -1,6 +1,6 @@
 {
   "_note": "開催予定の回について、主催者の出典に中止・延期の兆候が出ていないかを毎日見た結果。scripts/check-cancelled.py が書く。suspects は「人が見る理由がある」だけで、中止の証拠ではない。一次情報を確認して、中止なら events.json の eventStatus を cancelled にする(削除しない)。**画像の中の文字は読めない。**主催者が告知を画像で出す型は signature の変化でしか拾えないので、ノイズは織り込んでいる。errors が空でないときは巡回そのものが失敗しているので、suspects が0件でも「兆候なし」とは言えない。",
-  "sweptOn": "2026-12-08",
+  "sweptOn": "2026-12-09",
   "stats": {
     "targets": 10,
     "fetched": 10,
@@ -16,14 +16,14 @@
   "pages": {
     "botanical-garden-hokoten-nishigawa-2026-12": {
       "url": "https://www.city.okayama.jp/kankou/0000007281.html",
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-09",
       "signature": {
-        "text": "ac87579ede90c98c",
+        "text": "449d910d5c5ba46f",
         "images": "169bcfe5f871ce9b",
         "textLen": 1732,
         "imageCount": 9
       },
-      "prevTextLen": 1705,
+      "prevTextLen": 1732,
       "sigScope": "article",
       "sigRule": 2,
       "imgRule": 1,
@@ -39,19 +39,19 @@
       ],
       "firstSeenOn": "2026-11-26",
       "badChars": 0,
-      "textOnlyChanges": 8,
+      "textOnlyChanges": 9,
       "imageOnlyChanges": 0
     },
     "botanical-lover-takadanobaba-2026-12": {
       "url": "https://www.threads.com/@felicita_plants/post/DgHkNrYkZ-1",
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-09",
       "signature": {
         "text": "3e42e385075b9b56",
         "images": "e3b0c44298fc1c14",
         "textLen": 7,
         "imageCount": 0
       },
-      "prevTextLen": null,
+      "prevTextLen": 7,
       "sigScope": "page",
       "sigRule": 2,
       "imgRule": 1,
@@ -70,7 +70,7 @@
     },
     "necomoss-bikakushida-protoleaf-futako-2026-12": {
       "url": "https://www.protoleaf.com/?p=24527",
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-09",
       "signature": {
         "text": "a1c1c428862ddfd8",
         "images": "f0c11813d8ff4ba0",
@@ -100,7 +100,7 @@
     },
     "hanatomofesta-2026": {
       "url": "https://hanatomofesta.com/",
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-09",
       "signature": {
         "text": "22726845c508343c",
         "images": "33fb0c0bbc44bbc3",
@@ -128,7 +128,7 @@
     },
     "tokai-okibota-2026": {
       "url": "https://h27664.wixsite.com/orchidbotanical/en/blank-4/tokaiokibota-2026",
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-09",
       "signature": {
         "text": "fe4b7498d127fc87",
         "images": "49ed9e187652c51c",
@@ -156,7 +156,7 @@
     },
     "isij-tokyo-reikai-2026-12-20": {
       "url": "http://isij.net/event",
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-09",
       "signature": {
         "text": "c0083f6638ebe041",
         "images": "68f1147f1ae141ea",
@@ -189,7 +189,7 @@
     },
     "mandara-taniku-matsuri-hibikinada-2026-12": {
       "url": "https://note.com/mandara_medaka/n/n52786d54e55c",
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-09",
       "signature": {
         "text": "63de6d1f325df593",
         "images": "dd51ba6655db5fe5",
@@ -215,7 +215,7 @@
     },
     "isij-big-bazaar-2027-01-10": {
       "url": "http://isij.net/",
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-09",
       "signature": {
         "text": "37ec63b94169a157",
         "images": "bbba9bbf0f8d244f",
@@ -244,14 +244,14 @@
     },
     "tanitopia-daiisshou-fukaya-2027-01": {
       "url": "https://www.threads.com/@youme_ta29_youme/post/DfsvWv0nDFU",
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-09",
       "signature": {
         "text": "3e42e385075b9b56",
         "images": "e3b0c44298fc1c14",
         "textLen": 7,
         "imageCount": 0
       },
-      "prevTextLen": null,
+      "prevTextLen": 7,
       "sigScope": "page",
       "sigRule": 2,
       "imgRule": 1,
@@ -270,14 +270,14 @@
     },
     "botanical-monsters-2027-okazaki": {
       "url": "https://botanical-monsters.chibigo-tokai.com/",
-      "checkedOn": "2026-12-08",
+      "checkedOn": "2026-12-09",
       "signature": {
-        "text": "bf1d32acfc42e73b",
-        "images": "4ae36148939453c3",
-        "textLen": 6086,
-        "imageCount": 170
+        "text": "3dbb9a696adcc9ad",
+        "images": "3f1f7ee0f222f5bf",
+        "textLen": 6150,
+        "imageCount": 178
       },
-      "prevTextLen": 5995,
+      "prevTextLen": 6086,
       "sigScope": "page",
       "sigRule": 2,
       "imgRule": 1,

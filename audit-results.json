@@ -1,5 +1,5 @@
 {
-  "total": 808,
+  "total": 812,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -513,8 +513,10 @@
     },
     "tbd_start_near": {
       "title": "詳細未定(tbd)のまま開催10日前を切り、7日以上見ていない",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "2026-12-19 botanical-style-fukuoka-minato-2026-12: あと10日、最後に見たのは 2026-10-08"
+      ],
       "note": "主催の最新の告知で会場と時刻を確かめて埋め、eventStatus を外す。出ていなければ log-fix.py --kind tbd_start_near --target <slug> --action reviewed で見たことを残す",
       "severity": "urgent"
     },
@@ -962,12 +964,8 @@
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 3,
-      "items": [
-        "2026-12-13 RIBBON FROWERS +PLANTS POPUP(見送り)",
-        "2026-12-20 多肉と雑貨のビバマルシェ with 多肉ワンダーランド(掲載済み)",
-        "2027-01-17 多肉と雑貨のビバマルシェ 第1回(掲載済み)"
-      ],
+      "count": 0,
+      "items": [],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
@@ -1182,9 +1180,10 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 1,
+      "count": 2,
       "items": [
-        "@botalife_pachy 2026-12-12,2026-12-19: 【Euphorbia Fair -第2弾-】 先月に続きEuphorbia Fairを開催致します!!️ イタリア株やス https://www.instagram.com/p/Dgo-xEGo739/"
+        "@botalife_pachy 2026-12-19: 【Euphorbia Fair -第2弾-】 先月に続きEuphorbia Fairを開催致します!!️ イタリア株やス https://www.instagram.com/p/Dgo-xEGo739/",
+        "@tokiwapark.official 2026-12-12: ~香るクリスマスリース作り〜 冬のアロマクラフト講座✨ 植物の花などから抽出した精油を使った クリスマスの季節にぴったり https://www.instagram.com/p/Dgo6VKRJwDr/"
       ],
       "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら掲載し、出店告知なら何もしない",
       "severity": "info"
@@ -1233,8 +1232,12 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 0,
-      "items": [],
+      "count": 3,
+      "items": [
+        "2026-12-12 botalife-euphorbia-fair-2nd-2026-12: https://www.instagram.com/p/Dgo-xEGo739/（sourcePost）",
+        "2026-12-19 chie-gotoh-taniku-yoseue-hachi-shironeko-kamakura-2026-12: https://www.instagram.com/p/DgqdBRZEpyx/（caption）",
+        "2027-03-07 kinshakusai-spring-2027-03: https://www.instagram.com/p/DgmtPPBzpZi/（sourcePost）"
+      ],
       "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
       "severity": "info"
     },
@@ -1578,8 +1581,11 @@
     },
     "rejected_revisit_due": {
       "title": "再評価待ちの見送りが開催10日前を切ったのに見ていない",
-      "count": 0,
-      "items": [],
+      "count": 2,
+      "items": [
+        "sumori-open-garden-2026-12: 開催 2026-12-19・最終評価 2026-11-29",
+        "yubisakino-jyunin-winter-event-2026-12: 開催 2026-12-19・最終評価 2026-11-25"
+      ],
       "note": "出店者の一覧・施設の告知など、保留の理由に書いた一次情報が出ていないかを見て、掲載するか見送りを確定する。決められなければ revisitedOn に実行日を書き、理由の末尾に見たことを一文足す(その回は開催日まで出ない)。開催日を過ぎると rejected_revisit_expired に移り、もう掲載できない",
       "severity": "urgent"
     },
