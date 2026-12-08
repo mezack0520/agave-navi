@@ -395,10 +395,11 @@ def known_elsewhere(cap, iso, day_index, rejected_by_day, code=''):
         # 出店者の予定表は短い名前か開催地の市だけを書く(「11/21.22 HAZE(茨城)」「11/21 岡山県津山市」)。
         # 語が短いので、その日付の前後(同じ予定の行)に出たときだけ当てる
         near = date_windows(cap, iso)
-        h = name_head(e)
-        if h and near and (re.search(r'(?<![a-z])' + re.escape(h) + r'(?![a-z])', near)
-                           if h.isascii() else h in near.replace(' ', '')):
-            return True
+        # 略称は aliases に置く(「花友フェスタ」を予定表は「12/19 花友(大阪)」と書く)
+        for h in {name_head(x) for x in [e] + [{'name': a} for a in (e.get('aliases') or [])]}:
+            if h and near and (re.search(r'(?<![a-z])' + re.escape(h) + r'(?![a-z])', near)
+                               if h.isascii() else h in near.replace(' ', '')):
+                return True
         city = location_city(e)
         if city and city in near.replace(' ', ''):
             return True
@@ -982,6 +983,8 @@ def self_test():
                           {'slug': 'g', 'name': '多肉 マルシェ', 'location': '市民ホール（大阪府大阪市北区1）'}]}
     chk('名前の先頭の語で既知', known_elsewhere('【今後のスケジュール】 ･11/21.22 HAZE(茨城)', '2026-11-21', di2, {}), True)
     chk('2字の名前でも既知', known_elsewhere('･11/28 植祭(静岡 つま恋)', '2026-11-28', di2, {}), True)
+    _di3 = {'2026-12-19': [{'slug': 'hf', 'name': '第9回 花友フェスタ', 'aliases': ['花友'], 'location': 'インテックス大阪'}]}
+    chk('略称の aliases で既知', known_elsewhere('【今後のスケジュール】 ･12/19 花友(大阪)', '2026-12-19', _di3, {}), True)
     chk('開催地の市で既知', known_elsewhere('第4弾 11/21 岡山県津山市', '2026-11-21', di2, {}), True)
     chk('一般名の先頭語では当てない', known_elsewhere('多肉の即売会 11/28', '2026-11-28', di2, {}), False)
     chk('日付から離れた語では当てない', known_elsewhere('11/21 新作入荷。' + 'あ' * 40 + ' 先月は HAZE に出店', '2026-11-21', di2, {}), False)

@@ -2642,6 +2642,22 @@
    "target": "iimono-revolution-26winter-1st-chikushino-2026-12",
    "action": "fixed",
    "detail": "enrich が入れた主催ブログの og:image(7月の店内写真)を3回とも外し image-rejected に記録"
+  },
+  {
+   "on": "2026-12-09",
+   "task": "event-monitor",
+   "kind": "organizer_unlisted_dates",
+   "target": "@tokiwapark.official 2026-12-12",
+   "action": "rejected",
+   "detail": "Dgo6VKRJwDr はアロマのリース作り講座(WS単独)"
+  },
+  {
+   "on": "2026-12-09",
+   "task": "event-monitor",
+   "kind": "organizer_unlisted_dates",
+   "target": "@botalife_pachy 2026-12-19",
+   "action": "reviewed",
+   "detail": "Dgo-xEGo739 の今後の予定表の 12/19 花友(大阪)は掲載済みの花友フェスタへの出店。予定表の略称を aliases で当てるよう ig-organizer-watch.known_elsewhere を直し、花友フェスタ2回に alias 花友"
   }
  ]
 }
