@@ -1,5 +1,5 @@
 {
-  "total": 818,
+  "total": 817,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -788,7 +788,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 3 件を見た(親が手元に無い 1 件は判定していない)",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -1178,11 +1178,8 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 2,
-      "items": [
-        "@botalife_pachy 2026-12-19: 【Euphorbia Fair -第2弾-】 先月に続きEuphorbia Fairを開催致します!!️ イタリア株やス https://www.instagram.com/p/Dgo-xEGo739/",
-        "@tokiwapark.official 2026-12-12: ~香るクリスマスリース作り〜 冬のアロマクラフト講座✨ 植物の花などから抽出した精油を使った クリスマスの季節にぴったり https://www.instagram.com/p/Dgo6VKRJwDr/"
-      ],
+      "count": 0,
+      "items": [],
       "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら掲載し、出店告知なら何もしない",
       "severity": "info"
     },
@@ -1230,8 +1227,10 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "2026-12-19 sumori-open-garden-natori-2026-12: https://www.instagram.com/p/Dgq0te4E7Zs/（sourcePost）"
+      ],
       "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
       "severity": "info"
     },

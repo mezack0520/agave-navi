@@ -2,13 +2,8 @@
   "_note": "開催予定の回について、主催者の出典に中止・延期の兆候が出ていないかを毎日見た結果。scripts/check-cancelled.py が書く。suspects は「人が見る理由がある」だけで、中止の証拠ではない。一次情報を確認して、中止なら events.json の eventStatus を cancelled にする(削除しない)。**画像の中の文字は読めない。**主催者が告知を画像で出す型は signature の変化でしか拾えないので、ノイズは織り込んでいる。errors が空でないときは巡回そのものが失敗しているので、suspects が0件でも「兆候なし」とは言えない。",
   "sweptOn": "2026-12-09",
   "stats": {
-    "targets": 10,
-    "fetched": 10,
-    "grownSkipped": 2,
-    "grownSkippedSlugs": [
-      "botanical-garden-hokoten-nishigawa-2026-12",
-      "botanical-monsters-2027-okazaki"
-    ]
+    "targets": 13,
+    "fetched": 13
   },
   "errors": [],
   "logicErrors": [],
@@ -154,6 +149,34 @@
       "textOnlyChanges": 0,
       "imageOnlyChanges": 0
     },
+    "iimono-revolution-26winter-1st-chikushino-2026-12": {
+      "url": "https://ameblo.jp/yubisakino-jyunin/entry-12985701779.html",
+      "checkedOn": "2026-12-09",
+      "signature": {
+        "text": "adda4763922b6af0",
+        "images": "0f554263b5046154",
+        "textLen": 5521,
+        "imageCount": 12
+      },
+      "prevTextLen": null,
+      "sigScope": "article",
+      "sigRule": 2,
+      "imgRule": 1,
+      "scopeSince": null,
+      "strong": [],
+      "weak": [],
+      "datesNamed": 6,
+      "eventDateSeen": true,
+      "startDateIsPageMeta": false,
+      "wrongPlace": false,
+      "pagePrefs": [
+        "福岡"
+      ],
+      "firstSeenOn": "2026-12-09",
+      "badChars": 0,
+      "textOnlyChanges": 0,
+      "imageOnlyChanges": 0
+    },
     "isij-tokyo-reikai-2026-12-20": {
       "url": "http://isij.net/event",
       "checkedOn": "2026-12-09",
@@ -209,6 +232,34 @@
       "wrongPlace": false,
       "pagePrefs": [],
       "firstSeenOn": "2026-10-27",
+      "badChars": 0,
+      "textOnlyChanges": 0,
+      "imageOnlyChanges": 0
+    },
+    "iimono-revolution-26winter-2nd-chikushino-2027-01": {
+      "url": "https://ameblo.jp/yubisakino-jyunin/entry-12985701779.html",
+      "checkedOn": "2026-12-09",
+      "signature": {
+        "text": "adda4763922b6af0",
+        "images": "0f554263b5046154",
+        "textLen": 5521,
+        "imageCount": 12
+      },
+      "prevTextLen": null,
+      "sigScope": "article",
+      "sigRule": 2,
+      "imgRule": 1,
+      "scopeSince": null,
+      "strong": [],
+      "weak": [],
+      "datesNamed": 6,
+      "eventDateSeen": true,
+      "startDateIsPageMeta": false,
+      "wrongPlace": false,
+      "pagePrefs": [
+        "福岡"
+      ],
+      "firstSeenOn": "2026-12-09",
       "badChars": 0,
       "textOnlyChanges": 0,
       "imageOnlyChanges": 0
@@ -277,7 +328,7 @@
         "textLen": 6150,
         "imageCount": 178
       },
-      "prevTextLen": 6086,
+      "prevTextLen": 6150,
       "sigScope": "page",
       "sigRule": 2,
       "imgRule": 1,
@@ -292,6 +343,34 @@
         "愛知"
       ],
       "firstSeenOn": "2026-11-18",
+      "badChars": 0,
+      "textOnlyChanges": 0,
+      "imageOnlyChanges": 0
+    },
+    "iimono-revolution-26winter-3rd-chikushino-2027-01": {
+      "url": "https://ameblo.jp/yubisakino-jyunin/entry-12985701779.html",
+      "checkedOn": "2026-12-09",
+      "signature": {
+        "text": "adda4763922b6af0",
+        "images": "0f554263b5046154",
+        "textLen": 5521,
+        "imageCount": 12
+      },
+      "prevTextLen": null,
+      "sigScope": "article",
+      "sigRule": 2,
+      "imgRule": 1,
+      "scopeSince": null,
+      "strong": [],
+      "weak": [],
+      "datesNamed": 6,
+      "eventDateSeen": true,
+      "startDateIsPageMeta": false,
+      "wrongPlace": false,
+      "pagePrefs": [
+        "福岡"
+      ],
+      "firstSeenOn": "2026-12-09",
       "badChars": 0,
       "textOnlyChanges": 0,
       "imageOnlyChanges": 0
