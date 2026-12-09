@@ -1,5 +1,5 @@
 {
-  "total": 825,
+  "total": 837,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -325,8 +325,9 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 71,
+      "count": 77,
       "items": [
+        "bikaku-mafia-hakata-taiwan-sale-2026-12",
         "bizarrefarm-spring-fes-10th-2027-03",
         "botanical-garden-hokoten-nishigawa-2026-12",
         "botanical-x-2027-03",
@@ -335,6 +336,7 @@
         "chie-gotoh-taniku-yoseue-hachi-shironeko-kamakura-2026-12",
         "chinki-plants-flea-market-2027-01",
         "chinki-plants-flea-market-2027-04",
+        "collectors-plant-fair-musashino-kadan-2027-02",
         "enichi-vol19-2027-03",
         "enjoy-place-6th-2027-02",
         "enjoy-place-bangaihen-2026-12",
@@ -364,9 +366,7 @@
         "lier-taniku-festival-natori-2026-12",
         "lier-taniku-festival-oda-2027-01",
         "lier-taniku-festival-shimizu-2026-12",
-        "lier-taniku-festival-tamana-2027-01",
-        "lier-taniku-festival-tokorozawa-2026-12",
-        "lier-taniku-festival-ube-2027-01"
+        "lier-taniku-festival-tamana-2027-01"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -851,8 +851,10 @@
     },
     "venue_slug_romaji_candidates": {
       "title": "掲載3件以上でURLがハッシュのままの会場",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "鶴仙園池袋店(3件) → /venue/v-fb6f3f31/"
+      ],
       "note": "sitelib._VENUE_ROMAJI_RAW にローマ字を足す。旧slugは必ず _VENUE_REDIRECTS_RAW に残す(URLが変わるため)",
       "severity": "urgent"
     },
@@ -964,20 +966,20 @@
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 0,
-      "items": [],
+      "count": 4,
+      "items": [
+        "2026-12-19 O’plants POP UP 2026(掲載済み)",
+        "2027-01-04 SENJU PLANTS(掲載済み)",
+        "2027-01-17 日本サボテン狂人会 新年総会・交換会（2027年1月）(見送り)",
+        "2027-03-27 フェルム・ド・フェスティバル Vol.32(見送り)"
+      ],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 4,
-      "items": [
-        "2026-12-19 O’plants POP UP 2026",
-        "2027-01-04 SENJU PLANTS",
-        "2027-01-17 日本サボテン狂人会 新年総会・交換会（2027年1月）",
-        "2027-03-27 フェルム・ド・フェスティバル Vol.32"
-      ],
+      "count": 0,
+      "items": [],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -1004,19 +1006,22 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 71,
+      "count": 77,
       "items": [
         "2026-12-10 lier-taniku-festival-kariya-2026-12",
         "2026-12-11 lier-taniku-festival-shimizu-2026-12",
+        "2026-12-12 bikaku-mafia-hakata-taiwan-sale-2026-12",
         "2026-12-12 love-green-market-vol3-ichihara-2026-12",
         "2026-12-12 plant-guild-popup-vol6-fukuchiyama-2026-12",
         "2026-12-12 the-taniku-expo-osanbashi-2026-12",
         "2026-12-13 botanical-garden-hokoten-nishigawa-2026-12",
         "2026-12-13 lahaina-rahachu-christmas-2026-12",
+        "2026-12-16 togetoshika-grand-open-kanuma-2026-12",
         "2026-12-19 chie-gotoh-taniku-yoseue-hachi-shironeko-kamakura-2026-12",
         "2026-12-19 iimono-revolution-26winter-1st-chikushino-2026-12",
         "2026-12-19 kimtaro-sakura-christmas-event-2026-12",
         "2026-12-19 natural-finkees-2nd-kitakyushu-2026-12",
+        "2026-12-19 oplants-popup-kakusen-en-ikebukuro-2026-12",
         "2026-12-19 sumori-open-garden-natori-2026-12",
         "2026-12-20 isij-tokyo-reikai-2026-12-20",
         "2026-12-20 nbgarden-festa-shizuoka-2026-12",
@@ -1024,6 +1029,7 @@
         "2026-12-26 lier-taniku-festival-tokorozawa-2026-12",
         "2026-12-27 lier-taniku-festival-natori-2026-12",
         "2027-01-01 mellow-new-year-popup-toon-2027-01",
+        "2027-01-04 senju-plants-kitasenju-2027-01",
         "2027-01-08 lier-taniku-festival-hyuga-2027-01",
         "2027-01-09 iimono-revolution-26winter-2nd-chikushino-2027-01",
         "2027-01-09 lier-taniku-festival-tamana-2027-01",
@@ -1041,11 +1047,7 @@
         "2027-01-24 lier-taniku-festival-oda-2027-01",
         "2027-01-25 lier-taniku-festival-fukuyama-2027-01",
         "2027-01-30 succulent-party-vol6-yamaharu-hamamatsu-2027-01",
-        "2027-02-06 heartplants-backplain77-toyonaka-2027-02",
-        "2027-02-20 enjoy-place-6th-2027-02",
-        "2027-02-20 reptiles-fever-hentai-shokubutsu-fes-vol1-intex-osaka-2027-02",
-        "2027-02-20 santafe-shunensai-2027-02",
-        "2027-02-27 picnic-garden-plaza-hana-fukushima-2027-02"
+        "2027-02-06 heartplants-backplain77-toyonaka-2027-02"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
@@ -1187,10 +1189,8 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 1,
-      "items": [
-        "@hirata_ns.odo 2027-01-30,2027-01-31: 大人気イベントの開催が決定しました👏👏 横山直樹氏の【クリスマスローズ&原種シクラメンの世界】✨ 2027年1月30日( https://www.instagram.com/p/DgrUyG_kUF1/"
-      ],
+      "count": 0,
+      "items": [],
       "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら掲載し、出店告知なら何もしない",
       "severity": "info"
     },

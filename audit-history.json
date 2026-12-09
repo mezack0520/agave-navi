@@ -2005,12 +2005,13 @@
   },
   {
    "date": "2026-12-10",
-   "urgent": {},
+   "urgent": {
+    "venue_slug_romaji_candidates": 1
+   },
    "info": {
     "series_organizer_ig_conflict": 4,
-    "coverage_gaps": 4,
+    "coverage_gap_stale": 4,
     "cancel_suspects": 1,
-    "organizer_unlisted_dates": 1,
     "eyecatch_candidates_pending": 2,
     "cross_script_duplicate": 1
    },
@@ -2019,13 +2020,13 @@
     "thin_archived": 49,
     "upcoming_with_image": 98,
     "events_with_image": 490,
-    "upcoming_no_image": 71,
+    "upcoming_no_image": 77,
     "ongoing_events": 1,
     "workflow_secrets": 7,
-    "eyecatch_backlog": 71
+    "eyecatch_backlog": 77
    },
-   "events": 897,
-   "upcoming": 169
+   "events": 903,
+   "upcoming": 175
   }
  ]
 }

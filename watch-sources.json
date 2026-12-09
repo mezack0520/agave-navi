@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-10 06:40 JST",
+ "generated": "2026-12-10 06:45 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
-  "igAccounts": 468,
+  "igAccounts": 473,
   "awaitingNextEdition": 601,
   "officialSiteCandidates": 91,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 111,
+  "igNeedsBrowser": 116,
   "igDead": 8
  },
  "igAccounts": [
@@ -536,6 +536,16 @@
    "eventCount": 2,
    "lastEventName": "HATSUURI 2027（PLANTS DEALER・BI NOAH CAUDEX 3店舗合同初売り）",
    "lastEventDate": "2027-01-01",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "miyaki0415",
+   "url": "https://www.instagram.com/miyaki0415/",
+   "eventCount": 2,
+   "lastEventName": "SENJU PLANTS",
+   "lastEventDate": "2027-01-04",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -1421,6 +1431,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "bikaku_mafia_hkt",
+   "url": "https://www.instagram.com/bikaku_mafia_hkt/",
+   "eventCount": 1,
+   "lastEventName": "台湾株即売会（Bikaku Mafia 博多店）",
+   "lastEventDate": "2026-12-12",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
+  },
+  {
    "handle": "sw__plants",
    "url": "https://www.instagram.com/sw__plants/",
    "eventCount": 1,
@@ -1491,6 +1511,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "togeshika_muffin",
+   "url": "https://www.instagram.com/togeshika_muffin/",
+   "eventCount": 1,
+   "lastEventName": "棘ト鹿 - TOGETOSHIKA - GRAND OPEN",
+   "lastEventDate": "2026-12-16",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
+  },
+  {
    "handle": "shironekokamakura",
    "url": "https://www.instagram.com/shironekokamakura/",
    "eventCount": 1,
@@ -1519,6 +1549,16 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "api"
+  },
+  {
+   "handle": "kakusen_en_ikebukuro",
+   "url": "https://www.instagram.com/kakusen_en_ikebukuro/",
+   "eventCount": 1,
+   "lastEventName": "O’plants POP UP 2026（鶴仙園池袋店）",
+   "lastEventDate": "2026-12-19",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "nb_garden2015",
@@ -1661,6 +1701,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "_cactustar_",
+   "url": "https://www.instagram.com/_cactustar_/",
+   "eventCount": 1,
+   "lastEventName": "Collectors' Plant Fair（PlantCentre 武蔵野花壇）",
+   "lastEventDate": "2027-02-20",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
+  },
+  {
    "handle": "cosmo_fes_official",
    "url": "https://www.instagram.com/cosmo_fes_official/",
    "eventCount": 1,
@@ -1679,6 +1729,16 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "api"
+  },
+  {
+   "handle": "moss_moss_1105",
+   "url": "https://www.instagram.com/moss_moss_1105/",
+   "eventCount": 1,
+   "lastEventName": "第1回 多肉植物イベント「MOSSフェス」",
+   "lastEventDate": "2027-03-19",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "platycerium_exhibition",
@@ -2556,16 +2616,6 @@
    "eventCount": 1,
    "lastEventName": "BOTANICAL（ガーデンプラザ華 福島店）",
    "lastEventDate": "2026-08-22",
-   "hasUpcoming": false,
-   "priority": 2,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "miyaki0415",
-   "url": "https://www.instagram.com/miyaki0415/",
-   "eventCount": 1,
-   "lastEventName": "GROW JAM PRESENTS 01",
-   "lastEventDate": "2026-08-23",
    "hasUpcoming": false,
    "priority": 2,
    "apiStatus": "api"
