@@ -1,5 +1,5 @@
 {
-  "total": 817,
+  "total": 825,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -814,8 +814,10 @@
     },
     "ongoing_events": {
       "title": "現在開催中のイベント(会期4日以上は一覧の「開催中」枠)",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "lier-taniku-festival-kariya-2026-12(2026-12-10〜2026-12-10/1日)"
+      ],
       "note": "status は upcoming のままでよい。past にすると一覧から消える。開催期間中は必ず出るので、減らす対象ではない",
       "severity": "metric"
     },
@@ -969,8 +971,13 @@
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 0,
-      "items": [],
+      "count": 4,
+      "items": [
+        "2026-12-19 O’plants POP UP 2026",
+        "2027-01-04 SENJU PLANTS",
+        "2027-01-17 日本サボテン狂人会 新年総会・交換会（2027年1月）",
+        "2027-03-27 フェルム・ド・フェスティバル Vol.32"
+      ],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -1080,8 +1087,10 @@
     },
     "cancel_suspects": {
       "title": "載せた回に中止・延期の兆候がある",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "2026-12-19 tokai-okibota-2026: 公式ページが変わった(本文: 777→782字 +0%)"
+      ],
       "note": "一次情報を確認する。中止なら events.json の eventStatus を cancelled にして cancelledOn / cancelReason を入れる。**削除しない。**URLを消すと共有リンクを踏んだ人に何も伝わらないまま当日を迎える。兆候が空振りだったときは何もしなくてよい(翌日の署名が基準になる)",
       "severity": "info"
     },
@@ -1178,8 +1187,10 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "@hirata_ns.odo 2027-01-30,2027-01-31: 大人気イベントの開催が決定しました👏👏 横山直樹氏の【クリスマスローズ&原種シクラメンの世界】✨ 2027年1月30日( https://www.instagram.com/p/DgrUyG_kUF1/"
+      ],
       "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら掲載し、出店告知なら何もしない",
       "severity": "info"
     },
@@ -1227,8 +1238,9 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 1,
+      "count": 2,
       "items": [
+        "2026-12-13 lahaina-rahachu-christmas-2026-12: https://www.instagram.com/reel/DgtFxRCSSG8/（caption）",
         "2026-12-19 sumori-open-garden-natori-2026-12: https://www.instagram.com/p/Dgq0te4E7Zs/（sourcePost）"
       ],
       "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",

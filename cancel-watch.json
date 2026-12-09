@@ -1,17 +1,28 @@
 {
   "_note": "開催予定の回について、主催者の出典に中止・延期の兆候が出ていないかを毎日見た結果。scripts/check-cancelled.py が書く。suspects は「人が見る理由がある」だけで、中止の証拠ではない。一次情報を確認して、中止なら events.json の eventStatus を cancelled にする(削除しない)。**画像の中の文字は読めない。**主催者が告知を画像で出す型は signature の変化でしか拾えないので、ノイズは織り込んでいる。errors が空でないときは巡回そのものが失敗しているので、suspects が0件でも「兆候なし」とは言えない。",
-  "sweptOn": "2026-12-09",
+  "sweptOn": "2026-12-10",
   "stats": {
     "targets": 13,
     "fetched": 13
   },
   "errors": [],
   "logicErrors": [],
-  "suspects": [],
+  "suspects": [
+    {
+      "slug": "tokai-okibota-2026",
+      "name": "東海オキボタ 2026",
+      "date": "2026-12-19",
+      "url": "https://h27664.wixsite.com/orchidbotanical/en/blank-4/tokaiokibota-2026",
+      "why": "公式ページが変わった(本文: 777→782字 +0%)",
+      "changed": [
+        "本文"
+      ]
+    }
+  ],
   "pages": {
     "botanical-garden-hokoten-nishigawa-2026-12": {
       "url": "https://www.city.okayama.jp/kankou/0000007281.html",
-      "checkedOn": "2026-12-09",
+      "checkedOn": "2026-12-10",
       "signature": {
         "text": "449d910d5c5ba46f",
         "images": "169bcfe5f871ce9b",
@@ -39,7 +50,7 @@
     },
     "botanical-lover-takadanobaba-2026-12": {
       "url": "https://www.threads.com/@felicita_plants/post/DgHkNrYkZ-1",
-      "checkedOn": "2026-12-09",
+      "checkedOn": "2026-12-10",
       "signature": {
         "text": "3e42e385075b9b56",
         "images": "e3b0c44298fc1c14",
@@ -65,7 +76,7 @@
     },
     "necomoss-bikakushida-protoleaf-futako-2026-12": {
       "url": "https://www.protoleaf.com/?p=24527",
-      "checkedOn": "2026-12-09",
+      "checkedOn": "2026-12-10",
       "signature": {
         "text": "a1c1c428862ddfd8",
         "images": "f0c11813d8ff4ba0",
@@ -95,7 +106,7 @@
     },
     "hanatomofesta-2026": {
       "url": "https://hanatomofesta.com/",
-      "checkedOn": "2026-12-09",
+      "checkedOn": "2026-12-10",
       "signature": {
         "text": "22726845c508343c",
         "images": "33fb0c0bbc44bbc3",
@@ -123,11 +134,11 @@
     },
     "tokai-okibota-2026": {
       "url": "https://h27664.wixsite.com/orchidbotanical/en/blank-4/tokaiokibota-2026",
-      "checkedOn": "2026-12-09",
+      "checkedOn": "2026-12-10",
       "signature": {
-        "text": "fe4b7498d127fc87",
+        "text": "1d4c09ad32daf4e7",
         "images": "49ed9e187652c51c",
-        "textLen": 777,
+        "textLen": 782,
         "imageCount": 7
       },
       "prevTextLen": 777,
@@ -146,19 +157,19 @@
       ],
       "firstSeenOn": "2026-10-20",
       "badChars": 0,
-      "textOnlyChanges": 0,
+      "textOnlyChanges": 1,
       "imageOnlyChanges": 0
     },
     "iimono-revolution-26winter-1st-chikushino-2026-12": {
       "url": "https://ameblo.jp/yubisakino-jyunin/entry-12985701779.html",
-      "checkedOn": "2026-12-09",
+      "checkedOn": "2026-12-10",
       "signature": {
         "text": "adda4763922b6af0",
         "images": "0f554263b5046154",
         "textLen": 5521,
         "imageCount": 12
       },
-      "prevTextLen": null,
+      "prevTextLen": 5521,
       "sigScope": "article",
       "sigRule": 2,
       "imgRule": 1,
@@ -179,7 +190,7 @@
     },
     "isij-tokyo-reikai-2026-12-20": {
       "url": "http://isij.net/event",
-      "checkedOn": "2026-12-09",
+      "checkedOn": "2026-12-10",
       "signature": {
         "text": "c0083f6638ebe041",
         "images": "68f1147f1ae141ea",
@@ -212,7 +223,7 @@
     },
     "mandara-taniku-matsuri-hibikinada-2026-12": {
       "url": "https://note.com/mandara_medaka/n/n52786d54e55c",
-      "checkedOn": "2026-12-09",
+      "checkedOn": "2026-12-10",
       "signature": {
         "text": "63de6d1f325df593",
         "images": "dd51ba6655db5fe5",
@@ -238,14 +249,14 @@
     },
     "iimono-revolution-26winter-2nd-chikushino-2027-01": {
       "url": "https://ameblo.jp/yubisakino-jyunin/entry-12985701779.html",
-      "checkedOn": "2026-12-09",
+      "checkedOn": "2026-12-10",
       "signature": {
         "text": "adda4763922b6af0",
         "images": "0f554263b5046154",
         "textLen": 5521,
         "imageCount": 12
       },
-      "prevTextLen": null,
+      "prevTextLen": 5521,
       "sigScope": "article",
       "sigRule": 2,
       "imgRule": 1,
@@ -266,7 +277,7 @@
     },
     "isij-big-bazaar-2027-01-10": {
       "url": "http://isij.net/",
-      "checkedOn": "2026-12-09",
+      "checkedOn": "2026-12-10",
       "signature": {
         "text": "37ec63b94169a157",
         "images": "bbba9bbf0f8d244f",
@@ -295,7 +306,7 @@
     },
     "tanitopia-daiisshou-fukaya-2027-01": {
       "url": "https://www.threads.com/@youme_ta29_youme/post/DfsvWv0nDFU",
-      "checkedOn": "2026-12-09",
+      "checkedOn": "2026-12-10",
       "signature": {
         "text": "3e42e385075b9b56",
         "images": "e3b0c44298fc1c14",
@@ -321,7 +332,7 @@
     },
     "botanical-monsters-2027-okazaki": {
       "url": "https://botanical-monsters.chibigo-tokai.com/",
-      "checkedOn": "2026-12-09",
+      "checkedOn": "2026-12-10",
       "signature": {
         "text": "3dbb9a696adcc9ad",
         "images": "3f1f7ee0f222f5bf",
@@ -349,14 +360,14 @@
     },
     "iimono-revolution-26winter-3rd-chikushino-2027-01": {
       "url": "https://ameblo.jp/yubisakino-jyunin/entry-12985701779.html",
-      "checkedOn": "2026-12-09",
+      "checkedOn": "2026-12-10",
       "signature": {
         "text": "adda4763922b6af0",
         "images": "0f554263b5046154",
         "textLen": 5521,
         "imageCount": 12
       },
-      "prevTextLen": null,
+      "prevTextLen": 5521,
       "sigScope": "article",
       "sigRule": 2,
       "imgRule": 1,

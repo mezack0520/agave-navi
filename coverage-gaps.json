@@ -1,10 +1,10 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2026-12-09",
+  "sweptOn": "2026-12-10",
   "sweptSources": {
     "leafla": {
       "ok": true,
-      "fetched": 43,
+      "fetched": 44,
       "unit": "day"
     },
     "nextmeet": {
@@ -30,30 +30,60 @@
   },
   "daysAhead": 45,
   "stats": {
-    "fetched": 43,
-    "candidates": 761,
-    "in_scope": 159,
+    "fetched": 44,
+    "candidates": 797,
+    "in_scope": 160,
     "covered": 120,
-    "known_rejected": 39,
-    "truncated_resolved": 129,
-    "truncated_unresolved": 3,
-    "day_page_missing": 2,
+    "known_rejected": 35,
+    "truncated_resolved": 0,
+    "truncated_unresolved": 6,
+    "day_page_missing": 1,
     "fetched_nextmeet": 4,
     "fetched_matome": 1,
     "fetched_organizer_index": 5,
     "fetched_pukubook": 13,
-    "in_scope_leafla": 67,
-    "truncated_unresolved_hits": 129,
-    "in_scope_nextmeet": 76,
+    "in_scope_leafla": 65,
+    "truncated_unresolved_hits": 264,
+    "in_scope_nextmeet": 79,
     "in_scope_organizer-index": 1,
     "in_scope_pukubook": 15,
-    "gaps_raw": 0
+    "gaps_raw": 5
   },
   "errors": [],
   "truncatedUnresolved": [
-    "12/07 追加 Coconimo SAIDAIJI マルシェが...",
-    "12/07 追加 ビニールハウス「農花」が多肉植物販売会の会場に...",
-    "12/07 追加 2nd BASEでA SPECIAL CHRI..."
+    "12/09 追加 革と花 Ivorysのしめ縄飾りワークショップ...",
+    "12/09 追加 八王子収穫祭が桑都の杜で12月13日に開催、地...",
+    "12/09 追加 第1回 多肉植物イベント「MOSSフェス」20...",
+    "12/09 追加 グリーンクラフトマルシェがモレラ岐阜で開催、L...",
+    "12/09 追加 「夜アンビエン」忘年会が安美園で12月19日開...",
+    "12/09 追加 Botanical Market －暮らしを彩..."
   ],
-  "gaps": []
+  "gaps": [
+    {
+      "date": "2026-12-19",
+      "title": "O’plants POP UP 2026",
+      "source": "leafla"
+    },
+    {
+      "date": "2027-01-04",
+      "lastSeen": "2027-01-04",
+      "days": 2,
+      "title": "SENJU PLANTS",
+      "source": "leafla"
+    },
+    {
+      "date": "2027-01-17",
+      "title": "日本サボテン狂人会 新年総会・交換会（2027年1月）",
+      "source": "nextmeet",
+      "pref": "埼玉",
+      "place": "JA埼玉ひびきの ひびきのホール / 埼玉県本庄市早稲田の杜1-14-1"
+    },
+    {
+      "date": "2027-03-27",
+      "title": "フェルム・ド・フェスティバル Vol.32",
+      "source": "nextmeet",
+      "pref": "茨城",
+      "place": "こもれび森のイバライド / 茨城県稲敷市上君山2060-1"
+    }
+  ]
 }
