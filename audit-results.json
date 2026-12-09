@@ -1,5 +1,5 @@
 {
-  "total": 837,
+  "total": 835,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -229,12 +229,13 @@
     },
     "upcoming_with_image": {
       "title": "開催予定でimageUrlがある",
-      "count": 98,
+      "count": 103,
       "items": [
         "agave-coffee-tokidoki-watashi-fujioka-2026-12",
         "aichin-shokusai-new-year-party-2027",
         "asamiya-tanikusai-xmas-market-2026-12",
         "back-to-the-forest-vol2-uju-osaka-2026-12",
+        "bikaku-mafia-hakata-taiwan-sale-2026-12",
         "bikaku-shokubutsu-sagyoshitsu-naha-2026-12",
         "biku-matsuri-vol2-ozman-2027-04",
         "bota-magic-2nd-wakayama-2027-04",
@@ -269,15 +270,14 @@
         "hamimoro-kitaharima-2026-12",
         "hanatomofesta-10th-makuhari-2027-04",
         "hanatomofesta-2026",
-        "happy-green-days-minaterrace-tochigi-2026-12",
-        "hatake-to-atelier-taniku-marche-utsunomiya-2026-12"
+        "happy-green-days-minaterrace-tochigi-2026-12"
       ],
       "note": "開催予定の母数と一緒に暦で減る。消失の検出は event_image_lost が行う",
       "severity": "metric"
     },
     "events_with_image": {
       "title": "imageUrlがある全イベント",
-      "count": 490,
+      "count": 495,
       "items": [
         "agabase-2nd-tomisato-2026-09",
         "agave-coffee-tokidoki-watashi-fujioka-2026-12",
@@ -304,6 +304,7 @@
         "bba-vol5-carpediem-2026-09",
         "bbb-snowpeak-miyakonojo-2026-11",
         "bikaku-junction-hirata-odo-2026-10",
+        "bikaku-mafia-hakata-taiwan-sale-2026-12",
         "bikaku-shokubutsu-sagyoshitsu-2026-09",
         "bikaku-shokubutsu-sagyoshitsu-naha-2026-12",
         "biku-matsuri-vol2-ozman-2027-04",
@@ -317,17 +318,15 @@
         "bon31-ta29-aki-bonsai-taniku-sokubai-2026-11",
         "bota-bro-garden-agave-collection-izumo-2026-10",
         "bota-magic-2nd-wakayama-2027-04",
-        "bota-para-sapporo-2027-04",
-        "bota-para-vol4-sapporo-2026-11"
+        "bota-para-sapporo-2027-04"
       ],
       "note": "暦では減らない。減ったぶんは imageUrl の削除かイベントの削除",
       "severity": "metric"
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 77,
+      "count": 72,
       "items": [
-        "bikaku-mafia-hakata-taiwan-sale-2026-12",
         "bizarrefarm-spring-fes-10th-2027-03",
         "botanical-garden-hokoten-nishigawa-2026-12",
         "botanical-x-2027-03",
@@ -357,7 +356,6 @@
         "kimtaro-sakura-christmas-event-2026-12",
         "king-plants-sunday-iwaki-izumi-2027-01",
         "kkt-taniku-fes-vol7-2027-03",
-        "lahaina-rahachu-christmas-2026-12",
         "lier-taniku-festival-fukuyama-2027-01",
         "lier-taniku-festival-hyuga-2027-01",
         "lier-taniku-festival-kariya-2026-12",
@@ -366,7 +364,9 @@
         "lier-taniku-festival-natori-2026-12",
         "lier-taniku-festival-oda-2027-01",
         "lier-taniku-festival-shimizu-2026-12",
-        "lier-taniku-festival-tamana-2027-01"
+        "lier-taniku-festival-tamana-2027-01",
+        "lier-taniku-festival-tokorozawa-2026-12",
+        "lier-taniku-festival-ube-2027-01"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -1006,30 +1006,26 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 77,
+      "count": 72,
       "items": [
         "2026-12-10 lier-taniku-festival-kariya-2026-12",
         "2026-12-11 lier-taniku-festival-shimizu-2026-12",
-        "2026-12-12 bikaku-mafia-hakata-taiwan-sale-2026-12",
         "2026-12-12 love-green-market-vol3-ichihara-2026-12",
         "2026-12-12 plant-guild-popup-vol6-fukuchiyama-2026-12",
         "2026-12-12 the-taniku-expo-osanbashi-2026-12",
         "2026-12-13 botanical-garden-hokoten-nishigawa-2026-12",
-        "2026-12-13 lahaina-rahachu-christmas-2026-12",
         "2026-12-16 togetoshika-grand-open-kanuma-2026-12",
         "2026-12-19 chie-gotoh-taniku-yoseue-hachi-shironeko-kamakura-2026-12",
         "2026-12-19 iimono-revolution-26winter-1st-chikushino-2026-12",
         "2026-12-19 kimtaro-sakura-christmas-event-2026-12",
         "2026-12-19 natural-finkees-2nd-kitakyushu-2026-12",
         "2026-12-19 oplants-popup-kakusen-en-ikebukuro-2026-12",
-        "2026-12-19 sumori-open-garden-natori-2026-12",
         "2026-12-20 isij-tokyo-reikai-2026-12-20",
         "2026-12-20 nbgarden-festa-shizuoka-2026-12",
         "2026-12-26 enjoy-place-bangaihen-2026-12",
         "2026-12-26 lier-taniku-festival-tokorozawa-2026-12",
         "2026-12-27 lier-taniku-festival-natori-2026-12",
         "2027-01-01 mellow-new-year-popup-toon-2027-01",
-        "2027-01-04 senju-plants-kitasenju-2027-01",
         "2027-01-08 lier-taniku-festival-hyuga-2027-01",
         "2027-01-09 iimono-revolution-26winter-2nd-chikushino-2027-01",
         "2027-01-09 lier-taniku-festival-tamana-2027-01",
@@ -1047,7 +1043,11 @@
         "2027-01-24 lier-taniku-festival-oda-2027-01",
         "2027-01-25 lier-taniku-festival-fukuyama-2027-01",
         "2027-01-30 succulent-party-vol6-yamaharu-hamamatsu-2027-01",
-        "2027-02-06 heartplants-backplain77-toyonaka-2027-02"
+        "2027-02-06 heartplants-backplain77-toyonaka-2027-02",
+        "2027-02-20 collectors-plant-fair-musashino-kadan-2027-02",
+        "2027-02-20 enjoy-place-6th-2027-02",
+        "2027-02-20 reptiles-fever-hentai-shokubutsu-fes-vol1-intex-osaka-2027-02",
+        "2027-02-20 santafe-shunensai-2027-02"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
@@ -1238,11 +1238,8 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 2,
-      "items": [
-        "2026-12-13 lahaina-rahachu-christmas-2026-12: https://www.instagram.com/reel/DgtFxRCSSG8/（caption）",
-        "2026-12-19 sumori-open-garden-natori-2026-12: https://www.instagram.com/p/Dgq0te4E7Zs/（sourcePost）"
-      ],
+      "count": 0,
+      "items": [],
       "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
       "severity": "info"
     },
