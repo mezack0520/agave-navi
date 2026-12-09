@@ -2,33 +2,6 @@
  "_note": "日次メールの項目を朝のタスクが直した記録。scripts/log-fix.py が書き、build-health-mail.py が未送信分を「今日直したもの」に出して mailedOn を付ける",
  "items": [
   {
-   "on": "2026-11-09",
-   "task": "event-monitor",
-   "kind": "rejected_revisit_expired",
-   "target": "nihonosato-taniku-hanbaikai-2026-11-08",
-   "action": "fixed",
-   "detail": "開催日11/8を過ぎたため revisit=false。施設の告知は当日まで無し",
-   "mailedOn": "2026-11-09"
-  },
-  {
-   "on": "2026-11-09",
-   "task": "event-monitor",
-   "kind": "needs_browser",
-   "target": "coverage_gaps 2件(日本サボテン狂人会 交換会 11/15・ハッピーグリーンDays 12/20)",
-   "action": "skipped",
-   "detail": "ブラウザ要: 主催の一次情報(IG/公式)で掲載可否を確かめる",
-   "mailedOn": "2026-11-09"
-  },
-  {
-   "on": "2026-11-09",
-   "task": "event-monitor",
-   "kind": "needs_browser",
-   "target": "organizer_unlisted_dates 5件(@greenfarmkanazawa 11/13・@plants2306.fe 11/23・@vandaka_plants・@wakayama_cactus_club 2027-01-17・@yamada_ishigaki 11/20 珍奇植物マーケット in 八重山 vol.2)",
-   "action": "skipped",
-   "detail": "ブラウザ要: 投稿を開き、植物販売会なら掲載。教室・ライブ・例会は scan-organizer-posts で見送り記録",
-   "mailedOn": "2026-11-09"
-  },
-  {
    "on": "2026-11-10",
    "task": "agave-event-update",
    "kind": "coverage_gaps",
@@ -2664,6 +2637,46 @@
    "action": "reviewed",
    "detail": "Dgo-xEGo739 の今後の予定表の 12/19 花友(大阪)は掲載済みの花友フェスタへの出店。予定表の略称を aliases で当てるよう ig-organizer-watch.known_elsewhere を直し、花友フェスタ2回に alias 花友",
    "mailedOn": "2026-12-09"
+  },
+  {
+   "on": "2026-12-10",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "O’plants POP UP 2026 (2026-12-19)",
+   "action": "listed",
+   "detail": "鶴仙園池袋店 @kakusen_en_ikebukuro DgoG0PjTcnV で裏取り"
+  },
+  {
+   "on": "2026-12-10",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "SENJU PLANTS (2027-01-04)",
+   "action": "listed",
+   "detail": "参加者 @miyaki0415 DgsOhLth9-v(出店者自身が開く販売会 vendorRunMarket)"
+  },
+  {
+   "on": "2026-12-10",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "日本サボテン狂人会 新年総会・交換会 (2027-01-17)",
+   "action": "rejected",
+   "detail": "会員向けの総会と交換会。closedGatherings"
+  },
+  {
+   "on": "2026-12-10",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "フェルム・ド・フェスティバル Vol.32 (2027-03-27)",
+   "action": "rejected",
+   "detail": "総合クラフト市。compositeEvents。seriesWide で以後の回にも当てる"
+  },
+  {
+   "on": "2026-12-10",
+   "task": "agave-event-update",
+   "kind": "organizer_unlisted_dates",
+   "target": "横山直樹氏のクリスマスローズ＆原種シクラメンの世界 (2027-01-30)",
+   "action": "rejected",
+   "detail": "@hirata_ns.odo DgrUyG_kUF1。宿根草・球根が主題(outOfScopeGenres)"
   }
  ]
 }
