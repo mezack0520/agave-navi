@@ -424,6 +424,7 @@ TAG_SLUG_REDIRECTS = {'tag-22145fa5': 'ポップアップ', 'tag-26e09946': 'ビ
 # 「サンシャインシティ文化会館ビル 2階 展示ホールD-1〜4」等で、この完全一致キーに
 # 当たる回が無く、頁が立たない死んだ対応だった(audit venue_romaji_unused が検出)。
 _VENUE_ROMAJI_RAW = {'農マル園芸 吉備路農園':'noumaru-kibiji-noen',   # 3件(なごみ多肉の販売会・ノウマルシェ)
+                '鶴仙園池袋店':'kakusen-en-ikebukuro',   # 2026-12-10 O’plants POP UP で3件
                 'ビバモール本庄':'viva-mall-honjo','ボタらいふ':'botalife',   # 2026-12-08 ビバマルシェ3回・Euphorbia Fair 第2弾で3件
                 '深谷グリーンパーク':'fukaya-green-park',   # 2026-11-27 タニトピア第一章で3件
                 'オザキフラワーパーク':'ozaki-flower-park','プロトリーフ ゆめが丘ソラトス店':'protoleaf-yumegaoka-soratos',   # 3件
@@ -496,6 +497,7 @@ VENUE_ROMAJI_MIN_EVENTS = 3
 # GitHub Pages はサーバ側リダイレクトを持てないので、
 # generate-landing-pages.py が meta refresh + canonical の中継頁を出す。
 _VENUE_REDIRECTS_RAW = {
+    'v-fb6f3f31': '鶴仙園池袋店',
     'v-14dd80a8': 'ビバモール本庄',
     'v-593fce51': 'ボタらいふ',
     'v-ff75db2f': '深谷グリーンパーク',
