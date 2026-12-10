@@ -325,7 +325,7 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 72,
+      "count": 71,
       "items": [
         "bizarrefarm-spring-fes-10th-2027-03",
         "botanical-garden-hokoten-nishigawa-2026-12",
@@ -358,7 +358,6 @@
         "kkt-taniku-fes-vol7-2027-03",
         "lier-taniku-festival-fukuyama-2027-01",
         "lier-taniku-festival-hyuga-2027-01",
-        "lier-taniku-festival-kariya-2026-12",
         "lier-taniku-festival-kitakyushu-2027-01",
         "lier-taniku-festival-nagasaki-2027-01",
         "lier-taniku-festival-natori-2026-12",
@@ -366,7 +365,8 @@
         "lier-taniku-festival-shimizu-2026-12",
         "lier-taniku-festival-tamana-2027-01",
         "lier-taniku-festival-tokorozawa-2026-12",
-        "lier-taniku-festival-ube-2027-01"
+        "lier-taniku-festival-ube-2027-01",
+        "love-green-market-vol3-ichihara-2026-12"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -814,9 +814,10 @@
     },
     "ongoing_events": {
       "title": "現在開催中のイベント(会期4日以上は一覧の「開催中」枠)",
-      "count": 1,
+      "count": 2,
       "items": [
-        "lier-taniku-festival-kariya-2026-12(2026-12-10〜2026-12-10/1日)"
+        "lier-taniku-festival-shimizu-2026-12(2026-12-11〜2026-12-11/1日)",
+        "vandaka-plants-christmas-popup-ebisu-2026-12(2026-12-11〜2026-12-27/17日/長期)"
       ],
       "note": "status は upcoming のままでよい。past にすると一覧から消える。開催期間中は必ず出るので、減らす対象ではない",
       "severity": "metric"
@@ -964,20 +965,19 @@
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 4,
-      "items": [
-        "2026-12-19 O’plants POP UP 2026(掲載済み)",
-        "2027-01-04 SENJU PLANTS(掲載済み)",
-        "2027-01-17 日本サボテン狂人会 新年総会・交換会（2027年1月）(見送り)",
-        "2027-03-27 フェルム・ド・フェスティバル Vol.32(見送り)"
-      ],
+      "count": 0,
+      "items": [],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 0,
-      "items": [],
+      "count": 3,
+      "items": [
+        "2026-12-11 TILLANDSIA FAIR（チランジアフェア）",
+        "2026-12-12 植物を使ったミニツリー",
+        "2026-12-26 もこぷゆマルシェ（2026年12月）"
+      ],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -1004,9 +1004,8 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 72,
+      "count": 71,
       "items": [
-        "2026-12-10 lier-taniku-festival-kariya-2026-12",
         "2026-12-11 lier-taniku-festival-shimizu-2026-12",
         "2026-12-12 love-green-market-vol3-ichihara-2026-12",
         "2026-12-12 plant-guild-popup-vol6-fukuchiyama-2026-12",
@@ -1045,7 +1044,8 @@
         "2027-02-20 collectors-plant-fair-musashino-kadan-2027-02",
         "2027-02-20 enjoy-place-6th-2027-02",
         "2027-02-20 reptiles-fever-hentai-shokubutsu-fes-vol1-intex-osaka-2027-02",
-        "2027-02-20 santafe-shunensai-2027-02"
+        "2027-02-20 santafe-shunensai-2027-02",
+        "2027-02-27 picnic-garden-plaza-hana-fukushima-2027-02"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
@@ -1087,10 +1087,8 @@
     },
     "cancel_suspects": {
       "title": "載せた回に中止・延期の兆候がある",
-      "count": 1,
-      "items": [
-        "2026-12-19 tokai-okibota-2026: 公式ページが変わった(本文: 777→782字 +0%)"
-      ],
+      "count": 0,
+      "items": [],
       "note": "一次情報を確認する。中止なら events.json の eventStatus を cancelled にして cancelledOn / cancelReason を入れる。**削除しない。**URLを消すと共有リンクを踏んだ人に何も伝わらないまま当日を迎える。兆候が空振りだったときは何もしなくてよい(翌日の署名が基準になる)",
       "severity": "info"
     },
@@ -1187,8 +1185,10 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "@botanicgardenstoyama_official 2026-12-19: ・ 『散らない桜カード』で受験の合格祈願🌸⛩️✨ ⁡ 12月19日(土)9:00〜入園された受験生関係者先着200名に『 https://www.instagram.com/p/Dgq9LoXhE-c/"
+      ],
       "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら掲載し、出店告知なら何もしない",
       "severity": "info"
     },
@@ -1215,8 +1215,10 @@
     },
     "organizer_post_span_differs": {
       "title": "主催の最新の告知が、掲載の会期と1〜3日ずれた会期を書いている",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "togetoshika-grand-open-kanuma-2026-12: 掲載 2026-12-16〜2026-12-16 / 主催の 2026-12-08 の告知は 2026-12-16〜2026-12-17 (DgqrI1_g59m)"
+      ],
       "note": "投稿を開いて、主催が会期を動かしたのか、別の回・上位の催しの会期なのかを見る。動かしたなら date / dateEnd / dateDisplay と説明文の会期を直し、出典をその投稿に替える。掲載が正しければ何もしない(投稿が最新12件から外れるか、会期を過ぎれば消える)",
       "severity": "info"
     },
@@ -1236,8 +1238,10 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "2026-12-16 togetoshika-grand-open-kanuma-2026-12: https://www.instagram.com/reel/DgqrI1_g59m/（caption）"
+      ],
       "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
       "severity": "info"
     },
