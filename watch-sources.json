@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-11 06:42 JST",
+ "generated": "2026-12-11 06:50 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
-  "igAccounts": 473,
-  "awaitingNextEdition": 600,
+  "igAccounts": 474,
+  "awaitingNextEdition": 599,
   "officialSiteCandidates": 91,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 112,
+  "igNeedsBrowser": 113,
   "igDead": 8
  },
  "igAccounts": [
@@ -99,6 +99,16 @@
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "personal"
+  },
+  {
+   "handle": "minori_kaboku_interpark",
+   "url": "https://www.instagram.com/minori_kaboku_interpark/",
+   "eventCount": 7,
+   "lastEventName": "サボテン・アガベ・多肉・塊根植物 展示即売会（みのり花木センター 2027年8月）",
+   "lastEventDate": "2027-08-21",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
   },
   {
    "handle": "plant_fks",
@@ -901,16 +911,6 @@
    "apiStatus": "api"
   },
   {
-   "handle": "minori_kaboku_interpark",
-   "url": "https://www.instagram.com/minori_kaboku_interpark/",
-   "eventCount": 3,
-   "lastEventName": "サボテン・アガベ・多肉・塊根植物 展示即売会（みのり花木センター 2026年10月）",
-   "lastEventDate": "2026-10-24",
-   "hasUpcoming": false,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
    "handle": "hirata_ns.odo",
    "url": "https://www.instagram.com/hirata_ns.odo/",
    "eventCount": 3,
@@ -1629,6 +1629,16 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "api"
+  },
+  {
+   "handle": "plants_ring2980",
+   "url": "https://www.instagram.com/plants_ring2980/",
+   "eventCount": 1,
+   "lastEventName": "もこぷゆマルシェ（2026年12月）",
+   "lastEventDate": "2026-12-26",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "tanikujam",
