@@ -1,5 +1,5 @@
 {
-  "total": 843,
+  "total": 849,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -325,8 +325,10 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 76,
+      "count": 79,
       "items": [
+        "bb30c-kumamoto-popup-baumkuchen-2026-12",
+        "berlin-agave-bareroot-green-picnic-itoshima-2026-12",
         "bizarrefarm-spring-fes-10th-2027-03",
         "botanical-garden-hokoten-nishigawa-2026-12",
         "botanical-x-2027-03",
@@ -364,9 +366,7 @@
         "lier-taniku-festival-oda-2027-01",
         "lier-taniku-festival-shimizu-2026-12",
         "lier-taniku-festival-tamana-2027-01",
-        "lier-taniku-festival-tokorozawa-2026-12",
-        "lier-taniku-festival-ube-2027-01",
-        "love-green-market-vol3-ichihara-2026-12"
+        "lier-taniku-festival-tokorozawa-2026-12"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -1004,7 +1004,7 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 76,
+      "count": 79,
       "items": [
         "2026-12-11 lier-taniku-festival-shimizu-2026-12",
         "2026-12-12 love-green-market-vol3-ichihara-2026-12",
@@ -1012,13 +1012,16 @@
         "2026-12-12 the-taniku-expo-osanbashi-2026-12",
         "2026-12-13 botanical-garden-hokoten-nishigawa-2026-12",
         "2026-12-16 togetoshika-grand-open-kanuma-2026-12",
+        "2026-12-19 berlin-agave-bareroot-green-picnic-itoshima-2026-12",
         "2026-12-19 chie-gotoh-taniku-yoseue-hachi-shironeko-kamakura-2026-12",
         "2026-12-19 iimono-revolution-26winter-1st-chikushino-2026-12",
         "2026-12-19 kimtaro-sakura-christmas-event-2026-12",
         "2026-12-19 natural-finkees-2nd-kitakyushu-2026-12",
         "2026-12-19 oplants-popup-kakusen-en-ikebukuro-2026-12",
+        "2026-12-20 bb30c-kumamoto-popup-baumkuchen-2026-12",
         "2026-12-20 isij-tokyo-reikai-2026-12-20",
         "2026-12-20 nbgarden-festa-shizuoka-2026-12",
+        "2026-12-25 pakipo-ten-3rd-koyuradou-motomachi-2026-12",
         "2026-12-26 enjoy-place-bangaihen-2026-12",
         "2026-12-26 lier-taniku-festival-tokorozawa-2026-12",
         "2026-12-26 mokopuyu-marche-sanyoonoda-2026-12",
@@ -1042,10 +1045,7 @@
         "2027-01-24 lier-taniku-festival-oda-2027-01",
         "2027-01-25 lier-taniku-festival-fukuyama-2027-01",
         "2027-01-30 succulent-party-vol6-yamaharu-hamamatsu-2027-01",
-        "2027-02-06 heartplants-backplain77-toyonaka-2027-02",
-        "2027-02-20 collectors-plant-fair-musashino-kadan-2027-02",
-        "2027-02-20 enjoy-place-6th-2027-02",
-        "2027-02-20 reptiles-fever-hentai-shokubutsu-fes-vol1-intex-osaka-2027-02"
+        "2027-02-06 heartplants-backplain77-toyonaka-2027-02"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
