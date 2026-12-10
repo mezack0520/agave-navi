@@ -2810,11 +2810,12 @@
   {
    "key": "wakayama-cactus-club-shinnenkai-2027-01",
    "name": "和歌山サボテンクラブ 新年会・総会 (2027-01-17 和歌山県)",
-   "reason": "主催 @wakayama_cactus_club (DfOzDMFBQbI) の会員の新年会・総会。販売会ではない(closedGatherings)",
+   "reason": "主催 @wakayama_cactus_club (DfOzDMFBQbI) の会員の新年会・総会。販売会ではない(closedGatherings) / 2026-12-11 再確認: DgoiZgVNYNr の2027年行事予定でも会場 The Yellow Shrimp(大阪府泉佐野市)・会員のみ・飛び入り不可。見送りのまま",
    "reasonType": "policy",
    "revisit": false,
    "eventDate": "2027-01-17",
-   "decided": "2026-11-11"
+   "decided": "2026-11-11",
+   "revisitedOn": "2026-12-11"
   },
   {
    "key": "greenfarm-kanazawa-hanging-basket-2026-11",
@@ -3512,7 +3513,9 @@
    "revisit": false,
    "eventDate": "2026-12-12",
    "decided": "2026-11-27",
-   "reason": "主催 @kagoen_nursery DgH3KNyRKbR。チベタヌス(クリスマスローズの原種)の予約制の苗販売と、ベゴニア・クリスマスローズの販売。主題がガーデニングの草花(outOfScopeGenres)"
+   "reason": "主催 @kagoen_nursery DgH3KNyRKbR。チベタヌス(クリスマスローズの原種)の予約制の苗販売と、ベゴニア・クリスマスローズの販売。主題がガーデニングの草花(outOfScopeGenres) / 2026-12-11 再確認: DgaGWqBRpG0・DgcggcJxBdv・DguOmdXx8Hp も同じ 12/12〜13 のチベタヌス苗販売の案内。見送りのまま",
+   "revisitedOn": "2026-12-11",
+   "eventDateEnd": "2026-12-13"
   },
   {
    "key": "shonan-tsite-green-christmas-market-2026",
@@ -4212,6 +4215,50 @@
    "eventDate": "2027-01-10",
    "decided": "2026-12-10",
    "reason": "Google から。主催 @koimarket_koibotaru の出店者紹介に多肉の店が1組出るだけの総合マーケットで、植物は主題でない(compositeEvents)"
+  },
+  {
+   "key": "tillandsia-fair-oita-plants-farm-2026-12",
+   "name": "TILLANDSIA FAIR チランジアフェア (2026-12-10〜21 Oita Plants Farm・大分県大分市)",
+   "aliases": [
+    "TILLANDSIA FAIR（チランジアフェア）"
+   ],
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2026-12-10",
+   "eventDateEnd": "2026-12-21",
+   "decided": "2026-12-11",
+   "reason": "coverage_gaps(LEAFLA)。主催 @oita_plants_farm_ DgrygVBJe6h。店の通常営業の中で、チランジアを3株以上買うと10%OFFになる値引きの企画で、外部の出店者も催しも無い(storeSale の値引きだけの回)"
+  },
+  {
+   "key": "shokubutsu-mini-tree-be-kyoto-2026-12",
+   "name": "植物を使ったミニツリー (2026-12-12 町家ギャラリーbe京都・京都府京都市)",
+   "aliases": [
+    "植物を使ったミニツリー",
+    "植物を使ったミニツリー ークリスマス支度"
+   ],
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2026-12-12",
+   "decided": "2026-12-11",
+   "reason": "coverage_gaps(LEAFLA)。@be_kyoto_gallery の告知。いけばなの講師による参加費500円のクリスマスツリー作りのワークショップ単独で、販売会ではない(workshopOnly / outOfScopeGenres)"
+  },
+  {
+   "key": "toyama-botanic-sakura-card-2026-12",
+   "name": "散らない桜カード 配布 (2026-12-19 富山県中央植物園・富山県富山市)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2026-12-19",
+   "decided": "2026-12-11",
+   "reason": "organizer_unlisted_dates(CI)。@botanicgardenstoyama_official Dgq9LoXhE-c。受験生への押花カードの無料配布で、植物の販売会・展示会ではない"
+  },
+  {
+   "key": "edamame-723-sweets-2027-01-31",
+   "name": "edamame園芸 723の気まぐれおやつ 出店 (2027-01-31 edamame園芸店・埼玉県川越市)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-31",
+   "decided": "2026-12-11",
+   "reason": "@engei_edamame DgweuWxSt-j / DgwgyqjkhSE。園芸店の店先に焼き菓子店と耳ツボジュエリーが出る案内で、植物の催しではない"
   }
  ],
  "_reasonTypes": {
@@ -4221,6 +4268,6 @@
   "cancelled": "主催者の一次情報で中止・休会が確認できた回。アグリゲータが掲載を続けていても再提案しない",
   "optout": "主催が掲載の取り下げを求めた(listing-policy.organizerOptOut)。主催の回をすべて載せない。再提案しない"
  },
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "_note": "1件の形: {key, name, decided, reason, reasonType, revisit?, eventDate?, revisitedOn?}。eventDate は開催日(名称に書いてある回だけ。日付未確定が見送り理由の回は空でよい)。revisit=true は「一次情報が出たら再評価する」保留。再評価したら revisitedOn に実行日を書く。監査の rejected_revisit_expired が eventDate を過ぎた保留を、rejected_revisit_stale が最終評価から30日以上動いていない保留を拾う。reasonType は _reasonTypes の語彙だけを使う(監査 rejected_reason_vocab)。"
 }

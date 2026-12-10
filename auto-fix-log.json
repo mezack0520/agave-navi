@@ -2,69 +2,6 @@
  "_note": "日次メールの項目を朝のタスクが直した記録。scripts/log-fix.py が書き、build-health-mail.py が未送信分を「今日直したもの」に出して mailedOn を付ける",
  "items": [
   {
-   "on": "2026-11-10",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "日本サボテン狂人会 交換会 11/15",
-   "action": "rejected",
-   "detail": "@kyoujinkai の告知で発句・歩金の競り。clubShowNoSale",
-   "mailedOn": "2026-11-10"
-  },
-  {
-   "on": "2026-11-10",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "緑の市 11/15",
-   "action": "rejected",
-   "detail": "出店者の予定表のみ。主催未特定",
-   "mailedOn": "2026-11-10"
-  },
-  {
-   "on": "2026-11-10",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "ハッピーグリーンDays 12/20・Plant's Work POP-UP 11/21・SYMBOL GREEN FAIR",
-   "action": "skipped",
-   "detail": "一次情報が検索で拾えず未裏取り。次回ブラウザで主催IGを確認",
-   "mailedOn": "2026-11-10"
-  },
-  {
-   "on": "2026-11-10",
-   "task": "agave-event-update",
-   "kind": "organizer_unlisted_dates",
-   "target": "@yamada_ishigaki 11/20 珍奇植物マーケット in 八重山 vol.2",
-   "action": "listed",
-   "detail": "投稿 DfV6LsGvq6H で裏取り",
-   "mailedOn": "2026-11-10"
-  },
-  {
-   "on": "2026-11-10",
-   "task": "agave-event-update",
-   "kind": "organizer_unlisted_dates",
-   "target": "@plants2306.fe 11/23",
-   "action": "reviewed",
-   "detail": "11/23はポイント6倍の日。11/28 11/29は総合マルシェで対象外",
-   "mailedOn": "2026-11-10"
-  },
-  {
-   "on": "2026-11-10",
-   "task": "agave-event-update",
-   "kind": "organizer_unlisted_dates",
-   "target": "@greenfarmkanazawa 11/13 ・@wakayama_cactus_club 2027-01-17",
-   "action": "reviewed",
-   "detail": "ハンギング教室、クラブ例会(既に見送り済み)",
-   "mailedOn": "2026-11-10"
-  },
-  {
-   "on": "2026-11-10",
-   "task": "agave-event-update",
-   "kind": "organizer_unlisted_dates",
-   "target": "@vandaka_plants",
-   "action": "reviewed",
-   "detail": "11/29 ばんだか植物動物園は掲載済み",
-   "mailedOn": "2026-11-10"
-  },
-  {
    "on": "2026-11-11",
    "task": "agave-event-update",
    "kind": "rejected_revisit_due",
@@ -2691,6 +2628,46 @@
    "action": "fixed",
    "detail": "掲載3件目(O’plants POP UP)。sitelib に kakusen-en-ikebukuro と旧 slug v-fb6f3f31 の中継を足した",
    "mailedOn": "2026-12-10"
+  },
+  {
+   "on": "2026-12-11",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "TILLANDSIA FAIR（チランジアフェア） (2026-12-11)",
+   "action": "rejected",
+   "detail": "主催 @oita_plants_farm_ DgrygVBJe6h。3株以上で10%OFFの値引きだけ(storeSale)"
+  },
+  {
+   "on": "2026-12-11",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "植物を使ったミニツリー (2026-12-12)",
+   "action": "rejected",
+   "detail": "@be_kyoto_gallery のいけばな講師によるWS単独(workshopOnly)"
+  },
+  {
+   "on": "2026-12-11",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "もこぷゆマルシェ（2026年12月） (2026-12-26)",
+   "action": "listed",
+   "detail": "出店者自身が開く販売会 @plants_ring2980 DgvvOY0z0Ff で裏取り(vendorRunMarket)"
+  },
+  {
+   "on": "2026-12-11",
+   "task": "agave-event-update",
+   "kind": "organizer_unlisted_dates",
+   "target": "@botanicgardenstoyama_official 2026-12-19",
+   "action": "rejected",
+   "detail": "Dgq9LoXhE-c。受験生への押花カード配布で催しではない"
+  },
+  {
+   "on": "2026-12-11",
+   "task": "agave-event-update",
+   "kind": "organizer_post_span_differs",
+   "target": "togetoshika-grand-open-kanuma-2026-12",
+   "action": "reviewed",
+   "detail": "DgqrI1_g59m の 12/17 は定休日に営業する案内。グランドオープンは 12/16 のままで正しい"
   }
  ]
 }
