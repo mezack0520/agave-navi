@@ -1,6 +1,6 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2026-12-11",
+  "sweptOn": "2026-12-12",
   "sweptSources": {
     "leafla": {
       "ok": true,
@@ -31,10 +31,10 @@
   "daysAhead": 45,
   "stats": {
     "fetched": 44,
-    "candidates": 819,
-    "in_scope": 174,
-    "covered": 127,
-    "known_rejected": 37,
+    "candidates": 804,
+    "in_scope": 173,
+    "covered": 130,
+    "known_rejected": 42,
     "truncated_resolved": 132,
     "truncated_unresolved": 3,
     "day_page_missing": 1,
@@ -42,12 +42,12 @@
     "fetched_matome": 1,
     "fetched_organizer_index": 5,
     "fetched_pukubook": 13,
-    "in_scope_leafla": 77,
+    "in_scope_leafla": 72,
     "truncated_unresolved_hits": 132,
-    "in_scope_nextmeet": 81,
+    "in_scope_nextmeet": 85,
     "in_scope_organizer-index": 1,
     "in_scope_pukubook": 15,
-    "gaps_raw": 10
+    "gaps_raw": 1
   },
   "errors": [],
   "truncatedUnresolved": [
@@ -57,23 +57,11 @@
   ],
   "gaps": [
     {
-      "date": "2026-12-11",
-      "lastSeen": "2026-12-20",
-      "days": 8,
-      "title": "TILLANDSIA FAIR（チランジアフェア）",
-      "source": "leafla"
-    },
-    {
-      "date": "2026-12-12",
-      "title": "植物を使ったミニツリー",
-      "source": "leafla"
-    },
-    {
-      "date": "2026-12-26",
-      "title": "もこぷゆマルシェ（2026年12月）",
+      "date": "2027-01-02",
+      "title": "小田園芸 新年初売り（2027年）",
       "source": "nextmeet",
-      "pref": "山口",
-      "place": "山陽小野田地方卸売市場 / 山口県山陽小野田市大字西高泊1184-1"
+      "pref": "神奈川",
+      "place": "小田園芸 / 神奈川県足柄上郡開成町金井島2088"
     }
   ]
 }

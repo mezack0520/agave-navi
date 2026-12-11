@@ -2,29 +2,6 @@
  "_note": "監査結果の推移。scripts/audit.py が追記する。直近90件のみ保持。改善/悪化の判断に使う。",
  "runs": [
   {
-   "date": "2026-09-13",
-   "urgent": {},
-   "info": {
-    "cancel_suspects": 1,
-    "inquiry_review_gap": 1,
-    "task_run_never_recorded": 1,
-    "task_run_gap": 3,
-    "shared_source_page_multi_date": 1
-   },
-   "metric": {
-    "thin_past_with_source": 33,
-    "thin_archived": 48,
-    "upcoming_with_image": 114,
-    "events_with_image": 154,
-    "upcoming_no_image": 48,
-    "ongoing_events": 10,
-    "workflow_secrets": 6,
-    "eyecatch_backlog": 48
-   },
-   "events": 424,
-   "upcoming": 161
-  },
-  {
    "date": "2026-09-14",
    "urgent": {},
    "info": {
@@ -2025,6 +2002,29 @@
    },
    "events": 911,
    "upcoming": 182
+  },
+  {
+   "date": "2026-12-12",
+   "urgent": {},
+   "info": {
+    "series_organizer_ig_conflict": 4,
+    "coverage_gaps": 1,
+    "organizer_post_span_differs": 1,
+    "eyecatch_candidates_pending": 8,
+    "cross_script_duplicate": 1
+   },
+   "metric": {
+    "thin_past_with_source": 32,
+    "thin_archived": 49,
+    "upcoming_with_image": 106,
+    "events_with_image": 498,
+    "upcoming_no_image": 75,
+    "ongoing_events": 16,
+    "workflow_secrets": 7,
+    "eyecatch_backlog": 75
+   },
+   "events": 911,
+   "upcoming": 181
   }
  ]
 }

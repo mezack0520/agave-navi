@@ -1,5 +1,5 @@
 {
-  "total": 848,
+  "total": 866,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -325,7 +325,7 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 76,
+      "count": 75,
       "items": [
         "bb30c-kumamoto-popup-baumkuchen-2026-12",
         "berlin-agave-bareroot-green-picnic-itoshima-2026-12",
@@ -363,10 +363,10 @@
         "lier-taniku-festival-nagasaki-2027-01",
         "lier-taniku-festival-natori-2026-12",
         "lier-taniku-festival-oda-2027-01",
-        "lier-taniku-festival-shimizu-2026-12",
         "lier-taniku-festival-tamana-2027-01",
         "lier-taniku-festival-tokorozawa-2026-12",
-        "lier-taniku-festival-ube-2027-01"
+        "lier-taniku-festival-ube-2027-01",
+        "love-green-market-vol3-ichihara-2026-12"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -788,7 +788,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 5 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -814,9 +814,23 @@
     },
     "ongoing_events": {
       "title": "現在開催中のイベント(会期4日以上は一覧の「開催中」枠)",
-      "count": 2,
+      "count": 16,
       "items": [
-        "lier-taniku-festival-shimizu-2026-12(2026-12-11〜2026-12-11/1日)",
+        "agave-coffee-tokidoki-watashi-fujioka-2026-12(2026-12-12〜2026-12-12/1日)",
+        "bikaku-mafia-hakata-taiwan-sale-2026-12(2026-12-12〜2026-12-13/2日)",
+        "bikaku-shokubutsu-sagyoshitsu-naha-2026-12(2026-12-12〜2026-12-13/2日)",
+        "botalife-euphorbia-fair-2nd-2026-12(2026-12-12〜2026-12-13/2日)",
+        "botanical-plaza-hana-fukushima-2026-12(2026-12-12〜2026-12-13/2日)",
+        "grateful-days-11th-arakawa-engeiten-2026-12(2026-12-12〜2026-12-13/2日)",
+        "iggy-popup-daidara-plants-fukui-2026-12(2026-12-12〜2026-12-12/1日)",
+        "kashiwaya-shoten-farm-sale-takagi-2026-12(2026-12-12〜2026-12-13/2日)",
+        "love-green-market-vol3-ichihara-2026-12(2026-12-12〜2026-12-12/1日)",
+        "morino-tanikuen-hanbaikai-miyazaki-2026-12(2026-12-12〜2026-12-12/1日)",
+        "nanayon-botanical-link-grand-open-chikuzen-2026-12(2026-12-12〜2026-12-13/2日)",
+        "odd-scape-grand-open-sapporo-2026-12(2026-12-12〜2026-12-12/1日)",
+        "plant-guild-popup-vol6-fukuchiyama-2026-12(2026-12-12〜2026-12-12/1日)",
+        "taniku-revolution-vol3-2026-12(2026-12-12〜2026-12-13/2日)",
+        "the-taniku-expo-osanbashi-2026-12(2026-12-12〜2026-12-12/1日)",
         "vandaka-plants-christmas-popup-ebisu-2026-12(2026-12-11〜2026-12-27/17日/長期)"
       ],
       "note": "status は upcoming のままでよい。past にすると一覧から消える。開催期間中は必ず出るので、減らす対象ではない",
@@ -965,19 +979,17 @@
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 3,
-      "items": [
-        "2026-12-11 TILLANDSIA FAIR（チランジアフェア）(見送り)",
-        "2026-12-12 植物を使ったミニツリー(見送り)",
-        "2026-12-26 もこぷゆマルシェ（2026年12月）(掲載済み)"
-      ],
+      "count": 0,
+      "items": [],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "2027-01-02 小田園芸 新年初売り（2027年）"
+      ],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -1004,9 +1016,8 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 76,
+      "count": 75,
       "items": [
-        "2026-12-11 lier-taniku-festival-shimizu-2026-12",
         "2026-12-12 love-green-market-vol3-ichihara-2026-12",
         "2026-12-12 plant-guild-popup-vol6-fukuchiyama-2026-12",
         "2026-12-12 the-taniku-expo-osanbashi-2026-12",
@@ -1045,7 +1056,8 @@
         "2027-01-30 succulent-party-vol6-yamaharu-hamamatsu-2027-01",
         "2027-02-06 heartplants-backplain77-toyonaka-2027-02",
         "2027-02-20 enjoy-place-6th-2027-02",
-        "2027-02-20 reptiles-fever-hentai-shokubutsu-fes-vol1-intex-osaka-2027-02"
+        "2027-02-20 reptiles-fever-hentai-shokubutsu-fes-vol1-intex-osaka-2027-02",
+        "2027-02-20 santafe-shunensai-2027-02"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
@@ -1236,8 +1248,17 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 0,
-      "items": [],
+      "count": 8,
+      "items": [
+        "2026-12-16 togetoshika-grand-open-kanuma-2026-12: https://www.instagram.com/p/DgHunMFo1cf/（caption）",
+        "2026-12-19 berlin-agave-bareroot-green-picnic-itoshima-2026-12: https://www.instagram.com/p/DguNQ_5E0EL/（sourcePost）",
+        "2026-12-20 bb30c-kumamoto-popup-baumkuchen-2026-12: https://www.instagram.com/p/DguNUoJk5gP/（caption）",
+        "2026-12-25 pakipo-ten-3rd-koyuradou-motomachi-2026-12: https://www.instagram.com/p/Dgunik6k1vm/（sourcePost）",
+        "2027-01-10 minori-kaboku-cactus-agave-2027-01: https://www.instagram.com/p/DgwsgxNGGTl/（sourcePost）",
+        "2027-03-27 minori-kaboku-cactus-agave-2027-03: https://www.instagram.com/p/DgwsgxNGGTl/（sourcePost）",
+        "2027-06-26 minori-kaboku-cactus-agave-2027-06: https://www.instagram.com/p/DgwsgxNGGTl/（sourcePost）",
+        "2027-08-21 minori-kaboku-cactus-agave-2027-08: https://www.instagram.com/p/DgwsgxNGGTl/（sourcePost）"
+      ],
       "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
       "severity": "info"
     },
