@@ -440,6 +440,7 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
   直近30日に `--not-flyer` を3件以上付けた主催は、出典の投稿でない候補を CI が出さない(`eyecatchlib.noisy_accounts`)。記録が古くなると候補が戻る。
 - 投稿ページで `igGrabHere`(`scripts/browser/ig-eyecatch.js`)を呼び、表示中のスライドと候補の数を確かめる。
   画像は `embed/captioned` の `EmbeddedMediaImage` の src をコンテナで curl し、`eyecatchlib.save_image` で保存する。
+  src を device_bash へ写すときは `&` で区切って返させ、`src.length` と写した URL の長さを突き合わせる。1字違うと CDN は `URL signature mismatch` を返す。
   og:image とグリッドのサムネイルは切り出し版なので使わない。`/reel/<code>` は `/p/<code>/` に読み替える。
   screenshot を挟んで20秒待っても img が無く video だけなら動画。
 - 候補の画像を Read で見るには、`mzplants\agave-navi\work\_eyecatch_tmp` に置いて `device_stage_files` で取り込む。`/tmp` は stage できない。
