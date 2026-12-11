@@ -1,5 +1,5 @@
 {
-  "total": 866,
+  "total": 870,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -972,8 +972,10 @@
     },
     "coverage_gap_logged_but_open": {
       "title": "掲載済みと記録したのに取りこぼし候補に残っている回",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "2027-01-02 小田園芸 新年初売り（2027年） ← 2026-12-12 に掲載済みと記録済み。名前は当たる。県の照合で外れている"
+      ],
       "note": "各行の末尾が外れている所。名前が合わないなら該当イベントの aliases に他所での呼び名を足す(coverage-sweep.matches が name と aliases を照合する)。名前が当たるのに残るなら、照合(judge)の側を直す。記録を書くだけでは翌日も候補に出る",
       "severity": "urgent"
     },
@@ -1120,8 +1122,12 @@
     },
     "new_events_unmerged": {
       "title": "new-events.json が取り込まれずに残っている",
-      "count": 0,
-      "items": [],
+      "count": 3,
+      "items": [
+        "2026-12-27 otsujiya-popup-engeiya-tanaka-2026-12: new-events.json に残ったまま events.json に無い",
+        "2027-01-02 odaengei-shinnen-hatsuuri-kaisei-2027-01: new-events.json に残ったまま events.json に無い",
+        "2027-04-18 taniku-no-matsuri-manyo-2027-04: new-events.json に残ったまま events.json に無い"
+      ],
       "note": "sync-events.yml は取り込んだらこのファイルを消す。残っているなら取り込みが走っていない。Actions で Sync New Events が cancelled になっていないか見る。**events.json と new-events.json を同じ push に入れないこと。**再実行の手段は new-events.json を単独で push し直すこと(workflow_dispatch は PAT でも403)",
       "severity": "urgent"
     },
