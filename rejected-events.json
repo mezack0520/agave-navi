@@ -4271,6 +4271,14 @@
    "eventDate": "2026-12-13",
    "decided": "2026-12-11",
    "reason": "LEAFLA 7768。主催 @confetto_verde DgpC-wZybLw。申込制の園内巡回ツアーで、販売は案内人の付帯(closedGatherings / workshopOnly)"
+  },
+  {
+   "key": "kimtaro-sakura-yujin-hanbai-2026-12-12",
+   "reasonType": "policy",
+   "name": "キムタロウ さくら植物園店 有人販売 (2026-12-12 さくら植物園・千葉県佐倉市)",
+   "decided": "2026-12-12",
+   "eventDate": "2026-12-12",
+   "reason": "storeSale.recurringShopHours。主催 @chanchanchikachanchan DgzxmMwH7R6 は常設コーナーに株を追加して有人で売る通常の販売日の案内。同じ投稿にある 12/19 のクリスマスイベントは kimtaro-sakura-christmas-event-2026-12 で掲載済み"
   }
  ],
  "_reasonTypes": {
@@ -4280,6 +4288,6 @@
   "cancelled": "主催者の一次情報で中止・休会が確認できた回。アグリゲータが掲載を続けていても再提案しない",
   "optout": "主催が掲載の取り下げを求めた(listing-policy.organizerOptOut)。主催の回をすべて載せない。再提案しない"
  },
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "_note": "1件の形: {key, name, decided, reason, reasonType, revisit?, eventDate?, revisitedOn?}。eventDate は開催日(名称に書いてある回だけ。日付未確定が見送り理由の回は空でよい)。revisit=true は「一次情報が出たら再評価する」保留。再評価したら revisitedOn に実行日を書く。監査の rejected_revisit_expired が eventDate を過ぎた保留を、rejected_revisit_stale が最終評価から30日以上動いていない保留を拾う。reasonType は _reasonTypes の語彙だけを使う(監査 rejected_reason_vocab)。"
 }
