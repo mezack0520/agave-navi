@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-12 22:54 JST",
+ "generated": "2026-12-13 06:40 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
   "igAccounts": 477,
-  "awaitingNextEdition": 598,
+  "awaitingNextEdition": 604,
   "officialSiteCandidates": 91,
   "unresolvedIgHandles": 0,
   "igNeedsBrowser": 113,
@@ -486,16 +486,6 @@
    "eventCount": 2,
    "lastEventName": "vandaka plants CHRISTMAS POP-UP（恵比寿ガーデンプレイス）",
    "lastEventDate": "2026-12-11",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "plant.guild",
-   "url": "https://www.instagram.com/plant.guild/",
-   "eventCount": 2,
-   "lastEventName": "PLANT GUILD POPUP vol.6",
-   "lastEventDate": "2026-12-12",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -1361,20 +1351,20 @@
    "apiStatus": "personal"
   },
   {
-   "handle": "tanikurevolution",
-   "url": "https://www.instagram.com/tanikurevolution/",
-   "eventCount": 1,
-   "lastEventName": "第3回 多肉レボリューション",
+   "handle": "plant.guild",
+   "url": "https://www.instagram.com/plant.guild/",
+   "eventCount": 2,
+   "lastEventName": "PLANT GUILD POPUP vol.6",
    "lastEventDate": "2026-12-12",
-   "hasUpcoming": true,
+   "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "api"
   },
   {
-   "handle": "love_greenmarket",
-   "url": "https://www.instagram.com/love_greenmarket/",
+   "handle": "tanikurevolution",
+   "url": "https://www.instagram.com/tanikurevolution/",
    "eventCount": 1,
-   "lastEventName": "LOVE GReeN MARKeT Vol.3",
+   "lastEventName": "第3回 多肉レボリューション",
    "lastEventDate": "2026-12-12",
    "hasUpcoming": true,
    "priority": 1,
@@ -1391,16 +1381,6 @@
    "apiStatus": "api"
   },
   {
-   "handle": "tante_tano_",
-   "url": "https://www.instagram.com/tante_tano_/",
-   "eventCount": 1,
-   "lastEventName": "アガベとコーヒー時々私 × Fの集い × JUNKMEN",
-   "lastEventDate": "2026-12-12",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
    "handle": "arakawa_plants",
    "url": "https://www.instagram.com/arakawa_plants/",
    "eventCount": 1,
@@ -1411,30 +1391,10 @@
    "apiStatus": "personal"
   },
   {
-   "handle": "neewave_odd",
-   "url": "https://www.instagram.com/neewave_odd/",
-   "eventCount": 1,
-   "lastEventName": "ODD SCAPE グランドオープン",
-   "lastEventDate": "2026-12-12",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
    "handle": "kashiwaya_shoten",
    "url": "https://www.instagram.com/kashiwaya_shoten/",
    "eventCount": 1,
    "lastEventName": "柏屋商店 農場直売会",
-   "lastEventDate": "2026-12-12",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "daidara.plants",
-   "url": "https://www.instagram.com/daidara.plants/",
-   "eventCount": 1,
-   "lastEventName": "iggy POP UP ビカクシダ販売会（だいだら植物店）",
    "lastEventDate": "2026-12-12",
    "hasUpcoming": true,
    "priority": 1,
@@ -4799,6 +4759,46 @@
    "hasUpcoming": false,
    "priority": 2,
    "apiStatus": "personal"
+  },
+  {
+   "handle": "love_greenmarket",
+   "url": "https://www.instagram.com/love_greenmarket/",
+   "eventCount": 1,
+   "lastEventName": "LOVE GReeN MARKeT Vol.3",
+   "lastEventDate": "2026-12-12",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "tante_tano_",
+   "url": "https://www.instagram.com/tante_tano_/",
+   "eventCount": 1,
+   "lastEventName": "アガベとコーヒー時々私 × Fの集い × JUNKMEN",
+   "lastEventDate": "2026-12-12",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "neewave_odd",
+   "url": "https://www.instagram.com/neewave_odd/",
+   "eventCount": 1,
+   "lastEventName": "ODD SCAPE グランドオープン",
+   "lastEventDate": "2026-12-12",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "daidara.plants",
+   "url": "https://www.instagram.com/daidara.plants/",
+   "eventCount": 1,
+   "lastEventName": "iggy POP UP ビカクシダ販売会（だいだら植物店）",
+   "lastEventDate": "2026-12-12",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
   }
  ],
  "awaitingNextEdition": [
@@ -4812,6 +4812,17 @@
    "officialUrl": "https://www.instagram.com/succulent_wonderland__/",
    "recurring": true,
    "apiStatus": "personal"
+  },
+  {
+   "series": "PLANT GUILD POPUP vol.6",
+   "lastSlug": "plant-guild-popup-vol6-fukuchiyama-2026-12",
+   "lastDate": "2026-12-12",
+   "lastEnd": "2026-12-12",
+   "monthsSinceLast": 0,
+   "igHandle": "plant.guild",
+   "officialUrl": "https://www.instagram.com/p/DfZ9NYNGj1H/",
+   "recurring": true,
+   "apiStatus": "api"
   },
   {
    "series": "BOTANICAL BOTANICAL OSAKA",
@@ -5230,17 +5241,6 @@
    "officialUrl": "https://www.instagram.com/garden_messe/",
    "recurring": false,
    "apiStatus": "api"
-  },
-  {
-   "series": "第4回 ぷらっと 多肉フェス！",
-   "lastSlug": "plat-taniku-fes-4th-shibukawa-2026-12",
-   "lastDate": "2026-12-05",
-   "lastEnd": "2026-12-05",
-   "monthsSinceLast": 0,
-   "igHandle": "plat_1205",
-   "officialUrl": "https://www.instagram.com/p/Dd89OwXzddp/",
-   "recurring": false,
-   "apiStatus": "personal"
   }
  ],
  "officialSiteCandidates": [

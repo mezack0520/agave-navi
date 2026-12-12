@@ -1,10 +1,10 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2026-12-12",
+  "sweptOn": "2026-12-13",
   "sweptSources": {
     "leafla": {
       "ok": true,
-      "fetched": 44,
+      "fetched": 45,
       "unit": "day"
     },
     "nextmeet": {
@@ -30,38 +30,31 @@
   },
   "daysAhead": 45,
   "stats": {
-    "fetched": 44,
-    "candidates": 804,
-    "in_scope": 173,
-    "covered": 130,
-    "known_rejected": 42,
-    "truncated_resolved": 132,
-    "truncated_unresolved": 3,
-    "day_page_missing": 1,
+    "fetched": 45,
+    "candidates": 810,
+    "in_scope": 159,
+    "covered": 121,
+    "known_rejected": 38,
+    "truncated_resolved": 90,
+    "truncated_unresolved": 5,
     "fetched_nextmeet": 4,
     "fetched_matome": 1,
     "fetched_organizer_index": 5,
     "fetched_pukubook": 13,
-    "in_scope_leafla": 72,
-    "truncated_unresolved_hits": 132,
-    "in_scope_nextmeet": 85,
+    "in_scope_leafla": 66,
+    "truncated_unresolved_hits": 225,
+    "in_scope_nextmeet": 78,
     "in_scope_organizer-index": 1,
-    "in_scope_pukubook": 15,
-    "gaps_raw": 1
+    "in_scope_pukubook": 14,
+    "gaps_raw": 0
   },
   "errors": [],
   "truncatedUnresolved": [
+    "12/12 追加 やちむん結×うさと 共同販売会が畑の茶屋結で開...",
+    "12/12 追加 塊根リーダーズがLEADERS SELECT ...",
     "12/10 追加 豊明花きが季節の花苗・鉢花直売会をコーナン鎌倉...",
     "12/10 追加 多肉植物寄せ植えWSをジョイフル本田ニューポー...",
-    "12/10 追加 30代農家の寄り合いをZEROWASTE 川田..."
+    "NEW 12月13日追加 やちむん結×うさと 共同販売会が畑の茶屋結で開催予定、観葉植物や天然酵母のパンも販売 畑の茶屋結では2026年12月19日（土）から12月20日（日）まで、5年ぶりとなるやちむん結×うさと 共同販売会..."
   ],
-  "gaps": [
-    {
-      "date": "2027-01-02",
-      "title": "小田園芸 新年初売り（2027年）",
-      "source": "nextmeet",
-      "pref": "神奈川",
-      "place": "小田園芸 / 神奈川県足柄上郡開成町金井島2088"
-    }
-  ]
+  "gaps": []
 }
