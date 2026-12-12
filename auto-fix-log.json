@@ -2,96 +2,6 @@
  "_note": "日次メールの項目を朝のタスクが直した記録。scripts/log-fix.py が書き、build-health-mail.py が未送信分を「今日直したもの」に出して mailedOn を付ける",
  "items": [
   {
-   "on": "2026-11-12",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "植フェス GLOBAL PLANTS MARKET 千葉ニュータウン (2026-11-14)",
-   "action": "listed",
-   "detail": "ジョイフル本田の店舗イベント頁 id=45641 と出店者一覧の画像で裏取り。対象植物の店6/約20",
-   "mailedOn": "2026-11-12"
-  },
-  {
-   "on": "2026-11-12",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "BACK TO THE FOREST vol.2 (2026-12-20)",
-   "action": "listed",
-   "detail": "主催 @backplain77 DfjpffSk77d",
-   "mailedOn": "2026-11-12"
-  },
-  {
-   "on": "2026-11-12",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "あいち花マルシェ三河 / 香りの植物学 / フェルム・ド・ノエル Vol.31",
-   "action": "rejected",
-   "detail": "花・有用植物・総合クラフト市で policy",
-   "mailedOn": "2026-11-12"
-  },
-  {
-   "on": "2026-11-12",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "sumori Open garden (2026-12-19)",
-   "action": "rejected",
-   "detail": "出店者 @king.plants.slugger の告知のみ。unverified / revisit",
-   "mailedOn": "2026-11-12"
-  },
-  {
-   "on": "2026-11-12",
-   "task": "agave-event-update",
-   "kind": "rejected_revisit_due",
-   "target": "heartplants-osaka-ikuseijo-popup-2026-11",
-   "action": "listed",
-   "detail": "主催 @heart_plants DfmPJaatm31 に所在地・時間・予約不要が出たので掲載し見送りを削除",
-   "mailedOn": "2026-11-12"
-  },
-  {
-   "on": "2026-11-12",
-   "task": "agave-event-update",
-   "kind": "rejected_revisit_due",
-   "target": "hinata-tanikuen-event-miyazaki-2026-11",
-   "action": "reviewed",
-   "detail": "@succulent_room_m に告知なし。revisitedOn 更新",
-   "mailedOn": "2026-11-12"
-  },
-  {
-   "on": "2026-11-12",
-   "task": "agave-event-update",
-   "kind": "cancel_suspects",
-   "target": "igashira-park-taniku-saboten-tenjikai-2026-11",
-   "action": "fixed",
-   "detail": "check-cancelled.py: 同じ class の入れ物が並ぶ一覧頁はその回の入れ物に署名を絞る(repeated_block)。隣の展示の入れ替わりで鳴らなくなる",
-   "mailedOn": "2026-11-12"
-  },
-  {
-   "on": "2026-11-12",
-   "task": "agave-event-update",
-   "kind": "organizer_unlisted_dates",
-   "target": "@sekaijunosizuku 11/13 / @botalife_pachy 11/14 / @lier_succulent 市川・所沢・名取 / @morinotanikuen 宮崎・鹿児島",
-   "action": "listed",
-   "detail": "scan-organizer-posts の一覧から主催の告知で掲載",
-   "mailedOn": "2026-11-12"
-  },
-  {
-   "on": "2026-11-12",
-   "task": "agave-event-update",
-   "kind": "organizer_unlisted_dates",
-   "target": "GREENS vol.5 / グリーンフェス大分 / かぐらばマルシェ / THE TANIKU EXPO",
-   "action": "rejected",
-   "detail": "総合マルシェ・ガーデニングは policy、TANIKU EXPO は主催未特定で unverified",
-   "mailedOn": "2026-11-12"
-  },
-  {
-   "on": "2026-11-12",
-   "task": "event-monitor",
-   "kind": "weekday_mismatch",
-   "target": "ojisans6-kato-engei-2026-11",
-   "action": "fixed",
-   "detail": "説明文の「11月8日(土)」を主催の告知 Delr1AjyRIO の「11/8(日)」に合わせて(日)に直した。監査 weekday_mismatch を追加",
-   "mailedOn": "2026-11-12"
-  },
-  {
    "on": "2026-11-13",
    "task": "agave-event-update",
    "kind": "time_vs_organizer_post",
@@ -2511,6 +2421,38 @@
    "action": "listed",
    "detail": "主催 @yu_taniku_ の告知 Dgruuxlgrkw で裏取り。出店8組の合同初売り(storeSale の外部出店者あり)。住所は会場 @odaengei の自己紹介",
    "mailedOn": "2026-12-12"
+  },
+  {
+   "on": "2026-12-13",
+   "task": "agave-event-update",
+   "kind": "time_vs_organizer_post",
+   "target": "vandaka-plants-christmas-popup-ebisu-2026-12",
+   "action": "reviewed",
+   "detail": "Dg2EYRVyyt5 の 11-17時は京都店の営業。POP-UP は同じ投稿で 10:00〜20:00。time-reviewed.json に記録"
+  },
+  {
+   "on": "2026-12-13",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "ボタニカルマルシェ金沢 (2027-04-25)",
+   "action": "listed",
+   "detail": "主催 @hokuriku.saboten.club の告知 DgUSssVxVUc で裏取り(Google 検索で発見)"
+  },
+  {
+   "on": "2026-12-13",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "京都みどりのマルシェ 番外編 (2027-05-22)",
+   "action": "listed",
+   "detail": "主催 @midorino_marche の出店者一覧 Dgr8wqPpYU9 で裏取り(日曜巡回で発見)"
+  },
+  {
+   "on": "2026-12-13",
+   "task": "agave-event-update",
+   "kind": "time_vs_organizer_post",
+   "target": "necomoss-bikakushida-protoleaf-futako-2026-12",
+   "action": "fixed",
+   "detail": "主催 @protoleaf.shop_futakotamagawa Dg1cYI2EZ8c の 12/13 10:00-16:00 を time に入れ、sourceUrl をその投稿に替えた"
   }
  ]
 }
