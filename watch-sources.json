@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-13 06:40 JST",
+ "generated": "2026-12-13 06:45 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
   "igAccounts": 477,
-  "awaitingNextEdition": 604,
+  "awaitingNextEdition": 603,
   "officialSiteCandidates": 91,
   "unresolvedIgHandles": 0,
   "igNeedsBrowser": 113,
@@ -449,6 +449,16 @@
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
+  },
+  {
+   "handle": "hokuriku.saboten.club",
+   "url": "https://www.instagram.com/hokuriku.saboten.club/",
+   "eventCount": 3,
+   "lastEventName": "ボタニカルマルシェ金沢",
+   "lastEventDate": "2027-04-25",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "personal"
   },
   {
    "handle": "fukuoka_green_party",
@@ -1089,16 +1099,6 @@
    "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "api"
-  },
-  {
-   "handle": "hokuriku.saboten.club",
-   "url": "https://www.instagram.com/hokuriku.saboten.club/",
-   "eventCount": 2,
-   "lastEventName": "ボタニカルマルシェ富山2026",
-   "lastEventDate": "2026-10-25",
-   "hasUpcoming": false,
-   "priority": 1,
-   "apiStatus": "personal"
   },
   {
    "handle": "dokidoki_ibaraki",
