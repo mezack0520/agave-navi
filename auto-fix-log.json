@@ -2453,6 +2453,38 @@
    "target": "necomoss-bikakushida-protoleaf-futako-2026-12",
    "action": "fixed",
    "detail": "主催 @protoleaf.shop_futakotamagawa Dg1cYI2EZ8c の 12/13 10:00-16:00 を time に入れ、sourceUrl をその投稿に替えた"
+  },
+  {
+   "on": "2026-12-13",
+   "task": "event-monitor",
+   "kind": "organizer_unlisted_dates",
+   "target": "@taishodo_staff 歳末セール (2026-12-12〜27)",
+   "action": "rejected",
+   "detail": "値引きの案内のみ(priceAndPrizeOnly)。DgzRbkltvUx を見送りに記録"
+  },
+  {
+   "on": "2026-12-13",
+   "task": "event-monitor",
+   "kind": "organizer_unlisted_dates",
+   "target": "@yurinoki_succulent DgtJgNTSE6_ (2026-12-26)",
+   "action": "reviewed",
+   "detail": "掲載済みのタニトピア序章(12/27)の来場案内。12/26 は荒天時の中止連絡日で開催日ではない"
+  },
+  {
+   "on": "2026-12-13",
+   "task": "event-monitor",
+   "kind": "organizer_post_span_differs",
+   "target": "togetoshika-grand-open-kanuma-2026-12",
+   "action": "reviewed",
+   "detail": "DgqrI1_g59m はグランドオープンを 12/16 とし、12/17 は定休日だが営業するという店の案内。掲載の 12/16 のまま"
+  },
+  {
+   "on": "2026-12-13",
+   "task": "event-monitor",
+   "kind": "series_organizer_ig_missing",
+   "target": "botanical-marche-kanazawa-2026",
+   "action": "fixed",
+   "detail": "同じシリーズの organizerIg hokuriku.saboten.club を補完"
   }
  ]
 }
