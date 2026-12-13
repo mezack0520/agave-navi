@@ -456,11 +456,15 @@ def main():
         d = e.get('date','')
         if len(d)>=4: by_y[d[:4]].append(e)
     for y, evs in by_y.items():
+        _up_y = sum(1 for e in evs if e.get('status') == 'upcoming')
+        _up_txt = f'これから開催の{_up_y}件も載せています。' if _up_y else ''
         write_page(os.path.join(REPO_ROOT, 'archive', y, 'index.html'),
-            render(f'{y}年のアガベ・植物イベントまとめ', f'{y}年開催の全{len(evs)}件のイベント情報。',
+            render(f'{y}年の植物イベントまとめ（アガベ・多肉植物・塊根植物）',
+                   f'{y}年に全国で開かれる植物イベント{len(evs)}件を開催日順にまとめています。'
+                   f'アガベ・多肉植物・塊根植物の即売会、展示会、マルシェ。{_up_txt}',
                    f'{y}年,アガベ,イベント,まとめ', f'{DOMAIN}/archive/{y}/',
                    [sitelib.CRUMB_ROOT,('アーカイブ','/archive/'),(f'{y}年',None)],
-                   f'{y}年のイベントまとめ', f'{y}年に開催された全イベント。',
+                   f'{y}年の植物イベントまとめ', f'{y}年に全国で開かれるアガベ・多肉植物・塊根植物の植物イベント{len(evs)}件。{_up_txt}',
                    sorted(evs, key=lambda e:e.get('date','')), '../../'))  # start-date-ok: 年別アーカイブは開始日の時系列
         counters['archive_y']+=1
 

@@ -500,6 +500,44 @@
    "by": "agave-event-update",
    "change": "直近2週間の神戸の回は BORDER BREAK!! 11th のみで掲載済み。新しい告知なし",
    "noChange": true
+  },
+  {
+   "id": "page:/archive/2026/@2026-12-14",
+   "action": "page:/archive/2026/",
+   "type": "page",
+   "page": "/archive/2026/",
+   "queries": [
+    "植物イベント 2026"
+   ],
+   "takenOn": "2026-12-14",
+   "by": "site-health-check",
+   "change": "年別アーカイブ(generate-landing-pages.py)の題名を「2026年のアガベ・植物イベントまとめ」→「2026年の植物イベントまとめ（アガベ・多肉植物・塊根植物）」、description を「2026年開催の全805件のイベント情報。」→「2026年に全国で開かれる植物イベント805件を開催日順に…これから開催の45件も載せています。」、h1 を「2026年のイベントまとめ」→「2026年の植物イベントまとめ」"
+  },
+  {
+   "id": "page:/organizer/picnic.king.plants/@2026-12-14",
+   "action": "page:/organizer/picnic.king.plants/",
+   "type": "page",
+   "page": "/organizer/picnic.king.plants/",
+   "queries": [
+    "キングプランツ"
+   ],
+   "takenOn": "2026-12-14",
+   "by": "site-health-check",
+   "change": "題名・h1・description の書き出しがすでに「キングプランツ」で、次回の日付と会場に答えている。順位は店の公式との競合で、頁の文言では動かせない",
+   "noChange": true
+  },
+  {
+   "id": "event_page:agave-coffee-tokidoki-watashi-fujioka-2026-12@2026-12-14",
+   "action": "event_page:agave-coffee-tokidoki-watashi-fujioka-2026-12",
+   "type": "event_page",
+   "page": "/events/agave-coffee-tokidoki-watashi-fujioka-2026-12.html",
+   "queries": [
+    "アガベ"
+   ],
+   "takenOn": "2026-12-14",
+   "by": "site-health-check",
+   "change": "語句は一般語の「アガベ」だけで、回の別名ではない。aliases や説明文の書き出しに入れる語が無い",
+   "noChange": true
   }
  ]
 }
