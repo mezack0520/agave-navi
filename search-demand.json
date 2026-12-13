@@ -1,229 +1,229 @@
 {
  "_note": "Search Console の直近28日から作る(scripts/search-demand.py)。表示10回未満の語句と、メール・電話番号の形の語句は書かない。actions は by のタスクが直して search-actions.json に書く(プレイブック §6 の 3、§3.1)",
- "generatedOn": "2026-12-09",
+ "generatedOn": "2026-12-14",
  "site": "https://agave-navi.com/",
  "range": [
-  "2026-11-09",
-  "2026-12-06"
+  "2026-11-14",
+  "2026-12-11"
  ],
  "opportunities": [
   {
    "query": "アガベ 耐寒性",
-   "clicks": 11,
-   "impressions": 2163,
-   "position": 6.5,
+   "clicks": 4,
+   "impressions": 1775,
+   "position": 7.6,
    "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
   },
   {
    "query": "アガベ 冬越し 屋外",
-   "clicks": 18,
-   "impressions": 1947,
-   "position": 5.9,
+   "clicks": 17,
+   "impressions": 1756,
+   "position": 6.1,
    "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
   },
   {
+   "query": "第四種郵便 日数",
+   "clicks": 3,
+   "impressions": 1065,
+   "position": 6.8,
+   "page": "https://agave-navi.com/guides/fourth-class-mail-plants.html"
+  },
+  {
    "query": "植物イベント",
-   "clicks": 19,
-   "impressions": 830,
-   "position": 7.0,
+   "clicks": 20,
+   "impressions": 874,
+   "position": 6.9,
    "page": "https://agave-navi.com/"
   },
   {
    "query": "アガベ イベント",
-   "clicks": 143,
-   "impressions": 702,
-   "position": 4.7,
+   "clicks": 139,
+   "impressions": 652,
+   "position": 4.5,
    "page": "https://agave-navi.com/"
   },
   {
    "query": "植物 イベント",
-   "clicks": 10,
-   "impressions": 557,
-   "position": 7.1,
+   "clicks": 13,
+   "impressions": 564,
+   "position": 7.6,
    "page": "https://agave-navi.com/"
   },
   {
-   "query": "第四種郵便 日数",
-   "clicks": 2,
-   "impressions": 549,
-   "position": 7.1,
+   "query": "第四種郵便物 日数",
+   "clicks": 4,
+   "impressions": 528,
+   "position": 6.4,
    "page": "https://agave-navi.com/guides/fourth-class-mail-plants.html"
   },
   {
-   "query": "アガベ耐寒性",
-   "clicks": 3,
-   "impressions": 411,
-   "position": 6.0,
-   "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
+   "query": "第4種郵便 日数",
+   "clicks": 0,
+   "impressions": 438,
+   "position": 6.9,
+   "page": "https://agave-navi.com/guides/fourth-class-mail-plants.html"
   },
   {
    "query": "ボタの市 2026",
    "clicks": 5,
-   "impressions": 378,
-   "position": 7.1,
+   "impressions": 361,
+   "position": 7.2,
    "page": "https://agave-navi.com/events/botanoichi-meets-bikaku-yokocho-2026-10.html"
   },
   {
-   "query": "アガベ チタノタ 耐寒性",
-   "clicks": 0,
-   "impressions": 356,
-   "position": 9.8,
-   "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
-  },
-  {
-   "query": "アガベイベント",
-   "clicks": 75,
-   "impressions": 354,
-   "position": 5.3,
-   "page": "https://agave-navi.com/"
+   "query": "花友フェスタ 2027",
+   "clicks": 9,
+   "impressions": 358,
+   "position": 5.9,
+   "page": "https://agave-navi.com/events/hanatomofesta-10th-makuhari-2027-04.html"
   },
   {
    "query": "オキボタ 2026 12 月",
-   "clicks": 11,
-   "impressions": 346,
-   "position": 6.3,
+   "clicks": 9,
+   "impressions": 329,
+   "position": 6.5,
    "page": "https://agave-navi.com/events/okibota-december-2026-sunshine.html"
   },
   {
-   "query": "アガベ 寒さ に強い品種",
+   "query": "アガベイベント",
+   "clicks": 67,
+   "impressions": 308,
+   "position": 5.5,
+   "page": "https://agave-navi.com/"
+  },
+  {
+   "query": "多肉植物 イベント",
+   "clicks": 13,
+   "impressions": 302,
+   "position": 8.9,
+   "page": "https://agave-navi.com/"
+  },
+  {
+   "query": "アガベ耐寒性",
    "clicks": 1,
-   "impressions": 323,
-   "position": 6.6,
+   "impressions": 295,
+   "position": 7.4,
    "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
   },
   {
    "query": "多肉植物イベント 関東 2026",
    "clicks": 2,
-   "impressions": 313,
-   "position": 7.8,
+   "impressions": 285,
+   "position": 7.2,
    "page": "https://agave-navi.com/region/kanto/"
+  },
+  {
+   "query": "アガベ",
+   "clicks": 3,
+   "impressions": 283,
+   "position": 13.2,
+   "page": "https://agave-navi.com/events/agave-coffee-tokidoki-watashi-fujioka-2026-12.html"
+  },
+  {
+   "query": "多肉植物イベント 今日",
+   "clicks": 6,
+   "impressions": 281,
+   "position": 4.7,
+   "page": "https://agave-navi.com/"
   },
   {
    "query": "アガベ 耐寒温度",
    "clicks": 1,
-   "impressions": 303,
+   "impressions": 274,
    "position": 6.1,
    "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
   },
   {
-   "query": "多肉植物 イベント",
-   "clicks": 12,
-   "impressions": 299,
-   "position": 8.8,
-   "page": "https://agave-navi.com/"
-  },
-  {
-   "query": "アガベ 冬 屋外",
+   "query": "アガベ 屋外 冬",
    "clicks": 1,
-   "impressions": 293,
-   "position": 5.4,
+   "impressions": 258,
+   "position": 5.1,
    "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
   },
   {
-   "query": "花友フェスタ 2027",
-   "clicks": 6,
-   "impressions": 280,
-   "position": 5.7,
-   "page": "https://agave-navi.com/events/hanatomofesta-10th-makuhari-2027-04.html"
-  },
-  {
-   "query": "第四種郵便物 日数",
-   "clicks": 4,
-   "impressions": 278,
-   "position": 6.3,
-   "page": "https://agave-navi.com/guides/fourth-class-mail-plants.html"
+   "query": "アガベ 寒さ に強い品種",
+   "clicks": 1,
+   "impressions": 247,
+   "position": 8.0,
+   "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
   },
   {
    "query": "アガベ 耐寒性 最強",
    "clicks": 1,
-   "impressions": 276,
-   "position": 6.8,
+   "impressions": 245,
+   "position": 7.6,
    "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
   },
   {
-   "query": "多肉植物イベント 今日",
-   "clicks": 10,
-   "impressions": 275,
-   "position": 4.9,
-   "page": "https://agave-navi.com/"
+   "query": "アガベ チタノタ 耐寒性",
+   "clicks": 0,
+   "impressions": 239,
+   "position": 9.9,
+   "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
   },
   {
-   "query": "アガベ 屋外 冬",
+   "query": "アガベ 冬 屋外",
    "clicks": 1,
-   "impressions": 271,
-   "position": 5.0,
+   "impressions": 238,
+   "position": 5.5,
    "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
+  },
+  {
+   "query": "キングプランツ",
+   "clicks": 3,
+   "impressions": 212,
+   "position": 5.7,
+   "page": "https://agave-navi.com/organizer/picnic.king.plants/"
   },
   {
    "query": "植物イベント 2026",
    "clicks": 5,
-   "impressions": 225,
-   "position": 5.2,
+   "impressions": 211,
+   "position": 5.6,
    "page": "https://agave-navi.com/archive/2026/"
   },
   {
    "query": "アガベ耐寒温度",
    "clicks": 0,
-   "impressions": 224,
+   "impressions": 208,
    "position": 6.2,
    "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
   },
   {
-   "query": "アデニウム 耐寒温度",
-   "clicks": 0,
-   "impressions": 222,
-   "position": 6.4,
-   "page": "https://agave-navi.com/guides/adenium-wintering.html"
+   "query": "多肉植物イベント",
+   "clicks": 9,
+   "impressions": 207,
+   "position": 8.5,
+   "page": "https://agave-navi.com/"
   },
   {
    "query": "植物イベント 関西 2026",
-   "clicks": 3,
-   "impressions": 221,
-   "position": 6.2,
+   "clicks": 2,
+   "impressions": 192,
+   "position": 6.0,
    "page": "https://agave-navi.com/region/kansai/"
   },
   {
-   "query": "第4種郵便 日数",
-   "clicks": 0,
-   "impressions": 214,
-   "position": 7.1,
-   "page": "https://agave-navi.com/guides/fourth-class-mail-plants.html"
-  },
-  {
-   "query": "アデニウム 冬越し",
+   "query": "多肉イベント",
    "clicks": 4,
-   "impressions": 209,
-   "position": 9.2,
-   "page": "https://agave-navi.com/guides/adenium-wintering.html"
+   "impressions": 188,
+   "position": 5.1,
+   "page": "https://agave-navi.com/"
   },
   {
-   "query": "茨城県 多肉植物イベント 2026",
-   "clicks": 13,
-   "impressions": 208,
-   "position": 4.7,
-   "page": "https://agave-navi.com/events/granterrace-chikusei-tanikusai-2026-11.html"
-  },
-  {
-   "query": "アガベ",
-   "clicks": 2,
-   "impressions": 207,
-   "position": 12.6,
-   "page": "https://agave-navi.com/events/agave-coffee-tokidoki-watashi-fujioka-2026-12.html"
-  },
-  {
-   "query": "キングプランツ",
-   "clicks": 3,
-   "impressions": 199,
-   "position": 5.7,
-   "page": "https://agave-navi.com/organizer/picnic.king.plants/"
+   "query": "多肉 イベント",
+   "clicks": 4,
+   "impressions": 187,
+   "position": 10.1,
+   "page": "https://agave-navi.com/"
   }
  ],
  "hubLanded": [
   {
    "query": "カトーエンゲー東京",
    "clicks": 0,
-   "impressions": 118,
-   "position": 8.9,
+   "impressions": 133,
+   "position": 8.7,
    "page": "https://agave-navi.com/organizer/kato_engei_tokyo/",
    "events": [
     "direct-us-style-popup-kato-engei-2026-10",
@@ -233,8 +233,8 @@
   {
    "query": "アガベ ミーティング 2027",
    "clicks": 0,
-   "impressions": 48,
-   "position": 6.8,
+   "impressions": 36,
+   "position": 6.7,
    "page": "https://agave-navi.com/",
    "events": [
     "bsj-meeting-osaka-2026-11"
@@ -243,7 +243,7 @@
   {
    "query": "imama",
    "clicks": 0,
-   "impressions": 19,
+   "impressions": 22,
    "position": 7.6,
    "page": "https://agave-navi.com/organizer/imama.jp/",
    "events": [
@@ -251,34 +251,33 @@
    ]
   },
   {
-   "query": "緑楽宴",
-   "clicks": 1,
-   "impressions": 13,
-   "position": 10.1,
-   "page": "https://agave-navi.com/pref/hyogo/",
-   "events": [
-    "midorigakuen-himeji-2026-11",
-    "midorigakuen-mini-akashi-2027-05"
-   ]
-  },
-  {
    "query": "天下一植物界 2027",
    "clicks": 0,
-   "impressions": 13,
-   "position": 9.5,
+   "impressions": 14,
+   "position": 9.6,
    "page": "https://agave-navi.com/pref/osaka/",
    "events": [
     "tenkaichi-2026"
    ]
   },
   {
-   "query": "はみもろ市場",
+   "query": "オザキフラワーパーク イベント",
    "clicks": 0,
    "impressions": 11,
-   "position": 8.5,
-   "page": "https://agave-navi.com/organizer/taniku_moromoro_ichiba/",
+   "position": 9.3,
+   "page": "https://agave-navi.com/venue/ozaki-flower-park/",
    "events": [
-    "hamimoro-kitaharima-2026-12"
+    "dolces-taniku-hanbaikai-ozaki-flowerpark-2026-10"
+   ]
+  },
+  {
+   "query": "オザキフラワーパーク アガベ",
+   "clicks": 0,
+   "impressions": 10,
+   "position": 6.1,
+   "page": "https://agave-navi.com/venue/v-b6ec7b13/",
+   "events": [
+    "dolces-taniku-hanbaikai-ozaki-flowerpark-2026-10"
    ]
   },
   {
@@ -297,22 +296,38 @@
   {
    "query": "みのり花木センター",
    "clicks": 0,
-   "impressions": 22,
-   "position": 10.7,
+   "impressions": 31,
+   "position": 10.2,
    "page": "https://agave-navi.com/venue/minori-kaboku-interpark/",
    "events": [
     "minori-kaboku-cactus-agave-2026-06",
     "minori-kaboku-cactus-agave-2026-08",
-    "minori-kaboku-cactus-agave-2026-10"
+    "minori-kaboku-cactus-agave-2026-10",
+    "minori-kaboku-cactus-agave-2027-01",
+    "minori-kaboku-cactus-agave-2027-03",
+    "minori-kaboku-cactus-agave-2027-06",
+    "minori-kaboku-cactus-agave-2027-08"
+   ]
+  },
+  {
+   "query": "plant guild",
+   "clicks": 0,
+   "impressions": 13,
+   "position": 6.7,
+   "page": "https://agave-navi.com/venue/plantguild/",
+   "events": [
+    "plant-guild-botanicbomb-2026-08",
+    "plant-guild-popup-vol5-fukuchiyama-2026-11",
+    "plant-guild-popup-vol6-fukuchiyama-2026-12"
    ]
   }
  ],
  "unknownEvents": [
   {
    "query": "四国造園 イベント",
-   "clicks": 9,
-   "impressions": 66,
-   "position": 4.6,
+   "clicks": 11,
+   "impressions": 80,
+   "position": 4.8,
    "page": "https://agave-navi.com/venue/shikoku-zouen/"
   },
   {
@@ -325,44 +340,51 @@
   {
    "query": "まちの駅笠間宿イベント",
    "clicks": 0,
-   "impressions": 33,
+   "impressions": 41,
    "position": 8.4,
    "page": "https://agave-navi.com/venue/machinoeki-kasamajuku/"
   },
   {
    "query": "よってって南紀の台 イベント",
    "clicks": 0,
-   "impressions": 29,
+   "impressions": 26,
    "position": 8.0,
-   "page": "https://agave-navi.com/venue/yotte-nankinodai/"
-  },
-  {
-   "query": "南紀の台 よって っ て イベント",
-   "clicks": 0,
-   "impressions": 15,
-   "position": 8.7,
    "page": "https://agave-navi.com/venue/yotte-nankinodai/"
   },
   {
    "query": "坪井健樹園 樹祭 2026",
    "clicks": 0,
-   "impressions": 15,
-   "position": 16.4,
+   "impressions": 20,
+   "position": 13.9,
    "page": "https://agave-navi.com/organizer/jusai_japan/"
   },
   {
    "query": "金田地域交流センター イベント",
    "clicks": 0,
-   "impressions": 15,
-   "position": 9.8,
+   "impressions": 16,
+   "position": 10.1,
    "page": "https://agave-navi.com/venue/kisarazu-kisaterasu/"
+  },
+  {
+   "query": "みのり インターパーク イベント",
+   "clicks": 0,
+   "impressions": 11,
+   "position": 5.5,
+   "page": "https://agave-navi.com/venue/minori-kaboku-interpark/"
+  },
+  {
+   "query": "南紀の台 よって っ て イベント",
+   "clicks": 0,
+   "impressions": 11,
+   "position": 9.2,
+   "page": "https://agave-navi.com/venue/yotte-nankinodai/"
   },
   {
    "query": "植栽イベント",
    "clicks": 0,
-   "impressions": 13,
-   "position": 6.6,
-   "page": "https://agave-navi.com/"
+   "impressions": 11,
+   "position": 6.2,
+   "page": "https://agave-navi.com/pref/shizuoka/"
   },
   {
    "query": "よって っ て 南紀の台 イベントカレンダー",
@@ -380,52 +402,27 @@
   }
  ],
  "totals": {
-  "clicks": 1405,
-  "impressions": 40213,
-  "queries": 2204
+  "clicks": 1287,
+  "impressions": 39074,
+  "queries": 2330
  },
  "actions": [
   {
-   "id": "event_page:agave-coffee-tokidoki-watashi-fujioka-2026-12",
-   "type": "event_page",
+   "id": "coverage:next:agave-coffee-tokidoki-watashi-fujioka-2026-12",
+   "type": "coverage",
    "page": "/events/agave-coffee-tokidoki-watashi-fujioka-2026-12.html",
    "queries": [
     "アガベ"
    ],
-   "impressions": 207,
-   "clicks": 2,
-   "position": 12.6,
-   "gain": 18.63,
-   "by": "site-health-check",
-   "priority": 18.63
-  },
-  {
-   "id": "page:/organizer/picnic.king.plants/",
-   "type": "page",
-   "page": "/organizer/picnic.king.plants/",
-   "queries": [
-    "キングプランツ"
-   ],
-   "impressions": 199,
+   "impressions": 283,
    "clicks": 3,
-   "position": 5.7,
-   "gain": 11.94,
-   "by": "site-health-check",
-   "priority": 11.94
-  },
-  {
-   "id": "page:/archive/2026/",
-   "type": "page",
-   "page": "/archive/2026/",
-   "queries": [
-    "植物イベント 2026"
+   "position": 13.2,
+   "gain": 14.15,
+   "events": [
+    "agave-coffee-tokidoki-watashi-fujioka-2026-12"
    ],
-   "impressions": 225,
-   "clicks": 5,
-   "position": 5.2,
-   "gain": 11.25,
-   "by": "site-health-check",
-   "priority": 11.25
+   "by": "agave-event-update",
+   "priority": 14.15
   },
   {
    "id": "series_page:みのり花木センター",
@@ -434,32 +431,54 @@
    "queries": [
     "みのり花木センター"
    ],
-   "impressions": 22,
+   "impressions": 31,
    "clicks": 0,
-   "position": 10.7,
-   "gain": 2.2,
+   "position": 10.2,
+   "gain": 3.1,
    "events": [
     "minori-kaboku-cactus-agave-2026-06",
     "minori-kaboku-cactus-agave-2026-08",
-    "minori-kaboku-cactus-agave-2026-10"
+    "minori-kaboku-cactus-agave-2026-10",
+    "minori-kaboku-cactus-agave-2027-01",
+    "minori-kaboku-cactus-agave-2027-03",
+    "minori-kaboku-cactus-agave-2027-06",
+    "minori-kaboku-cactus-agave-2027-08"
    ],
    "by": "site-health-check",
-   "priority": 2.2
+   "priority": 3.1
   },
   {
-   "id": "event_page:hamimoro-kitaharima-2026-12",
-   "type": "event_page",
-   "page": "/events/hamimoro-kitaharima-2026-12.html",
+   "id": "series_page:plantguild",
+   "type": "series_page",
+   "page": "/venue/plantguild/",
    "queries": [
-    "はみもろ市場"
+    "plant guild"
+   ],
+   "impressions": 13,
+   "clicks": 0,
+   "position": 6.7,
+   "gain": 1.3,
+   "events": [
+    "plant-guild-botanicbomb-2026-08",
+    "plant-guild-popup-vol5-fukuchiyama-2026-11",
+    "plant-guild-popup-vol6-fukuchiyama-2026-12"
+   ],
+   "by": "site-health-check",
+   "priority": 1.3
+  },
+  {
+   "id": "coverage:みのりインターパークイベント",
+   "type": "coverage",
+   "page": "/venue/minori-kaboku-interpark/",
+   "queries": [
+    "みのり インターパーク イベント"
    ],
    "impressions": 11,
    "clicks": 0,
-   "position": 8.5,
-   "gain": 1.1,
-   "landed": "/organizer/taniku_moromoro_ichiba/",
-   "by": "site-health-check",
-   "priority": 1.1
+   "position": 5.5,
+   "gain": 0.55,
+   "by": "agave-event-update",
+   "priority": 0.55
   }
  ],
  "queues": {
@@ -477,7 +496,7 @@
     "coverage"
    ],
    "idleDays": 7,
-   "since": null
+   "since": "2026-12-14"
   }
  },
  "evaluations": [
@@ -602,7 +621,7 @@
     "position": 10.7
    },
    "after": {
-    "days": 0,
+    "days": 7,
     "clicks": 0,
     "impressions": 0,
     "ctr": null,
@@ -782,6 +801,32 @@
     "impressions": 151,
     "ctr": 0.0861,
     "position": 3.9
+   },
+   "after": {
+    "days": 0,
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": null,
+    "position": null
+   },
+   "reverted": false,
+   "revert": false
+  },
+  {
+   "id": "page:/archive/2026/@2026-12-14",
+   "action": "page:/archive/2026/",
+   "type": "page",
+   "page": "/archive/2026/",
+   "takenOn": "2026-12-14",
+   "change": "年別アーカイブ(generate-landing-pages.py)の題名を「2026年のアガベ・植物イベントまとめ」→「2026年の植物イベントまとめ（アガベ・多肉植物・塊根植物）」、description を「2026年開催の全805件のイベント情報。」→「2026年に全国で開かれる植物イベント805件を開催日順に…これから開催の45件も載せています。」、h1 を「2026年のイベントまとめ」→「2026年の植物イベントまとめ」",
+   "verdict": "waiting",
+   "final": false,
+   "before": {
+    "days": 28,
+    "clicks": 5,
+    "impressions": 165,
+    "ctr": 0.0303,
+    "position": 3.6
    },
    "after": {
     "days": 0,
