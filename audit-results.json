@@ -1,5 +1,5 @@
 {
-  "total": 825,
+  "total": 830,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -101,8 +101,10 @@
     },
     "series_organizer_ig_missing": {
       "title": "同じシリーズの他の回に主催のIGがあるのに、この回だけ organizerIg が無い(主催の頁から漏れる)",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "sogawa-street-spine-2026-06 (2026-06-14): 同じシリーズの回は @sogawa_street_spine"
+      ],
       "note": "organizerIg にシリーズの handle を入れ、updatedAt を今日にする",
       "severity": "info"
     },
@@ -325,7 +327,7 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 67,
+      "count": 69,
       "items": [
         "bizarrefarm-spring-fes-10th-2027-03",
         "botanical-x-2027-03",
@@ -334,6 +336,7 @@
         "chie-gotoh-taniku-yoseue-hachi-shironeko-kamakura-2026-12",
         "chinki-plants-flea-market-2027-01",
         "chinki-plants-flea-market-2027-04",
+        "chroma-agave-fair-saginuma-2026-12",
         "enichi-vol19-2027-03",
         "enjoy-place-6th-2027-02",
         "enjoy-place-bangaihen-2026-12",
@@ -365,8 +368,7 @@
         "lier-taniku-festival-ube-2027-01",
         "mellow-new-year-popup-toon-2027-01",
         "midorigakuen-mini-akashi-2027-05",
-        "minori-kaboku-cactus-agave-2027-03",
-        "minori-kaboku-cactus-agave-2027-06"
+        "minori-kaboku-cactus-agave-2027-03"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -964,19 +966,19 @@
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 0,
-      "items": [],
+      "count": 3,
+      "items": [
+        "2026-12-19 AGAVE FAIR（アガベフェア）(掲載済み)",
+        "2027-01-10 ICHIGOの植物市(見送り)",
+        "2027-01-10 POP UP STORE at ひの芽（植物販売ポップアップ）(見送り)"
+      ],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 3,
-      "items": [
-        "2026-12-19 AGAVE FAIR（アガベフェア）",
-        "2027-01-10 ICHIGOの植物市",
-        "2027-01-10 POP UP STORE at ひの芽（植物販売ポップアップ）"
-      ],
+      "count": 0,
+      "items": [],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -1003,10 +1005,11 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 67,
+      "count": 69,
       "items": [
         "2026-12-16 togetoshika-grand-open-kanuma-2026-12",
         "2026-12-19 chie-gotoh-taniku-yoseue-hachi-shironeko-kamakura-2026-12",
+        "2026-12-19 chroma-agave-fair-saginuma-2026-12",
         "2026-12-19 iimono-revolution-26winter-1st-chikushino-2026-12",
         "2026-12-19 kimtaro-sakura-christmas-event-2026-12",
         "2026-12-19 natural-finkees-2nd-kitakyushu-2026-12",
@@ -1043,8 +1046,7 @@
         "2027-03-07 botanical-x-2027-03",
         "2027-03-07 taniku-mobure-vol14-2027-03",
         "2027-03-13 gamagori-taniku-festa-7th-2027-03",
-        "2027-03-13 soen-haru-no-jin-fuji-2027-03",
-        "2027-03-14 enichi-vol19-2027-03"
+        "2027-03-13 soen-haru-no-jin-fuji-2027-03"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
