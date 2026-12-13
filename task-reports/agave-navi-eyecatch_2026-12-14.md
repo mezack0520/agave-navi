@@ -1,7 +1,7 @@
 # agave-navi-eyecatch 2026-12-14
 
 ## CI 候補(5件)
-- 採用 3: picnic-garden-plaza-hana-fukushima-2027-02 / -03 / -04 ← gardenplazahana Dg3XrvdE9-Q(2027年のピクニックガーデン開催予定の告知。名称・会場・日付入り)
+- 採用 3: picnic-garden-plaza-hana-fukushima-2027-02 / -03 / -04 ← 主催 @picnic.king.plants Dg3XrvdE9-Q(2027年のピクニックガーデン開催予定の告知。名称・会場・日付入り)
 - 不採用 2(--not-flyer): enjoy-place-bangaihen-2026-12(出店者の3Dプリント作品の写真)、minori-kaboku-cactus-agave-2027-03(直売所の年越しそば販売)
 
 ## ブラウザ(対象3件)
