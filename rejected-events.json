@@ -4323,6 +4323,25 @@
    "eventDateEnd": "2026-12-27",
    "reasonType": "policy",
    "reason": "priceAndPrizeOnly。主催 @taishodo_staff DgzRbkltvUx は店舗とオンラインの値引きの案内で、催しではない"
+  },
+  {
+   "key": "ichigo-shokubutsuichi-kurashiki-2027-01",
+   "name": "ICHIGOの植物市 (2027-01-10 ICHIGO WORKS・岡山県倉敷市)",
+   "decided": "2026-12-14",
+   "eventDate": "2027-01-10",
+   "reasonType": "unverified",
+   "revisit": true,
+   "reason": "primarySource.vendorAnnouncementsOnly。ゲスト出店者 @b.freakfactry DgxCAHfjox6 の告知と LEAFLA topics7842 だけ。主催 ICHIGO(ICHIGO WORKS)の告知は Google でも見つからない。主催の告知が出たら掲載する(名称が植物市なので内訳は問わない)"
+  },
+  {
+   "key": "popup-store-hinome-midori-2027-01",
+   "name": "POP UP STORE at ひの芽 (2027-01-10〜11 ひの芽・群馬県みどり市)",
+   "decided": "2026-12-14",
+   "eventDate": "2027-01-10",
+   "eventDateEnd": "2027-01-11",
+   "reasonType": "undisclosed",
+   "revisit": true,
+   "reason": "plantCentric.undisclosedBreakdown。主催 @calm__lifewithplants Dg2Izp6ymJU は古道具店ひの芽の POPUP スペースで開く単独の植物ポップアップで、持っていく植物は日が近づいたらストーリーで知らせるとだけある。名称は中立で、ジャンルが対象の植物か分からない。ラインナップが出たら判断する"
   }
  ],
  "_reasonTypes": {
@@ -4332,6 +4351,6 @@
   "cancelled": "主催者の一次情報で中止・休会が確認できた回。アグリゲータが掲載を続けていても再提案しない",
   "optout": "主催が掲載の取り下げを求めた(listing-policy.organizerOptOut)。主催の回をすべて載せない。再提案しない"
  },
- "updated": "2026-12-12",
+ "updated": "2026-12-14",
  "_note": "1件の形: {key, name, decided, reason, reasonType, revisit?, eventDate?, revisitedOn?}。eventDate は開催日(名称に書いてある回だけ。日付未確定が見送り理由の回は空でよい)。revisit=true は「一次情報が出たら再評価する」保留。再評価したら revisitedOn に実行日を書く。監査の rejected_revisit_expired が eventDate を過ぎた保留を、rejected_revisit_stale が最終評価から30日以上動いていない保留を拾う。reasonType は _reasonTypes の語彙だけを使う(監査 rejected_reason_vocab)。"
 }
