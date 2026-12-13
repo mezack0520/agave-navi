@@ -1,6 +1,6 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2026-12-13",
+  "sweptOn": "2026-12-14",
   "sweptSources": {
     "leafla": {
       "ok": true,
@@ -31,30 +31,50 @@
   "daysAhead": 45,
   "stats": {
     "fetched": 45,
-    "candidates": 810,
-    "in_scope": 159,
-    "covered": 121,
-    "known_rejected": 38,
-    "truncated_resolved": 90,
+    "candidates": 805,
+    "in_scope": 155,
+    "covered": 106,
+    "known_rejected": 37,
+    "truncated_resolved": 45,
     "truncated_unresolved": 5,
     "fetched_nextmeet": 4,
     "fetched_matome": 1,
     "fetched_organizer_index": 5,
     "fetched_pukubook": 13,
-    "in_scope_leafla": 66,
+    "in_scope_leafla": 74,
     "truncated_unresolved_hits": 225,
-    "in_scope_nextmeet": 78,
+    "in_scope_nextmeet": 67,
     "in_scope_organizer-index": 1,
-    "in_scope_pukubook": 14,
-    "gaps_raw": 0
+    "in_scope_pukubook": 13,
+    "gaps_raw": 12
   },
   "errors": [],
   "truncatedUnresolved": [
-    "12/12 追加 やちむん結×うさと 共同販売会が畑の茶屋結で開...",
-    "12/12 追加 塊根リーダーズがLEADERS SELECT ...",
-    "12/10 追加 豊明花きが季節の花苗・鉢花直売会をコーナン鎌倉...",
-    "12/10 追加 多肉植物寄せ植えWSをジョイフル本田ニューポー...",
-    "NEW 12月13日追加 やちむん結×うさと 共同販売会が畑の茶屋結で開催予定、観葉植物や天然酵母のパンも販売 畑の茶屋結では2026年12月19日（土）から12月20日（日）まで、5年ぶりとなるやちむん結×うさと 共同販売会..."
+    "12/13 追加 サンシャインシティ 世界のらん展2027が池袋...",
+    "12/13 追加 ランとアジアンフードマルシェがGunma Fl...",
+    "12/13 追加 第52回 小品盆栽フェア「雅風展」2027年1...",
+    "12/13 追加 花屋 西別府商店の正月飾り即売会が12月21日...",
+    "12/13 追加 にしきの園 WINTER SALEが12月18..."
   ],
-  "gaps": []
+  "gaps": [
+    {
+      "date": "2026-12-19",
+      "lastSeen": "2026-12-27",
+      "days": 9,
+      "title": "AGAVE FAIR（アガベフェア）",
+      "source": "leafla"
+    },
+    {
+      "date": "2027-01-10",
+      "title": "ICHIGOの植物市",
+      "source": "leafla"
+    },
+    {
+      "date": "2027-01-10",
+      "lastSeen": "2027-01-11",
+      "days": 2,
+      "title": "POP UP STORE at ひの芽（植物販売ポップアップ）",
+      "source": "leafla"
+    }
+  ]
 }
