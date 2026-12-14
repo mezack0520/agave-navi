@@ -1,5 +1,5 @@
 {
-  "total": 837,
+  "total": 835,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -1173,11 +1173,8 @@
     },
     "organizer_cancel_signal": {
       "title": "主催者のInstagramに中止・延期の告知が出ている",
-      "count": 2,
-      "items": [
-        "2027-04-10 kodo-vol5-motoshima-2026-11: @kodo_haru の 2026-11-24 の投稿に「延期のお知らせ」 https://www.instagram.com/p/DgH7S6VT6aL/",
-        "2027-04-10 kodo-vol5-motoshima-2026-11: @kodo_haru の 2026-12-13 の投稿に「開催を延期」 https://www.instagram.com/p/Dg4kLV-Tnfv/"
-      ],
+      "count": 0,
+      "items": [],
       "note": "投稿を開いて確認する。中止なら events.json の eventStatus を cancelled にして cancelledOn / cancelReason を入れる(削除しない)。空振りなら scripts/cancel-reviewed.json に判断を書けば黙る",
       "severity": "urgent"
     },
