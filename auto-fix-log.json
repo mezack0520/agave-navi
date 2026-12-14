@@ -2393,6 +2393,22 @@
    "target": "kodo-vol5-motoshima-2026-11",
    "action": "reviewed",
    "detail": "12/14 に延期日 2027/4/10-11 で rescheduled 済み。信号は反映前の延期告知2件。audit.py に rescheduled かつ updatedAt が投稿日以後なら黙る条件を足した"
+  },
+  {
+   "on": "2026-12-15",
+   "task": "event-monitor",
+   "kind": "organizer_unlisted_dates",
+   "target": "@bauhaus_plus 2026-12-19",
+   "action": "rejected",
+   "detail": "住宅の完成見学会 Dg4uOfRku4k。見送りに記録"
+  },
+  {
+   "on": "2026-12-15",
+   "task": "event-monitor",
+   "kind": "organizer_unlisted_dates",
+   "target": "@yurinoki_succulent 2026-12-26",
+   "action": "fixed",
+   "detail": "『中止の場合は前日(12月26日)にお知らせ』の告知日。ig-organizer-watch.py の month_days が知らせる日を開催日に数えないようにした(self-test 追加)"
   }
  ]
 }

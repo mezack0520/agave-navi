@@ -198,11 +198,18 @@ def month_days(text):
             continue
         if _CLOSED_AFTER.search(text[m.end():m.end() + 12].split('\n')[0]):
             continue
+        if _NOTICE_AFTER.search(text[m.end():m.end() + 20].split('\n')[0]):
+            continue
         mo = int(m.group(1))
         d = int(m.group(2) or m.group(3))
         if 1 <= mo <= 12 and 1 <= d <= 31:
             out.add((mo, d))
     return out
+
+
+# 中止・変更を知らせる日も開催日ではない。「中止の場合は、前日(12月26日)にお知らせいたします」(タニトピア DgtJgNTSE6_)
+_NOTICE_AFTER = re.compile(r'^\s*[)）]?\s*(?:[（(][^)）]{1,4}[)）])?\s*(?:の?\s*\d{1,2}(?:[:：]\d{2}|時)\s*)?(?:まで|頃)?\s*に\s*'
+                           r'(?:お知らせ|告知|ご案内|ご連絡|連絡|判断|決定|発表|公表)')
 
 
 # 会期の範囲「10月8日(木)~11日(日)」「10/8〜10/11」「10/8~11」
@@ -881,6 +888,8 @@ def self_test():
           'caption': '10月18日。雨天でも開催致します。(荒天の場合はインスタグラムにて中止のお知らせを致します)'}]
     c, _ = analyze_posts('org', p, [ev], [ev], today)
     chk('荒天時の予告は鳴らない', c, [])
+    chk('中止を知らせる日は数えない',
+        month_days('開催日：2026年12月27日（日）雨天開催・荒天中止中止の場合は、前日(12月26日)にお知らせいたします。'), {(12, 27)})
     chk('締切日は日付に数えない', month_days('募集は9月30日で締め切ります。12/26開催'), {(12, 26)})
     chk('前置きの締切も日付に数えない', month_days('① 10月18日（日）\n☑️予約締切：10月13日まで'), {(10, 18)})
     chk('「締切は」の後の日付も数えない', month_days('募集締切は10月18日(日)!\n応募ご希望の方は'), set())
