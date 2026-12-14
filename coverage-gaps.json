@@ -1,6 +1,6 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2026-12-14",
+  "sweptOn": "2026-12-15",
   "sweptSources": {
     "leafla": {
       "ok": true,
@@ -31,22 +31,22 @@
   "daysAhead": 45,
   "stats": {
     "fetched": 45,
-    "candidates": 805,
-    "in_scope": 155,
-    "covered": 106,
-    "known_rejected": 37,
+    "candidates": 795,
+    "in_scope": 151,
+    "covered": 115,
+    "known_rejected": 36,
     "truncated_resolved": 45,
     "truncated_unresolved": 5,
     "fetched_nextmeet": 4,
     "fetched_matome": 1,
     "fetched_organizer_index": 5,
     "fetched_pukubook": 13,
-    "in_scope_leafla": 74,
+    "in_scope_leafla": 70,
     "truncated_unresolved_hits": 225,
     "in_scope_nextmeet": 67,
     "in_scope_organizer-index": 1,
     "in_scope_pukubook": 13,
-    "gaps_raw": 12
+    "gaps_raw": 0
   },
   "errors": [],
   "truncatedUnresolved": [
@@ -56,25 +56,5 @@
     "12/13 追加 花屋 西別府商店の正月飾り即売会が12月21日...",
     "12/13 追加 にしきの園 WINTER SALEが12月18..."
   ],
-  "gaps": [
-    {
-      "date": "2026-12-19",
-      "lastSeen": "2026-12-27",
-      "days": 9,
-      "title": "AGAVE FAIR（アガベフェア）",
-      "source": "leafla"
-    },
-    {
-      "date": "2027-01-10",
-      "title": "ICHIGOの植物市",
-      "source": "leafla"
-    },
-    {
-      "date": "2027-01-10",
-      "lastSeen": "2027-01-11",
-      "days": 2,
-      "title": "POP UP STORE at ひの芽（植物販売ポップアップ）",
-      "source": "leafla"
-    }
-  ]
+  "gaps": []
 }
