@@ -2,105 +2,6 @@
  "_note": "日次メールの項目を朝のタスクが直した記録。scripts/log-fix.py が書き、build-health-mail.py が未送信分を「今日直したもの」に出して mailedOn を付ける",
  "items": [
   {
-   "on": "2026-11-14",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "BOTAJAM（丸十家具） (2026-11-29)",
-   "action": "listed",
-   "detail": "主催 @ki_ji_muna の告知 Dfo0AJSItWA で裏取り。BOTAJAM は LEAFLA の誤記(BOTAJAM は 11/7 岐阜の別催し)なので kijimuna × BOTANY 植物販売会として掲載、LEAFLA 名は aliases",
-   "mailedOn": "2026-11-14"
-  },
-  {
-   "on": "2026-11-14",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "珍奇植物市場 Vol.10 (2026-12-05)",
-   "action": "listed",
-   "detail": "主催 @tanikunchu の告知 DfrUHCBhRtI で裏取り",
-   "mailedOn": "2026-11-14"
-  },
-  {
-   "on": "2026-11-14",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "PIECE POP UP PLANTS MARKET (2026-12-06)",
-   "action": "listed",
-   "detail": "主催 @pepe__green の告知 DfR1zcVziXG(チラシに時刻・出店者)で裏取り",
-   "mailedOn": "2026-11-14"
-  },
-  {
-   "on": "2026-11-14",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "日本ブロメリア協会「総会」 (2026-12-06)",
-   "action": "listed",
-   "detail": "協会公式 bromeliads.jp/news/news-13496 で裏取り。同ページ群から未掲載の BSJミーティング大阪 11/23 も掲載",
-   "mailedOn": "2026-11-14"
-  },
-  {
-   "on": "2026-11-14",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "黒★多肉presentsマルシェ001 (2027-01-16)",
-   "action": "listed",
-   "detail": "主催 @nyanko.and.taniku の告知 DfmZav1n8VB で裏取り。出店10組中 植物4組(compositeEvents 3割以上)",
-   "mailedOn": "2026-11-14"
-  },
-  {
-   "on": "2026-11-14",
-   "task": "agave-event-update",
-   "kind": "cancel_review_repeated",
-   "target": "igashira-park-taniku-saboten-tenjikai-2026-11",
-   "action": "fixed",
-   "detail": "3回の空振りは 11-12 に範囲を絞る前のもの。今日の変化は回の枠の摘要に最終日の時刻が足された本物の変化。check-cancelled に scopeSince を足し、audit は範囲変更前の記録を数えないよう直した",
-   "mailedOn": "2026-11-14"
-  },
-  {
-   "on": "2026-11-14",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "ONEDAY.factory® POP UP (truncatedUnresolved)",
-   "action": "rejected",
-   "detail": "木製フィギュアの作品販売。plantCentric で見送り。新風会盆栽まつりも盆栽で見送り",
-   "mailedOn": "2026-11-14"
-  },
-  {
-   "on": "2026-11-14",
-   "task": "agave-event-update",
-   "kind": "rejected_but_listed",
-   "target": "ONEDAY.factory® POP UP",
-   "action": "fixed",
-   "detail": "掲載済み URBAN JUNGLE WEEKS の中のポップアップだったので見送り記録を消し、同回の aliases に足した",
-   "mailedOn": "2026-11-14"
-  },
-  {
-   "on": "2026-11-14",
-   "task": "event-monitor",
-   "kind": "wrong_source_url",
-   "target": "agavista-vol2-matsuyama-2026-06",
-   "action": "fixed",
-   "detail": "url が無関係の企業の報道発表一覧(sika.com、化学メーカー)で、頁に催し名も愛媛も無い。url を外した",
-   "mailedOn": "2026-11-14"
-  },
-  {
-   "on": "2026-11-14",
-   "task": "event-monitor",
-   "kind": "wrong_source_url",
-   "target": "green-breeze-fes-vol3",
-   "action": "fixed",
-   "detail": "url が福井の音楽フェス GREEN FLASH FES の公式で別の催し。url を外した(出典は主催の IG が残る)",
-   "mailedOn": "2026-11-14"
-  },
-  {
-   "on": "2026-11-14",
-   "task": "event-monitor",
-   "kind": "organizer_ig_unknown_soon",
-   "target": "botanical-life-kasama-2026-11",
-   "action": "reviewed",
-   "detail": "organizerIg は bookkasama が入っており、回は 11-08 に終了。残りなし",
-   "mailedOn": "2026-11-14"
-  },
-  {
    "on": "2026-11-15",
    "task": "agave-event-update",
    "kind": "time_vs_organizer_post",
@@ -2484,6 +2385,14 @@
    "action": "listed",
    "detail": "主催 @picnic.king.plants Dg3XrvdE9-Q の2027年開催予定(2/27-28 ほか6回)のうち未掲載の3回を掲載",
    "mailedOn": "2026-12-14"
+  },
+  {
+   "on": "2026-12-15",
+   "task": "agave-event-update",
+   "kind": "organizer_cancel_signal",
+   "target": "kodo-vol5-motoshima-2026-11",
+   "action": "reviewed",
+   "detail": "12/14 に延期日 2027/4/10-11 で rescheduled 済み。信号は反映前の延期告知2件。audit.py に rescheduled かつ updatedAt が投稿日以後なら黙る条件を足した"
   }
  ]
 }

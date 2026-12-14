@@ -3620,6 +3620,11 @@ def main():
             continue
         if _sl in _ow_ev and sitelib.is_cancelled(_ow_ev[_sl]):
             continue
+        # 延期を反映済み(rescheduled で、その投稿の日以後に直した回)なら黙る。後の投稿は鳴る
+        _ev = _ow_ev.get(_sl) or {}
+        if (_ev.get('eventStatus') == 'rescheduled' and _ev.get('previousStartDate')
+                and str(_ev.get('updatedAt') or '') >= str(_c.get('postedOn') or '9999')):
+            continue
         _ow_cancel.append(
             f"{_c.get('date','')} {_sl}: @{_c.get('username','')} の "
             f"{_c.get('postedOn','')} の投稿に「{'・'.join(_c.get('words') or [])}」 "
