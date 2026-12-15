@@ -4361,6 +4361,62 @@
    "reasonType": "policy",
    "revisit": false,
    "reason": "植物のイベントでない。主催 @bauhaus_plus(PLANTS & DRY GARDEN MARKET の主催の工務店)の住宅の完成見学会の告知 Dg4uOfRku4k・Dg2ANCDklaq"
+  },
+  {
+   "key": "taniku-farm-unimall-nagoya-2027-01",
+   "name": "たにくふぁ～む ユニモールイベント (2027-01-23〜24 名古屋駅地下街ユニモール・愛知県名古屋市)",
+   "reason": "出店者 @taniku.farm.aichi の出店予定表 Dg2NLTqkwtr に 1/23-24・2/5-6・2/13 の『ユニモールイベント』として並ぶだけで、回ごとの告知が無い。過去回(DAzXdY9TtWG)は名古屋駅地下街ユニモールのプラザで同店が多肉の販売と寄せ植えワークショップを出すもので、主催が同店かユニモール(@unimall_official)かが読めない。2/5(土)は暦では金曜で日付も確定しない。同店かユニモールが回の告知を出したら、1店のPOPUP(vendorBoothInHostEvent.notApplies)として載せるかを決める",
+   "reasonType": "unverified",
+   "revisit": true,
+   "seriesWide": true,
+   "eventDate": "2027-01-23",
+   "eventDateEnd": "2027-01-24",
+   "decided": "2026-12-16",
+   "revisitedOn": "2026-12-16",
+   "aliases": [
+    "ユニモールイベント"
+   ]
+  },
+  {
+   "key": "flarie-valentine-market-2027-02",
+   "name": "Valentine Market (2027-02-06〜07 久屋大通庭園フラリエ・愛知県名古屋市)",
+   "reason": "主催は久屋大通庭園フラリエ(flarie.jp の出店者募集頁)。『LOVEとGREEN』を掲げる庭園のバレンタインの総合マーケットで、出店内訳は未公開。多肉の出店は たにくふぁ～む の出店予定表 Dg2NLTqkwtr で1店分かるだけ。内訳が出たら compositeEvents の閾値で数える",
+   "reasonType": "undisclosed",
+   "revisit": true,
+   "eventDate": "2027-02-06",
+   "eventDateEnd": "2027-02-07",
+   "decided": "2026-12-16",
+   "revisitedOn": "2026-12-16",
+   "aliases": [
+    "Flarie Valentine Market",
+    "Valentine Market LOVE & GREEN"
+   ]
+  },
+  {
+   "key": "nishimikawa-cactus-club-reikai",
+   "name": "西三河カクタスクラブ 新年会・例会 (2027-01-10 愛知豊明花き地方卸売市場・愛知県豊明市ほか)",
+   "reason": "主催の行事予定 cactusclub.web.fc2.com/event.htm。新年会は総会・品評会・交換会(一人10点回し)で年会費3,000円、ほかの月の例会も交換会で、一般来場の展示即売が無い会員の集まり(closedGatherings)。出店者 @bwoocraftplants の出店予定 Dg7JT_2lFgQ に出た。よさみガーデンフェスタ・あおいパークのクラブ即売会は催事本体で判定する",
+   "reasonType": "policy",
+   "revisit": false,
+   "seriesWide": true,
+   "eventDate": "2027-01-10",
+   "decided": "2026-12-16",
+   "revisitedOn": "2026-12-16",
+   "aliases": [
+    "西三河カクタスクラブ 新年定例会",
+    "西三河カクタスクラブ定例会"
+   ]
+  },
+  {
+   "key": "ogino-yoshifumi-popup-kato-engei-2027-01",
+   "name": "荻野善史 POP UP (2027-01-09〜24 カトーエンゲー東京・東京都)",
+   "reason": "主催 @kato_engei_tokyo Dg6h4bSSvyB。陶芸家 荻野善史(@oginoyoshifumi、プロフィールは Japanese ceramist)の作品のPOPUPで、作品の主題が植物ではない(作品展は主題で切る)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-09",
+   "eventDateEnd": "2027-01-24",
+   "decided": "2026-12-16",
+   "revisitedOn": "2026-12-16"
   }
  ],
  "_reasonTypes": {
@@ -4370,6 +4426,6 @@
   "cancelled": "主催者の一次情報で中止・休会が確認できた回。アグリゲータが掲載を続けていても再提案しない",
   "optout": "主催が掲載の取り下げを求めた(listing-policy.organizerOptOut)。主催の回をすべて載せない。再提案しない"
  },
- "updated": "2026-12-14",
+ "updated": "2026-12-16",
  "_note": "1件の形: {key, name, decided, reason, reasonType, revisit?, eventDate?, revisitedOn?}。eventDate は開催日(名称に書いてある回だけ。日付未確定が見送り理由の回は空でよい)。revisit=true は「一次情報が出たら再評価する」保留。再評価したら revisitedOn に実行日を書く。監査の rejected_revisit_expired が eventDate を過ぎた保留を、rejected_revisit_stale が最終評価から30日以上動いていない保留を拾う。reasonType は _reasonTypes の語彙だけを使う(監査 rejected_reason_vocab)。"
 }
