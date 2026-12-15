@@ -45,6 +45,8 @@ def main():
         json.dump(d, f, ensure_ascii=False, indent=1)
         f.write('\n')
     print(f"{fname} を書いた({d['requestedAt']})。push すると動く")
+    # コミットメッセージに skip ci の指示があると push のワークフローが起きず、合図にならない
+    print("  この push のコミットメッセージには skip ci の指示([skip ci] など)を書かない。本文に説明として書いても効く")
     return 0
 
 
