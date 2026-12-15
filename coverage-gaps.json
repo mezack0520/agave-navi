@@ -1,6 +1,6 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2026-12-15",
+  "sweptOn": "2026-12-16",
   "sweptSources": {
     "leafla": {
       "ok": true,
@@ -31,18 +31,18 @@
   "daysAhead": 45,
   "stats": {
     "fetched": 45,
-    "candidates": 795,
-    "in_scope": 151,
+    "candidates": 782,
+    "in_scope": 148,
     "covered": 115,
-    "known_rejected": 36,
-    "truncated_resolved": 45,
-    "truncated_unresolved": 5,
+    "known_rejected": 33,
+    "truncated_resolved": 0,
+    "truncated_unresolved": 6,
     "fetched_nextmeet": 4,
     "fetched_matome": 1,
     "fetched_organizer_index": 5,
     "fetched_pukubook": 13,
-    "in_scope_leafla": 70,
-    "truncated_unresolved_hits": 225,
+    "in_scope_leafla": 67,
+    "truncated_unresolved_hits": 270,
     "in_scope_nextmeet": 67,
     "in_scope_organizer-index": 1,
     "in_scope_pukubook": 13,
@@ -50,11 +50,12 @@
   },
   "errors": [],
   "truncatedUnresolved": [
-    "12/13 追加 サンシャインシティ 世界のらん展2027が池袋...",
-    "12/13 追加 ランとアジアンフードマルシェがGunma Fl...",
-    "12/13 追加 第52回 小品盆栽フェア「雅風展」2027年1...",
-    "12/13 追加 花屋 西別府商店の正月飾り即売会が12月21日...",
-    "12/13 追加 にしきの園 WINTER SALEが12月18..."
+    "追加 tsumuguがHOUSEPLANTSUMME...",
+    "追加 近江庭園サロンで山野草寄せ植えワークショップを...",
+    "追加 フィンガーライム試食会を開催！プチプチ食感の果...",
+    "追加 青山フラワーマーケット大井町トラックス店で盆栽...",
+    "追加 ダリアガーデンマーケット2026が川西ダリヤ園...",
+    "12/15 追加 珍奇植物フリーマーケットが町田パリオで2027..."
   ],
   "gaps": []
 }

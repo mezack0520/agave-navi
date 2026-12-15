@@ -1,5 +1,5 @@
 {
-  "total": 830,
+  "total": 833,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -814,8 +814,9 @@
     },
     "ongoing_events": {
       "title": "現在開催中のイベント(会期4日以上は一覧の「開催中」枠)",
-      "count": 1,
+      "count": 2,
       "items": [
+        "togetoshika-grand-open-kanuma-2026-12(2026-12-16〜2026-12-16/1日)",
         "vandaka-plants-christmas-popup-ebisu-2026-12(2026-12-11〜2026-12-27/17日/長期)"
       ],
       "note": "status は upcoming のままでよい。past にすると一覧から消える。開催期間中は必ず出るので、減らす対象ではない",
@@ -1235,8 +1236,11 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 0,
-      "items": [],
+      "count": 2,
+      "items": [
+        "2027-01-01 mellow-new-year-popup-toon-2027-01: https://www.instagram.com/p/Dg85vxnk8iG/（caption）",
+        "2027-01-17 chinki-plants-flea-market-2027-01: https://www.instagram.com/p/Dg8-Fo2H6vE/（caption）"
+      ],
       "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
       "severity": "info"
     },

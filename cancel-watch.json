@@ -1,9 +1,13 @@
 {
   "_note": "開催予定の回について、主催者の出典に中止・延期の兆候が出ていないかを毎日見た結果。scripts/check-cancelled.py が書く。suspects は「人が見る理由がある」だけで、中止の証拠ではない。一次情報を確認して、中止なら events.json の eventStatus を cancelled にする(削除しない)。**画像の中の文字は読めない。**主催者が告知を画像で出す型は signature の変化でしか拾えないので、ノイズは織り込んでいる。errors が空でないときは巡回そのものが失敗しているので、suspects が0件でも「兆候なし」とは言えない。",
-  "sweptOn": "2026-12-15",
+  "sweptOn": "2026-12-16",
   "stats": {
     "targets": 10,
-    "fetched": 10
+    "fetched": 10,
+    "grownSkipped": 1,
+    "grownSkippedSlugs": [
+      "hanatomofesta-2026"
+    ]
   },
   "errors": [],
   "logicErrors": [],
@@ -11,11 +15,11 @@
   "pages": {
     "hanatomofesta-2026": {
       "url": "https://hanatomofesta.com/",
-      "checkedOn": "2026-12-15",
+      "checkedOn": "2026-12-16",
       "signature": {
-        "text": "a8066ae2bbacce87",
+        "text": "763064c3ea7963c6",
         "images": "bb3cf6dcd8ea4291",
-        "textLen": 1131,
+        "textLen": 1120,
         "imageCount": 45
       },
       "prevTextLen": 1131,
@@ -34,12 +38,12 @@
       ],
       "firstSeenOn": "2026-10-20",
       "badChars": 0,
-      "textOnlyChanges": 0,
+      "textOnlyChanges": 1,
       "imageOnlyChanges": 0
     },
     "tokai-okibota-2026": {
       "url": "https://h27664.wixsite.com/orchidbotanical/en/blank-4/tokaiokibota-2026",
-      "checkedOn": "2026-12-15",
+      "checkedOn": "2026-12-16",
       "signature": {
         "text": "1d4c09ad32daf4e7",
         "images": "49ed9e187652c51c",
@@ -67,7 +71,7 @@
     },
     "iimono-revolution-26winter-1st-chikushino-2026-12": {
       "url": "https://ameblo.jp/yubisakino-jyunin/entry-12985701779.html",
-      "checkedOn": "2026-12-15",
+      "checkedOn": "2026-12-16",
       "signature": {
         "text": "adda4763922b6af0",
         "images": "0f554263b5046154",
@@ -95,7 +99,7 @@
     },
     "isij-tokyo-reikai-2026-12-20": {
       "url": "http://isij.net/event",
-      "checkedOn": "2026-12-15",
+      "checkedOn": "2026-12-16",
       "signature": {
         "text": "c0083f6638ebe041",
         "images": "68f1147f1ae141ea",
@@ -128,7 +132,7 @@
     },
     "mandara-taniku-matsuri-hibikinada-2026-12": {
       "url": "https://note.com/mandara_medaka/n/n52786d54e55c",
-      "checkedOn": "2026-12-15",
+      "checkedOn": "2026-12-16",
       "signature": {
         "text": "63de6d1f325df593",
         "images": "dd51ba6655db5fe5",
@@ -154,7 +158,7 @@
     },
     "iimono-revolution-26winter-2nd-chikushino-2027-01": {
       "url": "https://ameblo.jp/yubisakino-jyunin/entry-12985701779.html",
-      "checkedOn": "2026-12-15",
+      "checkedOn": "2026-12-16",
       "signature": {
         "text": "adda4763922b6af0",
         "images": "0f554263b5046154",
@@ -182,7 +186,7 @@
     },
     "isij-big-bazaar-2027-01-10": {
       "url": "http://isij.net/",
-      "checkedOn": "2026-12-15",
+      "checkedOn": "2026-12-16",
       "signature": {
         "text": "37ec63b94169a157",
         "images": "bbba9bbf0f8d244f",
@@ -211,7 +215,7 @@
     },
     "tanitopia-daiisshou-fukaya-2027-01": {
       "url": "https://www.threads.com/@youme_ta29_youme/post/DfsvWv0nDFU",
-      "checkedOn": "2026-12-15",
+      "checkedOn": "2026-12-16",
       "signature": {
         "text": "3e42e385075b9b56",
         "images": "e3b0c44298fc1c14",
@@ -237,7 +241,7 @@
     },
     "botanical-monsters-2027-okazaki": {
       "url": "https://botanical-monsters.chibigo-tokai.com/",
-      "checkedOn": "2026-12-15",
+      "checkedOn": "2026-12-16",
       "signature": {
         "text": "3dbb9a696adcc9ad",
         "images": "3f1f7ee0f222f5bf",
@@ -265,7 +269,7 @@
     },
     "iimono-revolution-26winter-3rd-chikushino-2027-01": {
       "url": "https://ameblo.jp/yubisakino-jyunin/entry-12985701779.html",
-      "checkedOn": "2026-12-15",
+      "checkedOn": "2026-12-16",
       "signature": {
         "text": "adda4763922b6af0",
         "images": "0f554263b5046154",
