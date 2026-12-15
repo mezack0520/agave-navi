@@ -2005,10 +2005,13 @@
   },
   {
    "date": "2026-12-16",
-   "urgent": {},
+   "urgent": {
+    "coverage_gap_logged_but_open": 3
+   },
    "info": {
     "series_organizer_ig_conflict": 4,
-    "coverage_gaps": 5,
+    "coverage_gap_stale": 2,
+    "coverage_gaps": 3,
     "organizer_unlisted_dates": 3,
     "organizer_post_span_differs": 1,
     "eyecatch_candidates_pending": 2,
