@@ -1,6 +1,6 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2026-12-16",
+  "sweptOn": "2026-12-17",
   "sweptSources": {
     "leafla": {
       "ok": true,
@@ -31,62 +31,37 @@
   "daysAhead": 45,
   "stats": {
     "fetched": 45,
-    "candidates": 814,
-    "in_scope": 160,
-    "covered": 119,
-    "known_rejected": 36,
+    "candidates": 819,
+    "in_scope": 158,
+    "covered": 124,
+    "known_rejected": 33,
     "truncated_resolved": 0,
     "truncated_unresolved": 6,
     "fetched_nextmeet": 4,
     "fetched_matome": 1,
     "fetched_organizer_index": 5,
     "fetched_pukubook": 13,
-    "in_scope_leafla": 75,
+    "in_scope_leafla": 73,
     "truncated_unresolved_hits": 270,
     "in_scope_nextmeet": 71,
     "in_scope_organizer-index": 1,
     "in_scope_pukubook": 13,
-    "gaps_raw": 5
+    "gaps_raw": 1
   },
   "errors": [],
   "truncatedUnresolved": [
-    "追加 青山フラワーマーケット大井町トラックス店で盆栽...",
-    "追加 フィンガーライム試食会を開催！プチプチ食感の果...",
     "追加 近江庭園サロンで山野草寄せ植えワークショップを...",
-    "追加 ダリアガーデンマーケット2026が川西ダリヤ園...",
+    "追加 フィンガーライム試食会を開催！プチプチ食感の果...",
     "追加 tsumuguがHOUSEPLANTSUMME...",
-    "12/15 追加 第二回 ビザールプランツ買い納め祭りが新宿で開..."
+    "追加 青山フラワーマーケット大井町トラックス店で盆栽...",
+    "追加 ダリアガーデンマーケット2026が川西ダリヤ園...",
+    "12/16 追加 CARPE DIEMがCHRISTMAS SP..."
   ],
   "gaps": [
     {
-      "date": "2026-12-19",
-      "title": "CHAMアガベ販売会",
+      "date": "2026-12-20",
+      "title": "CHAM アガベ即売会",
       "source": "leafla"
-    },
-    {
-      "date": "2026-12-19",
-      "title": "山ルシェ",
-      "source": "nextmeet",
-      "pref": "東京",
-      "place": "MENOSYAMA / URAYAMA / 東京都杉並区高円寺南4-24-1 第二下田ビル2F"
-    },
-    {
-      "date": "2026-12-27",
-      "title": "第二回 ビザールプランツ買い納め祭り",
-      "source": "leafla"
-    },
-    {
-      "date": "2027-03-13",
-      "title": "第7回蒲郡多肉グルメフェスタ",
-      "source": "nextmeet",
-      "pref": "愛知",
-      "place": "みなとオアシスがまごおり"
-    },
-    {
-      "date": "2027-03-14",
-      "title": "はみもろ（2027年3月）",
-      "source": "nextmeet",
-      "pref": "兵庫"
     }
   ]
 }

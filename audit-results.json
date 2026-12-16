@@ -1,5 +1,5 @@
 {
-  "total": 844,
+  "total": 843,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -325,7 +325,7 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 67,
+      "count": 66,
       "items": [
         "bizarre-plants-kaiosame-matsuri-2nd-shinjuku-2026-12",
         "bizarrefarm-spring-fes-10th-2027-03",
@@ -814,9 +814,8 @@
     },
     "ongoing_events": {
       "title": "現在開催中のイベント(会期4日以上は一覧の「開催中」枠)",
-      "count": 2,
+      "count": 1,
       "items": [
-        "togetoshika-grand-open-kanuma-2026-12(2026-12-16〜2026-12-16/1日)",
         "vandaka-plants-christmas-popup-ebisu-2026-12(2026-12-11〜2026-12-27/17日/長期)"
       ],
       "note": "status は upcoming のままでよい。past にすると一覧から消える。開催期間中は必ず出るので、減らす対象ではない",
@@ -965,21 +964,17 @@
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 5,
-      "items": [
-        "2026-12-19 CHAMアガベ販売会(掲載済み)",
-        "2026-12-19 山ルシェ(掲載済み)",
-        "2026-12-27 第二回 ビザールプランツ買い納め祭り(掲載済み)",
-        "2027-03-13 第7回蒲郡多肉グルメフェスタ(掲載済み)",
-        "2027-03-14 はみもろ（2027年3月）(掲載済み)"
-      ],
+      "count": 0,
+      "items": [],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "2026-12-20 CHAM アガベ即売会"
+      ],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -1006,9 +1001,8 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 67,
+      "count": 66,
       "items": [
-        "2026-12-16 togetoshika-grand-open-kanuma-2026-12",
         "2026-12-19 chie-gotoh-taniku-yoseue-hachi-shironeko-kamakura-2026-12",
         "2026-12-19 iimono-revolution-26winter-1st-chikushino-2026-12",
         "2026-12-19 kimtaro-sakura-christmas-event-2026-12",
@@ -1047,7 +1041,8 @@
         "2027-03-07 botanical-x-2027-03",
         "2027-03-07 taniku-mobure-vol14-2027-03",
         "2027-03-13 gamagori-taniku-festa-7th-2027-03",
-        "2027-03-13 soen-haru-no-jin-fuji-2027-03"
+        "2027-03-13 soen-haru-no-jin-fuji-2027-03",
+        "2027-03-14 enichi-vol19-2027-03"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
@@ -1219,10 +1214,8 @@
     },
     "organizer_post_span_differs": {
       "title": "主催の最新の告知が、掲載の会期と1〜3日ずれた会期を書いている",
-      "count": 1,
-      "items": [
-        "togetoshika-grand-open-kanuma-2026-12: 掲載 2026-12-16〜2026-12-16 / 主催の 2026-12-08 の告知は 2026-12-16〜2026-12-17 (DgqrI1_g59m)"
-      ],
+      "count": 0,
+      "items": [],
       "note": "投稿を開いて、主催が会期を動かしたのか、別の回・上位の催しの会期なのかを見る。動かしたなら date / dateEnd / dateDisplay と説明文の会期を直し、出典をその投稿に替える。掲載が正しければ何もしない(投稿が最新12件から外れるか、会期を過ぎれば消える)",
       "severity": "info"
     },
@@ -1242,8 +1235,16 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 0,
-      "items": [],
+      "count": 7,
+      "items": [
+        "2026-12-19 yamarche-menosyama-2026-12: https://www.instagram.com/p/Dg64byZRFYb/（sourcePost）",
+        "2026-12-27 bizarre-plants-kaiosame-matsuri-2nd-shinjuku-2026-12: https://www.instagram.com/p/Dg68VrCRhOX/（sourcePost）",
+        "2027-01-01 mellow-new-year-popup-toon-2027-01: https://www.instagram.com/p/DhAOH1fMEAV/（caption）",
+        "2027-01-03 shikokuzouen-taniku-hatsuuri-2027-01: https://www.instagram.com/reel/Dg7Y3S5Na9E/（sourcePost）",
+        "2027-01-10 picnic-garden-hatsuuri-sendai-2027-01: https://www.instagram.com/p/DhAHiG6GE9a/（caption）",
+        "2027-03-13 gamagori-taniku-festa-7th-2027-03: https://www.instagram.com/p/Dg8oQP1Txff/（sourcePost）",
+        "2027-04-18 taniku-no-matsuri-manyo-2027-04: https://www.instagram.com/p/DgRndnuIcK3/（caption）"
+      ],
       "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
       "severity": "info"
     },
