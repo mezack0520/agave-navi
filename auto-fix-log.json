@@ -2348,6 +2348,30 @@
    "target": "CHAM アガベ即売会 (2026-12-20)",
    "action": "fixed",
    "detail": "LEAFLA の呼び名を cham-plants-hanbaikai-protoleaf-yumegaoka-2026-12 の aliases に足した(同じ主催投稿 Dfwy1EiOago の回)"
+  },
+  {
+   "on": "2026-12-17",
+   "task": "event-monitor",
+   "kind": "venue_slug_romaji_candidates",
+   "target": "平田ナーセリー小戸店",
+   "action": "fixed",
+   "detail": "4件(表記違いのクサパラダイス回を含め location を揃えた)でローマ字 hirata-nursery-odo を付け、旧 v-a9fd2df4 をリダイレクトに残した"
+  },
+  {
+   "on": "2026-12-17",
+   "task": "event-monitor",
+   "kind": "venue_name_variant",
+   "target": "ときわミュージアム",
+   "action": "fixed",
+   "detail": "ときわ公園表記の yamaguchi-plants-market-2026 の location を揃えて3件にし、ローマ字 tokiwa-museum を付けた。語の挿入違いの割れを audit の venue_name_variant(info)で見るようにした"
+  },
+  {
+   "on": "2026-12-17",
+   "task": "event-monitor",
+   "kind": "organizer_unlisted_dates",
+   "target": "親子でつくる 冬のナチュラルリース ワークショップ (2026-12-19)",
+   "action": "rejected",
+   "detail": "平田ナーセリー3店のリースのワークショップ単独(workshopOnly)。3投稿のコードを見送りに記録"
   }
  ]
 }

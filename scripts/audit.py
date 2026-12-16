@@ -2424,6 +2424,28 @@ def main():
         '頁が立っていた旧slugは sitelib._VENUE_REDIRECTS_RAW に残し、3件以上になった会場は '
         '_VENUE_ROMAJI_RAW に足す。別の施設なら sitelib.VENUE_SPLIT_OK に理由付きで足す')
 
+    # 同じ施設が名前の挿入違いで会場ページに割れている。
+    #     片方の名前の途中に語が挿入された形(「平田ナーセリー小戸店」と「平田ナーセリー 福岡西区小戸店」)。
+    #     置換(「静岡展示場」と「浜松展示場」)は別施設なので拾わない。
+    vv_by_pref = defaultdict(set)
+    for e in events:
+        loc = (e.get('location') or '').strip()
+        if loc and not is_vague_venue(loc):
+            vv_by_pref[e.get('prefecture') or ''].add(venue_key(loc))
+    vv_items = []
+    for _p, _ks in vv_by_pref.items():
+        _ks = sorted(_ks)
+        for _i, _a in enumerate(_ks):
+            for _b in _ks[_i + 1:]:
+                _s, _l = sorted((re.sub(r'\s+', '', _a), re.sub(r'\s+', '', _b)), key=len)
+                if _s == _l or (len(_s) >= 5 and len(_l) > len(_s) and any(
+                        _l.startswith(_s[:j]) and _l.endswith(_s[j:]) for j in range(3, len(_s) - 1))):
+                    vv_items.append(f'{_p} {_a}({len(v_groups.get(_a, []))}件) / {_b}({len(v_groups.get(_b, []))}件)')
+    add('venue_name_variant', '同じ施設の会場名が語の挿入違いで割れている',
+        sorted(vv_items),
+        '同じ施設なら location / venue / mapQuery を揃え、頁が立っていた旧slugは '
+        'sitelib._VENUE_REDIRECTS_RAW に残す', severity='info')
+
     # 詳細頁の「同会場の他イベント」が会場ページの束ね方と食い違う(2026-10-09)。
     #     build-detail-pages は生の location 文字列で束ねていたので、住所の括弧書きの
     #     有無だけで同じ会場の回が節から落ち(80頁。52頁は節ごと出ていなかった)、
