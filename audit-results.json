@@ -1,5 +1,5 @@
 {
-  "total": 843,
+  "total": 856,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -325,8 +325,9 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 66,
+      "count": 72,
       "items": [
+        "aichi-shokuen-vol2-suitopia-konan-2027-04",
         "bizarre-plants-kaiosame-matsuri-2nd-shinjuku-2026-12",
         "bizarrefarm-spring-fes-10th-2027-03",
         "botanical-x-2027-03",
@@ -341,7 +342,9 @@
         "fujisan-garden-marche-2027-04",
         "gamagori-taniku-festa-7th-2027-03",
         "gamagori-taniku-festa-hyogo-5th-2027-04",
+        "green-heads-nursery-popup-lilwa-shimizu-2027-01",
         "hamimoro-kitaharima-2027-03",
+        "hana-midori-zakka-marche-3rd-aikawa-2027-04",
         "heartplants-backplain77-toyonaka-2027-02",
         "iimono-revolution-26winter-1st-chikushino-2026-12",
         "iimono-revolution-26winter-2nd-chikushino-2027-01",
@@ -363,10 +366,7 @@
         "lier-taniku-festival-oda-2027-01",
         "lier-taniku-festival-tamana-2027-01",
         "lier-taniku-festival-tokorozawa-2026-12",
-        "lier-taniku-festival-ube-2027-01",
-        "mellow-new-year-popup-toon-2027-01",
-        "midorigakuen-mini-akashi-2027-05",
-        "minori-kaboku-cactus-agave-2027-03"
+        "lier-taniku-festival-ube-2027-01"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -851,8 +851,10 @@
     },
     "venue_slug_romaji_candidates": {
       "title": "掲載3件以上でURLがハッシュのままの会場",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "平田ナーセリー小戸店(3件) → /venue/v-a9fd2df4/"
+      ],
       "note": "sitelib._VENUE_ROMAJI_RAW にローマ字を足す。旧slugは必ず _VENUE_REDIRECTS_RAW に残す(URLが変わるため)",
       "severity": "urgent"
     },
@@ -1001,15 +1003,17 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 66,
+      "count": 72,
       "items": [
         "2026-12-19 chie-gotoh-taniku-yoseue-hachi-shironeko-kamakura-2026-12",
         "2026-12-19 iimono-revolution-26winter-1st-chikushino-2026-12",
         "2026-12-19 kimtaro-sakura-christmas-event-2026-12",
+        "2026-12-19 milk-christmas-open-ajito-hiroshima-2026-12",
         "2026-12-19 natural-finkees-2nd-kitakyushu-2026-12",
         "2026-12-19 yamarche-menosyama-2026-12",
         "2026-12-20 isij-tokyo-reikai-2026-12-20",
         "2026-12-20 nbgarden-festa-shizuoka-2026-12",
+        "2026-12-20 xero-festival-container-popup-hirata-odo-2026-12",
         "2026-12-26 enjoy-place-bangaihen-2026-12",
         "2026-12-26 lier-taniku-festival-tokorozawa-2026-12",
         "2026-12-27 bizarre-plants-kaiosame-matsuri-2nd-shinjuku-2026-12",
@@ -1022,6 +1026,7 @@
         "2027-01-10 lier-taniku-festival-nagasaki-2027-01",
         "2027-01-10 picnic-garden-hatsuuri-sendai-2027-01",
         "2027-01-10 tanitopia-daiisshou-fukaya-2027-01",
+        "2027-01-11 green-heads-nursery-popup-lilwa-shimizu-2027-01",
         "2027-01-11 lier-taniku-festival-kitakyushu-2027-01",
         "2027-01-16 king-plants-sunday-iwaki-izumi-2027-01",
         "2027-01-16 yurutto-taniku-marche-3rd-2027-01",
@@ -1029,6 +1034,7 @@
         "2027-01-17 yamaokuya-tandoku-hanbaikai-nirasaki-2027-01",
         "2027-01-23 iimono-revolution-26winter-3rd-chikushino-2027-01",
         "2027-01-23 lier-taniku-festival-ube-2027-01",
+        "2027-01-23 tegarayama-airplants-ten-2027-01",
         "2027-01-24 lier-taniku-festival-oda-2027-01",
         "2027-01-25 lier-taniku-festival-fukuyama-2027-01",
         "2027-01-30 succulent-party-vol6-yamaharu-hamamatsu-2027-01",
@@ -1038,11 +1044,7 @@
         "2027-02-20 santafe-shunensai-2027-02",
         "2027-02-27 shokubutsu-chudoku-vol3-2027-02",
         "2027-02-28 taniku-viva-marche-2nd-honjo-2027-02",
-        "2027-03-07 botanical-x-2027-03",
-        "2027-03-07 taniku-mobure-vol14-2027-03",
-        "2027-03-13 gamagori-taniku-festa-7th-2027-03",
-        "2027-03-13 soen-haru-no-jin-fuji-2027-03",
-        "2027-03-14 enichi-vol19-2027-03"
+        "2027-03-07 botanical-x-2027-03"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"

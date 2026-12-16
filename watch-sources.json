@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-17 06:40 JST",
+ "generated": "2026-12-17 06:50 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
-  "igAccounts": 478,
+  "igAccounts": 483,
   "awaitingNextEdition": 627,
   "officialSiteCandidates": 91,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 113,
+  "igNeedsBrowser": 118,
   "igDead": 8
  },
  "igAccounts": [
@@ -176,6 +176,16 @@
    "eventCount": 5,
    "lastEventName": "enjoy place outside 3rd",
    "lastEventDate": "2027-05-22",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "hirata_ns.odo",
+   "url": "https://www.instagram.com/hirata_ns.odo/",
+   "eventCount": 4,
+   "lastEventName": "キセロフェスティバル & CONTAINER ポップアップストア（平田ナーセリー小戸店）",
+   "lastEventDate": "2026-12-20",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -931,16 +941,6 @@
    "apiStatus": "api"
   },
   {
-   "handle": "hirata_ns.odo",
-   "url": "https://www.instagram.com/hirata_ns.odo/",
-   "eventCount": 3,
-   "lastEventName": "第4回 ハートンフェス（平田ナーセリー小戸店）",
-   "lastEventDate": "2026-11-22",
-   "hasUpcoming": false,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
    "handle": "botanoichi",
    "url": "https://www.instagram.com/botanoichi/",
    "eventCount": 3,
@@ -1441,6 +1441,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "milksun99",
+   "url": "https://www.instagram.com/milksun99/",
+   "eventCount": 1,
+   "lastEventName": "年忘れみるくクリスマス的オープンアジト（牛乳植物研究所）",
+   "lastEventDate": "2026-12-19",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
+  },
+  {
    "handle": "nb_garden2015",
    "url": "https://www.instagram.com/nb_garden2015/",
    "eventCount": 1,
@@ -1551,6 +1561,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "lilwalilwa",
+   "url": "https://www.instagram.com/lilwalilwa/",
+   "eventCount": 1,
+   "lastEventName": "GREEN HEADS NURSERY POPUP MARKET（LILWA）",
+   "lastEventDate": "2027-01-11",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
+  },
+  {
    "handle": "nyanko.and.taniku",
    "url": "https://www.instagram.com/nyanko.and.taniku/",
    "eventCount": 1,
@@ -1579,6 +1599,16 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "api"
+  },
+  {
+   "handle": "tegara_shokubutsuen",
+   "url": "https://www.instagram.com/tegara_shokubutsuen/",
+   "eventCount": 1,
+   "lastEventName": "エアプランツとその仲間展（姫路市立手柄山温室植物園）",
+   "lastEventDate": "2027-01-23",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "aichinn_syokusai",
@@ -1669,6 +1699,26 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "api"
+  },
+  {
+   "handle": "hana_midori_marche",
+   "url": "https://www.instagram.com/hana_midori_marche/",
+   "eventCount": 1,
+   "lastEventName": "第3回 花＆緑＆雑貨Marche（THE PARK aikawa）",
+   "lastEventDate": "2027-04-11",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
+  },
+  {
+   "handle": "aichishokuen2027.4.17.18",
+   "url": "https://www.instagram.com/aichishokuen2027.4.17.18/",
+   "eventCount": 1,
+   "lastEventName": "AICHI植宴 Vol.02",
+   "lastEventDate": "2027-04-17",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "botanicalmarket_bampaku",
