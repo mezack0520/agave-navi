@@ -423,7 +423,8 @@ TAG_SLUG_REDIRECTS = {'tag-22145fa5': 'ポップアップ', 'tag-26e09946': 'ビ
 # 'サンシャインシティ' は削除(2026-08-21)。実データの location は
 # 「サンシャインシティ文化会館ビル 2階 展示ホールD-1〜4」等で、この完全一致キーに
 # 当たる回が無く、頁が立たない死んだ対応だった(audit venue_romaji_unused が検出)。
-_VENUE_ROMAJI_RAW = {'平田ナーセリー小戸店':'hirata-nursery-odo',   # 2026-12-17 キセロフェスティバルで4件
+_VENUE_ROMAJI_RAW = {'キヤッセ羽生':'kiyasse-hanyu',   # 2026-12-18 petit to Wonder Market 第2回で3件
+                '平田ナーセリー小戸店':'hirata-nursery-odo',   # 2026-12-17 キセロフェスティバルで4件
                 'ときわミュージアム':'tokiwa-museum',   # 2026-12-17 ときわ公園表記の回を揃えて3件
                 '農マル園芸 吉備路農園':'noumaru-kibiji-noen',   # 3件(なごみ多肉の販売会・ノウマルシェ)
                 '園芸屋たなか':'engeiya-tanaka',   # 2026-12-12 大辻屋さん出張販売会(12月)で3件
@@ -500,6 +501,7 @@ VENUE_ROMAJI_MIN_EVENTS = 3
 # GitHub Pages はサーバ側リダイレクトを持てないので、
 # generate-landing-pages.py が meta refresh + canonical の中継頁を出す。
 _VENUE_REDIRECTS_RAW = {
+    'v-20967642': 'キヤッセ羽生',
     'v-a9fd2df4': '平田ナーセリー小戸店',
     'v-17453b26': 'ときわミュージアム',
     'v-5336d26b': '園芸屋たなか',
