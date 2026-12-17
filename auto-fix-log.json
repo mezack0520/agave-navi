@@ -2310,6 +2310,22 @@
    "target": "植物倉庫 クリスマスSALE (2026-12-18)",
    "action": "rejected",
    "detail": "主催 @syokubutsu_souko DhCYIIHSfc_。値引きだけ(storeSale.exclude)"
+  },
+  {
+   "on": "2026-12-18",
+   "task": "agave-event-update",
+   "kind": "organizer_cancel_signal",
+   "target": "yamaokuya-tandoku-hanbaikai-wako-2026-12 / nirasaki-2027-01",
+   "action": "reviewed",
+   "detail": "DhDFlb8Boas の中止は会場近くの蚤の市。check-cancelled.py の SUBPROGRAM_CANCEL に足した"
+  },
+  {
+   "on": "2026-12-18",
+   "task": "agave-event-update",
+   "kind": "time_vs_organizer_post",
+   "target": "aichi-shokuen-vol2-suitopia-konan-2027-04",
+   "action": "reviewed",
+   "detail": "14:00〜16:00 は草アウトレットタイムの時刻。time-reviewed.json に記録"
   }
  ]
 }
