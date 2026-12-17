@@ -1,8 +1,18 @@
 {
-  "check_date": "2026-12-17",
-  "total_events": 931,
+  "check_date": "2026-12-18",
+  "total_events": 935,
   "dead_links": [],
-  "unreachable": [],
+  "unreachable": [
+    {
+      "slug": "reptiles-fever-hentai-shokubutsu-fes-vol1-intex-osaka-2027-02",
+      "name": "レプタイルズフィーバー2027 Winter×変態植物倶楽部FES Vol.1",
+      "sourceUrl": "https://www.tv-osaka.co.jp/event/reptiles2027winter/",
+      "field": "sourceUrl",
+      "statusCode": 503,
+      "alive": false,
+      "failingSince": "2026-12-18"
+    }
+  ],
   "tbd_events": [
     {
       "slug": "yurutto-taniku-marche-3rd-2027-01",
@@ -5095,6 +5105,15 @@
       "sourceUrl": "https://www.instagram.com/p/Dgruuxlgrkw/"
     },
     {
+      "slug": "art-plants-work-aaaa-botanical-open-naha-2027-01",
+      "name": "Art Plants Work × AAAA BOTANICAL オープンイベント",
+      "date": "2027-01-02",
+      "dateEnd": "2027-01-03",
+      "location": "Art Plants Work／AAAA BOTANICAL（沖縄県那覇市辻1丁目12番地1 島袋アパート1F）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhCqAhOxcmp/"
+    },
+    {
       "slug": "kasamajuku-tanikusai-2027-01",
       "name": "まちの駅 笠間宿 多肉祭（2027年1月）",
       "date": "2027-01-03",
@@ -5309,6 +5328,15 @@
       "location": "ホームセンターサンデー いわき泉店（福島県いわき市泉町下川字薬師前84）",
       "eventStatus": "confirmed",
       "sourceUrl": "https://www.instagram.com/p/Dgm5iguEpdz/"
+    },
+    {
+      "slug": "harupura-sai-yoshida-kanshogyo-hachioji-2027-01",
+      "name": "ハルプラ祭 in 吉田観賞魚",
+      "date": "2027-01-16",
+      "dateEnd": "2027-01-17",
+      "location": "吉田観賞魚 八王子本店（東京都八王子市松木15-3）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhC7c9JEobp/"
     },
     {
       "slug": "botanical-monsters-2027-okazaki",
@@ -5579,6 +5607,15 @@
       "location": "ビバモール本庄（埼玉県本庄市中央2丁目4-60）",
       "eventStatus": "confirmed",
       "sourceUrl": "https://www.instagram.com/p/DbLDMXPzpIi/"
+    },
+    {
+      "slug": "succulent-groove-kochi-2027-02",
+      "name": "SUCCULENT GROOVE 2027",
+      "date": "2027-02-28",
+      "dateEnd": "2027-02-28",
+      "location": "東洋電化中央公園（高知県高知市帯屋町1丁目11-27）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhC_Vejy-Pn/"
     },
     {
       "slug": "botanical-x-2027-03",
@@ -6004,6 +6041,15 @@
       "sourceUrl": "https://www.instagram.com/p/Dd54SCpyWKY/"
     },
     {
+      "slug": "petit-to-wonder-market-2nd-hanyu-2027-05",
+      "name": "第2回 petit to Wonder Market（プチっとワンダーマーケット）",
+      "date": "2027-05-03",
+      "dateEnd": "2027-05-04",
+      "location": "キヤッセ羽生（埼玉県羽生市三田ヶ谷1725）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhC9FoUSRwh/"
+    },
+    {
       "slug": "enjoy-place-outside-3rd-2027-05",
       "name": "enjoy place outside 3rd",
       "date": "2027-05-22",
@@ -6247,8 +6293,9 @@
       "name": "レプタイルズフィーバー2027 Winter×変態植物倶楽部FES Vol.1",
       "sourceUrl": "https://www.tv-osaka.co.jp/event/reptiles2027winter/",
       "field": "sourceUrl",
-      "statusCode": 200,
-      "alive": true
+      "statusCode": 503,
+      "alive": false,
+      "failingSince": "2026-12-18"
     },
     {
       "slug": "okibota-with-hachikurasai-okayama-2027-02",
