@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-18 06:42 JST",
+ "generated": "2026-12-18 06:49 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
-  "igAccounts": 483,
+  "igAccounts": 486,
   "awaitingNextEdition": 627,
   "officialSiteCandidates": 91,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 114,
+  "igNeedsBrowser": 117,
   "igDead": 8
  },
  "igAccounts": [
@@ -776,6 +776,16 @@
    "eventCount": 2,
    "lastEventName": "緑楽宴mini in 明石",
    "lastEventDate": "2027-05-02",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "_wonder_market_",
+   "url": "https://www.instagram.com/_wonder_market_/",
+   "eventCount": 2,
+   "lastEventName": "第2回 petit to Wonder Market（プチっとワンダーマーケット）",
+   "lastEventDate": "2027-05-03",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -1551,6 +1561,16 @@
    "apiStatus": "personal"
   },
   {
+   "handle": "artplantswork",
+   "url": "https://www.instagram.com/artplantswork/",
+   "eventCount": 1,
+   "lastEventName": "Art Plants Work × AAAA BOTANICAL オープンイベント",
+   "lastEventDate": "2027-01-02",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
+  },
+  {
    "handle": "tanikujam",
    "url": "https://www.instagram.com/tanikujam/",
    "eventCount": 1,
@@ -1589,6 +1609,16 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "personal"
+  },
+  {
+   "handle": "hal_plants8284",
+   "url": "https://www.instagram.com/hal_plants8284/",
+   "eventCount": 1,
+   "lastEventName": "ハルプラ祭 in 吉田観賞魚",
+   "lastEventDate": "2027-01-16",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "chibigo.fes",
@@ -1669,6 +1699,16 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "api"
+  },
+  {
+   "handle": "succulent_groove",
+   "url": "https://www.instagram.com/succulent_groove/",
+   "eventCount": 1,
+   "lastEventName": "SUCCULENT GROOVE 2027",
+   "lastEventDate": "2027-02-28",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "moss_moss_1105",
@@ -4026,16 +4066,6 @@
    "eventCount": 1,
    "lastEventName": "環 - わっか -",
    "lastEventDate": "2026-11-07",
-   "hasUpcoming": false,
-   "priority": 2,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "_wonder_market_",
-   "url": "https://www.instagram.com/_wonder_market_/",
-   "eventCount": 1,
-   "lastEventName": "Wonder Market（2026年11月）",
-   "lastEventDate": "2026-11-08",
    "hasUpcoming": false,
    "priority": 2,
    "apiStatus": "api"
