@@ -1,6 +1,6 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2026-12-17",
+  "sweptOn": "2026-12-18",
   "sweptSources": {
     "leafla": {
       "ok": true,
@@ -31,36 +31,47 @@
   "daysAhead": 45,
   "stats": {
     "fetched": 45,
-    "candidates": 819,
-    "in_scope": 158,
-    "covered": 124,
-    "known_rejected": 33,
+    "candidates": 918,
+    "in_scope": 162,
+    "covered": 127,
+    "known_rejected": 30,
     "truncated_resolved": 0,
-    "truncated_unresolved": 6,
+    "truncated_unresolved": 8,
     "fetched_nextmeet": 4,
     "fetched_matome": 1,
     "fetched_organizer_index": 5,
     "fetched_pukubook": 13,
-    "in_scope_leafla": 73,
-    "truncated_unresolved_hits": 270,
-    "in_scope_nextmeet": 71,
+    "in_scope_leafla": 76,
+    "truncated_unresolved_hits": 360,
+    "in_scope_nextmeet": 72,
     "in_scope_organizer-index": 1,
     "in_scope_pukubook": 13,
-    "gaps_raw": 1
+    "gaps_raw": 5
   },
   "errors": [],
   "truncatedUnresolved": [
-    "追加 近江庭園サロンで山野草寄せ植えワークショップを...",
     "追加 フィンガーライム試食会を開催！プチプチ食感の果...",
-    "追加 tsumuguがHOUSEPLANTSUMME...",
     "追加 青山フラワーマーケット大井町トラックス店で盆栽...",
+    "追加 tsumuguがHOUSEPLANTSUMME...",
+    "追加 近江庭園サロンで山野草寄せ植えワークショップを...",
     "追加 ダリアガーデンマーケット2026が川西ダリヤ園...",
-    "12/16 追加 CARPE DIEMがCHRISTMAS SP..."
+    "12/17 追加 ハルプラ祭 in 吉田観賞魚が2027年1月に...",
+    "NEW 12月18日追加 ハルプラ祭 in 吉田観賞魚が2027年1月に開催、熱帯植物の即売会とテラリウムワークショップを実施 2027年1月16日から17日まで、東京都八王子市松木15-3の吉田観賞魚で「ハルプラ祭 in 吉田観賞魚」が開催...",
+    "NEW 12月18日追加 SUCCULENT GROOVE 2027が高知で開催、多肉植物やアートの販売とワークショップを実施 SUCCULENT GROOVE 2027が2027年2月28日（日）に高知県高知市帯屋町1丁目11-27の東洋電..."
   ],
   "gaps": [
     {
-      "date": "2026-12-20",
-      "title": "CHAM アガベ即売会",
+      "date": "2026-12-18",
+      "lastSeen": "2026-12-28",
+      "days": 3,
+      "title": "植物倉庫 クリスマスSALE",
+      "source": "leafla"
+    },
+    {
+      "date": "2027-01-02",
+      "lastSeen": "2027-01-03",
+      "days": 2,
+      "title": "Art Plants Work × AAAA BOTANICAL オープンイベント",
       "source": "leafla"
     }
   ]
