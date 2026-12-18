@@ -1,5 +1,5 @@
 {
-  "total": 852,
+  "total": 875,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -814,9 +814,26 @@
     },
     "ongoing_events": {
       "title": "現在開催中のイベント(会期4日以上は一覧の「開催中」枠)",
-      "count": 1,
+      "count": 18,
       "items": [
-        "vandaka-plants-christmas-popup-ebisu-2026-12(2026-12-11〜2026-12-27/17日/長期)"
+        "berlin-agave-bareroot-green-picnic-itoshima-2026-12(2026-12-19〜2026-12-19/1日)",
+        "botanical-style-fukuoka-minato-2026-12(2026-12-19〜2026-12-20/2日)",
+        "cham-plants-hanbaikai-protoleaf-futako-2026-12(2026-12-19〜2026-12-19/1日)",
+        "chie-gotoh-taniku-yoseue-hachi-shironeko-kamakura-2026-12(2026-12-19〜2026-12-19/1日)",
+        "chroma-agave-fair-saginuma-2026-12(2026-12-19〜2026-12-27/9日/長期)",
+        "hanatomofesta-2026(2026-12-19〜2026-12-19/1日)",
+        "iimono-revolution-26winter-1st-chikushino-2026-12(2026-12-19〜2026-12-28/10日/長期)",
+        "kimtaro-sakura-christmas-event-2026-12(2026-12-19〜2026-12-19/1日)",
+        "milk-christmas-open-ajito-hiroshima-2026-12(2026-12-19〜2026-12-20/2日)",
+        "natural-finkees-2nd-kitakyushu-2026-12(2026-12-19〜2026-12-19/1日)",
+        "oplants-popup-kakusen-en-ikebukuro-2026-12(2026-12-19〜2026-12-19/1日)",
+        "plant-freaks-olinas-2026-12(2026-12-19〜2026-12-20/2日)",
+        "species-nursery-yocto-plants-the-garden-kohoku-2026-12(2026-12-19〜2026-12-20/2日)",
+        "sumori-open-garden-natori-2026-12(2026-12-19〜2026-12-19/1日)",
+        "taniku-kanshasai-gpk-2026-12(2026-12-19〜2026-12-20/2日)",
+        "tokai-okibota-2026(2026-12-19〜2026-12-20/2日)",
+        "vandaka-plants-christmas-popup-ebisu-2026-12(2026-12-11〜2026-12-27/17日/長期)",
+        "yamarche-menosyama-2026-12(2026-12-19〜2026-12-20/2日)"
       ],
       "note": "status は upcoming のままでよい。past にすると一覧から消える。開催期間中は必ず出るので、減らす対象ではない",
       "severity": "metric"
@@ -978,8 +995,13 @@
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 0,
-      "items": [],
+      "count": 4,
+      "items": [
+        "2026-12-19 観葉倉庫 年末特別企画 店外商品全品30％OFFセール",
+        "2026-12-20 岡山サボテン同好会 12月例会",
+        "2026-12-26 土木土木展 -DOKIDOKITEN-",
+        "2027-01-02 都立神代植物公園「正月開園と新春の催し」"
+      ],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -1208,8 +1230,10 @@
     },
     "time_vs_organizer_post": {
       "title": "time が主催の告知投稿に書かれた時刻と食い違う・欠けている",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "plants-dealer-hatsuuri-2027-oita: time「日の出頃から」/ 告知に 1/1 7:00〜15:00・1/2 8:00〜15:00 がある (DhFa4y3RYPk)"
+      ],
       "note": "告知の時刻に直す(日ごとに違えば「10:00〜18:00（最終日は17:00まで）」の形)。告知が後から時刻を変えたなら新しいほうに合わせる。出典がプロフィールや古い速報なら、時刻を書いた告知の投稿に sourceUrl を差し替える(紐づいた投稿と食い違って鳴り直すため)。enrich が書いた値なら、出所は sync-events / weekly-enrichment のログの Found: の行で分かる。主催の投稿どうしで時刻が割れて掲載の値を残すなら、scripts/time-reviewed.json に slug と投稿コードを書く",
       "severity": "urgent"
     },
@@ -1236,8 +1260,10 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "2027-04-18 taniku-no-matsuri-manyo-2027-04: https://www.instagram.com/p/DgBiaOEIfuc/（caption）"
+      ],
       "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
       "severity": "info"
     },

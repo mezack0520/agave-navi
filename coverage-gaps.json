@@ -1,6 +1,6 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2026-12-18",
+  "sweptOn": "2026-12-19",
   "sweptSources": {
     "leafla": {
       "ok": true,
@@ -31,33 +31,58 @@
   "daysAhead": 45,
   "stats": {
     "fetched": 45,
-    "candidates": 918,
-    "in_scope": 162,
-    "covered": 129,
-    "known_rejected": 33,
+    "candidates": 878,
+    "in_scope": 173,
+    "covered": 130,
+    "known_rejected": 28,
     "truncated_resolved": 0,
-    "truncated_unresolved": 8,
+    "truncated_unresolved": 6,
     "fetched_nextmeet": 4,
     "fetched_matome": 1,
     "fetched_organizer_index": 5,
     "fetched_pukubook": 13,
-    "in_scope_leafla": 76,
-    "truncated_unresolved_hits": 360,
-    "in_scope_nextmeet": 72,
+    "in_scope_leafla": 86,
+    "truncated_unresolved_hits": 270,
+    "in_scope_nextmeet": 73,
     "in_scope_organizer-index": 1,
     "in_scope_pukubook": 13,
-    "gaps_raw": 0
+    "gaps_raw": 15
   },
   "errors": [],
   "truncatedUnresolved": [
     "追加 フィンガーライム試食会を開催！プチプチ食感の果...",
+    "追加 ダリアガーデンマーケット2026が川西ダリヤ園...",
+    "追加 近江庭園サロンで山野草寄せ植えワークショップを...",
     "追加 青山フラワーマーケット大井町トラックス店で盆栽...",
     "追加 tsumuguがHOUSEPLANTSUMME...",
-    "追加 近江庭園サロンで山野草寄せ植えワークショップを...",
-    "追加 ダリアガーデンマーケット2026が川西ダリヤ園...",
-    "12/17 追加 ハルプラ祭 in 吉田観賞魚が2027年1月に...",
-    "NEW 12月18日追加 ハルプラ祭 in 吉田観賞魚が2027年1月に開催、熱帯植物の即売会とテラリウムワークショップを実施 2027年1月16日から17日まで、東京都八王子市松木15-3の吉田観賞魚で「ハルプラ祭 in 吉田観賞魚」が開催...",
-    "NEW 12月18日追加 SUCCULENT GROOVE 2027が高知で開催、多肉植物やアートの販売とワークショップを実施 SUCCULENT GROOVE 2027が2027年2月28日（日）に高知県高知市帯屋町1丁目11-27の東洋電..."
+    "12/18 追加 Eastern Kyushuが美々津珈琲と美々..."
   ],
-  "gaps": []
+  "gaps": [
+    {
+      "date": "2026-12-19",
+      "lastSeen": "2026-12-29",
+      "days": 11,
+      "title": "観葉倉庫 年末特別企画 店外商品全品30％OFFセール",
+      "source": "leafla"
+    },
+    {
+      "date": "2026-12-20",
+      "title": "岡山サボテン同好会 12月例会",
+      "source": "leafla"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "土木土木展 -DOKIDOKITEN-",
+      "source": "nextmeet",
+      "pref": "東京",
+      "place": "MENOSYAMA URAYAMA / 東京都杉並区高円寺南4-24-1 第二下田ビル2階"
+    },
+    {
+      "date": "2027-01-02",
+      "lastSeen": "2027-01-07",
+      "days": 2,
+      "title": "都立神代植物公園「正月開園と新春の催し」",
+      "source": "leafla"
+    }
+  ]
 }
