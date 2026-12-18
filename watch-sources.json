@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-19 06:41 JST",
+ "generated": "2026-12-19 06:50 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
-  "igAccounts": 486,
+  "igAccounts": 488,
   "awaitingNextEdition": 627,
   "officialSiteCandidates": 91,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 118,
+  "igNeedsBrowser": 120,
   "igDead": 8
  },
  "igAccounts": [
@@ -1461,6 +1461,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "alterplantz",
+   "url": "https://www.instagram.com/alterplantz/",
+   "eventCount": 1,
+   "lastEventName": "district A Jingumae 移転オープン・特別販売",
+   "lastEventDate": "2026-12-19",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
+  },
+  {
    "handle": "nb_garden2015",
    "url": "https://www.instagram.com/nb_garden2015/",
    "eventCount": 1,
@@ -1659,6 +1669,16 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "personal"
+  },
+  {
+   "handle": "ilinobe_club",
+   "url": "https://www.instagram.com/ilinobe_club/",
+   "eventCount": 1,
+   "lastEventName": "Eastern Kyushu",
+   "lastEventDate": "2027-01-30",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "shokubutsu_club",

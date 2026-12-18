@@ -1,7 +1,27 @@
 {
   "_note": "events.json の差分の記録。scripts/track-updates.py が build-all.sh の先頭で積む。TOPの更新欄と feeds/updates.xml の元。来場の判断が変わることだけを採る(掲載/中止/延期/取り消し/日程変更/会場変更)。status の upcoming→past、説明文・画像・タグの変化は採らない。広く採るとノイズで埋まって読まれなくなる。保持は直近120件。",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "items": [
+    {
+      "on": "2026-12-19",
+      "kind": "listed",
+      "slug": "district-a-jingumae-opening-2026-12",
+      "name": "district A Jingumae 移転オープン・特別販売",
+      "date": "2026-12-19",
+      "dateEnd": "2026-12-19",
+      "prefecture": "東京",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-19",
+      "kind": "listed",
+      "slug": "eastern-kyushu-mimitsu-2027-01",
+      "name": "Eastern Kyushu",
+      "date": "2027-01-30",
+      "dateEnd": "2027-01-31",
+      "prefecture": "宮崎",
+      "detail": ""
+    },
     {
       "on": "2026-12-18",
       "kind": "listed",
@@ -1180,26 +1200,6 @@
       "date": "2027-03-07",
       "dateEnd": "2027-03-07",
       "prefecture": "香川",
-      "detail": ""
-    },
-    {
-      "on": "2026-11-23",
-      "kind": "listed",
-      "slug": "bota-para-sapporo-2027-04",
-      "name": "Bota Para 2027（2Days）",
-      "date": "2027-04-10",
-      "dateEnd": "2027-04-11",
-      "prefecture": "北海道",
-      "detail": ""
-    },
-    {
-      "on": "2026-11-23",
-      "kind": "listed",
-      "slug": "fujisan-garden-marche-2027-04",
-      "name": "富士山Garden marche",
-      "date": "2027-04-10",
-      "dateEnd": "2027-04-10",
-      "prefecture": "静岡",
       "detail": ""
     }
   ]
