@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-19 13:09 JST",
+ "generated": "2026-12-20 06:40 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
   "igAccounts": 488,
-  "awaitingNextEdition": 627,
+  "awaitingNextEdition": 635,
   "officialSiteCandidates": 91,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 120,
+  "igNeedsBrowser": 118,
   "igDead": 8
  },
  "igAccounts": [
@@ -271,16 +271,6 @@
    "apiStatus": "api"
   },
   {
-   "handle": "chanchanchikachanchan",
-   "url": "https://www.instagram.com/chanchanchikachanchan/",
-   "eventCount": 3,
-   "lastEventName": "キムタロウ さくら植物園店 クリスマスイベント",
-   "lastEventDate": "2026-12-19",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
    "handle": "engeiyatanaka",
    "url": "https://www.instagram.com/engeiyatanaka/",
    "eventCount": 3,
@@ -498,7 +488,7 @@
    "lastEventDate": "2026-12-19",
    "hasUpcoming": true,
    "priority": 0,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "driftwood.smokeywood",
@@ -1001,6 +991,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "chanchanchikachanchan",
+   "url": "https://www.instagram.com/chanchanchikachanchan/",
+   "eventCount": 3,
+   "lastEventName": "キムタロウ さくら植物園店 クリスマスイベント",
+   "lastEventDate": "2026-12-19",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
    "handle": "fukuoka_effect",
    "url": "https://www.instagram.com/fukuoka_effect/",
    "eventCount": 2,
@@ -1391,56 +1391,6 @@
    "apiStatus": "api"
   },
   {
-   "handle": "shironekokamakura",
-   "url": "https://www.instagram.com/shironekokamakura/",
-   "eventCount": 1,
-   "lastEventName": "chie gotoh 多肉植物寄せ植え＆植木鉢 販売会",
-   "lastEventDate": "2026-12-19",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "ozco_event",
-   "url": "https://www.instagram.com/ozco_event/",
-   "eventCount": 1,
-   "lastEventName": "NATURAL FINKEES 2nd（ナチュラルフィンキーズ）",
-   "lastEventDate": "2026-12-19",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "personal"
-  },
-  {
-   "handle": "sumori_634",
-   "url": "https://www.instagram.com/sumori_634/",
-   "eventCount": 1,
-   "lastEventName": "sumori Open garden 冬（スモリの家）",
-   "lastEventDate": "2026-12-19",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "kakusen_en_ikebukuro",
-   "url": "https://www.instagram.com/kakusen_en_ikebukuro/",
-   "eventCount": 1,
-   "lastEventName": "O’plants POP UP 2026（鶴仙園池袋店）",
-   "lastEventDate": "2026-12-19",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "d.i.p.fukuoka",
-   "url": "https://www.instagram.com/d.i.p.fukuoka/",
-   "eventCount": 1,
-   "lastEventName": "Berlin陶器鉢・ベアルート販売会（GREEN PICNIC 糸島）",
-   "lastEventDate": "2026-12-19",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
    "handle": "flowervillage_saginuma",
    "url": "https://www.instagram.com/flowervillage_saginuma/",
    "eventCount": 1,
@@ -1459,16 +1409,6 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "api"
-  },
-  {
-   "handle": "alterplantz",
-   "url": "https://www.instagram.com/alterplantz/",
-   "eventCount": 1,
-   "lastEventName": "district A Jingumae 移転オープン・特別販売",
-   "lastEventDate": "2026-12-19",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "unchecked"
   },
   {
    "handle": "nb_garden2015",
@@ -1678,7 +1618,7 @@
    "lastEventDate": "2027-01-30",
    "hasUpcoming": true,
    "priority": 1,
-   "apiStatus": "unchecked"
+   "apiStatus": "personal"
   },
   {
    "handle": "shokubutsu_club",
@@ -4906,6 +4846,66 @@
    "eventCount": 1,
    "lastEventName": "棘ト鹿 - TOGETOSHIKA - GRAND OPEN",
    "lastEventDate": "2026-12-16",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "shironekokamakura",
+   "url": "https://www.instagram.com/shironekokamakura/",
+   "eventCount": 1,
+   "lastEventName": "chie gotoh 多肉植物寄せ植え＆植木鉢 販売会",
+   "lastEventDate": "2026-12-19",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "ozco_event",
+   "url": "https://www.instagram.com/ozco_event/",
+   "eventCount": 1,
+   "lastEventName": "NATURAL FINKEES 2nd（ナチュラルフィンキーズ）",
+   "lastEventDate": "2026-12-19",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "personal"
+  },
+  {
+   "handle": "sumori_634",
+   "url": "https://www.instagram.com/sumori_634/",
+   "eventCount": 1,
+   "lastEventName": "sumori Open garden 冬（スモリの家）",
+   "lastEventDate": "2026-12-19",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "kakusen_en_ikebukuro",
+   "url": "https://www.instagram.com/kakusen_en_ikebukuro/",
+   "eventCount": 1,
+   "lastEventName": "O’plants POP UP 2026（鶴仙園池袋店）",
+   "lastEventDate": "2026-12-19",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "d.i.p.fukuoka",
+   "url": "https://www.instagram.com/d.i.p.fukuoka/",
+   "eventCount": 1,
+   "lastEventName": "Berlin陶器鉢・ベアルート販売会（GREEN PICNIC 糸島）",
+   "lastEventDate": "2026-12-19",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "alterplantz",
+   "url": "https://www.instagram.com/alterplantz/",
+   "eventCount": 1,
+   "lastEventName": "district A Jingumae 移転オープン・特別販売",
+   "lastEventDate": "2026-12-19",
    "hasUpcoming": false,
    "priority": 2,
    "apiStatus": "api"
