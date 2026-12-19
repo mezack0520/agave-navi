@@ -1,5 +1,5 @@
 {
-  "total": 870,
+  "total": 869,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -229,7 +229,7 @@
     },
     "upcoming_with_image": {
       "title": "開催予定でimageUrlがある",
-      "count": 110,
+      "count": 111,
       "items": [
         "aichi-shokuen-vol2-suitopia-konan-2027-04",
         "aichin-shokusai-new-year-party-2027",
@@ -277,7 +277,7 @@
     },
     "events_with_image": {
       "title": "imageUrlがある全イベント",
-      "count": 532,
+      "count": 533,
       "items": [
         "agabase-2nd-tomisato-2026-09",
         "agave-coffee-tokidoki-watashi-fujioka-2026-12",
@@ -325,7 +325,7 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 57,
+      "count": 56,
       "items": [
         "bizarrefarm-spring-fes-10th-2027-03",
         "botanical-x-2027-03",
@@ -347,7 +347,6 @@
         "isij-big-bazaar-2027-07-11",
         "isij-big-bazaar-2027-09-26",
         "isij-big-bazaar-2027-11-28",
-        "isij-tokyo-reikai-2026-12-20",
         "jusai-utsunomiya-spring-2027-05",
         "king-plants-sunday-iwaki-izumi-2027-01",
         "kkt-taniku-fes-vol7-2027-03",
@@ -366,7 +365,8 @@
         "minori-kaboku-cactus-agave-2027-08",
         "nbgarden-festa-shizuoka-2026-12",
         "picnic-garden-michinoeki-yamagata-zao-2027-04",
-        "plants-fes-vol5-ehime-2027-03"
+        "plants-fes-vol5-ehime-2027-03",
+        "plants-garage-market-2027-05"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -1033,10 +1033,9 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 57,
+      "count": 56,
       "items": [
         "2026-12-19 iimono-revolution-26winter-1st-chikushino-2026-12",
-        "2026-12-20 isij-tokyo-reikai-2026-12-20",
         "2026-12-20 nbgarden-festa-shizuoka-2026-12",
         "2026-12-26 enjoy-place-bangaihen-2026-12",
         "2026-12-26 lier-taniku-festival-tokorozawa-2026-12",
@@ -1074,7 +1073,8 @@
         "2027-03-28 kkt-taniku-fes-vol7-2027-03",
         "2027-04-03 picnic-garden-michinoeki-yamagata-zao-2027-04",
         "2027-04-03 the-botanical-show-ebina-2027-04",
-        "2027-04-09 taniku-midori-marche-nabana-2027-04"
+        "2027-04-09 taniku-midori-marche-nabana-2027-04",
+        "2027-04-10 fujisan-garden-marche-2027-04"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
@@ -1263,10 +1263,8 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 1,
-      "items": [
-        "2026-12-20 isij-tokyo-reikai-2026-12-20: https://www.instagram.com/p/DhIOqBmzkwp/（caption）"
-      ],
+      "count": 0,
+      "items": [],
       "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
       "severity": "info"
     },
