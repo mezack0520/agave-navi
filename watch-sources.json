@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-20 15:01 JST",
+ "generated": "2026-12-21 06:41 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
   "igAccounts": 488,
-  "awaitingNextEdition": 635,
+  "awaitingNextEdition": 655,
   "officialSiteCandidates": 91,
   "unresolvedIgHandles": 0,
   "igNeedsBrowser": 118,
@@ -101,16 +101,6 @@
    "apiStatus": "api"
   },
   {
-   "handle": "plant_fks",
-   "url": "https://www.instagram.com/plant_fks/",
-   "eventCount": 6,
-   "lastEventName": "Plant Freaks in オリナス錦糸町 2026（12月）",
-   "lastEventDate": "2026-12-19",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
    "handle": "fuji_taniku",
    "url": "https://www.instagram.com/fuji_taniku/",
    "eventCount": 6,
@@ -141,16 +131,6 @@
    "apiStatus": "personal"
   },
   {
-   "handle": "protoleaf.shop_futakotamagawa",
-   "url": "https://www.instagram.com/protoleaf.shop_futakotamagawa/",
-   "eventCount": 5,
-   "lastEventName": "cham_plants 植物販売会（プロトリーフ ゆめが丘ソラトス店）",
-   "lastEventDate": "2026-12-20",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
    "handle": "taniku_moromoro_ichiba",
    "url": "https://www.instagram.com/taniku_moromoro_ichiba/",
    "eventCount": 5,
@@ -176,16 +156,6 @@
    "eventCount": 5,
    "lastEventName": "enjoy place outside 3rd",
    "lastEventDate": "2027-05-22",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "hirata_ns.odo",
-   "url": "https://www.instagram.com/hirata_ns.odo/",
-   "eventCount": 4,
-   "lastEventName": "キセロフェスティバル & CONTAINER ポップアップストア（平田ナーセリー小戸店）",
-   "lastEventDate": "2026-12-20",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -256,16 +226,6 @@
    "eventCount": 4,
    "lastEventName": "Green marché 花の湯（2027年6月）",
    "lastEventDate": "2027-06-06",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "earthwalk_plants",
-   "url": "https://www.instagram.com/earthwalk_plants/",
-   "eventCount": 3,
-   "lastEventName": "BOTANICAL STYLE -Fukuoka Minato-",
-   "lastEventDate": "2026-12-19",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -456,46 +416,6 @@
    "eventCount": 2,
    "lastEventName": "vandaka plants CHRISTMAS POP-UP（恵比寿ガーデンプレイス）",
    "lastEventDate": "2026-12-11",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "seiji4240",
-   "url": "https://www.instagram.com/seiji4240/",
-   "eventCount": 2,
-   "lastEventName": "多肉感謝祭2026（多肉屋GPK）",
-   "lastEventDate": "2026-12-19",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "thegarden_kouhoku.nt",
-   "url": "https://www.instagram.com/thegarden_kouhoku.nt/",
-   "eventCount": 2,
-   "lastEventName": "SPECIES NURSERY × Yocto plants スペシャル販売イベント（ザ・ガーデン港北ニュータウン店）",
-   "lastEventDate": "2026-12-19",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "menosyama_official",
-   "url": "https://www.instagram.com/menosyama_official/",
-   "eventCount": 2,
-   "lastEventName": "山ルシェ -YAMARCHE-",
-   "lastEventDate": "2026-12-19",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "driftwood.smokeywood",
-   "url": "https://www.instagram.com/driftwood.smokeywood/",
-   "eventCount": 2,
-   "lastEventName": "SPECIAL EVENT AZITO（SmokeyWood × NAKAYAMA PLANTS）",
-   "lastEventDate": "2026-12-20",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -821,6 +741,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "plant_fks",
+   "url": "https://www.instagram.com/plant_fks/",
+   "eventCount": 6,
+   "lastEventName": "Plant Freaks in オリナス錦糸町 2026（12月）",
+   "lastEventDate": "2026-12-19",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
    "handle": "_myoko_plants_market_",
    "url": "https://www.instagram.com/_myoko_plants_market_/",
    "eventCount": 5,
@@ -846,6 +776,16 @@
    "eventCount": 5,
    "lastEventName": "Grace succulents 多肉植物販売会（福島市街なか交流館）",
    "lastEventDate": "2026-11-28",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "protoleaf.shop_futakotamagawa",
+   "url": "https://www.instagram.com/protoleaf.shop_futakotamagawa/",
+   "eventCount": 5,
+   "lastEventName": "cham_plants 植物販売会（プロトリーフ ゆめが丘ソラトス店）",
+   "lastEventDate": "2026-12-20",
    "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "api"
@@ -906,6 +846,16 @@
    "eventCount": 4,
    "lastEventName": "GreenSnap Marche お台場 2026",
    "lastEventDate": "2026-11-28",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "hirata_ns.odo",
+   "url": "https://www.instagram.com/hirata_ns.odo/",
+   "eventCount": 4,
+   "lastEventName": "キセロフェスティバル & CONTAINER ポップアップストア（平田ナーセリー小戸店）",
+   "lastEventDate": "2026-12-20",
    "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "api"
@@ -986,6 +936,16 @@
    "eventCount": 3,
    "lastEventName": "らはちゅ〜Holiday",
    "lastEventDate": "2026-12-13",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "earthwalk_plants",
+   "url": "https://www.instagram.com/earthwalk_plants/",
+   "eventCount": 3,
+   "lastEventName": "BOTANICAL STYLE -Fukuoka Minato-",
+   "lastEventDate": "2026-12-19",
    "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "api"
@@ -1391,91 +1351,51 @@
    "apiStatus": "api"
   },
   {
+   "handle": "seiji4240",
+   "url": "https://www.instagram.com/seiji4240/",
+   "eventCount": 2,
+   "lastEventName": "多肉感謝祭2026（多肉屋GPK）",
+   "lastEventDate": "2026-12-19",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "thegarden_kouhoku.nt",
+   "url": "https://www.instagram.com/thegarden_kouhoku.nt/",
+   "eventCount": 2,
+   "lastEventName": "SPECIES NURSERY × Yocto plants スペシャル販売イベント（ザ・ガーデン港北ニュータウン店）",
+   "lastEventDate": "2026-12-19",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "menosyama_official",
+   "url": "https://www.instagram.com/menosyama_official/",
+   "eventCount": 2,
+   "lastEventName": "山ルシェ -YAMARCHE-",
+   "lastEventDate": "2026-12-19",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "driftwood.smokeywood",
+   "url": "https://www.instagram.com/driftwood.smokeywood/",
+   "eventCount": 2,
+   "lastEventName": "SPECIAL EVENT AZITO（SmokeyWood × NAKAYAMA PLANTS）",
+   "lastEventDate": "2026-12-20",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
    "handle": "flowervillage_saginuma",
    "url": "https://www.instagram.com/flowervillage_saginuma/",
    "eventCount": 1,
    "lastEventName": "AGAVE FAIR（CHROMA 鷺沼）",
    "lastEventDate": "2026-12-19",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "milksun99",
-   "url": "https://www.instagram.com/milksun99/",
-   "eventCount": 1,
-   "lastEventName": "年忘れみるくクリスマス的オープンアジト（牛乳植物研究所）",
-   "lastEventDate": "2026-12-19",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "nb_garden2015",
-   "url": "https://www.instagram.com/nb_garden2015/",
-   "eventCount": 1,
-   "lastEventName": "NBgardenフェスタ",
-   "lastEventDate": "2026-12-20",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "personal"
-  },
-  {
-   "handle": "garden_isle_tsukuba",
-   "url": "https://www.instagram.com/garden_isle_tsukuba/",
-   "eventCount": 1,
-   "lastEventName": "第2回 THE GARDEN ISLE 多肉フェス",
-   "lastEventDate": "2026-12-20",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "minaterrace_tochigi",
-   "url": "https://www.instagram.com/minaterrace_tochigi/",
-   "eventCount": 1,
-   "lastEventName": "ハッピーグリーンDays ～みんなで楽しむ多肉植物フェス～",
-   "lastEventDate": "2026-12-20",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "backplain77",
-   "url": "https://www.instagram.com/backplain77/",
-   "eventCount": 1,
-   "lastEventName": "BACK TO THE FOREST vol.2",
-   "lastEventDate": "2026-12-20",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "dining_bar_yoi",
-   "url": "https://www.instagram.com/dining_bar_yoi/",
-   "eventCount": 1,
-   "lastEventName": "GREEN GATHER vol.3",
-   "lastEventDate": "2026-12-20",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "toningogo",
-   "url": "https://www.instagram.com/toningogo/",
-   "eventCount": 1,
-   "lastEventName": "TANICHU × Green Heads Nursery 草納め忘年会",
-   "lastEventDate": "2026-12-20",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "personal"
-  },
-  {
-   "handle": "bb30c_official",
-   "url": "https://www.instagram.com/bb30c_official/",
-   "eventCount": 1,
-   "lastEventName": "BIG BRIDGE 30 CLUB 熊本POP UP EVENT（Baumkuchen）",
-   "lastEventDate": "2026-12-20",
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "api"
@@ -4901,11 +4821,91 @@
    "apiStatus": "api"
   },
   {
+   "handle": "milksun99",
+   "url": "https://www.instagram.com/milksun99/",
+   "eventCount": 1,
+   "lastEventName": "年忘れみるくクリスマス的オープンアジト（牛乳植物研究所）",
+   "lastEventDate": "2026-12-19",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
    "handle": "alterplantz",
    "url": "https://www.instagram.com/alterplantz/",
    "eventCount": 1,
    "lastEventName": "district A Jingumae 移転オープン・特別販売",
    "lastEventDate": "2026-12-19",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "nb_garden2015",
+   "url": "https://www.instagram.com/nb_garden2015/",
+   "eventCount": 1,
+   "lastEventName": "NBgardenフェスタ",
+   "lastEventDate": "2026-12-20",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "personal"
+  },
+  {
+   "handle": "garden_isle_tsukuba",
+   "url": "https://www.instagram.com/garden_isle_tsukuba/",
+   "eventCount": 1,
+   "lastEventName": "第2回 THE GARDEN ISLE 多肉フェス",
+   "lastEventDate": "2026-12-20",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "minaterrace_tochigi",
+   "url": "https://www.instagram.com/minaterrace_tochigi/",
+   "eventCount": 1,
+   "lastEventName": "ハッピーグリーンDays ～みんなで楽しむ多肉植物フェス～",
+   "lastEventDate": "2026-12-20",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "backplain77",
+   "url": "https://www.instagram.com/backplain77/",
+   "eventCount": 1,
+   "lastEventName": "BACK TO THE FOREST vol.2",
+   "lastEventDate": "2026-12-20",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "dining_bar_yoi",
+   "url": "https://www.instagram.com/dining_bar_yoi/",
+   "eventCount": 1,
+   "lastEventName": "GREEN GATHER vol.3",
+   "lastEventDate": "2026-12-20",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "toningogo",
+   "url": "https://www.instagram.com/toningogo/",
+   "eventCount": 1,
+   "lastEventName": "TANICHU × Green Heads Nursery 草納め忘年会",
+   "lastEventDate": "2026-12-20",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "personal"
+  },
+  {
+   "handle": "bb30c_official",
+   "url": "https://www.instagram.com/bb30c_official/",
+   "eventCount": 1,
+   "lastEventName": "BIG BRIDGE 30 CLUB 熊本POP UP EVENT（Baumkuchen）",
+   "lastEventDate": "2026-12-20",
    "hasUpcoming": false,
    "priority": 2,
    "apiStatus": "api"
@@ -4953,6 +4953,28 @@
    "monthsSinceLast": 0,
    "igHandle": "lahainagarden",
    "officialUrl": "https://www.instagram.com/p/DgN7zTtkgiG/",
+   "recurring": true,
+   "apiStatus": "api"
+  },
+  {
+   "series": "Plant Freaks in オリナス錦糸町 2026（12月）",
+   "lastSlug": "plant-freaks-olinas-2026-12",
+   "lastDate": "2026-12-19",
+   "lastEnd": "2026-12-20",
+   "monthsSinceLast": 0,
+   "igHandle": "plant_fks",
+   "officialUrl": "https://www.instagram.com/p/DgYsYUTSW3A/",
+   "recurring": true,
+   "apiStatus": "api"
+  },
+  {
+   "series": "I.S.I.J. 東京例会（2026年12月）",
+   "lastSlug": "isij-tokyo-reikai-2026-12-20",
+   "lastDate": "2026-12-20",
+   "lastEnd": "2026-12-20",
+   "monthsSinceLast": 0,
+   "igHandle": "isij_taniku",
+   "officialUrl": "http://isij.net/event",
    "recurring": true,
    "apiStatus": "api"
   },
@@ -5329,28 +5351,6 @@
    "officialUrl": "https://www.instagram.com/fuji_taniku/",
    "recurring": true,
    "apiStatus": "api"
-  },
-  {
-   "series": "隅の園藝",
-   "lastSlug": "sumi-no-engei-2026-05-09",
-   "lastDate": "2026-05-09",
-   "lastEnd": "2026-05-09",
-   "monthsSinceLast": 7,
-   "igHandle": null,
-   "officialUrl": null,
-   "recurring": true,
-   "apiStatus": "none"
-  },
-  {
-   "series": "ボタニカルマーケットVol.6",
-   "lastSlug": "botanical-market-vol6-urasoe-2026",
-   "lastDate": "2026-05-30",
-   "lastEnd": "2026-05-31",
-   "monthsSinceLast": 7,
-   "igHandle": null,
-   "officialUrl": "https://makeman.co.jp/event/event-10904/",
-   "recurring": true,
-   "apiStatus": "none"
   }
  ],
  "officialSiteCandidates": [

@@ -1,6 +1,6 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2026-12-20",
+  "sweptOn": "2026-12-21",
   "sweptSources": {
     "leafla": {
       "ok": true,
@@ -31,43 +31,34 @@
   "daysAhead": 45,
   "stats": {
     "fetched": 45,
-    "candidates": 841,
-    "in_scope": 177,
-    "covered": 112,
-    "known_rejected": 37,
+    "candidates": 779,
+    "in_scope": 151,
+    "covered": 90,
+    "known_rejected": 60,
     "truncated_resolved": 45,
     "truncated_unresolved": 5,
     "fetched_nextmeet": 4,
     "fetched_matome": 1,
     "fetched_organizer_index": 5,
     "fetched_pukubook": 13,
-    "in_scope_leafla": 100,
+    "in_scope_leafla": 84,
     "truncated_unresolved_hits": 225,
-    "in_scope_nextmeet": 65,
-    "in_scope_pukubook": 12,
-    "gaps_raw": 28
+    "in_scope_nextmeet": 56,
+    "in_scope_pukubook": 11,
+    "gaps_raw": 1
   },
   "errors": [],
   "truncatedUnresolved": [
     "追加 tsumuguがHOUSEPLANTSUMME...",
     "追加 フィンガーライム試食会を開催！プチプチ食感の果...",
-    "追加 青山フラワーマーケット大井町トラックス店で盆栽...",
     "追加 ダリアガーデンマーケット2026が川西ダリヤ園...",
-    "追加 近江庭園サロンで山野草寄せ植えワークショップを..."
+    "追加 近江庭園サロンで山野草寄せ植えワークショップを...",
+    "追加 青山フラワーマーケット大井町トラックス店で盆栽..."
   ],
   "gaps": [
     {
-      "date": "2026-12-20",
-      "lastSeen": "2026-12-27",
-      "days": 8,
-      "title": "RePlants 2026 FINAL SALE",
-      "source": "leafla"
-    },
-    {
-      "date": "2026-12-20",
-      "lastSeen": "2027-01-17",
-      "days": 20,
-      "title": "WINTER SALE（PLANTS2306 岡崎店）",
+      "date": "2026-12-26",
+      "title": "台湾アガベ新着便即売会＆インスタライブ販売",
       "source": "leafla"
     }
   ]
