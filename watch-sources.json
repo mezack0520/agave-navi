@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-21 06:46 JST",
+ "generated": "2026-12-21 06:47 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
-  "igAccounts": 488,
+  "igAccounts": 491,
   "awaitingNextEdition": 655,
   "officialSiteCandidates": 91,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 118,
+  "igNeedsBrowser": 121,
   "igDead": 8
  },
  "igAccounts": [
@@ -509,6 +509,16 @@
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "personal"
+  },
+  {
+   "handle": "koron_shop",
+   "url": "https://www.instagram.com/koron_shop/",
+   "eventCount": 2,
+   "lastEventName": "ころんとにじの周年祭＋HONDA FARM",
+   "lastEventDate": "2027-01-23",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
   },
   {
    "handle": "the_factory_otto",
@@ -1351,6 +1361,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "menosyama_official",
+   "url": "https://www.instagram.com/menosyama_official/",
+   "eventCount": 2,
+   "lastEventName": "山ルシェ -YAMARCHE-",
+   "lastEventDate": "2026-12-19",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
    "handle": "seiji4240",
    "url": "https://www.instagram.com/seiji4240/",
    "eventCount": 2,
@@ -1365,16 +1385,6 @@
    "url": "https://www.instagram.com/thegarden_kouhoku.nt/",
    "eventCount": 2,
    "lastEventName": "SPECIES NURSERY × Yocto plants スペシャル販売イベント（ザ・ガーデン港北ニュータウン店）",
-   "lastEventDate": "2026-12-19",
-   "hasUpcoming": false,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "menosyama_official",
-   "url": "https://www.instagram.com/menosyama_official/",
-   "eventCount": 2,
-   "lastEventName": "山ルシェ -YAMARCHE-",
    "lastEventDate": "2026-12-19",
    "hasUpcoming": false,
    "priority": 1,
@@ -1431,6 +1441,16 @@
    "apiStatus": "personal"
   },
   {
+   "handle": "ishecolle_shop",
+   "url": "https://www.instagram.com/ishecolle_shop/",
+   "eventCount": 1,
+   "lastEventName": "ISHECOLLE®︎SHOP 台湾アガベ新着便即売会",
+   "lastEventDate": "2026-12-26",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
+  },
+  {
    "handle": "artplantswork",
    "url": "https://www.instagram.com/artplantswork/",
    "eventCount": 1,
@@ -1439,6 +1459,26 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "personal"
+  },
+  {
+   "handle": "284_niwashi",
+   "url": "https://www.instagram.com/284_niwashi/",
+   "eventCount": 1,
+   "lastEventName": "284 NIWASHI 新春初売り（2027年）",
+   "lastEventDate": "2027-01-02",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
+  },
+  {
+   "handle": "district_a_jingumae",
+   "url": "https://www.instagram.com/district_a_jingumae/",
+   "eventCount": 1,
+   "lastEventName": "district A Jingumae 2027 初売り＆福袋販売会",
+   "lastEventDate": "2027-01-03",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "tanikujam",
@@ -1918,16 +1958,6 @@
    "priority": 2,
    "apiStatus": "dead",
    "deadCheckedOn": "2026-10-06"
-  },
-  {
-   "handle": "koron_shop",
-   "url": "https://www.instagram.com/koron_shop/",
-   "eventCount": 1,
-   "lastEventName": "いっちゃんの多肉ガーデン",
-   "lastEventDate": "2026-05-30",
-   "hasUpcoming": false,
-   "priority": 2,
-   "apiStatus": "api"
   },
   {
    "handle": "kusa_bito",
@@ -5355,18 +5385,6 @@
  ],
  "officialSiteCandidates": [
   {
-   "domain": "hanatomofesta.com",
-   "url": "https://hanatomofesta.com/",
-   "eventName": "第9回 花友フェスタ",
-   "eventDate": "2026-12-19"
-  },
-  {
-   "domain": "h27664.wixsite.com",
-   "url": "https://h27664.wixsite.com/orchidbotanical/en/blank-4/tokaiokibota-2026",
-   "eventName": "東海オキボタ 2026",
-   "eventDate": "2026-12-19"
-  },
-  {
    "domain": "note.com",
    "url": "https://note.com/mandara_medaka/n/n52786d54e55c",
    "eventName": "曼荼羅多肉まつり（響灘ビオトープ・2026年12月）",
@@ -5391,6 +5409,12 @@
    "eventDate": "2027-02-20"
   },
   {
+   "domain": "h27664.wixsite.com",
+   "url": "https://h27664.wixsite.com/orchidbotanical/blank-4/okibota-with-hachikurasai-in-okayama-2027",
+   "eventName": "オキボタ with ハチクラ祭 in 岡山 2027",
+   "eventDate": "2027-02-27"
+  },
+  {
    "domain": "jusai.link",
    "url": "https://jusai.link/news",
    "eventName": "樹祭 10 YEAR ANNIVERSARY",
@@ -5401,6 +5425,12 @@
    "url": "https://botanicalmarket.net/",
    "eventName": "Botanical Market－暮らしを彩る緑の市－（万博記念公園）",
    "eventDate": "2027-04-24"
+  },
+  {
+   "domain": "hanatomofesta.com",
+   "url": "https://hanatomofesta.com/",
+   "eventName": "第10回 花友フェスタ in 幕張メッセ",
+   "eventDate": "2027-04-29"
   },
   {
    "domain": "raflum.com",

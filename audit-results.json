@@ -1,5 +1,5 @@
 {
-  "total": 824,
+  "total": 832,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -325,13 +325,15 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 55,
+      "count": 59,
       "items": [
+        "284-niwashi-shinshun-hatsuuri-sanjo-2027-01",
         "bizarrefarm-spring-fes-10th-2027-03",
         "botanical-x-2027-03",
         "botanical-x-2027-09",
         "camp-park-garden-4-flarie-2027-04",
         "chinki-plants-flea-market-2027-04",
+        "district-a-jingumae-hatsuuri-2027-01",
         "enichi-vol19-2027-03",
         "enjoy-place-6th-2027-02",
         "enjoy-place-bangaihen-2026-12",
@@ -343,6 +345,7 @@
         "iimono-revolution-26winter-1st-chikushino-2026-12",
         "iimono-revolution-26winter-2nd-chikushino-2027-01",
         "iimono-revolution-26winter-3rd-chikushino-2027-01",
+        "ishecolle-taiwan-agave-sokubaikai-toyohashi-2026-12",
         "isij-big-bazaar-2027-05-23",
         "isij-big-bazaar-2027-07-11",
         "isij-big-bazaar-2027-09-26",
@@ -350,6 +353,7 @@
         "jusai-utsunomiya-spring-2027-05",
         "king-plants-sunday-iwaki-izumi-2027-01",
         "kkt-taniku-fes-vol7-2027-03",
+        "koron-nijiiro-shunensai-okayama-2027-01",
         "lier-taniku-festival-fukuyama-2027-01",
         "lier-taniku-festival-hyuga-2027-01",
         "lier-taniku-festival-kitakyushu-2027-01",
@@ -362,11 +366,7 @@
         "midorigakuen-mini-akashi-2027-05",
         "minori-kaboku-cactus-agave-2027-03",
         "minori-kaboku-cactus-agave-2027-06",
-        "minori-kaboku-cactus-agave-2027-08",
-        "picnic-garden-michinoeki-yamagata-zao-2027-04",
-        "plants-fes-vol5-ehime-2027-03",
-        "plants-garage-market-2027-05",
-        "reptiles-fever-hentai-shokubutsu-fes-vol1-intex-osaka-2027-02"
+        "minori-kaboku-cactus-agave-2027-08"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -788,7 +788,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 5 件を見た",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -973,17 +973,17 @@
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "2026-12-26 台湾アガベ新着便即売会＆インスタライブ販売(掲載済み)"
+      ],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 1,
-      "items": [
-        "2026-12-26 台湾アガベ新着便即売会＆インスタライブ販売"
-      ],
+      "count": 0,
+      "items": [],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -1010,12 +1010,15 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 55,
+      "count": 59,
       "items": [
         "2026-12-19 iimono-revolution-26winter-1st-chikushino-2026-12",
         "2026-12-26 enjoy-place-bangaihen-2026-12",
+        "2026-12-26 ishecolle-taiwan-agave-sokubaikai-toyohashi-2026-12",
         "2026-12-26 lier-taniku-festival-tokorozawa-2026-12",
         "2026-12-27 lier-taniku-festival-natori-2026-12",
+        "2027-01-02 284-niwashi-shinshun-hatsuuri-sanjo-2027-01",
+        "2027-01-03 district-a-jingumae-hatsuuri-2027-01",
         "2027-01-08 lier-taniku-festival-hyuga-2027-01",
         "2027-01-09 iimono-revolution-26winter-2nd-chikushino-2027-01",
         "2027-01-09 lier-taniku-festival-tamana-2027-01",
@@ -1027,6 +1030,7 @@
         "2027-01-17 taniku-viva-marche-1st-honjo-2027-01",
         "2027-01-17 yamaokuya-tandoku-hanbaikai-nirasaki-2027-01",
         "2027-01-23 iimono-revolution-26winter-3rd-chikushino-2027-01",
+        "2027-01-23 koron-nijiiro-shunensai-okayama-2027-01",
         "2027-01-23 lier-taniku-festival-ube-2027-01",
         "2027-01-24 lier-taniku-festival-oda-2027-01",
         "2027-01-25 lier-taniku-festival-fukuyama-2027-01",
@@ -1047,11 +1051,7 @@
         "2027-03-27 bizarrefarm-spring-fes-10th-2027-03",
         "2027-03-27 minori-kaboku-cactus-agave-2027-03",
         "2027-03-28 kkt-taniku-fes-vol7-2027-03",
-        "2027-04-03 picnic-garden-michinoeki-yamagata-zao-2027-04",
-        "2027-04-03 the-botanical-show-ebina-2027-04",
-        "2027-04-09 taniku-midori-marche-nabana-2027-04",
-        "2027-04-10 fujisan-garden-marche-2027-04",
-        "2027-04-11 chinki-plants-flea-market-2027-04"
+        "2027-04-03 picnic-garden-michinoeki-yamagata-zao-2027-04"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
