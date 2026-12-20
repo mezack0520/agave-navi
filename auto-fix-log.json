@@ -2,42 +2,6 @@
  "_note": "日次メールの項目を朝のタスクが直した記録。scripts/log-fix.py が書き、build-health-mail.py が未送信分を「今日直したもの」に出して mailedOn を付ける",
  "items": [
   {
-   "on": "2026-11-20",
-   "task": "agave-event-update",
-   "kind": "time_vs_organizer_post",
-   "target": "gamagori-taniku-festa-hamamatsu-2nd-2027-01",
-   "action": "fixed",
-   "detail": "主催 @gamagori_taniku_festa の告知 Df65ESmyLxu で time 10:00〜15:00 を入れ、出典と説明文をこの告知に替えた",
-   "mailedOn": "2026-11-20"
-  },
-  {
-   "on": "2026-11-20",
-   "task": "agave-event-update",
-   "kind": "rejected_revisit_due",
-   "target": "多肉楽市 in 高鍋 (2026-11-22)",
-   "action": "listed",
-   "detail": "主催は @medelu04(めでる)。固定投稿 Ddumu0yHDeZ のチラシに日時・会場・主催(多肉楽市実行委員会)。以前の見張り先 @succulent_room_m は販売用の別アカウントだった",
-   "mailedOn": "2026-11-20"
-  },
-  {
-   "on": "2026-11-20",
-   "task": "agave-event-update",
-   "kind": "rejected_revisit_stale",
-   "target": "第2回 TANIKU JAM in京都 (2027-01-09)",
-   "action": "listed",
-   "detail": "主催 @tanikujam の告知 DetweShPe9J で日付と会場、協力 @irodoleaf.taniku の告知で時刻を裏取り",
-   "mailedOn": "2026-11-20"
-  },
-  {
-   "on": "2026-11-20",
-   "task": "event-monitor",
-   "kind": "needs_browser",
-   "target": "green-days-matsuyama-vol3-2026",
-   "action": "skipped",
-   "detail": "ブラウザ要: 主催 @greendays_matsuyama の vol.3(2026-06-06)告知で会場が松山城山公園(堀之内)か松山中央公園かを確かめ、venue / location / mapQuery / 説明文をそろえる",
-   "mailedOn": "2026-11-20"
-  },
-  {
    "on": "2026-11-21",
    "task": "event-monitor",
    "kind": "time_vs_organizer_post",
@@ -2241,6 +2205,22 @@
    "action": "rejected",
    "detail": "主催 @plants2306.okazaki DhFvVbOMq6m。値引きだけ(storeSale.exclude)",
    "mailedOn": "2026-12-20"
+  },
+  {
+   "on": "2026-12-21",
+   "task": "agave-event-update",
+   "kind": "time_vs_organizer_post",
+   "target": "enjoy-place-bangaihen-2026-12",
+   "action": "fixed",
+   "detail": "主催 @taniten_kengo202 DhKd45hRGFt の告知で time を 10:00〜16:00 に入れ、sourceUrl を同投稿に替えた"
+  },
+  {
+   "on": "2026-12-21",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "台湾アガベ新着便即売会 (2026-12-26)",
+   "action": "listed",
+   "detail": "主催 @ishecolle_shop DhJ6N1LkZea で裏取り。新着株の一斉放出(storeSale.include)"
   }
  ]
 }
