@@ -29,7 +29,11 @@
   - 並びと書式は THEIRS に合わせる(indent=2、末尾改行は THEIRS のまま)
 """
 import json
+import os
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sitelib import json_indent   # 字下げの読み方は sitelib が単一情報源
 
 _MISSING = object()
 
@@ -113,12 +117,6 @@ def main(argv):
     return 0
 
 
-def _indent(raw):
-    for line in raw.splitlines()[1:2]:
-        return len(line) - len(line.lstrip(' ')) or None
-    return None
-
-
 def merge_items(base, ours, theirs, fields):
     """{"items": [...]} の3方向マージ。items の外の項目は THEIRS を採る"""
     def key(e):
@@ -138,7 +136,7 @@ def main_items(fields, paths):
     ours, _ = _load(paths[1])
     theirs, traw = _load(paths[2])
     merged, conflicts = merge_items(base, ours, theirs, fields)
-    txt = json.dumps(merged, ensure_ascii=False, indent=_indent(traw))
+    txt = json.dumps(merged, ensure_ascii=False, indent=json_indent(traw, default=None))
     with open(paths[3], 'w', encoding='utf-8') as f:
         f.write(txt + ('\n' if traw.endswith('\n') else ''))
     for c in conflicts:
@@ -194,7 +192,7 @@ def self_test():
     theirs = {'_note': 'n', 'items': [x, y]}
     m, c = merge_items(base, ours, theirs, f)
     chk('items 単位', (m['items'], c), ([dict(x, mailedOn='2026-12-07'), y], []))
-    chk('indent', (_indent('{\n "a": 1\n}'), _indent('[\n  {}\n]')), (1, 2))
+    chk('indent', (json_indent('{\n "a": 1\n}', None), json_indent('[\n  {}\n]', None)), (1, 2))
     print('self-test OK' if ok else 'self-test NG')
     return 0 if ok else 1
 

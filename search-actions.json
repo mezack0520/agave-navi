@@ -564,6 +564,31 @@
    "by": "agave-event-update",
    "change": "会場頁 /venue/minori-kaboku-interpark/ に 2027 年の4回(1/10・3/27・6/26・8/21)が既に載っている。足す回なし。2026-06 の回に欠けていた organizerIg を補完",
    "noChange": true
+  },
+  {
+   "id": "series_page:みのり花木センター@2026-12-21",
+   "action": "series_page:みのり花木センター",
+   "type": "series_page",
+   "page": "/organizer/minori_kaboku_interpark/",
+   "queries": [
+    "みのり花木センター"
+   ],
+   "takenOn": "2026-12-21",
+   "by": "site-health-check",
+   "change": "主催の頁 /organizer/minori_kaboku_interpark/ は7回とも束ねていた。organizer が空だった2026年6月・8月の2回に「みのり花木センター インターパーク店」を入れて表記をそろえた"
+  },
+  {
+   "id": "series_page:plantguild@2026-12-21",
+   "action": "series_page:plantguild",
+   "type": "series_page",
+   "page": "/venue/plantguild/",
+   "queries": [
+    "plant guild"
+   ],
+   "takenOn": "2026-12-21",
+   "by": "site-health-check",
+   "change": "主催の頁 /organizer/plant.guild/(題名「PLANT GUILDのイベント」)は立っていて、vol5・vol6 は organizerIg plant.guild と organizer「PLANT GUILD」でそろっている。botanicbomb の回は主催が別(@botanicbomb)なので束ねない",
+   "noChange": true
   }
  ]
 }

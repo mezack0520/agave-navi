@@ -50,7 +50,7 @@ from datetime import datetime, timedelta, timezone
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, 'scripts'))
-from sitelib import now_jst, today_jst   # 「今日」の定義は sitelib が単一情報源
+from sitelib import now_jst, today_jst, json_indent   # 「今日」の定義は sitelib が単一情報源
 
 KEEP = 14
 
@@ -64,20 +64,17 @@ def load(path):
         return json.load(f)
 
 
-def _indent(path):
+def _file_indent(path):
     # 元の字下げを保つ。new-inquiries.json は GAS が indent 2 で書くので、1 で書き戻すと全行が差分になる
     try:
         with open(path, encoding='utf-8') as f:
-            f.readline()
-            line = f.readline()
-        n = len(line) - len(line.lstrip(' '))
-        return n if n else 1
+            return json_indent(f.read(), default=1)
     except OSError:
         return 1
 
 
 def save(path, data):
-    ind = _indent(path)
+    ind = _file_indent(path)
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, indent=ind)
         f.write('\n')

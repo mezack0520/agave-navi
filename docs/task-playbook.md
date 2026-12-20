@@ -50,7 +50,6 @@
    ```
    - `--claim` は `task-runs.json` の `locks` に、起動時刻と回の印(clone の場所から作る)を書く。
      終了コード 3 は、別の回が4時間以内に起動してまだ終わっていない印。何も push せずに clone を消して終える。
-     2026-12-07、PC が 10:41 までつながらず、待たされていた朝のタスクが一斉に起動し、同じ event-monitor が2本並走した。
      スケジューラは1回の予定で2本起こすことがある。
    - この push のコミットメッセージに `[skip ci]` を付けない。付けると crawl-request.json の合図が daily を起こさない。コミットメッセージの本文に説明として書いた文字列でも効く。`[skip ci]` は合図ファイルを含まないコミットにだけ付ける。
    - 2つの変更を一緒に push する。**拒否されたら rebase しない。**`git fetch` と `git reset --hard origin/main` で合わせ直し、`--claim` からやり直す。
@@ -76,15 +75,14 @@
 
 7. **スケジュール済みタスクとプロンプト。**
    - 定期タスクは claude-code-remote の trigger で、`list_triggers` で一覧と最後の実行が見える。時刻は architecture §2。
-   - agave の定期タスクは「agave-navi 朝」の1本で、工程を順に回す。2026-12-07 に5本をまとめた。
+   - agave の定期タスクは「agave-navi 朝」の1本で、工程を順に回す。
      event-listing-review の trigger を、名前とプロンプトを変えて引き継いだ。
    - 「このPCが必要」で、PC 4750GE で動いている。フォルダはタスクの編集画面でしか付けられない。
-   - プロンプトは、4750GE がリンクされている会話のセッションが `update_trigger` で書き換える(2026-11-11 に5本で確認)。
+   - プロンプトは、4750GE がリンクされている会話のセッションが `update_trigger` で書き換える。
      結果に「prompt re-signed by 4750GE」と出れば反映済みで、フォルダ、承認の設定、スケジュール、実行の履歴はそのまま残る。
      呼ぶ前に `get_device_info` が deviceName `4750ge` を返すのを確かめ、返らないうちは呼ばない。
      リンクされていないときに呼ぶと `needs_device_approval`(no_signed_approval)が返り、何も変わらない。
-     2026-11-11 は、デスクトップアプリで開いていた会話でも1通目の時点ではリンクされておらず、2通目で `mcp__remote-devices__*` が届いてリンクされた。
-     何がリンクを有効にするのかは分かっていない。
+     デスクトップアプリで開いた会話でも1通目ではリンクされず、2通目で `mcp__remote-devices__*` が届くことがある。
      作り直し(`create_trigger` と削除)はしない。実行の履歴と PC の紐づけが消える。
    - プロンプトに置くのは起動の手順(clone の場所、record-run.py、このファイルを読む)と、そのタスクのやることだけにする。手順と規則はこのファイルに書く。
      プロンプトの正本は `docs/task-prompts.md`。変えるときはまずそこを直して push し、それから全文を当てる。
@@ -188,7 +186,7 @@ push できなかった日の起動日は、パッチを当てた回が `task-ru
   忘れるとその日のメールは昼の保険(schedule)まで出ない。
 - 始める前に `python3 scripts/audit.py` と `python3 scripts/build-health-mail.py` で今日のメールに出る予定の一覧を作り、それを処理の入力にする。
   手元の audit に出る生成物の古さ(直した回の `index_card_body_drift` など)はメールに出ない。
-- event-monitor は同じ回の中なので組み込みブラウザを使える(2026-12-07 まではブラウザの無い別のタスクだった)。ブラウザが要る項目はその場で片づける。
+- event-monitor は同じ回の中なので組み込みブラウザを使える。ブラウザが要る項目はその場で片づける。
   片づかないものだけ `log-fix.py --kind needs_browser --action skipped` で翌朝に渡す。
   `--detail` は「ブラウザ要: 何をどこで確かめるか」。agave-event-update は本業の前に
   `python3 scripts/log-fix.py --open --kind needs_browser` を見て拾い、片づけたら同じ kind と target で fixed か reviewed を書く。
@@ -420,8 +418,8 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
         {credentials:'include', headers:{'x-ig-app-id':'936619743392459'}}).then(r=>r.json())
     .then(j=>j.users.map(u=>u.user.username+' / '+u.user.full_name))
   ```
-  topsearch の fetch は自動モードの分類器に止められることがある(2026-11-19)。止められたら迂回せず、handle が分かっていればプロフィールへ navigate する。
-  topsearch と `/api/v1/users/web_profile_info/` が 404 でも、プロフィールへの navigate、グリッドの alt、`embed/captioned` は読めることがある(2026-11-15)。404 だけで巡回を打ち切らない。
+  topsearch の fetch は自動モードの分類器に止められることがある。止められたら迂回せず、handle が分かっていればプロフィールへ navigate する。
+  topsearch と `/api/v1/users/web_profile_info/` が 404 でも、プロフィールへの navigate、グリッドの alt、`embed/captioned` は読めることがある。404 だけで巡回を打ち切らない。
   Google の `"<名前>" site:instagram.com` で出店者の投稿から引けることも多い。未ログインでも `fetch('/<handle>/')` の `<title>` で持ち主を確かめられる。
 - 回専用のアカウントや共同投稿者がいる。共同投稿は共同投稿者のグリッドにも出るので、会場が共同投稿者なら会場の告知として扱う。
 
@@ -445,7 +443,7 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
   og:image とグリッドのサムネイルは切り出し版なので使わない。`/reel/<code>` は `/p/<code>/` に読み替える。
   screenshot を挟んで20秒待っても img が無く video だけなら動画。
 - 候補の画像を Read で見るには、`mzplants\agave-navi\work\_eyecatch_tmp` に置いて `device_stage_files` で取り込む。`/tmp` は stage できない。
-  フォルダは固定名で毎回上書きする。日付付きで作ると、無人の実行は削除できず残骸が増える(2026-11-09 時点で10個)。
+  フォルダは固定名で毎回上書きする。日付付きで作ると、無人の実行は削除できず残骸が増える。
 - 採った画像に時刻、入場料、会場が書いてあって回の値に無ければ、その場で埋める。
   会場が分かった tbd の回は venue と location を埋めて eventStatus を confirmed にする(`tbd_with_named_venue`)。
 - 取得元は `imageSource` に必ず残す。詳細ページの脚注に出る。

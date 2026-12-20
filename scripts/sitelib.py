@@ -792,6 +792,15 @@ def today_jst():
     """YYYY-MM-DD (JST)"""
     return now_jst().strftime('%Y-%m-%d')
 
+def json_indent(text, default=1):
+    """JSON の文字列の2行目から字下げの幅を読む。手で書く JSON はファイルごとに 1 と 2 が混ざっていて、
+    違う幅で書き戻すと全行が差分になる。字下げが無い(1行の JSON)ときは default"""
+    for line in text.splitlines()[1:2]:
+        n = len(line) - len(line.lstrip(' '))
+        if n:
+            return n
+    return default
+
 def html_escape(text):
     return ((text or '')
             .replace('&', '&amp;')
