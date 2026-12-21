@@ -4627,6 +4627,17 @@
    "eventDateEnd": "2026-12-31",
    "decided": "2026-12-21",
    "reason": "storeSale.exclude。主催 @protoleaf.shop_yumegaoka DhE9tVKO3kC は用土20%OFFとポイント2倍、歳末トクとく市で、値引きだけ"
+  },
+  {
+   "key": "bizarrepark-local-market-konosu",
+   "name": "bizarrePark Monthly LOCAL MARKET (2026-12-26〜27 埼玉県鴻巣市)",
+   "reasonType": "policy",
+   "revisit": false,
+   "seriesWide": true,
+   "eventDate": "2026-12-26",
+   "eventDateEnd": "2026-12-27",
+   "decided": "2026-12-22",
+   "reason": "undisclosedBreakdown.exclude。bizarre farm の店で月1回ほど開くローカルマーケット。主催 @bizarreparkmonthly_localmarket の募集は「ジャンルは問いません(植物／古着／雑貨／フード)」で名称も中立、出店内訳は非公開。12月回の告知は DhH9wFkTYM6・DgUkleqTmoH。毎月同じ形なので以後の回も同じ判断。同じ主催の SPRING FES・AUTUMN FES は別に判断する"
   }
  ],
  "_reasonTypes": {
@@ -4636,6 +4647,6 @@
   "cancelled": "主催者の一次情報で中止・休会が確認できた回。アグリゲータが掲載を続けていても再提案しない",
   "optout": "主催が掲載の取り下げを求めた(listing-policy.organizerOptOut)。主催の回をすべて載せない。再提案しない"
  },
- "updated": "2026-12-16",
+ "updated": "2026-12-22",
  "_note": "1件の形: {key, name, decided, reason, reasonType, revisit?, eventDate?, revisitedOn?}。eventDate は開催日(名称に書いてある回だけ。日付未確定が見送り理由の回は空でよい)。revisit=true は「一次情報が出たら再評価する」保留。再評価したら revisitedOn に実行日を書く。監査の rejected_revisit_expired が eventDate を過ぎた保留を、rejected_revisit_stale が最終評価から30日以上動いていない保留を拾う。reasonType は _reasonTypes の語彙だけを使う(監査 rejected_reason_vocab)。"
 }

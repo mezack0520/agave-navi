@@ -334,6 +334,7 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
 - 時刻:
   - 同じ日に複数の会場の時刻を並べた投稿は、その回の会場の見出しの行だけを比べる。巡業の日程の投稿は冒頭に別の催しの時刻を持つ。
     見出し(【名前】や絵文字で挟んだ「名前」)で催しを並べた投稿は、監査も回の節だけを読む(`sitelib.event_section`)。
+    見出しの表記が name と違って当たらないときは、`time-reviewed.json` に書く前に、その表記を aliases に足す。
   - 協賛やゲストの「来店予定」、施設の営業時間は、開催時間ではない。
   - 告知の日付の行は月を省くことがある。
   - time を直すときは、sourceUrl も時刻を書いた告知の投稿に替える。古い速報に紐づいたままだと照合が鳴り直す。
@@ -443,7 +444,7 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
   og:image とグリッドのサムネイルは切り出し版なので使わない。`/reel/<code>` は `/p/<code>/` に読み替える。
   screenshot を挟んで20秒待っても img が無く video だけなら動画。
 - 候補の画像を Read で見るには、`mzplants\agave-navi\work\_eyecatch_tmp` に置いて `device_stage_files` で取り込む。`/tmp` は stage できない。
-  フォルダは固定名で毎回上書きする。日付付きで作ると、無人の実行は削除できず残骸が増える。
+  フォルダもファイル名も固定(`cand1.jpg`〜)で毎回上書きする。日付や slug を付けると、無人の実行は削除できず残骸が増える。
 - 採った画像に時刻、入場料、会場が書いてあって回の値に無ければ、その場で埋める。
   会場が分かった tbd の回は venue と location を埋めて eventStatus を confirmed にする(`tbd_with_named_venue`)。
 - 取得元は `imageSource` に必ず残す。詳細ページの脚注に出る。

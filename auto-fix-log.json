@@ -2,33 +2,6 @@
  "_note": "日次メールの項目を朝のタスクが直した記録。scripts/log-fix.py が書き、build-health-mail.py が未送信分を「今日直したもの」に出して mailedOn を付ける",
  "items": [
   {
-   "on": "2026-11-21",
-   "task": "event-monitor",
-   "kind": "time_vs_organizer_post",
-   "target": "midorigakuen-himeji-2026-11",
-   "action": "reviewed",
-   "detail": "Df9HaBuGAYX の「11時〜 18時〜」は特売を出す時刻で開催時間ではない。time(1部10-16/2部17-21)のまま。開始時刻を並べた書き方を範囲と読まないよう sitelib.time_ranges を直した",
-   "mailedOn": "2026-11-21"
-  },
-  {
-   "on": "2026-11-21",
-   "task": "event-monitor",
-   "kind": "coverage_gap_logged_but_open",
-   "target": "YOSHIMURA CACTUS POP UP STORE in CALEE TOKYO (2026-11-21)",
-   "action": "fixed",
-   "detail": "11-11 の COOLCACTUS POPUP の記録に語の部分一致(CACTUS)で当たった誤報。監査の照合を語どうしの一致に直した。候補は未掲載のまま",
-   "mailedOn": "2026-11-21"
-  },
-  {
-   "on": "2026-11-21",
-   "task": "event-monitor",
-   "kind": "needs_browser",
-   "target": "YOSHIMURA CACTUS POP UP STORE in CALEE TOKYO (2026-11-21)",
-   "action": "skipped",
-   "detail": "ブラウザ要: LEAFLA 掲載(11/21-23)。yoshimura cactus と CALEE TOKYO の IG で主催の告知を探し、載せるか見送るか決める。監査の誤報で11-11から隠れていた",
-   "mailedOn": "2026-11-21"
-  },
-  {
    "on": "2026-11-22",
    "task": "agave-event-update",
    "kind": "source_page_wrong_edition",
@@ -2241,6 +2214,22 @@
    "action": "listed",
    "detail": "主催 @284_niwashi DhKnvktD1mV。新春限定の塊根の放出(storeSale.include)。LEAFLA topics8148 から",
    "mailedOn": "2026-12-21"
+  },
+  {
+   "on": "2026-12-22",
+   "task": "agave-event-update",
+   "kind": "time_vs_organizer_post",
+   "target": "bota-para-sapporo-2027-04",
+   "action": "fixed",
+   "detail": "主催の日程変更 DhNmP85t3N7 で 4/10〜11 の2日間を 4/11 10:00〜17:00 の1日開催に。入場料と画像も新しい告知に差し替え"
+  },
+  {
+   "on": "2026-12-22",
+   "task": "agave-event-update",
+   "kind": "time_vs_organizer_post",
+   "target": "vandaka-plants-christmas-popup-ebisu-2026-12",
+   "action": "reviewed",
+   "detail": "DhNdRbaOc4M の 11-17時は京都店の営業。POP-UP は 10:00〜20:00 のまま。aliases に見出しの表記を足し、監査がこの回の節だけを読むようにした"
   }
  ]
 }

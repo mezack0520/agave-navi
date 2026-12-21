@@ -3009,16 +3009,25 @@ def event_section(caption, e):
     keys = event_name_keys(e)
     if not keys:
         return cap
+    # 主催名で始まる回は、店の営業案内の見出しにも先頭の数文字が当たる。いちばん長く一致した見出しを採る
+    fulls = [name_key_text(n) for n in [e.get('name') or ''] + list(e.get('aliases') or [])]
+    best, best_len = None, 0
     for i in heads:
-        if any(k in name_key_text(lines[i]) for k in keys):
-            out = [lines[i]]
-            for l in lines[i + 1:]:
-                t = l.strip()
-                if _is_section_head(t) or _SECTION_RULE.match(t):
-                    break
-                out.append(l)
-            return '\n'.join(out)
-    return cap
+        h = name_key_text(lines[i])
+        if not any(k in h for k in keys):
+            continue
+        n = max((len(os.path.commonprefix([f, h[j:]])) for f in fulls for j in range(len(h))), default=0)
+        if n > best_len:
+            best, best_len = i, n
+    if best is None:
+        return cap
+    out = [lines[best]]
+    for l in lines[best + 1:]:
+        t = l.strip()
+        if _is_section_head(t) or _SECTION_RULE.match(t):
+            break
+        out.append(l)
+    return '\n'.join(out)
 
 
 def _self_test_start_time_list():
@@ -3075,6 +3084,13 @@ def _self_test_event_section():
     sec4 = event_section(cap4, ev4)
     if 'KYOTO' in sec4 or 'TOKYO' in sec4 or '10:00〜20:00' not in sec4:
         bad.append(('記号で挟んだ見出しで節に分けていない', sec4[:80]))
+    # 催しの見出しに主催名が無く、店の見出しが先に並ぶ投稿(DhNdRbaOc4M)
+    ev5 = dict(ev4, aliases=['CHRISTMAS POP-UP in Yebisu Garden Place'])
+    cap5 = ('▪️vandaka plants KYOTO▪️\n12/13(日)11:00-17:00\n\n▪️ CHRISTMAS POP-UP in Yebisu Garden Place▪️\n'
+            '会期：2026年12月11日(金)〜12月27日(日)\n時間：10:00〜20:00\n\n▪️ vandaka plants TOKYO ▪️\n平日13:00-20:00')
+    sec5 = event_section(cap5, ev5)
+    if 'KYOTO' in sec5 or '10:00〜20:00' not in sec5:
+        bad.append(('主催名だけが当たる店の見出しを採った', sec5[:80]))
     one = '【金岡みどりのマルシェ】\n11月25日\n9:00〜15:00\n⭐︎⭐︎⭐︎⭐︎⭐︎\n10:00〜17:00'
     if event_section(one, ev) != one:
         bad.append(('見出しが1つの投稿は本文全体を読む',))
@@ -3293,6 +3309,9 @@ def organizer_post_span_drift(e, posts_by_account, org_events=(), max_shift=3):
             continue
         if any(w in ctx for w in SPAN_UMBRELLA_WORDS):
             continue
+        # 日程変更の告知が並べる「変更前」の会期。掲載は変更後に直してある
+        if '変更前' in ctx and x.isoformat() == e.get('previousStartDate'):
+            continue
         extra = set()
         z = x
         while z <= y:
@@ -3334,6 +3353,14 @@ def _self_test_organizer_post_span():
                                  'caption': '10/10-11\nBOTANICAL STYLE-Beppu Oita-\n大分県別府市 別府駅市場'}]}
     if organizer_post_span_drift(one, pba) != [('2026-10-10', '2026-10-11', 'e1', '2026-09-28')]:
         bad.append(('1日の回に2日の範囲', organizer_post_span_drift(one, pba)))
+    moved = {'slug': 'bp', 'name': 'ボタパラ Vol.5', 'date': '2027-04-11', 'dateEnd': '2027-04-11',
+             'organizerIg': 'bp'}
+    pbm = {'bp': [{'timestamp': '2026-12-21T13:40:14+0000', 'permalink': 'm1',
+                   'caption': 'ボタパラ Vol.5\n■ 変更前\n4月10日(土)・11日(日)（2日間開催）\n■ 変更後\n4月11日(日)（1日開催）'}]}
+    if organizer_post_span_drift(dict(moved, previousStartDate='2027-04-10'), pbm):
+        bad.append(('日程変更の告知の「変更前」を会期と読んだ',))
+    if not organizer_post_span_drift(moved, pbm):
+        bad.append(('変更を反映していない回は従来どおり出る(検査が空振りしていない)',))
     if announced_ranges('10/3（土）・4（日）・24（土）・25（日）', 2026):
         bad.append(('連続しない続きの日は範囲にしない', announced_ranges('10/3（土）・4（日）・24（土）・25（日）', 2026)))
     if [(x.isoformat(), y.isoformat()) for x, y, _ in announced_ranges('📅 10月24日(土)・25日(日)', 2026)] != [
