@@ -423,7 +423,8 @@ TAG_SLUG_REDIRECTS = {'tag-22145fa5': 'ポップアップ', 'tag-26e09946': 'ビ
 # 'サンシャインシティ' は削除(2026-08-21)。実データの location は
 # 「サンシャインシティ文化会館ビル 2階 展示ホールD-1〜4」等で、この完全一致キーに
 # 当たる回が無く、頁が立たない死んだ対応だった(audit venue_romaji_unused が検出)。
-_VENUE_ROMAJI_RAW = {'キヤッセ羽生':'kiyasse-hanyu',   # 2026-12-18 petit to Wonder Market 第2回で3件
+_VENUE_ROMAJI_RAW = {'山下公園おまつり広場':'yamashita-park-omatsuri-hiroba',
+                'キヤッセ羽生':'kiyasse-hanyu',   # 2026-12-18 petit to Wonder Market 第2回で3件
                 '平田ナーセリー小戸店':'hirata-nursery-odo',   # 2026-12-17 キセロフェスティバルで4件
                 'ときわミュージアム':'tokiwa-museum',   # 2026-12-17 ときわ公園表記の回を揃えて3件
                 '農マル園芸 吉備路農園':'noumaru-kibiji-noen',   # 3件(なごみ多肉の販売会・ノウマルシェ)
@@ -501,6 +502,7 @@ VENUE_ROMAJI_MIN_EVENTS = 3
 # GitHub Pages はサーバ側リダイレクトを持てないので、
 # generate-landing-pages.py が meta refresh + canonical の中継頁を出す。
 _VENUE_REDIRECTS_RAW = {
+    'v-d5bc5822': '山下公園おまつり広場',
     'v-20967642': 'キヤッセ羽生',
     'v-a9fd2df4': '平田ナーセリー小戸店',
     'v-17453b26': 'ときわミュージアム',
@@ -2823,13 +2825,18 @@ def announced_dated_hours(caption, month_days, min_minutes=120, place=None):
         for k, m in enumerate(ms):
             rr = time_ranges(m.group(0))
             seg = ln[prev_end:m.start()]
+            before = ln[:prev_end]
             prev_end = m.end()
             if not rr or rr[0][1] - rr[0][0] < min_minutes:
                 continue
             ds = _dated_days(seg, month_days)
             if not ds and not announced_month_days(seg):
                 # 月を書かずに日だけで指す行「▶︎ 5日(土) 17:00-22:00」(2026-10-16)
-                ds = _day_only_days(seg, month_days)
+                # 同じ行の前に月つきの日付があれば、その月(日が戻っていれば翌月)の日として読む。
+                # 年間予定の「2月27日(土)9:00〜16:30・28日(日)9:00〜15:00」の28日は6月の回の28日ではない
+                prior = announced_month_days(before)
+                ds = _day_only_days(seg, [md for md in (month_days or ()) if not prior or any(
+                    md[0] == pm or (md[0] == pm % 12 + 1 and md[1] < pd) for pm, pd in prior)])
                 if not ds and k == 0 and head and not _DAY_ONLY.search(seg):
                     ds = _dated_days(head, month_days)
                 # 同じ行の2つ目からの範囲で自分の日付を持たないものは、前の範囲と同じ日(2026-11-05)。
@@ -2921,6 +2928,10 @@ def _self_test_dated_hours_multi():
         ('日だけの見出し(ビザールプランツナイト)',
          '日程：2026年12月5日・6日\n▶︎ 5日(土) 17:00-22:00\n▶︎ 6日(日) 11:00-16:00',
          {(12, 5), (12, 6)}, {(12, 5): {(1020, 1320)}, (12, 6): {(660, 960)}}),
+        ('同じ行の前に別の月の日付(オキボタの年間予定)', '2月27日(土)9:00〜16:30・28日(日)9:00〜15:00\n6月25日(金)〜28日(月)',
+         {(6, 25), (6, 26), (6, 27), (6, 28)}, {}),
+        ('同じ行の前と同じ月の2日目', '2月27日(土)9:00〜16:30・28日(日)9:00〜15:00',
+         {(2, 27), (2, 28)}, {(2, 27): {(540, 990)}, (2, 28): {(540, 900)}}),
         ('企画の見出しが上', '🌵 POP UP\n10月23日(金)〜11月1日(日)\n\n🌙 OPENING EVENT\n10月24日(土) 19:00–22:00',
          {(10, 24)}, {}),
         ('企画の見出しが下', '10/24(SAT) - 11/1(SAT)\n\n10/24 19:00 - 22:00\nOPENING EVENT', {(10, 24)}, {}),
