@@ -1,5 +1,5 @@
 {
-  "total": 840,
+  "total": 848,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -101,8 +101,12 @@
     },
     "series_organizer_ig_missing": {
       "title": "同じシリーズの他の回に主催のIGがあるのに、この回だけ organizerIg が無い(主催の頁から漏れる)",
-      "count": 0,
-      "items": [],
+      "count": 3,
+      "items": [
+        "greensnap-marche-yokohama-2026 (2026-04-11): 同じシリーズの回は @greensnap.jp",
+        "greensnap-marche-yokohama-2026-autumn (2026-09-26): 同じシリーズの回は @greensnap.jp",
+        "okibota-max-2026-sunshine (2026-09-19): 同じシリーズの回は @okibota_2021"
+      ],
       "note": "organizerIg にシリーズの handle を入れ、updatedAt を今日にする",
       "severity": "info"
     },
@@ -224,7 +228,7 @@
     },
     "upcoming_with_image": {
       "title": "開催予定でimageUrlがある",
-      "count": 93,
+      "count": 94,
       "items": [
         "284-niwashi-shinshun-hatsuuri-sanjo-2027-01",
         "aichi-shokuen-vol2-suitopia-konan-2027-04",
@@ -254,6 +258,7 @@
         "green-marche-hananoyu-fujinomiya-2027-02",
         "green-marche-hananoyu-fujinomiya-2027-04",
         "green-marche-hananoyu-fujinomiya-2027-06",
+        "greensnap-marche-yokohama-2027-05",
         "hachiawase-fes-utazu-2027-01",
         "hana-midori-zakka-marche-3rd-aikawa-2027-04",
         "hanatomofesta-10th-makuhari-2027-04",
@@ -264,15 +269,14 @@
         "ibatama-vol10-2027-02",
         "ishecolle-taiwan-agave-sokubaikai-toyohashi-2026-12",
         "isij-big-bazaar-2027-01-10",
-        "isij-big-bazaar-2027-03-14",
-        "itoshima-bariyoka-taniku-ichi-7th-2027-01"
+        "isij-big-bazaar-2027-03-14"
       ],
       "note": "開催予定の母数と一緒に暦で減る。消失の検出は event_image_lost が行う",
       "severity": "metric"
     },
     "events_with_image": {
       "title": "imageUrlがある全イベント",
-      "count": 536,
+      "count": 537,
       "items": [
         "284-niwashi-shinshun-hatsuuri-sanjo-2027-01",
         "agabase-2nd-tomisato-2026-09",
@@ -320,14 +324,16 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 56,
+      "count": 63,
       "items": [
+        "asamiya-tanikusai-2027-02",
         "bizarrefarm-spring-fes-10th-2027-03",
         "botanical-x-2027-03",
         "botanical-x-2027-09",
         "camp-park-garden-4-flarie-2027-04",
         "chinki-plants-flea-market-2027-04",
         "district-a-jingumae-hatsuuri-2027-01",
+        "domannaka-en-vol4-nagoya-2027-07",
         "enichi-vol19-2027-03",
         "enjoy-place-6th-2027-02",
         "enjoy-place-bangaihen-2026-12",
@@ -355,13 +361,11 @@
         "lier-taniku-festival-tamana-2027-01",
         "lier-taniku-festival-tokorozawa-2026-12",
         "lier-taniku-festival-ube-2027-01",
+        "love-botanicals-flowerpark-konan-2027-02",
         "midorigakuen-mini-akashi-2027-05",
         "minori-kaboku-cactus-agave-2027-03",
         "minori-kaboku-cactus-agave-2027-06",
-        "minori-kaboku-cactus-agave-2027-08",
-        "picnic-garden-michinoeki-yamagata-zao-2027-04",
-        "plants-fes-vol5-ehime-2027-03",
-        "plants-garage-market-2027-05"
+        "minori-kaboku-cactus-agave-2027-08"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -961,30 +965,26 @@
     },
     "coverage_gap_logged_but_open": {
       "title": "掲載済みと記録したのに取りこぼし候補に残っている回",
-      "count": 3,
-      "items": [
-        "2027-01-24 多肉狩りフェスタ 第3弾 ← 2026-12-22 に掲載済みと記録済み。名前が合わない。aliases に他所での呼び名を足す",
-        "2027-02-21 あさみやin多肉祭（2027年2月） ← 2026-12-22 に掲載済みと記録済み。名前が合わない。aliases に他所での呼び名を足す",
-        "2027-05-01 GreenSnapMarche YOKOHAMA 2027 ← 2026-12-22 に掲載済みと記録済み。名前が合わない。aliases に他所での呼び名を足す"
-      ],
+      "count": 0,
+      "items": [],
       "note": "各行の末尾が外れている所。名前が合わないなら該当イベントの aliases に他所での呼び名を足す(coverage-sweep.matches が name と aliases を照合する)。名前が当たるのに残るなら、照合(judge)の側を直す。記録を書くだけでは翌日も候補に出る",
       "severity": "urgent"
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 0,
-      "items": [],
+      "count": 3,
+      "items": [
+        "2027-01-24 多肉狩りフェスタ 第3弾(掲載済み)",
+        "2027-02-21 あさみやin多肉祭（2027年2月）(掲載済み)",
+        "2027-05-01 GreenSnapMarche YOKOHAMA 2027(掲載済み)"
+      ],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 3,
-      "items": [
-        "2027-01-24 多肉狩りフェスタ 第3弾",
-        "2027-02-21 あさみやin多肉祭（2027年2月）",
-        "2027-05-01 GreenSnapMarche YOKOHAMA 2027"
-      ],
+      "count": 0,
+      "items": [],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -1011,7 +1011,7 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 56,
+      "count": 63,
       "items": [
         "2026-12-19 iimono-revolution-26winter-1st-chikushino-2026-12",
         "2026-12-26 enjoy-place-bangaihen-2026-12",
@@ -1031,12 +1031,15 @@
         "2027-01-23 iimono-revolution-26winter-3rd-chikushino-2027-01",
         "2027-01-23 lier-taniku-festival-ube-2027-01",
         "2027-01-24 lier-taniku-festival-oda-2027-01",
+        "2027-01-24 taniku-gari-festa-3rd-omihachiman-2027-01",
         "2027-01-25 lier-taniku-festival-fukuyama-2027-01",
         "2027-01-30 succulent-party-vol6-yamaharu-hamamatsu-2027-01",
         "2027-02-06 heartplants-backplain77-toyonaka-2027-02",
+        "2027-02-13 love-botanicals-flowerpark-konan-2027-02",
         "2027-02-20 enjoy-place-6th-2027-02",
         "2027-02-20 reptiles-fever-hentai-shokubutsu-fes-vol1-intex-osaka-2027-02",
         "2027-02-20 santafe-shunensai-2027-02",
+        "2027-02-21 asamiya-tanikusai-2027-02",
         "2027-02-27 shokubutsu-chudoku-vol3-2027-02",
         "2027-02-28 taniku-viva-marche-2nd-honjo-2027-02",
         "2027-03-07 botanical-x-2027-03",
@@ -1049,10 +1052,7 @@
         "2027-03-27 bizarrefarm-spring-fes-10th-2027-03",
         "2027-03-27 minori-kaboku-cactus-agave-2027-03",
         "2027-03-28 kkt-taniku-fes-vol7-2027-03",
-        "2027-04-03 picnic-garden-michinoeki-yamagata-zao-2027-04",
-        "2027-04-03 the-botanical-show-ebina-2027-04",
-        "2027-04-09 taniku-midori-marche-nabana-2027-04",
-        "2027-04-10 fujisan-garden-marche-2027-04"
+        "2027-04-03 picnic-garden-michinoeki-yamagata-zao-2027-04"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
@@ -1115,17 +1115,8 @@
     },
     "new_events_unmerged": {
       "title": "new-events.json が取り込まれずに残っている",
-      "count": 8,
-      "items": [
-        "2027-01-24 taniku-gari-festa-3rd-omihachiman-2027-01: new-events.json に残ったまま events.json に無い",
-        "2027-02-13 love-botanicals-flowerpark-konan-2027-02: new-events.json に残ったまま events.json に無い",
-        "2027-02-21 asamiya-tanikusai-2027-02: new-events.json に残ったまま events.json に無い",
-        "2027-05-01 greensnap-marche-yokohama-2027-05: new-events.json に残ったまま events.json に無い",
-        "2027-06-25 okibota-yurakucho-marui-2027-06: new-events.json に残ったまま events.json に無い",
-        "2027-07-10 domannaka-en-vol4-nagoya-2027-07: new-events.json に残ったまま events.json に無い",
-        "2027-09-03 okibota-max-2027-sunshine: new-events.json に残ったまま events.json に無い",
-        "2027-12-03 okibota-december-2027-sunshine: new-events.json に残ったまま events.json に無い"
-      ],
+      "count": 0,
+      "items": [],
       "note": "sync-events.yml は取り込んだらこのファイルを消す。残っているなら取り込みが走っていない。Actions で Sync New Events が cancelled になっていないか見る。**events.json と new-events.json を同じ push に入れないこと。**再実行の手段は new-events.json を単独で push し直すこと(workflow_dispatch は PAT でも403)",
       "severity": "urgent"
     },
