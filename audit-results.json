@@ -1,5 +1,5 @@
 {
-  "total": 848,
+  "total": 845,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -101,12 +101,8 @@
     },
     "series_organizer_ig_missing": {
       "title": "同じシリーズの他の回に主催のIGがあるのに、この回だけ organizerIg が無い(主催の頁から漏れる)",
-      "count": 3,
-      "items": [
-        "greensnap-marche-yokohama-2026 (2026-04-11): 同じシリーズの回は @greensnap.jp",
-        "greensnap-marche-yokohama-2026-autumn (2026-09-26): 同じシリーズの回は @greensnap.jp",
-        "okibota-max-2026-sunshine (2026-09-19): 同じシリーズの回は @okibota_2021"
-      ],
+      "count": 0,
+      "items": [],
       "note": "organizerIg にシリーズの handle を入れ、updatedAt を今日にする",
       "severity": "info"
     },
@@ -228,7 +224,7 @@
     },
     "upcoming_with_image": {
       "title": "開催予定でimageUrlがある",
-      "count": 94,
+      "count": 95,
       "items": [
         "284-niwashi-shinshun-hatsuuri-sanjo-2027-01",
         "aichi-shokuen-vol2-suitopia-konan-2027-04",
@@ -276,7 +272,7 @@
     },
     "events_with_image": {
       "title": "imageUrlがある全イベント",
-      "count": 537,
+      "count": 538,
       "items": [
         "284-niwashi-shinshun-hatsuuri-sanjo-2027-01",
         "agabase-2nd-tomisato-2026-09",
@@ -324,7 +320,7 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 63,
+      "count": 62,
       "items": [
         "asamiya-tanikusai-2027-02",
         "bizarrefarm-spring-fes-10th-2027-03",
@@ -787,7 +783,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 5 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 3 件を見た",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -1011,7 +1007,7 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 63,
+      "count": 62,
       "items": [
         "2026-12-19 iimono-revolution-26winter-1st-chikushino-2026-12",
         "2026-12-26 enjoy-place-bangaihen-2026-12",
@@ -1031,7 +1027,6 @@
         "2027-01-23 iimono-revolution-26winter-3rd-chikushino-2027-01",
         "2027-01-23 lier-taniku-festival-ube-2027-01",
         "2027-01-24 lier-taniku-festival-oda-2027-01",
-        "2027-01-24 taniku-gari-festa-3rd-omihachiman-2027-01",
         "2027-01-25 lier-taniku-festival-fukuyama-2027-01",
         "2027-01-30 succulent-party-vol6-yamaharu-hamamatsu-2027-01",
         "2027-02-06 heartplants-backplain77-toyonaka-2027-02",
@@ -1052,7 +1047,8 @@
         "2027-03-27 bizarrefarm-spring-fes-10th-2027-03",
         "2027-03-27 minori-kaboku-cactus-agave-2027-03",
         "2027-03-28 kkt-taniku-fes-vol7-2027-03",
-        "2027-04-03 picnic-garden-michinoeki-yamagata-zao-2027-04"
+        "2027-04-03 picnic-garden-michinoeki-yamagata-zao-2027-04",
+        "2027-04-03 the-botanical-show-ebina-2027-04"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
