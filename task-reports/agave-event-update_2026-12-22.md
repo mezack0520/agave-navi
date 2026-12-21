@@ -31,3 +31,7 @@ daily(06:32〜06:42)の完了を待ってから作業した。
 - search-demand: 東海オキボタの次の回は年間予定に無く、記録のみ
 - 保留: 矢吹町 KOKOTTO 多肉植物展(12/27〜)は町の公式サイトのイベント一覧に告知が見つからず、保留のまま
 - watch-sources 巡回: 日曜のみ
+
+## 追記(sync-events の後)
+- okibota-with-hachikurasai-okayama-2027-02: 主催の年間予定で開場時間と入場料を記入
+- 終わった回の organizerIg を補完: greensnap-marche-yokohama-2026、同 autumn、okibota-max-2026-sunshine
