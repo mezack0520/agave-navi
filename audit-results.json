@@ -1,5 +1,5 @@
 {
-  "total": 826,
+  "total": 834,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -783,7 +783,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 5 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -968,17 +968,19 @@
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 1,
-      "items": [
-        "2026-12-26 台湾アガベ新着便即売会＆インスタライブ販売(掲載済み)"
-      ],
+      "count": 0,
+      "items": [],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 0,
-      "items": [],
+      "count": 3,
+      "items": [
+        "2027-01-24 多肉狩りフェスタ 第3弾",
+        "2027-02-21 あさみやin多肉祭（2027年2月）",
+        "2027-05-01 GreenSnapMarche YOKOHAMA 2027"
+      ],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -1186,8 +1188,10 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "@ishecolle_shop 2027-01-02,2027-01-04,2027-01-06: 🪴 2026-2027年末年始お休みのお知らせ😊 ISHECOLLE®︎SHOP 2026.12.28〜2027.1.1 https://www.instagram.com/p/DhMRtiqSPMh/"
+      ],
       "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら掲載し、出店告知なら何もしない",
       "severity": "info"
     },
@@ -1207,8 +1211,11 @@
     },
     "time_vs_organizer_post": {
       "title": "time が主催の告知投稿に書かれた時刻と食い違う・欠けている",
-      "count": 0,
-      "items": [],
+      "count": 2,
+      "items": [
+        "bota-para-sapporo-2027-04: time「10:00〜16:00」/ 告知に 4/11 10:00〜17:00 がある (DhNmP85t3N7)",
+        "vandaka-plants-christmas-popup-ebisu-2026-12: time「10:00〜20:00」/ 告知に 12/13 11:00〜17:00・12/20 11:00〜17:00・12/27 11:00〜17:00 がある (DhNdRbaOc4M)"
+      ],
       "note": "告知の時刻に直す(日ごとに違えば「10:00〜18:00（最終日は17:00まで）」の形)。告知が後から時刻を変えたなら新しいほうに合わせる。出典がプロフィールや古い速報なら、時刻を書いた告知の投稿に sourceUrl を差し替える(紐づいた投稿と食い違って鳴り直すため)。enrich が書いた値なら、出所は sync-events / weekly-enrichment のログの Found: の行で分かる。主催の投稿どうしで時刻が割れて掲載の値を残すなら、scripts/time-reviewed.json に slug と投稿コードを書く",
       "severity": "urgent"
     },
@@ -1235,8 +1242,12 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 0,
-      "items": [],
+      "count": 3,
+      "items": [
+        "2026-12-26 enjoy-place-bangaihen-2026-12: https://www.instagram.com/p/DhNn9PTEdcK/（caption）",
+        "2027-01-03 district-a-jingumae-hatsuuri-2027-01: https://www.instagram.com/reel/DhIwGVAhdDf/（sourcePost）",
+        "2027-01-23 koron-nijiiro-shunensai-okayama-2027-01: https://www.instagram.com/p/DhKGhFCzlSf/（sourcePost）"
+      ],
       "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
       "severity": "info"
     },

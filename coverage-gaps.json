@@ -1,6 +1,6 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2026-12-21",
+  "sweptOn": "2026-12-22",
   "sweptSources": {
     "leafla": {
       "ok": true,
@@ -31,35 +31,49 @@
   "daysAhead": 45,
   "stats": {
     "fetched": 45,
-    "candidates": 779,
-    "in_scope": 151,
-    "covered": 90,
-    "known_rejected": 60,
-    "truncated_resolved": 45,
-    "truncated_unresolved": 5,
+    "candidates": 768,
+    "in_scope": 152,
+    "covered": 92,
+    "known_rejected": 57,
+    "truncated_resolved": 0,
+    "truncated_unresolved": 6,
     "fetched_nextmeet": 4,
     "fetched_matome": 1,
     "fetched_organizer_index": 5,
     "fetched_pukubook": 13,
-    "in_scope_leafla": 84,
-    "truncated_unresolved_hits": 225,
-    "in_scope_nextmeet": 56,
+    "in_scope_leafla": 81,
+    "truncated_unresolved_hits": 270,
+    "in_scope_nextmeet": 59,
+    "in_scope_organizer-index": 1,
     "in_scope_pukubook": 11,
-    "gaps_raw": 1
+    "gaps_raw": 3
   },
   "errors": [],
   "truncatedUnresolved": [
-    "追加 tsumuguがHOUSEPLANTSUMME...",
-    "追加 フィンガーライム試食会を開催！プチプチ食感の果...",
-    "追加 ダリアガーデンマーケット2026が川西ダリヤ園...",
     "追加 近江庭園サロンで山野草寄せ植えワークショップを...",
-    "追加 青山フラワーマーケット大井町トラックス店で盆栽..."
+    "追加 フィンガーライム試食会を開催！プチプチ食感の果...",
+    "追加 tsumuguがHOUSEPLANTSUMME...",
+    "追加 ダリアガーデンマーケット2026が川西ダリヤ園...",
+    "追加 青山フラワーマーケット大井町トラックス店で盆栽...",
+    "12/21 追加 滋賀県近江八幡市で「多肉狩りフェスタ 第3弾」..."
   ],
   "gaps": [
     {
-      "date": "2026-12-26",
-      "title": "台湾アガベ新着便即売会＆インスタライブ販売",
+      "date": "2027-01-24",
+      "title": "多肉狩りフェスタ 第3弾",
       "source": "leafla"
+    },
+    {
+      "date": "2027-02-21",
+      "title": "あさみやin多肉祭（2027年2月）",
+      "source": "nextmeet",
+      "pref": "茨城",
+      "place": "雑貨のお店【あさみや】 / 茨城県東海村舟石川149-4"
+    },
+    {
+      "date": "2027-05-01",
+      "title": "GreenSnapMarche YOKOHAMA 2027",
+      "source": "organizer-index"
     }
   ]
 }
