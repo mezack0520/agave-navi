@@ -153,6 +153,7 @@ push できなかった日の起動日は、パッチを当てた回が `task-ru
 - 生成物(`scripts/ci-generated-paths.txt` に並ぶもの)の中身は手で直さず、`bash scripts/build-all.sh` で作り直す。
   rebase で衝突したら、衝突したのが生成物だけかを `git diff --name-only --diff-filter=U` で確かめてから、生成物は捨てて作り直す。
   ソースが衝突していたら中身を見て解く。
+  `git pull --rebase` のあとは、コミットや push を続ける前に終了コードと `git status` で rebase が終わっているのを確かめる。`;` でつなぐと、衝突の印が入った JSON がそのまま push される。
 - repo は public で、監査結果も公開される。氏名、メールアドレス、トークンを書かない。
 - JSON はファイルごとにインデント(1か2)と末尾改行が違う。元の書式で書き戻し、`git diff --stat` で差分が自分の変更だけかを見る。
 - 手元で `audit.py` を回したら、`audit-results.json` と `audit-history.json` を `git checkout` で戻してからコミットする。結果は CI が書く。
