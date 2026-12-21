@@ -1,5 +1,5 @@
 {
-  "total": 829,
+  "total": 840,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -961,8 +961,12 @@
     },
     "coverage_gap_logged_but_open": {
       "title": "掲載済みと記録したのに取りこぼし候補に残っている回",
-      "count": 0,
-      "items": [],
+      "count": 3,
+      "items": [
+        "2027-01-24 多肉狩りフェスタ 第3弾 ← 2026-12-22 に掲載済みと記録済み。名前が合わない。aliases に他所での呼び名を足す",
+        "2027-02-21 あさみやin多肉祭（2027年2月） ← 2026-12-22 に掲載済みと記録済み。名前が合わない。aliases に他所での呼び名を足す",
+        "2027-05-01 GreenSnapMarche YOKOHAMA 2027 ← 2026-12-22 に掲載済みと記録済み。名前が合わない。aliases に他所での呼び名を足す"
+      ],
       "note": "各行の末尾が外れている所。名前が合わないなら該当イベントの aliases に他所での呼び名を足す(coverage-sweep.matches が name と aliases を照合する)。名前が当たるのに残るなら、照合(judge)の側を直す。記録を書くだけでは翌日も候補に出る",
       "severity": "urgent"
     },
@@ -1111,8 +1115,17 @@
     },
     "new_events_unmerged": {
       "title": "new-events.json が取り込まれずに残っている",
-      "count": 0,
-      "items": [],
+      "count": 8,
+      "items": [
+        "2027-01-24 taniku-gari-festa-3rd-omihachiman-2027-01: new-events.json に残ったまま events.json に無い",
+        "2027-02-13 love-botanicals-flowerpark-konan-2027-02: new-events.json に残ったまま events.json に無い",
+        "2027-02-21 asamiya-tanikusai-2027-02: new-events.json に残ったまま events.json に無い",
+        "2027-05-01 greensnap-marche-yokohama-2027-05: new-events.json に残ったまま events.json に無い",
+        "2027-06-25 okibota-yurakucho-marui-2027-06: new-events.json に残ったまま events.json に無い",
+        "2027-07-10 domannaka-en-vol4-nagoya-2027-07: new-events.json に残ったまま events.json に無い",
+        "2027-09-03 okibota-max-2027-sunshine: new-events.json に残ったまま events.json に無い",
+        "2027-12-03 okibota-december-2027-sunshine: new-events.json に残ったまま events.json に無い"
+      ],
       "note": "sync-events.yml は取り込んだらこのファイルを消す。残っているなら取り込みが走っていない。Actions で Sync New Events が cancelled になっていないか見る。**events.json と new-events.json を同じ push に入れないこと。**再実行の手段は new-events.json を単独で push し直すこと(workflow_dispatch は PAT でも403)",
       "severity": "urgent"
     },
