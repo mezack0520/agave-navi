@@ -1,5 +1,5 @@
 {
-  "total": 860,
+  "total": 857,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -101,10 +101,8 @@
     },
     "series_organizer_ig_missing": {
       "title": "同じシリーズの他の回に主催のIGがあるのに、この回だけ organizerIg が無い(主催の頁から漏れる)",
-      "count": 1,
-      "items": [
-        "gifu-midori-marche-2nd-2026-09 (2026-09-26): 同じシリーズの回は @gifumdrnmarche"
-      ],
+      "count": 0,
+      "items": [],
       "note": "organizerIg にシリーズの handle を入れ、updatedAt を今日にする",
       "severity": "info"
     },
@@ -857,10 +855,8 @@
     },
     "venue_key_split": {
       "title": "同じ施設が会場ページで割れている(location に区画まで書いている)",
-      "count": 1,
-      "items": [
-        "岐阜 道の駅パレットピアおおの(1件) / パレットピアおおのふわふわ広場(1件)"
-      ],
+      "count": 0,
+      "items": [],
       "note": "location を施設名(＋住所の括弧書き)に揃え、区画は venue に「施設名 区画」で書く(venue が無い回は旧 location の名前部分を venue に移す。消すと区画が分からなくなる)。頁が立っていた旧slugは sitelib._VENUE_REDIRECTS_RAW に残し、3件以上になった会場は _VENUE_ROMAJI_RAW に足す。別の施設なら sitelib.VENUE_SPLIT_OK に理由付きで足す",
       "severity": "urgent"
     },
@@ -1240,10 +1236,8 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 1,
-      "items": [
-        "2027-01-03 district-a-jingumae-hatsuuri-2027-01: https://www.instagram.com/reel/DhAsy3bBYnU/（caption）"
-      ],
+      "count": 0,
+      "items": [],
       "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
       "severity": "info"
     },
