@@ -2176,6 +2176,62 @@
    "target": "@botalife_pachy DhPsWKVI2BR",
    "action": "rejected",
    "detail": "値引きと福袋だけの初売り"
+  },
+  {
+   "on": "2026-12-23",
+   "task": "agave-event-update",
+   "kind": "organizer_cancel_signal",
+   "target": "happy-green-days-minaterrace-tochigi-2026-12",
+   "action": "fixed",
+   "detail": "主催者 @rinarina__3 の告知 DhIFMs-SFch(12/19)で中止にした"
+  },
+  {
+   "on": "2026-12-23",
+   "task": "agave-event-update",
+   "kind": "series_organizer_ig_missing",
+   "target": "gifu-midori-marche-2nd-2026-09",
+   "action": "fixed",
+   "detail": "主催名と @gifumdrnmarche を記入し、会場の表記を第3回に揃えた"
+  },
+  {
+   "on": "2026-12-23",
+   "task": "agave-event-update",
+   "kind": "other",
+   "target": "monster-plants-2nd-marugame-2026",
+   "action": "fixed",
+   "detail": "主催 エイムクラフトガーデン @aim.craftgarden を記入"
+  },
+  {
+   "on": "2026-12-23",
+   "task": "agave-event-update",
+   "kind": "rejected_revisit_stale",
+   "target": "モンスタープランツ (2027-03-28)",
+   "action": "reviewed",
+   "detail": "主催のアカウントが分かり見張りに追加。告知待ち"
+  },
+  {
+   "on": "2026-12-23",
+   "task": "agave-event-update",
+   "kind": "rejected_revisit_stale",
+   "target": "タニクCAMP (2027-04-17)",
+   "action": "reviewed",
+   "detail": "主催のアカウントが分かり見張りに追加。告知待ち"
+  },
+  {
+   "on": "2026-12-23",
+   "task": "agave-event-update",
+   "kind": "organizer_unlisted_dates",
+   "target": "@botapara_botanical_paradise DhNmP85t3N7",
+   "action": "fixed",
+   "detail": "変更前の日を未掲載と数えないよう監査を修正"
+  },
+  {
+   "on": "2026-12-23",
+   "task": "agave-navi-eyecatch",
+   "kind": "eyecatch_candidates_pending",
+   "target": "district-a-jingumae-hatsuuri-2027-01",
+   "action": "reviewed",
+   "detail": "不採用。植物の写真だけの表紙"
   }
  ]
 }

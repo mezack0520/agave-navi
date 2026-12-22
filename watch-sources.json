@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23 06:47 JST",
+ "generated": "2026-12-23 06:50 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
   "igAccounts": 495,
@@ -1853,18 +1853,6 @@
    "apiStatus": "api"
   },
   {
-   "handle": "aim.craftgarden",
-   "url": "https://www.instagram.com/aim.craftgarden/",
-   "eventCount": 0,
-   "lastEventName": "エイムクラフトガーデン（モンスタープランツ 主催・香川県丸亀市）",
-   "lastEventDate": null,
-   "hasUpcoming": false,
-   "priority": 1,
-   "source": "seed",
-   "seedWhy": "モンスタープランツ(次回 2027-03-28)の主催。過去2回の掲載に主催のアカウントが無く、告知を追えなかった",
-   "apiStatus": "unchecked"
-  },
-  {
    "handle": "000mai000",
    "url": "https://www.instagram.com/000mai000/",
    "eventCount": 0,
@@ -1974,6 +1962,16 @@
    "priority": 2,
    "apiStatus": "dead",
    "deadCheckedOn": "2026-10-05"
+  },
+  {
+   "handle": "aim.craftgarden",
+   "url": "https://www.instagram.com/aim.craftgarden/",
+   "eventCount": 1,
+   "lastEventName": "モンスタープランツ 第2弾",
+   "lastEventDate": "2026-04-12",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "botanical_circus",
