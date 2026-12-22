@@ -2250,6 +2250,14 @@
    "action": "reviewed",
    "detail": "不採用。植物の写真だけの表紙",
    "mailedOn": "2026-12-23"
+  },
+  {
+   "on": "2026-12-23",
+   "task": "agave-navi-eyecatch",
+   "kind": "event_image_lost",
+   "target": "今朝のアイキャッチ4件",
+   "action": "fixed",
+   "detail": "image-health-check が本番反映前の画像を 404 と見て消した。自サイトの画像は repo のファイルで見るように直し、4件を戻した"
   }
  ]
 }

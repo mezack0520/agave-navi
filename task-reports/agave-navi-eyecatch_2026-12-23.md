@@ -13,3 +13,7 @@
 
 ## 残数(--counts)
 - igPost 50、igProfile 2、web 14、browser 1
+
+## 追記(health の後)
+- 採用した4件の imageUrl を health の image-health-check が消した。push の直後で画像がまだ本番に無く、404 と判定したため
+- image-health-check は自サイトの画像を repo のファイルで見るように直し、4件を戻した
