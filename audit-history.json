@@ -1982,12 +1982,13 @@
   },
   {
    "date": "2026-12-23",
-   "urgent": {},
+   "urgent": {
+    "new_events_unmerged": 7
+   },
    "info": {
-    "coverage_gaps": 2,
-    "organizer_unlisted_dates": 4,
-    "eyecatch_candidates_pending": 1,
-    "rejected_revisit_stale": 2
+    "coverage_gap_stale": 2,
+    "organizer_unlisted_dates": 2,
+    "eyecatch_candidates_pending": 1
    },
    "metric": {
     "thin_past_with_source": 32,

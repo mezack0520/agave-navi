@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-23 06:40 JST",
+ "generated": "2026-12-23 06:46 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
-  "igAccounts": 489,
+  "igAccounts": 493,
   "awaitingNextEdition": 652,
   "officialSiteCandidates": 91,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 118,
+  "igNeedsBrowser": 122,
   "igDead": 7
  },
  "igAccounts": [
@@ -1791,6 +1791,54 @@
    "source": "seed",
    "seedWhy": "『多肉と雑貨のマルシェ 2027』を春に開くと告知(DggvCqPBiR9)、日付は未発表",
    "apiStatus": "api"
+  },
+  {
+   "handle": "aim.craftgarden",
+   "url": "https://www.instagram.com/aim.craftgarden/",
+   "eventCount": 0,
+   "lastEventName": "エイムクラフトガーデン（モンスタープランツ 主催・香川県丸亀市）",
+   "lastEventDate": null,
+   "hasUpcoming": false,
+   "priority": 1,
+   "source": "seed",
+   "seedWhy": "モンスタープランツ(次回 2027-03-28)の主催。過去2回の掲載に主催のアカウントが無く、告知を追えなかった",
+   "apiStatus": "unchecked"
+  },
+  {
+   "handle": "000mai000",
+   "url": "https://www.instagram.com/000mai000/",
+   "eventCount": 0,
+   "lastEventName": "MAi / Chima Labo（タニクCAMP 主催・長野県安曇野市）",
+   "lastEventDate": null,
+   "hasUpcoming": false,
+   "priority": 1,
+   "source": "seed",
+   "seedWhy": "タニクCAMP(次回 2027-04-17)の主催。出店者の予定表でしか日付を拾えていない",
+   "apiStatus": "unchecked"
+  },
+  {
+   "handle": "rinarina__3",
+   "url": "https://www.instagram.com/rinarina__3/",
+   "eventCount": 0,
+   "lastEventName": "RINA★RINA（ハッピーグリーンDays 主催者の1人・宇都宮市）",
+   "lastEventDate": null,
+   "hasUpcoming": false,
+   "priority": 1,
+   "source": "seed",
+   "seedWhy": "会場 @minaterrace_tochigi の側には 2026-12-20 の中止の告知が出ず、こちらにだけ出た",
+   "apiStatus": "unchecked"
+  },
+  {
+   "handle": "lia_kumamoto",
+   "url": "https://www.instagram.com/lia_kumamoto/",
+   "eventCount": 0,
+   "lastEventName": "Lia〜Life Is Art〜（オベサ・熊本市）",
+   "lastEventDate": null,
+   "hasUpcoming": false,
+   "priority": 1,
+   "source": "seed",
+   "seedWhy": "植物天國との共催の告知と次回営業がこちらに出る",
+   "apiStatus": "unchecked"
   },
   {
    "handle": "kumagaya_taniku_fes",

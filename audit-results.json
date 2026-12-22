@@ -1,5 +1,5 @@
 {
-  "total": 850,
+  "total": 853,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -968,18 +968,18 @@
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 0,
-      "items": [],
+      "count": 2,
+      "items": [
+        "2026-12-24 TOKIWAナイトミュージアム2026「推し植物ショー」(見送り)",
+        "2027-01-20 garage TOYOHASHI 2027年1月・2月・3月クラフト教室（Favorite Stool／Pot Stand／Iron Mesh Plants Rack）(見送り)"
+      ],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 2,
-      "items": [
-        "2026-12-24 TOKIWAナイトミュージアム2026「推し植物ショー」",
-        "2027-01-20 garage TOYOHASHI 2027年1月・2月・3月クラフト教室（Favorite Stool／Pot Stand／Iron Mesh Plants Rack）"
-      ],
+      "count": 0,
+      "items": [],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -1110,8 +1110,16 @@
     },
     "new_events_unmerged": {
       "title": "new-events.json が取り込まれずに残っている",
-      "count": 0,
-      "items": [],
+      "count": 7,
+      "items": [
+        "2026-12-25 motto-chiisana-shokubutsuten-takamatsu-2026-12: new-events.json に残ったまま events.json に無い",
+        "2026-12-26 the-last-popup-of-the-year-plants-heaven-kumamoto-2026-12: new-events.json に残ったまま events.json に無い",
+        "2026-12-27 yabuki-kokotto-taniku-ten-2026-12: new-events.json に残ったまま events.json に無い",
+        "2027-01-02 new-year-sale-for-agave-lovers-kokopelli-nogata-2027-01: new-events.json に残ったまま events.json に無い",
+        "2027-03-14 happy-green-days-3rd-minaterrace-tochigi-2027-03: new-events.json に残ったまま events.json に無い",
+        "2027-03-27 gifu-midori-marche-3rd-ono-2027-03: new-events.json に残ったまま events.json に無い",
+        "2027-04-17 fujiyama-days-little-green-park-2027-04: new-events.json に残ったまま events.json に無い"
+      ],
       "note": "sync-events.yml は取り込んだらこのファイルを消す。残っているなら取り込みが走っていない。Actions で Sync New Events が cancelled になっていないか見る。**events.json と new-events.json を同じ push に入れないこと。**再実行の手段は new-events.json を単独で push し直すこと(workflow_dispatch は PAT でも403)",
       "severity": "urgent"
     },
@@ -1187,10 +1195,8 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 4,
+      "count": 2,
       "items": [
-        "@botalife_pachy 2026-12-28,2027-01-02: 🌵植物忘年会🌵 !!️いよいよ今週末開催!!️ 当店「ボタらいふ」からは ・年末売りつくしSALE 20%OFF👏 ・年 https://www.instagram.com/p/DhPsWKVI2BR/",
-        "@botapara_botanical_paradise 2027-04-10: 【重要】ボタパラ 開催日程変更のお知らせ いつもボタパラを応援していただき、誠にありがとうございます。 このたび、開催を https://www.instagram.com/p/DhNmP85t3N7/",
         "@earthwalk_plants 2027-01-02: . 2027年最初の販売はこちら!! NEW YEAR SALE FOR AGAVE LOVERS in Kokopel https://www.instagram.com/p/DhQYbZ6HdAF/",
         "@fujiyama_days 2027-04-17: FUJIYAMA DAYS 2027 🌸SPRING🌸開催決定!!️ 今回は、3回目となる 「ふじさんアート・クラフトフ https://www.instagram.com/reel/DhNdUa_P9tx/"
       ],
@@ -1593,11 +1599,8 @@
     },
     "rejected_revisit_stale": {
       "title": "再評価待ちの見送りが30日以上動いていない",
-      "count": 2,
-      "items": [
-        "monster-plants-kagawa-2027-03: 最終評価 2026-11-23（30日前）",
-        "taniku-camp-nagano-2027-04: 最終評価 2026-11-23（30日前）"
-      ],
+      "count": 0,
+      "items": [],
       "note": "一次情報を探し直して、掲載するか revisit を外すかを決める。今回も判断できなければ revisitedOn に実行日を書いて窓を開き直す（見たことの記録が無いと、見ていないのと区別が付かない）。日付が未確定の回はここでしか表に出ない（eventDate が無く期限を持てないため）",
       "severity": "info"
     },
