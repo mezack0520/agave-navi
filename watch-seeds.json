@@ -62,6 +62,30 @@
       "label": "Syurea（多肉とガーデン雑貨の店・鹿児島県出水市）",
       "why": "『多肉と雑貨のマルシェ 2027』を春に開くと告知(DggvCqPBiR9)、日付は未発表",
       "addedOn": "2026-12-06"
+    },
+    {
+      "handle": "aim.craftgarden",
+      "label": "エイムクラフトガーデン（モンスタープランツ 主催・香川県丸亀市）",
+      "why": "モンスタープランツ(次回 2027-03-28)の主催。過去2回の掲載に主催のアカウントが無く、告知を追えなかった",
+      "addedOn": "2026-12-23"
+    },
+    {
+      "handle": "000mai000",
+      "label": "MAi / Chima Labo（タニクCAMP 主催・長野県安曇野市）",
+      "why": "タニクCAMP(次回 2027-04-17)の主催。出店者の予定表でしか日付を拾えていない",
+      "addedOn": "2026-12-23"
+    },
+    {
+      "handle": "rinarina__3",
+      "label": "RINA★RINA（ハッピーグリーンDays 主催者の1人・宇都宮市）",
+      "why": "会場 @minaterrace_tochigi の側には 2026-12-20 の中止の告知が出ず、こちらにだけ出た",
+      "addedOn": "2026-12-23"
+    },
+    {
+      "handle": "lia_kumamoto",
+      "label": "Lia〜Life Is Art〜（オベサ・熊本市）",
+      "why": "植物天國との共催の告知と次回営業がこちらに出る",
+      "addedOn": "2026-12-23"
     }
   ],
   "_deadHandles": "ブラウザで開いて『ページが見つかりません』だった handle。Business Discovery は個人アカウントと存在しないアカウントを同じ code 110 で返すので、API だけでは見分けられない。generate-watchlist.py がこの handle を apiStatus=dead にして igNeedsBrowser から外す。現行の handle が分かったら events.json の organizerIg を直し、ここから消す",

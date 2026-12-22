@@ -3667,7 +3667,9 @@ def main():
                                      ('url', 'sourceUrl', 'instagramPostId', 'instagramUrl', 'imageSource')):
                 continue
             _a, _b = _e.get('date') or '', _e.get('dateEnd') or _e.get('date') or ''
-            if _a and all(_a <= d <= _b for d in _ds):
+            # 日程変更の告知は変更前の日も書く。当初の開始日は掲載済みの日として数える
+            _prev = sitelib.previous_start_date(_e)
+            if _a and all(_a <= d <= _b or d == _prev for d in _ds):
                 return True
         return False
     # 巡回の後(decided >= 写しの checkedOn)に見送った投稿も対応済み。見張りが見送りを読めるのは次の取得から
