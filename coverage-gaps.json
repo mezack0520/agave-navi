@@ -1,6 +1,6 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2026-12-22",
+  "sweptOn": "2026-12-23",
   "sweptSources": {
     "leafla": {
       "ok": true,
@@ -31,10 +31,10 @@
   "daysAhead": 45,
   "stats": {
     "fetched": 45,
-    "candidates": 768,
-    "in_scope": 152,
-    "covered": 92,
-    "known_rejected": 57,
+    "candidates": 755,
+    "in_scope": 154,
+    "covered": 95,
+    "known_rejected": 56,
     "truncated_resolved": 0,
     "truncated_unresolved": 6,
     "fetched_nextmeet": 4,
@@ -43,37 +43,32 @@
     "fetched_pukubook": 13,
     "in_scope_leafla": 81,
     "truncated_unresolved_hits": 270,
-    "in_scope_nextmeet": 59,
+    "in_scope_nextmeet": 61,
     "in_scope_organizer-index": 1,
     "in_scope_pukubook": 11,
     "gaps_raw": 3
   },
   "errors": [],
   "truncatedUnresolved": [
-    "追加 近江庭園サロンで山野草寄せ植えワークショップを...",
-    "追加 フィンガーライム試食会を開催！プチプチ食感の果...",
     "追加 tsumuguがHOUSEPLANTSUMME...",
+    "追加 フィンガーライム試食会を開催！プチプチ食感の果...",
     "追加 ダリアガーデンマーケット2026が川西ダリヤ園...",
+    "追加 近江庭園サロンで山野草寄せ植えワークショップを...",
     "追加 青山フラワーマーケット大井町トラックス店で盆栽...",
-    "12/21 追加 滋賀県近江八幡市で「多肉狩りフェスタ 第3弾」..."
+    "12/22 追加 garage TOYOHASHIで2027年1..."
   ],
   "gaps": [
     {
-      "date": "2027-01-24",
-      "title": "多肉狩りフェスタ 第3弾",
+      "date": "2026-12-24",
+      "title": "TOKIWAナイトミュージアム2026「推し植物ショー」",
       "source": "leafla"
     },
     {
-      "date": "2027-02-21",
-      "title": "あさみやin多肉祭（2027年2月）",
-      "source": "nextmeet",
-      "pref": "茨城",
-      "place": "雑貨のお店【あさみや】 / 茨城県東海村舟石川149-4"
-    },
-    {
-      "date": "2027-05-01",
-      "title": "GreenSnapMarche YOKOHAMA 2027",
-      "source": "organizer-index"
+      "date": "2027-01-20",
+      "lastSeen": "2027-01-23",
+      "days": 2,
+      "title": "garage TOYOHASHI 2027年1月・2月・3月クラフト教室（Favorite Stool／Pot Stand／Iron Mesh Plants Rack）",
+      "source": "leafla"
     }
   ]
 }

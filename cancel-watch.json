@@ -1,6 +1,6 @@
 {
   "_note": "開催予定の回について、主催者の出典に中止・延期の兆候が出ていないかを毎日見た結果。scripts/check-cancelled.py が書く。suspects は「人が見る理由がある」だけで、中止の証拠ではない。一次情報を確認して、中止なら events.json の eventStatus を cancelled にする(削除しない)。**画像の中の文字は読めない。**主催者が告知を画像で出す型は signature の変化でしか拾えないので、ノイズは織り込んでいる。errors が空でないときは巡回そのものが失敗しているので、suspects が0件でも「兆候なし」とは言えない。",
-  "sweptOn": "2026-12-22",
+  "sweptOn": "2026-12-23",
   "stats": {
     "targets": 8,
     "fetched": 8,
@@ -15,7 +15,7 @@
   "pages": {
     "iimono-revolution-26winter-1st-chikushino-2026-12": {
       "url": "https://ameblo.jp/yubisakino-jyunin/entry-12985701779.html",
-      "checkedOn": "2026-12-22",
+      "checkedOn": "2026-12-23",
       "signature": {
         "text": "adda4763922b6af0",
         "images": "0f554263b5046154",
@@ -43,7 +43,7 @@
     },
     "mandara-taniku-matsuri-hibikinada-2026-12": {
       "url": "https://note.com/mandara_medaka/n/n52786d54e55c",
-      "checkedOn": "2026-12-22",
+      "checkedOn": "2026-12-23",
       "signature": {
         "text": "63de6d1f325df593",
         "images": "dd51ba6655db5fe5",
@@ -69,7 +69,7 @@
     },
     "iimono-revolution-26winter-2nd-chikushino-2027-01": {
       "url": "https://ameblo.jp/yubisakino-jyunin/entry-12985701779.html",
-      "checkedOn": "2026-12-22",
+      "checkedOn": "2026-12-23",
       "signature": {
         "text": "adda4763922b6af0",
         "images": "0f554263b5046154",
@@ -97,7 +97,7 @@
     },
     "isij-big-bazaar-2027-01-10": {
       "url": "http://isij.net/",
-      "checkedOn": "2026-12-22",
+      "checkedOn": "2026-12-23",
       "signature": {
         "text": "37ec63b94169a157",
         "images": "bbba9bbf0f8d244f",
@@ -126,7 +126,7 @@
     },
     "tanitopia-daiisshou-fukaya-2027-01": {
       "url": "https://www.threads.com/@youme_ta29_youme/post/DfsvWv0nDFU",
-      "checkedOn": "2026-12-22",
+      "checkedOn": "2026-12-23",
       "signature": {
         "text": "3e42e385075b9b56",
         "images": "e3b0c44298fc1c14",
@@ -152,9 +152,9 @@
     },
     "botanical-monsters-2027-okazaki": {
       "url": "https://botanical-monsters.chibigo-tokai.com/",
-      "checkedOn": "2026-12-22",
+      "checkedOn": "2026-12-23",
       "signature": {
-        "text": "af5922057e95a24d",
+        "text": "f61196f27c567bc2",
         "images": "18cf2cbadd6e6c9c",
         "textLen": 6656,
         "imageCount": 182
@@ -175,12 +175,12 @@
       ],
       "firstSeenOn": "2026-11-18",
       "badChars": 0,
-      "textOnlyChanges": 5,
+      "textOnlyChanges": 6,
       "imageOnlyChanges": 0
     },
     "iimono-revolution-26winter-3rd-chikushino-2027-01": {
       "url": "https://ameblo.jp/yubisakino-jyunin/entry-12985701779.html",
-      "checkedOn": "2026-12-22",
+      "checkedOn": "2026-12-23",
       "signature": {
         "text": "adda4763922b6af0",
         "images": "0f554263b5046154",
@@ -208,14 +208,14 @@
     },
     "reptiles-fever-hentai-shokubutsu-fes-vol1-intex-osaka-2027-02": {
       "url": "https://www.tv-osaka.co.jp/event/reptiles2027winter/",
-      "checkedOn": "2026-12-22",
+      "checkedOn": "2026-12-23",
       "signature": {
         "text": "84763988912205ef",
         "images": "44fb2464e8d2325b",
         "textLen": 1244,
         "imageCount": 26
       },
-      "prevTextLen": null,
+      "prevTextLen": 1244,
       "sigScope": "page",
       "sigRule": 2,
       "imgRule": 1,

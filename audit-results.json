@@ -1,5 +1,5 @@
 {
-  "total": 844,
+  "total": 850,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -783,7 +783,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 5 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た(親が手元に無い 1 件は判定していない)",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -968,19 +968,18 @@
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 3,
-      "items": [
-        "2027-01-24 多肉狩りフェスタ 第3弾(掲載済み)",
-        "2027-02-21 あさみやin多肉祭（2027年2月）(掲載済み)",
-        "2027-05-01 GreenSnapMarche YOKOHAMA 2027(掲載済み)"
-      ],
+      "count": 0,
+      "items": [],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 0,
-      "items": [],
+      "count": 2,
+      "items": [
+        "2026-12-24 TOKIWAナイトミュージアム2026「推し植物ショー」",
+        "2027-01-20 garage TOYOHASHI 2027年1月・2月・3月クラフト教室（Favorite Stool／Pot Stand／Iron Mesh Plants Rack）"
+      ],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -1188,8 +1187,13 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 0,
-      "items": [],
+      "count": 4,
+      "items": [
+        "@botalife_pachy 2026-12-28,2027-01-02: 🌵植物忘年会🌵 !!️いよいよ今週末開催!!️ 当店「ボタらいふ」からは ・年末売りつくしSALE 20%OFF👏 ・年 https://www.instagram.com/p/DhPsWKVI2BR/",
+        "@botapara_botanical_paradise 2027-04-10: 【重要】ボタパラ 開催日程変更のお知らせ いつもボタパラを応援していただき、誠にありがとうございます。 このたび、開催を https://www.instagram.com/p/DhNmP85t3N7/",
+        "@earthwalk_plants 2027-01-02: . 2027年最初の販売はこちら!! NEW YEAR SALE FOR AGAVE LOVERS in Kokopel https://www.instagram.com/p/DhQYbZ6HdAF/",
+        "@fujiyama_days 2027-04-17: FUJIYAMA DAYS 2027 🌸SPRING🌸開催決定!!️ 今回は、3回目となる 「ふじさんアート・クラフトフ https://www.instagram.com/reel/DhNdUa_P9tx/"
+      ],
       "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら掲載し、出店告知なら何もしない",
       "severity": "info"
     },
@@ -1237,8 +1241,10 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "2027-01-03 district-a-jingumae-hatsuuri-2027-01: https://www.instagram.com/reel/DhAsy3bBYnU/（caption）"
+      ],
       "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
       "severity": "info"
     },
@@ -1587,8 +1593,11 @@
     },
     "rejected_revisit_stale": {
       "title": "再評価待ちの見送りが30日以上動いていない",
-      "count": 0,
-      "items": [],
+      "count": 2,
+      "items": [
+        "monster-plants-kagawa-2027-03: 最終評価 2026-11-23（30日前）",
+        "taniku-camp-nagano-2027-04: 最終評価 2026-11-23（30日前）"
+      ],
       "note": "一次情報を探し直して、掲載するか revisit を外すかを決める。今回も判断できなければ revisitedOn に実行日を書いて窓を開き直す（見たことの記録が無いと、見ていないのと区別が付かない）。日付が未確定の回はここでしか表に出ない（eventDate が無く期限を持てないため）",
       "severity": "info"
     },
