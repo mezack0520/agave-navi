@@ -1,5 +1,5 @@
 {
-  "total": 992,
+  "total": 991,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -1195,10 +1195,8 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 1,
-      "items": [
-        "@ishecolle_shop 2027-01-02,2027-01-04,2027-01-06: 🪴 2026-2027年末年始お休みのお知らせ😊 ISHECOLLE®︎SHOP 2026.12.28〜2027.1.1 https://www.instagram.com/p/DhMRtiqSPMh/"
-      ],
+      "count": 0,
+      "items": [],
       "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら掲載し、出店告知なら何もしない",
       "severity": "info"
     },

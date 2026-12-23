@@ -1,7 +1,17 @@
 {
-  "check_date": "2026-12-23",
-  "total_events": 956,
-  "dead_links": [],
+  "check_date": "2026-12-24",
+  "total_events": 1019,
+  "dead_links": [
+    {
+      "slug": "greensnap-marche-yokohama-2027-05",
+      "name": "GreenSnapMarche YOKOHAMA 2027",
+      "sourceUrl": "https://greensnap.jp/event/events/greensnapmarche-yokohama-2027/",
+      "field": "sourceUrl",
+      "statusCode": 403,
+      "alive": false,
+      "failingSince": "2026-12-24"
+    }
+  ],
   "unreachable": [],
   "tbd_events": [
     {
@@ -19,10 +29,10 @@
       "note": "日時・詳細未確定"
     },
     {
-      "slug": "santafe-shunensai-2027-02",
-      "name": "サンタフェ周年祭（2027年2月）",
-      "date": "2027-02-20",
-      "sourceUrl": "https://www.instagram.com/p/DdsTfJ1SV41/",
+      "slug": "lier-taniku-festival-mito-2027-01",
+      "name": "Lier.多肉フェスティバル in 水戸",
+      "date": "2027-01-31",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/",
       "note": "日時・詳細未確定"
     },
     {
@@ -30,6 +40,13 @@
       "name": "enjoy place 6th",
       "date": "2027-02-20",
       "sourceUrl": "https://www.instagram.com/enjoy_place_shimamura/p/DesnXoeyuzb/",
+      "note": "日時・詳細未確定"
+    },
+    {
+      "slug": "lier-taniku-festival-utsunomiya-2027-03",
+      "name": "Lier.多肉フェスティバル in 宇都宮（2027年3月）",
+      "date": "2027-03-06",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/",
       "note": "日時・詳細未確定"
     },
     {
@@ -54,6 +71,20 @@
       "note": "日時・詳細未確定"
     },
     {
+      "slug": "lier-taniku-festival-mie-2027-03",
+      "name": "Lier.多肉フェスティバル in 三重",
+      "date": "2027-03-27",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/",
+      "note": "日時・詳細未確定"
+    },
+    {
+      "slug": "lier-taniku-festival-kyoto-2027-03",
+      "name": "Lier.多肉フェスティバル in 京都",
+      "date": "2027-03-27",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/",
+      "note": "日時・詳細未確定"
+    },
+    {
       "slug": "kkt-taniku-fes-vol7-2027-03",
       "name": "KKT多肉FES vol.7",
       "date": "2027-03-28",
@@ -61,10 +92,73 @@
       "note": "日時・詳細未確定"
     },
     {
+      "slug": "lier-taniku-festival-aichi-2027-03",
+      "name": "Lier.多肉フェスティバル in 愛知",
+      "date": "2027-03-28",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/",
+      "note": "日時・詳細未確定"
+    },
+    {
+      "slug": "lier-taniku-festival-hyogo-2027-03",
+      "name": "Lier.多肉フェスティバル in 兵庫",
+      "date": "2027-03-28",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/",
+      "note": "日時・詳細未確定"
+    },
+    {
+      "slug": "lier-taniku-festival-akita-2027-04",
+      "name": "Lier.多肉フェスティバル in 秋田",
+      "date": "2027-04-05",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/",
+      "note": "日時・詳細未確定"
+    },
+    {
+      "slug": "sakigake-tanikusai-2nd-oita-2027-04",
+      "name": "魁！多肉祭！（2027年）",
+      "date": "2027-04-10",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/",
+      "note": "日時・詳細未確定"
+    },
+    {
       "slug": "chinki-plants-flea-market-2027-04",
       "name": "珍奇植物フリーマーケット（2027年4月）",
       "date": "2027-04-11",
       "sourceUrl": "https://www.instagram.com/p/DeGApJNyZW_/",
+      "note": "日時・詳細未確定"
+    },
+    {
+      "slug": "lier-taniku-festival-fujinomiya-2027-04",
+      "name": "Lier.多肉フェスティバル in 富士宮",
+      "date": "2027-04-17",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/",
+      "note": "日時・詳細未確定"
+    },
+    {
+      "slug": "lier-taniku-festival-utsunomiya-2027-04",
+      "name": "Lier.多肉フェスティバル in 宇都宮（2027年4月）",
+      "date": "2027-04-18",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/",
+      "note": "日時・詳細未確定"
+    },
+    {
+      "slug": "lier-taniku-festival-ehime-2027-05",
+      "name": "Lier.多肉フェスティバル in 愛媛",
+      "date": "2027-05-07",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/",
+      "note": "日時・詳細未確定"
+    },
+    {
+      "slug": "lier-taniku-festival-miyazaki-2027-05",
+      "name": "Lier.多肉フェスティバル in 宮崎",
+      "date": "2027-05-22",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/",
+      "note": "日時・詳細未確定"
+    },
+    {
+      "slug": "lier-taniku-festival-tochigi-taishodo-2027-05",
+      "name": "Lier.多肉フェスティバル in 栃木 大正堂",
+      "date": "2027-05-29",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/",
       "note": "日時・詳細未確定"
     },
     {
@@ -4840,6 +4934,15 @@
       "sourceUrl": "https://www.instagram.com/p/Dgunik6k1vm/"
     },
     {
+      "slug": "motto-chiisana-shokubutsuten-takamatsu-2026-12",
+      "name": "もっと小さな植物展",
+      "date": "2026-12-25",
+      "dateEnd": "2026-12-26",
+      "location": "KU APPAREL STYLE CAFE（香川県高松市福岡町3-26-36 1F）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhPccRHy-ap/"
+    },
+    {
       "slug": "enjoy-place-bangaihen-2026-12",
       "name": "enjoy place 番外編",
       "date": "2026-12-26",
@@ -4912,6 +5015,24 @@
       "sourceUrl": "https://www.instagram.com/p/DhJ6N1LkZea/"
     },
     {
+      "slug": "the-last-popup-of-the-year-plants-heaven-kumamoto-2026-12",
+      "name": "THE LAST POP-UP OF THE YEAR（植物天國 × Lia）",
+      "date": "2026-12-26",
+      "dateEnd": "2026-12-26",
+      "location": "河原町繊維問屋街 植物天國",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhARFGUEZXe/"
+    },
+    {
+      "slug": "konosu-christmas-market-bizarre-park-2026-12",
+      "name": "鴻巣クリスマスマーケット 〜古着とマルシェ〜",
+      "date": "2026-12-26",
+      "dateEnd": "2026-12-27",
+      "location": "ビザールパーク（埼玉県鴻巣市安養寺214-2）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DgXcEdAzpUD/"
+    },
+    {
       "slug": "yurutto-taniku-marche-2nd-inabe-2026-12",
       "name": "第2回 ゆるっと多肉マルシェ",
       "date": "2026-12-27",
@@ -4975,6 +5096,15 @@
       "sourceUrl": "https://www.instagram.com/p/Dg68VrCRhOX/"
     },
     {
+      "slug": "yabuki-kokotto-taniku-ten-2026-12",
+      "name": "多肉植物展（矢吹町複合施設KOKOTTO）",
+      "date": "2026-12-27",
+      "dateEnd": "2027-01-24",
+      "location": "矢吹町複合施設KOKOTTO（福島県西白河郡矢吹町本町165）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.town.yabuki.fukushima.jp/data/doc/1796001010_doc_1_0.pdf#page=13"
+    },
+    {
       "slug": "plants-dealer-hatsuuri-2027-oita",
       "name": "HATSUURI 2027（PLANTS DEALER・BI NOAH CAUDEX 3店舗合同初売り）",
       "date": "2027-01-01",
@@ -5018,6 +5148,33 @@
       "location": "284 NIWASHI（新潟県三条市下保内335-1）",
       "eventStatus": "confirmed",
       "sourceUrl": "https://www.instagram.com/p/DhKnvktD1mV/"
+    },
+    {
+      "slug": "new-year-sale-for-agave-lovers-kokopelli-nogata-2027-01",
+      "name": "NEW YEAR SALE FOR AGAVE LOVERS in Kokopelli Garden",
+      "date": "2027-01-02",
+      "dateEnd": "2027-01-03",
+      "location": "KOKOPELLI GARDEN（福岡県直方市感田1497-1）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhQYbZ6HdAF/"
+    },
+    {
+      "slug": "yamashiro-aisenen-shinshun-2027-01",
+      "name": "山城愛仙園 新春展示即売会（2027年）",
+      "date": "2027-01-02",
+      "dateEnd": "2027-01-11",
+      "location": "山城愛仙園（大阪府豊中市原田南1-10-7 3階）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhMKvrcTMqj/"
+    },
+    {
+      "slug": "ishecolle-shinshun-fukugacha-toyohashi-2027-01",
+      "name": "ISHECOLLE®︎SHOP 2027 新春福ガチャイベント",
+      "date": "2027-01-02",
+      "dateEnd": "2027-01-03",
+      "location": "ISHECOLLE®︎SHOP（愛知県豊橋市多米東町3-26-3）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSVSfRkZNl/"
     },
     {
       "slug": "kasamajuku-tanikusai-2027-01",
@@ -5308,6 +5465,15 @@
       "sourceUrl": "https://www.instagram.com/p/DgrLPIuzKPI/"
     },
     {
+      "slug": "momoiro-marche-vol1-hatsuuri-fukushima-2027-01",
+      "name": "桃色マルシェ vol.1 〜初売り〜",
+      "date": "2027-01-17",
+      "dateEnd": "2027-01-17",
+      "location": "四季の里（福島県福島市荒井字上鷺西1-1）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DgtmbGYn-lM/"
+    },
+    {
       "slug": "lier-taniku-festival-ube-2027-01",
       "name": "Lier.多肉フェスティバル in 宇部",
       "date": "2027-01-23",
@@ -5371,6 +5537,33 @@
       "sourceUrl": "https://www.instagram.com/p/DgPTd7rzjXm/"
     },
     {
+      "slug": "taniku-gari-festa-3rd-omihachiman-2027-01",
+      "name": "多肉狩りフェスタ 第3弾",
+      "date": "2027-01-24",
+      "dateEnd": "2027-01-24",
+      "location": "カワシマ種苗（滋賀県近江八幡市西ノ庄町1246-1）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhMJE6ziANb/"
+    },
+    {
+      "slug": "akagi-engei-taniku-hanbaikai-isesaki-2027-01",
+      "name": "花土有楽 あかぎ園芸 多肉植物販売会＆寄植え教室（2027年1月）",
+      "date": "2027-01-24",
+      "dateEnd": "2027-01-24",
+      "location": "花土有楽 あかぎ園芸（群馬県伊勢崎市香林町2丁目926）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DgyMYhUyiGG/"
+    },
+    {
+      "slug": "tanikuya-mameya-lovely-rose-okayama-2027-01",
+      "name": "多肉屋豆屋 〜ラブリーローズで会いましょう〜",
+      "date": "2027-01-24",
+      "dateEnd": "2027-01-24",
+      "location": "岡山市サウスヴィレッジ（岡山県岡山市南区片岡2468）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhNiA7CzFvG/"
+    },
+    {
       "slug": "lier-taniku-festival-fukuyama-2027-01",
       "name": "Lier.多肉フェスティバル in 福山（2027年1月）",
       "date": "2027-01-25",
@@ -5398,6 +5591,15 @@
       "sourceUrl": "https://www.instagram.com/p/DhAhTNHTiAN/"
     },
     {
+      "slug": "lier-taniku-festival-matsumoto-nansho-2027-01",
+      "name": "Lier.多肉フェスティバル in 松本 南松ホール",
+      "date": "2027-01-30",
+      "dateEnd": "2027-01-30",
+      "location": "南松ホール（長野県松本市双葉18-22 2階）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
       "slug": "gamagori-taniku-festa-hamamatsu-2nd-2027-01",
       "name": "第2回 がまごおり多肉フェスタ in 浜松",
       "date": "2027-01-31",
@@ -5407,6 +5609,15 @@
       "sourceUrl": "https://www.instagram.com/p/Df65ESmyLxu/"
     },
     {
+      "slug": "lier-taniku-festival-mito-2027-01",
+      "name": "Lier.多肉フェスティバル in 水戸",
+      "date": "2027-01-31",
+      "dateEnd": "2027-01-31",
+      "location": "調整中",
+      "eventStatus": "tbd",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
       "slug": "heartplants-backplain77-toyonaka-2027-02",
       "name": "Heartplants. × backplain77 育成場イベント（大阪育成場）",
       "date": "2027-02-06",
@@ -5414,6 +5625,24 @@
       "location": "Heartplants. 育成場（大阪府豊中市曽根東町6-11-5）",
       "eventStatus": "confirmed",
       "sourceUrl": "https://www.instagram.com/p/DgPUuqAt1dz/"
+    },
+    {
+      "slug": "akagi-engei-taniku-hanbaikai-isesaki-2027-02",
+      "name": "花土有楽 あかぎ園芸 多肉植物販売会＆寄植え教室（2027年2月）",
+      "date": "2027-02-06",
+      "dateEnd": "2027-02-06",
+      "location": "花土有楽 あかぎ園芸（群馬県伊勢崎市香林町2丁目926）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DgyMYhUyiGG/"
+    },
+    {
+      "slug": "lier-taniku-festival-yamanashi-2027-02",
+      "name": "Lier.多肉フェスティバル in 山梨",
+      "date": "2027-02-06",
+      "dateEnd": "2027-02-06",
+      "location": "山梨県流通センター（山梨県中央市山之神流通団地2-6-1）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
     },
     {
       "slug": "green-marche-hananoyu-fujinomiya-2027-02",
@@ -5434,6 +5663,15 @@
       "sourceUrl": "https://www.instagram.com/p/DfMvZT6v994/"
     },
     {
+      "slug": "lier-taniku-festival-marugame-2027-02",
+      "name": "Lier.多肉フェスティバル in 丸亀（2027年2月）",
+      "date": "2027-02-12",
+      "dateEnd": "2027-02-12",
+      "location": "丸亀市市民交流活動センター マルタス（香川県丸亀市大手町2丁目4番11号）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
       "slug": "urin-no-ichi-3rd-2027-02",
       "name": "雨林ノ市 第参陣",
       "date": "2027-02-13",
@@ -5441,6 +5679,24 @@
       "location": "日タク旭区民センター 小ホール（大阪府大阪市旭区中宮1-11-14）",
       "eventStatus": "confirmed",
       "sourceUrl": "https://www.instagram.com/p/DcRCQUhKC1i/"
+    },
+    {
+      "slug": "love-botanicals-flowerpark-konan-2027-02",
+      "name": "LOVE BOTANICALS 〜多肉植物の世界〜（2027年）",
+      "date": "2027-02-13",
+      "dateEnd": "2027-02-14",
+      "location": "フラワーパーク江南（愛知県江南市）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhNxDrZk71y/"
+    },
+    {
+      "slug": "lier-taniku-festival-komatsushima-2027-02",
+      "name": "Lier.多肉フェスティバル in 小松島",
+      "date": "2027-02-13",
+      "dateEnd": "2027-02-13",
+      "location": "小松島市サウンドハウスホール（徳島県小松島市小松島町字新港9-10）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
     },
     {
       "slug": "sayonara-green-park-tanippe-fukaya-2027-02",
@@ -5452,13 +5708,22 @@
       "sourceUrl": "https://www.instagram.com/p/DfNzfgRhpAc/"
     },
     {
+      "slug": "lier-taniku-festival-kochi-jibasan-2027-02",
+      "name": "Lier.多肉フェスティバル in 高知ぢばさんセンター",
+      "date": "2027-02-14",
+      "dateEnd": "2027-02-14",
+      "location": "高知ぢばさんセンター（高知県高知市布師田3992-2）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
       "slug": "santafe-shunensai-2027-02",
-      "name": "サンタフェ周年祭（2027年2月）",
+      "name": "SANTA_29 FESTA 周年祭 vol.21（サンタフェ）",
       "date": "2027-02-20",
       "dateEnd": "2027-02-21",
-      "location": "調整中",
-      "eventStatus": "tbd",
-      "sourceUrl": "https://www.instagram.com/p/DdsTfJ1SV41/"
+      "location": "アンフォーレ（愛知県安城市御幸本町12-34）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhH_0MFEjbj/"
     },
     {
       "slug": "reptiles-fever-hentai-shokubutsu-fes-vol1-intex-osaka-2027-02",
@@ -5488,6 +5753,15 @@
       "sourceUrl": "https://www.instagram.com/p/DgoJvDqqHe9/"
     },
     {
+      "slug": "lier-taniku-festival-osaka-2027-02",
+      "name": "Lier.多肉フェスティバル in 大阪 ハナミズキホール",
+      "date": "2027-02-20",
+      "dateEnd": "2027-02-20",
+      "location": "ハナミズキホール（大阪府大阪市鶴見区 鶴見緑地公園内）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
       "slug": "cosmo-fes-3rd-kobayashi-2027-02",
       "name": "第3回 COSMOフェス",
       "date": "2027-02-21",
@@ -5495,6 +5769,51 @@
       "location": "のじりこぴあ（宮崎県小林市野尻町東麓5160）",
       "eventStatus": "confirmed",
       "sourceUrl": "https://www.instagram.com/p/DgZ1-XcJpA9/"
+    },
+    {
+      "slug": "asamiya-tanikusai-2027-02",
+      "name": "あさみやin多肉祭（2027年2月）",
+      "date": "2027-02-21",
+      "dateEnd": "2027-02-21",
+      "location": "雑貨のお店 あさみや（茨城県那珂郡東海村舟石川149-4）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhKh1evEkMM/"
+    },
+    {
+      "slug": "agave-traive-matsusaka-2027-02",
+      "name": "AGAVE TRAIVE アガベトライブ",
+      "date": "2027-02-21",
+      "dateEnd": "2027-02-21",
+      "location": "フリースペースはなの樹（三重県松阪市石津町461 まなび野森内）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/Dg40dnnukrB/"
+    },
+    {
+      "slug": "lier-taniku-festival-kurashiki-2027-02",
+      "name": "Lier.多肉フェスティバル in 倉敷",
+      "date": "2027-02-21",
+      "dateEnd": "2027-02-21",
+      "location": "倉敷市民会館（岡山県倉敷市本町17-1）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
+      "slug": "lier-taniku-festival-hiroshima-2027-02",
+      "name": "Lier.多肉フェスティバル in 広島（2027年2月）",
+      "date": "2027-02-22",
+      "dateEnd": "2027-02-22",
+      "location": "広島市中小企業会館 総合展示館4（広島県広島市）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
+      "slug": "lier-taniku-festival-munakata-2027-02",
+      "name": "Lier.多肉フェスティバル in 宗像（2027年2月）",
+      "date": "2027-02-23",
+      "dateEnd": "2027-02-23",
+      "location": "宗像ユリックス 展示室（福岡県宗像市久原400）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
     },
     {
       "slug": "shokubutsu-chudoku-vol3-2027-02",
@@ -5524,6 +5843,15 @@
       "sourceUrl": "https://www.instagram.com/p/DhNeNbKgi7j/"
     },
     {
+      "slug": "lier-taniku-festival-yonezawa-2027-02",
+      "name": "Lier.多肉フェスティバル in 米沢",
+      "date": "2027-02-27",
+      "dateEnd": "2027-02-27",
+      "location": "米沢総合卸売センター（山形県米沢市中田町760）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
       "slug": "ibatama-vol10-2027-02",
       "name": "いばたま vol.10",
       "date": "2027-02-28",
@@ -5549,6 +5877,42 @@
       "location": "東洋電化中央公園（高知県高知市帯屋町1丁目11-27）",
       "eventStatus": "confirmed",
       "sourceUrl": "https://www.instagram.com/p/DhC_Vejy-Pn/"
+    },
+    {
+      "slug": "lier-taniku-festival-nakanojo-2027-02",
+      "name": "Lier.多肉フェスティバル in 中之条",
+      "date": "2027-02-28",
+      "dateEnd": "2027-02-28",
+      "location": "バイテック文化ホール（群馬県吾妻郡中之条町大字西中之条135）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
+      "slug": "lier-taniku-festival-kaisei-2027-03",
+      "name": "Lier.多肉フェスティバル in 開成",
+      "date": "2027-03-05",
+      "dateEnd": "2027-03-05",
+      "location": "開成町社会福祉協議会（神奈川県足柄上郡開成町）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
+      "slug": "lier-taniku-festival-tsuchiura-2027-03",
+      "name": "Lier.多肉フェスティバル in 土浦",
+      "date": "2027-03-06",
+      "dateEnd": "2027-03-06",
+      "location": "土浦市亀城プラザ（茨城県土浦市）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
+      "slug": "lier-taniku-festival-utsunomiya-2027-03",
+      "name": "Lier.多肉フェスティバル in 宇都宮（2027年3月）",
+      "date": "2027-03-06",
+      "dateEnd": "2027-03-06",
+      "location": "調整中",
+      "eventStatus": "tbd",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
     },
     {
       "slug": "botanical-x-2027-03",
@@ -5596,6 +5960,24 @@
       "sourceUrl": "https://www.instagram.com/p/DgmtPPBzpZi/"
     },
     {
+      "slug": "lier-taniku-festival-kumagaya-2027-03",
+      "name": "Lier.多肉フェスティバル in 熊谷",
+      "date": "2027-03-07",
+      "dateEnd": "2027-03-07",
+      "location": "ソシオスクエア（埼玉県熊谷市問屋町2-4-1）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
+      "slug": "lier-taniku-festival-shizuoka-twinmesse-2027-03",
+      "name": "Lier.多肉フェスティバル in 静岡 ツインメッセ",
+      "date": "2027-03-08",
+      "dateEnd": "2027-03-08",
+      "location": "ツインメッセ静岡（静岡市駿河区）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
       "slug": "soen-haru-no-jin-fuji-2027-03",
       "name": "叢宴 〜春の陣〜（春のボタニカルマーケット in 富士市中央公園）",
       "date": "2027-03-13",
@@ -5612,6 +5994,15 @@
       "location": "みなとオアシスがまごおり（愛知県蒲郡市港町17-17）",
       "eventStatus": "confirmed",
       "sourceUrl": "https://www.instagram.com/p/Dg8oQP1Txff/"
+    },
+    {
+      "slug": "local-plants-market-oita-2027-03",
+      "name": "LOCAL PLANTS MARKET",
+      "date": "2027-03-13",
+      "dateEnd": "2027-03-14",
+      "location": "bi_noah 新店舗（大分県大分市本神崎1204）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhIC-L3x6iW/"
     },
     {
       "slug": "isij-big-bazaar-2027-03-14",
@@ -5641,6 +6032,24 @@
       "sourceUrl": "https://www.instagram.com/p/Dg4f6l3BuU0/"
     },
     {
+      "slug": "happy-green-days-3rd-minaterrace-tochigi-2027-03",
+      "name": "第3回 ハッピーグリーンDays ～みんなで楽しむ多肉・植物フェス～",
+      "date": "2027-03-14",
+      "dateEnd": "2027-03-14",
+      "location": "ミナテラスとちぎ（栃木県宇都宮市インターパーク6丁目2-1）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhMZ6TLi0Xc/"
+    },
+    {
+      "slug": "pavone-giardino-mini-plant-flea-kuki-2027-03",
+      "name": "ミニ植物フリマ（Pavone Giardino）",
+      "date": "2027-03-14",
+      "dateEnd": "2027-03-14",
+      "location": "Pavone Giardino（埼玉県久喜市菖蒲町新堀3032）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhKWxI1E0hC/"
+    },
+    {
       "slug": "okibota-march-2027-sunshine",
       "name": "オキボタ March 2027 in サンシャインシティ",
       "date": "2027-03-19",
@@ -5657,6 +6066,15 @@
       "location": "ホームセンターバロー メガストア稲沢平和店（愛知県稲沢市平和町上三宅上屋敷1-3）",
       "eventStatus": "confirmed",
       "sourceUrl": "https://www.instagram.com/p/DgsJ3q5kkvr/"
+    },
+    {
+      "slug": "lier-taniku-festival-wakayama-2027-03",
+      "name": "Lier.多肉フェスティバル in 和歌山",
+      "date": "2027-03-19",
+      "dateEnd": "2027-03-19",
+      "location": "ふじと台ステーションビル エスタシオンホール（和歌山県和歌山市中573-5）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
     },
     {
       "slug": "kyoto-midori-marche-ibaraki-2027-03",
@@ -5677,6 +6095,15 @@
       "sourceUrl": "https://www.instagram.com/p/Df1RtWpIGnO/"
     },
     {
+      "slug": "lier-taniku-festival-maibara-2027-03",
+      "name": "Lier.多肉フェスティバル in 米原",
+      "date": "2027-03-20",
+      "dateEnd": "2027-03-20",
+      "location": "米原市近江学びあいステーション（滋賀県米原市顔戸1513）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
       "slug": "roots-market-inage-2027-03",
       "name": "ROOTS MARKET",
       "date": "2027-03-21",
@@ -5693,6 +6120,15 @@
       "location": "ニンジニアスタジアム（愛媛県松山市上野町乙46）",
       "eventStatus": "confirmed",
       "sourceUrl": "https://www.instagram.com/p/DgKRYiBN7hk/"
+    },
+    {
+      "slug": "lier-taniku-festival-matsumoto-shinmai-2027-03",
+      "name": "Lier.多肉フェスティバル in 松本 信毎メディアガーデン",
+      "date": "2027-03-22",
+      "dateEnd": "2027-03-22",
+      "location": "信毎メディアガーデン（長野県松本市）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
     },
     {
       "slug": "bizarrefarm-spring-fes-10th-2027-03",
@@ -5731,6 +6167,33 @@
       "sourceUrl": "https://www.instagram.com/p/DgwsgxNGGTl/"
     },
     {
+      "slug": "gifu-midori-marche-3rd-ono-2027-03",
+      "name": "第3回 岐阜みどりのマルシェ",
+      "date": "2027-03-27",
+      "dateEnd": "2027-03-27",
+      "location": "道の駅 パレットピアおおの（岐阜県揖斐郡大野町下磯313-2）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/Dg9DYpmT93p/"
+    },
+    {
+      "slug": "lier-taniku-festival-mie-2027-03",
+      "name": "Lier.多肉フェスティバル in 三重",
+      "date": "2027-03-27",
+      "dateEnd": "2027-03-27",
+      "location": "調整中",
+      "eventStatus": "tbd",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
+      "slug": "lier-taniku-festival-kyoto-2027-03",
+      "name": "Lier.多肉フェスティバル in 京都",
+      "date": "2027-03-27",
+      "dateEnd": "2027-03-27",
+      "location": "調整中",
+      "eventStatus": "tbd",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
       "slug": "kkt-taniku-fes-vol7-2027-03",
       "name": "KKT多肉FES vol.7",
       "date": "2027-03-28",
@@ -5738,6 +6201,33 @@
       "location": "調整中",
       "eventStatus": "tbd",
       "sourceUrl": "https://www.instagram.com/p/DgXwgfHzhZ8/"
+    },
+    {
+      "slug": "lier-taniku-festival-aichi-2027-03",
+      "name": "Lier.多肉フェスティバル in 愛知",
+      "date": "2027-03-28",
+      "dateEnd": "2027-03-28",
+      "location": "調整中",
+      "eventStatus": "tbd",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
+      "slug": "lier-taniku-festival-hyogo-2027-03",
+      "name": "Lier.多肉フェスティバル in 兵庫",
+      "date": "2027-03-28",
+      "dateEnd": "2027-03-28",
+      "location": "調整中",
+      "eventStatus": "tbd",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
+      "slug": "lier-taniku-festival-iwaki-2027-04",
+      "name": "Lier.多肉フェスティバル in いわき",
+      "date": "2027-04-02",
+      "dateEnd": "2027-04-02",
+      "location": "小名浜潮目交流館（福島県いわき市小名浜字辰巳町43-9）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
     },
     {
       "slug": "picnic-garden-michinoeki-yamagata-zao-2027-04",
@@ -5776,6 +6266,33 @@
       "sourceUrl": "https://www.instagram.com/p/DfMvZT6v994/"
     },
     {
+      "slug": "bizarreplants-outlet-vol6-tsu-2027-04",
+      "name": "Bizarre plants outlet ver.6",
+      "date": "2027-04-04",
+      "dateEnd": "2027-04-04",
+      "location": "久居アルスプラザ 2Fカルチャールーム1",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/Dg40dnnukrB/"
+    },
+    {
+      "slug": "lier-taniku-festival-hachinohe-2027-04",
+      "name": "Lier.多肉フェスティバル in 八戸",
+      "date": "2027-04-04",
+      "dateEnd": "2027-04-04",
+      "location": "八戸市水産会館（青森県八戸市）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
+      "slug": "lier-taniku-festival-akita-2027-04",
+      "name": "Lier.多肉フェスティバル in 秋田",
+      "date": "2027-04-05",
+      "dateEnd": "2027-04-05",
+      "location": "調整中",
+      "eventStatus": "tbd",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
       "slug": "taniku-midori-marche-nabana-2027-04",
       "name": "多肉とみどりのマルシェ in なばなの里 (第14回・春)",
       "date": "2027-04-09",
@@ -5783,15 +6300,6 @@
       "location": "なばなの里 B駐車場 特設会場",
       "eventStatus": "confirmed",
       "sourceUrl": "https://www.nagashima-onsen.co.jp/nabana/info/marchenabana.html"
-    },
-    {
-      "slug": "bota-para-sapporo-2027-04",
-      "name": "Bota Para 2027（ボタパラ Vol.5）",
-      "date": "2027-04-11",
-      "dateEnd": "2027-04-11",
-      "location": "アクセスサッポロ（北海道札幌市白石区流通センター4-3-55）",
-      "eventStatus": "rescheduled",
-      "sourceUrl": "https://www.instagram.com/p/Dgz5PcUko8J/"
     },
     {
       "slug": "fujisan-garden-marche-2027-04",
@@ -5810,6 +6318,33 @@
       "location": "EXTRAORDINARY PLACE MOTOSHIMA（島根県松江市八束町波入2732）",
       "eventStatus": "rescheduled",
       "sourceUrl": "https://www.instagram.com/p/Dg4kLV-Tnfv/"
+    },
+    {
+      "slug": "bts-2nd-beppu-taniku-show-oita-2027-04",
+      "name": "BTS 2nd（べっぷ多肉ショー 2回目）",
+      "date": "2027-04-10",
+      "dateEnd": "2027-04-10",
+      "location": "平和市民公園（大分県大分市萩原緑町）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DfzM-RbprWs/"
+    },
+    {
+      "slug": "sakigake-tanikusai-2nd-oita-2027-04",
+      "name": "魁！多肉祭！（2027年）",
+      "date": "2027-04-10",
+      "dateEnd": "2027-04-10",
+      "location": "調整中",
+      "eventStatus": "tbd",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
+      "slug": "bota-para-sapporo-2027-04",
+      "name": "Bota Para 2027（ボタパラ Vol.5）",
+      "date": "2027-04-11",
+      "dateEnd": "2027-04-11",
+      "location": "アクセスサッポロ（北海道札幌市白石区流通センター4-3-55）",
+      "eventStatus": "rescheduled",
+      "sourceUrl": "https://www.instagram.com/p/Dgz5PcUko8J/"
     },
     {
       "slug": "chinki-plants-flea-market-2027-04",
@@ -5839,6 +6374,15 @@
       "sourceUrl": "https://www.instagram.com/p/Dg9s52sAoOh/"
     },
     {
+      "slug": "lier-taniku-festival-iwakuni-2027-04",
+      "name": "Lier.多肉フェスティバル in 岩国",
+      "date": "2027-04-16",
+      "dateEnd": "2027-04-16",
+      "location": "シンフォニア岩国（山口県岩国市）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
       "slug": "picnic-garden-plaza-hana-fukushima-2027-04",
       "name": "ピクニックガーデン in ガーデンプラザ華 福島店（2027年4月）",
       "date": "2027-04-17",
@@ -5855,6 +6399,33 @@
       "location": "すいとぴあ江南（愛知県江南市草井町西200）",
       "eventStatus": "confirmed",
       "sourceUrl": "https://www.instagram.com/p/Dg-OsmFSiyB/"
+    },
+    {
+      "slug": "fujiyama-days-little-green-park-2027-04",
+      "name": "FUJIYAMA DAYS LITTLE GREEN PARK（2027年春）",
+      "date": "2027-04-17",
+      "dateEnd": "2027-04-18",
+      "location": "富士中央公園（静岡県富士市永田町2-112）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhNdUa_P9tx/"
+    },
+    {
+      "slug": "lier-taniku-festival-izumo-2027-04",
+      "name": "Lier.多肉フェスティバル in 出雲",
+      "date": "2027-04-17",
+      "dateEnd": "2027-04-17",
+      "location": "大社文化プレイスうらら館（島根県出雲市大社町）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
+      "slug": "lier-taniku-festival-fujinomiya-2027-04",
+      "name": "Lier.多肉フェスティバル in 富士宮",
+      "date": "2027-04-17",
+      "dateEnd": "2027-04-17",
+      "location": "調整中",
+      "eventStatus": "tbd",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
     },
     {
       "slug": "bota-magic-2nd-wakayama-2027-04",
@@ -5893,13 +6464,31 @@
       "sourceUrl": "https://www.instagram.com/p/DgztfCLICHP/"
     },
     {
-      "slug": "collect-plants-2027-04",
-      "name": "Collect Plants Vol.？（コレクトプランツ・2027年4月）",
-      "date": "2027-04-24",
-      "dateEnd": "2027-04-25",
-      "location": "グランメッセ熊本（熊本県上益城郡益城町福富1010）",
+      "slug": "lier-taniku-festival-kurayoshi-2027-04",
+      "name": "Lier.多肉フェスティバル in 倉吉",
+      "date": "2027-04-18",
+      "dateEnd": "2027-04-18",
+      "location": "エースパック未来中心（鳥取県倉吉市）",
       "eventStatus": "confirmed",
-      "sourceUrl": "https://www.instagram.com/collect_plants_official/p/DeRq2TYhsce/"
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
+      "slug": "lier-taniku-festival-utsunomiya-2027-04",
+      "name": "Lier.多肉フェスティバル in 宇都宮（2027年4月）",
+      "date": "2027-04-18",
+      "dateEnd": "2027-04-18",
+      "location": "調整中",
+      "eventStatus": "tbd",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
+      "slug": "lier-taniku-festival-okayama-2027-04",
+      "name": "Lier.多肉フェスティバル in 岡山（2027年4月）",
+      "date": "2027-04-19",
+      "dateEnd": "2027-04-19",
+      "location": "岡山市サウスヴィレッジ（岡山県岡山市南区片岡2468）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
     },
     {
       "slug": "camp-park-garden-4-flarie-2027-04",
@@ -5938,6 +6527,15 @@
       "sourceUrl": "https://www.instagram.com/p/DgUSssVxVUc/"
     },
     {
+      "slug": "hortisan-2nd-shibuya-2027-04",
+      "name": "第2回 HORTISAN ― Branch Out",
+      "date": "2027-04-25",
+      "dateEnd": "2027-04-25",
+      "location": "Shibuya Stream Hall（東京都渋谷区渋谷3-21-3）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DfMO24dkhUe/"
+    },
+    {
       "slug": "hanatomofesta-10th-makuhari-2027-04",
       "name": "第10回 花友フェスタ in 幕張メッセ",
       "date": "2027-04-29",
@@ -5954,6 +6552,42 @@
       "location": "かずさアカデミアホール（千葉県木更津市かずさ鎌足2-3-9）",
       "eventStatus": "confirmed",
       "sourceUrl": "https://www.instagram.com/p/DgT-LezSmg6/"
+    },
+    {
+      "slug": "tanifes-vol7-asahikawa-2027-04",
+      "name": "くぅふくあったマルシェ 多肉FESTIVAL Vol.7（タニフェス）",
+      "date": "2027-04-29",
+      "dateEnd": "2027-04-29",
+      "location": "道の駅あさひかわ（北海道旭川市神楽4条6丁目1-12）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DgCPxqTmkPE/"
+    },
+    {
+      "slug": "picnic-garden-ais-newbase-aizu-2027-04",
+      "name": "ピクニックガーデン in I'S NEWBASE（あいずニューベース）",
+      "date": "2027-04-29",
+      "dateEnd": "2027-04-29",
+      "location": "I'S NEWBASE（福島県会津若松市飯寺南4丁目2-17）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/picnic.king.plants/p/DOVkkAvk_hK/"
+    },
+    {
+      "slug": "greensnap-marche-yokohama-2027-05",
+      "name": "GreenSnapMarche YOKOHAMA 2027",
+      "date": "2027-05-01",
+      "dateEnd": "2027-05-02",
+      "location": "山下公園 おまつり広場",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://greensnap.jp/event/events/greensnapmarche-yokohama-2027/"
+    },
+    {
+      "slug": "picnic-garden-okumatsushima-2027-05",
+      "name": "ピクニックガーデン in 奥松島クラブハウス",
+      "date": "2027-05-01",
+      "dateEnd": "2027-05-01",
+      "location": "奥松島クラブハウス（宮城県東松島市野蒜字北余景15-1）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/picnic.king.plants/p/DOVkkAvk_hK/"
     },
     {
       "slug": "midorigakuen-mini-akashi-2027-05",
@@ -5983,6 +6617,69 @@
       "sourceUrl": "https://www.instagram.com/p/DhC9FoUSRwh/"
     },
     {
+      "slug": "lier-taniku-festival-ehime-2027-05",
+      "name": "Lier.多肉フェスティバル in 愛媛",
+      "date": "2027-05-07",
+      "dateEnd": "2027-05-07",
+      "location": "調整中",
+      "eventStatus": "tbd",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
+      "slug": "collect-plants-2027-04",
+      "name": "Collect Plants（コレクトプランツ・2027年5月）",
+      "date": "2027-05-08",
+      "dateEnd": "2027-05-09",
+      "location": "グランメッセ熊本（熊本県上益城郡益城町福富1010）",
+      "eventStatus": "rescheduled",
+      "sourceUrl": "https://www.instagram.com/p/DfSaDYijwMc/"
+    },
+    {
+      "slug": "lier-taniku-festival-marugame-2027-05",
+      "name": "Lier.多肉フェスティバル in 丸亀（2027年5月）",
+      "date": "2027-05-08",
+      "dateEnd": "2027-05-08",
+      "location": "丸亀市市民交流活動センター マルタス（香川県丸亀市大手町2丁目4番11号）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
+      "slug": "green-base-awaji-2027-05",
+      "name": "GREEN BASE AWAJI 2027",
+      "date": "2027-05-09",
+      "dateEnd": "2027-05-09",
+      "location": "S BRICK 旧鐘紡工場跡赤レンガ倉庫",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DgAFzhLyxI2/"
+    },
+    {
+      "slug": "lier-taniku-festival-kochi-tsutaya-2027-05",
+      "name": "Lier.多肉フェスティバル in 高知 蔦屋書店（2027年5月）",
+      "date": "2027-05-09",
+      "dateEnd": "2027-05-09",
+      "location": "高知 蔦屋書店（高知県高知市南御座6-10）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
+      "slug": "the-botanical-world-vol4-2027-05",
+      "name": "THE BOTANICAL WORLD vol.4",
+      "date": "2027-05-15",
+      "dateEnd": "2027-05-16",
+      "location": "志摩中央公園（福岡県糸島市）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/De6Rg5Otzuw/"
+    },
+    {
+      "slug": "gamagori-taniku-festa-mie-yokkaichi-2027-05",
+      "name": "がまごおり多肉フェスタ in 三重",
+      "date": "2027-05-16",
+      "dateEnd": "2027-05-16",
+      "location": "北勢中央公園（三重県四日市市西村町1080）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DfDqGgAAVkC/"
+    },
+    {
       "slug": "enjoy-place-outside-3rd-2027-05",
       "name": "enjoy place outside 3rd",
       "date": "2027-05-22",
@@ -6001,6 +6698,15 @@
       "sourceUrl": "https://www.instagram.com/p/Dgr8wqPpYU9/"
     },
     {
+      "slug": "lier-taniku-festival-miyazaki-2027-05",
+      "name": "Lier.多肉フェスティバル in 宮崎",
+      "date": "2027-05-22",
+      "dateEnd": "2027-05-22",
+      "location": "調整中",
+      "eventStatus": "tbd",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
       "slug": "isij-big-bazaar-2027-05-23",
       "name": "サボテン・多肉植物ビッグバザール（2027年5月）",
       "date": "2027-05-23",
@@ -6008,6 +6714,24 @@
       "location": "五反田TOCビル",
       "eventStatus": "confirmed",
       "sourceUrl": "http://isij.net/"
+    },
+    {
+      "slug": "lier-taniku-festival-kagoshima-2027-05",
+      "name": "Lier.多肉フェスティバル in 鹿児島",
+      "date": "2027-05-23",
+      "dateEnd": "2027-05-23",
+      "location": "オロシティーホール（鹿児島県鹿児島市卸本町6-12）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
+      "slug": "lier-taniku-festival-tamana-2027-05",
+      "name": "Lier.多肉フェスティバル in 玉名（2027年5月）",
+      "date": "2027-05-24",
+      "dateEnd": "2027-05-24",
+      "location": "玉名市民会館 第1会議室（熊本県玉名市）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
     },
     {
       "slug": "plants-garage-market-2027-05",
@@ -6028,6 +6752,15 @@
       "sourceUrl": "https://jusai.link/news"
     },
     {
+      "slug": "lier-taniku-festival-tochigi-taishodo-2027-05",
+      "name": "Lier.多肉フェスティバル in 栃木 大正堂",
+      "date": "2027-05-29",
+      "dateEnd": "2027-05-30",
+      "location": "調整中",
+      "eventStatus": "tbd",
+      "sourceUrl": "https://www.instagram.com/p/DhSlCMnEtdi/"
+    },
+    {
       "slug": "picnic-garden-plaza-hana-fukushima-2027-06",
       "name": "ピクニックガーデン in ガーデンプラザ華 福島店（2027年6月）",
       "date": "2027-06-05",
@@ -6046,6 +6779,15 @@
       "sourceUrl": "https://www.instagram.com/p/DbZdP0jOBbH/"
     },
     {
+      "slug": "picnic-garden-takizawa-2027-06",
+      "name": "ピクニックガーデン in ビッグルーフ滝沢（2027年6月）",
+      "date": "2027-06-13",
+      "dateEnd": "2027-06-13",
+      "location": "ビッグルーフ滝沢（岩手県滝沢市下鵜飼1-15）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/picnic.king.plants/p/DOVkkAvk_hK/"
+    },
+    {
       "slug": "sogawa-street-spine-2027-06",
       "name": "SOGAWA STREET SPINE 2027",
       "date": "2027-06-19",
@@ -6053,6 +6795,15 @@
       "location": "総曲輪BASE（富山県富山市総曲輪3丁目4）",
       "eventStatus": "confirmed",
       "sourceUrl": "https://www.instagram.com/p/DgzzT_AAgH-/"
+    },
+    {
+      "slug": "okibota-yurakucho-marui-2027-06",
+      "name": "オキボタ 有楽町マルイ（2027年6月）",
+      "date": "2027-06-25",
+      "dateEnd": "2027-06-28",
+      "location": "有楽町マルイ（東京都千代田区有楽町2-7-1）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhNeNbKgi7j/"
     },
     {
       "slug": "minori-kaboku-cactus-agave-2027-06",
@@ -6064,6 +6815,15 @@
       "sourceUrl": "https://www.instagram.com/p/DgwsgxNGGTl/"
     },
     {
+      "slug": "domannaka-en-vol4-nagoya-2027-07",
+      "name": "ど真ん中宴 Vol.4 〜樹祭〜オキボタ〜ハチクラ祭〜",
+      "date": "2027-07-10",
+      "dateEnd": "2027-07-11",
+      "location": "ポートメッセなごや（愛知県名古屋市港区金城ふ頭2-2）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://h27664.wixsite.com/orchidbotanical/blank-4/domannakaenvol-4-jusai-okibota-hachikurasai"
+    },
+    {
       "slug": "isij-big-bazaar-2027-07-11",
       "name": "サボテン・多肉植物ビッグバザール（2027年7月）",
       "date": "2027-07-11",
@@ -6071,6 +6831,15 @@
       "location": "五反田TOCビル",
       "eventStatus": "confirmed",
       "sourceUrl": "http://isij.net/"
+    },
+    {
+      "slug": "picnic-garden-sendai-2027-08",
+      "name": "ピクニックガーデン in せんだい農業園芸センター（2027年8月）",
+      "date": "2027-08-01",
+      "dateEnd": "2027-08-01",
+      "location": "せんだい農業園芸センター みどりの杜（宮城県仙台市若林区荒井字切新田13-1）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/picnic.king.plants/p/DOVkkAvk_hK/"
     },
     {
       "slug": "minori-kaboku-cactus-agave-2027-08",
@@ -6091,6 +6860,15 @@
       "sourceUrl": "https://www.instagram.com/p/DeJqpwfzOt6/"
     },
     {
+      "slug": "okibota-max-2027-sunshine",
+      "name": "オキボタ MAX 2027 in サンシャインシティ",
+      "date": "2027-09-03",
+      "dateEnd": "2027-09-05",
+      "location": "サンシャインシティ",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/p/DhNeNbKgi7j/"
+    },
+    {
       "slug": "botanical-x-2027-09",
       "name": "ボタニカルX（2027年9月）",
       "date": "2027-09-05",
@@ -6098,6 +6876,15 @@
       "location": "ヨークタウン坂東（茨城県坂東市辺田1104-1）",
       "eventStatus": "confirmed",
       "sourceUrl": "https://www.instagram.com/p/DeJqpwfzOt6/"
+    },
+    {
+      "slug": "picnic-garden-hara-warakuko-aizu-2027-09",
+      "name": "ピクニックガーデン in はら笑楽交",
+      "date": "2027-09-12",
+      "dateEnd": "2027-09-12",
+      "location": "はら笑楽交（福島県会津若松市湊町大字原字新橋118）",
+      "eventStatus": "confirmed",
+      "sourceUrl": "https://www.instagram.com/picnic.king.plants/p/DOVkkAvk_hK/"
     },
     {
       "slug": "isij-big-bazaar-2027-09-26",
@@ -6136,78 +6923,6 @@
       "sourceUrl": "http://isij.net/"
     },
     {
-      "slug": "picnic-garden-plaza-hana-fukushima-2027-12",
-      "name": "ピクニックガーデン in ガーデンプラザ華 福島店（2027年12月）",
-      "date": "2027-12-04",
-      "dateEnd": "2027-12-05",
-      "location": "ガーデンプラザ華 福島店（福島県福島市成川字久保前11-1）",
-      "eventStatus": "confirmed",
-      "sourceUrl": "https://www.instagram.com/p/Dg3XrvdE9-Q/"
-    },
-    {
-      "slug": "taniku-gari-festa-3rd-omihachiman-2027-01",
-      "name": "多肉狩りフェスタ 第3弾",
-      "date": "2027-01-24",
-      "dateEnd": "2027-01-24",
-      "location": "カワシマ種苗（滋賀県近江八幡市西ノ庄町1246-1）",
-      "eventStatus": "confirmed",
-      "sourceUrl": "https://www.instagram.com/p/DhMJE6ziANb/"
-    },
-    {
-      "slug": "love-botanicals-flowerpark-konan-2027-02",
-      "name": "LOVE BOTANICALS 〜多肉植物の世界〜（2027年）",
-      "date": "2027-02-13",
-      "dateEnd": "2027-02-14",
-      "location": "フラワーパーク江南（愛知県江南市）",
-      "eventStatus": "confirmed",
-      "sourceUrl": "https://www.instagram.com/p/DhNxDrZk71y/"
-    },
-    {
-      "slug": "asamiya-tanikusai-2027-02",
-      "name": "あさみやin多肉祭（2027年2月）",
-      "date": "2027-02-21",
-      "dateEnd": "2027-02-21",
-      "location": "雑貨のお店 あさみや（茨城県那珂郡東海村舟石川149-4）",
-      "eventStatus": "confirmed",
-      "sourceUrl": "https://www.instagram.com/p/DhKh1evEkMM/"
-    },
-    {
-      "slug": "greensnap-marche-yokohama-2027-05",
-      "name": "GreenSnapMarche YOKOHAMA 2027",
-      "date": "2027-05-01",
-      "dateEnd": "2027-05-02",
-      "location": "山下公園 おまつり広場",
-      "eventStatus": "confirmed",
-      "sourceUrl": "https://greensnap.jp/event/events/greensnapmarche-yokohama-2027/"
-    },
-    {
-      "slug": "okibota-yurakucho-marui-2027-06",
-      "name": "オキボタ 有楽町マルイ（2027年6月）",
-      "date": "2027-06-25",
-      "dateEnd": "2027-06-28",
-      "location": "有楽町マルイ（東京都千代田区有楽町2-7-1）",
-      "eventStatus": "confirmed",
-      "sourceUrl": "https://www.instagram.com/p/DhNeNbKgi7j/"
-    },
-    {
-      "slug": "domannaka-en-vol4-nagoya-2027-07",
-      "name": "ど真ん中宴 Vol.4 〜樹祭〜オキボタ〜ハチクラ祭〜",
-      "date": "2027-07-10",
-      "dateEnd": "2027-07-11",
-      "location": "ポートメッセなごや（愛知県名古屋市港区金城ふ頭2-2）",
-      "eventStatus": "confirmed",
-      "sourceUrl": "https://h27664.wixsite.com/orchidbotanical/blank-4/domannakaenvol-4-jusai-okibota-hachikurasai"
-    },
-    {
-      "slug": "okibota-max-2027-sunshine",
-      "name": "オキボタ MAX 2027 in サンシャインシティ",
-      "date": "2027-09-03",
-      "dateEnd": "2027-09-05",
-      "location": "サンシャインシティ",
-      "eventStatus": "confirmed",
-      "sourceUrl": "https://www.instagram.com/p/DhNeNbKgi7j/"
-    },
-    {
       "slug": "okibota-december-2027-sunshine",
       "name": "オキボタ December 2027 in サンシャインシティ",
       "date": "2027-12-03",
@@ -6217,67 +6932,13 @@
       "sourceUrl": "https://www.instagram.com/p/DhNeNbKgi7j/"
     },
     {
-      "slug": "motto-chiisana-shokubutsuten-takamatsu-2026-12",
-      "name": "もっと小さな植物展",
-      "date": "2026-12-25",
-      "dateEnd": "2026-12-26",
-      "location": "KU APPAREL STYLE CAFE（香川県高松市福岡町3-26-36 1F）",
+      "slug": "picnic-garden-plaza-hana-fukushima-2027-12",
+      "name": "ピクニックガーデン in ガーデンプラザ華 福島店（2027年12月）",
+      "date": "2027-12-04",
+      "dateEnd": "2027-12-05",
+      "location": "ガーデンプラザ華 福島店（福島県福島市成川字久保前11-1）",
       "eventStatus": "confirmed",
-      "sourceUrl": "https://www.instagram.com/p/DhPccRHy-ap/"
-    },
-    {
-      "slug": "the-last-popup-of-the-year-plants-heaven-kumamoto-2026-12",
-      "name": "THE LAST POP-UP OF THE YEAR（植物天國 × Lia）",
-      "date": "2026-12-26",
-      "dateEnd": "2026-12-26",
-      "location": "河原町繊維問屋街 植物天國",
-      "eventStatus": "confirmed",
-      "sourceUrl": "https://www.instagram.com/p/DhARFGUEZXe/"
-    },
-    {
-      "slug": "yabuki-kokotto-taniku-ten-2026-12",
-      "name": "多肉植物展（矢吹町複合施設KOKOTTO）",
-      "date": "2026-12-27",
-      "dateEnd": "2027-01-24",
-      "location": "矢吹町複合施設KOKOTTO（福島県西白河郡矢吹町本町165）",
-      "eventStatus": "confirmed",
-      "sourceUrl": "https://www.town.yabuki.fukushima.jp/data/doc/1796001010_doc_1_0.pdf#page=13"
-    },
-    {
-      "slug": "new-year-sale-for-agave-lovers-kokopelli-nogata-2027-01",
-      "name": "NEW YEAR SALE FOR AGAVE LOVERS in Kokopelli Garden",
-      "date": "2027-01-02",
-      "dateEnd": "2027-01-03",
-      "location": "KOKOPELLI GARDEN（福岡県直方市感田1497-1）",
-      "eventStatus": "confirmed",
-      "sourceUrl": "https://www.instagram.com/p/DhQYbZ6HdAF/"
-    },
-    {
-      "slug": "happy-green-days-3rd-minaterrace-tochigi-2027-03",
-      "name": "第3回 ハッピーグリーンDays ～みんなで楽しむ多肉・植物フェス～",
-      "date": "2027-03-14",
-      "dateEnd": "2027-03-14",
-      "location": "ミナテラスとちぎ（栃木県宇都宮市インターパーク6丁目2-1）",
-      "eventStatus": "confirmed",
-      "sourceUrl": "https://www.instagram.com/p/DhMZ6TLi0Xc/"
-    },
-    {
-      "slug": "gifu-midori-marche-3rd-ono-2027-03",
-      "name": "第3回 岐阜みどりのマルシェ",
-      "date": "2027-03-27",
-      "dateEnd": "2027-03-27",
-      "location": "道の駅 パレットピアおおの（岐阜県揖斐郡大野町下磯313-2）",
-      "eventStatus": "confirmed",
-      "sourceUrl": "https://www.instagram.com/p/Dg9DYpmT93p/"
-    },
-    {
-      "slug": "fujiyama-days-little-green-park-2027-04",
-      "name": "FUJIYAMA DAYS LITTLE GREEN PARK（2027年春）",
-      "date": "2027-04-17",
-      "dateEnd": "2027-04-18",
-      "location": "富士中央公園（静岡県富士市永田町2-112）",
-      "eventStatus": "confirmed",
-      "sourceUrl": "https://www.instagram.com/p/DhNdUa_P9tx/"
+      "sourceUrl": "https://www.instagram.com/p/Dg3XrvdE9-Q/"
     }
   ],
   "today_events": [
@@ -6322,6 +6983,14 @@
       "slug": "mandara-taniku-matsuri-hibikinada-2026-12",
       "name": "曼荼羅多肉まつり（響灘ビオトープ・2026年12月）",
       "sourceUrl": "https://note.com/mandara_medaka/n/n52786d54e55c",
+      "field": "sourceUrl",
+      "statusCode": 200,
+      "alive": true
+    },
+    {
+      "slug": "yabuki-kokotto-taniku-ten-2026-12",
+      "name": "多肉植物展（矢吹町複合施設KOKOTTO）",
+      "sourceUrl": "https://www.town.yabuki.fukushima.jp/data/doc/1796001010_doc_1_0.pdf#page=13",
       "field": "sourceUrl",
       "statusCode": 200,
       "alive": true
@@ -6407,6 +7076,15 @@
       "alive": true
     },
     {
+      "slug": "greensnap-marche-yokohama-2027-05",
+      "name": "GreenSnapMarche YOKOHAMA 2027",
+      "sourceUrl": "https://greensnap.jp/event/events/greensnapmarche-yokohama-2027/",
+      "field": "sourceUrl",
+      "statusCode": 403,
+      "alive": false,
+      "failingSince": "2026-12-24"
+    },
+    {
       "slug": "jusai-utsunomiya-spring-2027-05",
       "name": "樹祭 宇都宮 春 2027",
       "sourceUrl": "https://jusai.link/news",
@@ -6415,25 +7093,9 @@
       "alive": true
     },
     {
-      "slug": "greensnap-marche-yokohama-2027-05",
-      "name": "GreenSnapMarche YOKOHAMA 2027",
-      "sourceUrl": "https://greensnap.jp/event/events/greensnapmarche-yokohama-2027/",
-      "field": "sourceUrl",
-      "statusCode": 200,
-      "alive": true
-    },
-    {
       "slug": "domannaka-en-vol4-nagoya-2027-07",
       "name": "ど真ん中宴 Vol.4 〜樹祭〜オキボタ〜ハチクラ祭〜",
       "sourceUrl": "https://h27664.wixsite.com/orchidbotanical/blank-4/domannakaenvol-4-jusai-okibota-hachikurasai",
-      "field": "sourceUrl",
-      "statusCode": 200,
-      "alive": true
-    },
-    {
-      "slug": "yabuki-kokotto-taniku-ten-2026-12",
-      "name": "多肉植物展（矢吹町複合施設KOKOTTO）",
-      "sourceUrl": "https://www.town.yabuki.fukushima.jp/data/doc/1796001010_doc_1_0.pdf#page=13",
       "field": "sourceUrl",
       "statusCode": 200,
       "alive": true
