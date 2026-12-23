@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-23 14:00 JST",
+ "generated": "2026-12-24 06:40 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
   "igAccounts": 495,
   "awaitingNextEdition": 650,
   "officialSiteCandidates": 92,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 124,
+  "igNeedsBrowser": 119,
   "igDead": 7
  },
  "igAccounts": [
@@ -1488,7 +1488,7 @@
    "lastEventDate": "2026-12-25",
    "hasUpcoming": true,
    "priority": 1,
-   "apiStatus": "unchecked"
+   "apiStatus": "personal"
   },
   {
    "handle": "bakyuu.kitchen",
@@ -1548,7 +1548,7 @@
    "lastEventDate": "2027-01-02",
    "hasUpcoming": true,
    "priority": 1,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "district_a_jingumae",
@@ -1862,7 +1862,7 @@
    "priority": 1,
    "source": "seed",
    "seedWhy": "タニクCAMP(次回 2027-04-17)の主催。出店者の予定表でしか日付を拾えていない",
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "rinarina__3",
@@ -1874,7 +1874,7 @@
    "priority": 1,
    "source": "seed",
    "seedWhy": "会場 @minaterrace_tochigi の側には 2026-12-20 の中止の告知が出ず、こちらにだけ出た",
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "lia_kumamoto",
@@ -1886,7 +1886,7 @@
    "priority": 1,
    "source": "seed",
    "seedWhy": "植物天國との共催の告知と次回営業がこちらに出る",
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "kumagaya_taniku_fes",
@@ -1971,7 +1971,7 @@
    "lastEventDate": "2026-04-12",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "botanical_circus",
