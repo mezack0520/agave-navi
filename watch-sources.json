@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 07:11 JST",
+ "generated": "2026-12-24 07:14 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
   "igAccounts": 503,
@@ -761,16 +761,6 @@
    "apiStatus": "personal"
   },
   {
-   "handle": "collect_plants_official",
-   "url": "https://www.instagram.com/collect_plants_official/",
-   "eventCount": 2,
-   "lastEventName": "Collect Plants Vol.？（コレクトプランツ・2027年4月）",
-   "lastEventDate": "2027-04-24",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
    "handle": "campparkworld",
    "url": "https://www.instagram.com/campparkworld/",
    "eventCount": 2,
@@ -816,6 +806,16 @@
    "eventCount": 2,
    "lastEventName": "第2回 petit to Wonder Market（プチっとワンダーマーケット）",
    "lastEventDate": "2027-05-03",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "collect_plants_official",
+   "url": "https://www.instagram.com/collect_plants_official/",
+   "eventCount": 2,
+   "lastEventName": "Collect Plants（コレクトプランツ・2027年5月）",
+   "lastEventDate": "2027-05-08",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
