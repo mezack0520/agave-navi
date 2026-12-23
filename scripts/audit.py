@@ -3933,6 +3933,25 @@ def main():
         '(投稿が最新12件から外れるか、会期を過ぎれば消える)',
         severity='info')
 
+    # 16z1b2. 主催が日程変更を告知したのに、変更後の日を持つ回が無い。
+    #         organizer_post_span_differs は1〜3日のずれしか見ず、organizer_unlisted_dates は最近の投稿しか見ない。
+    #         変更後の日がまだ先なら、投稿が古くても鳴らす。
+    _resched = []
+    for _bad in sitelib._self_test_rescheduled_dates():
+        _resched.append(f"自己テスト失敗(sitelib._self_test_rescheduled_dates): {_bad}")
+    for _acc, _evs in _by_acc_ev.items():
+        for _p in _posts_by_acc.get(_acc, []):
+            _new = [d for d in sitelib.rescheduled_dates(_p.get('caption') or '', str(_p.get('timestamp') or '')[:10])
+                    if d >= today]
+            if not _new or any((_e.get('date') or '') <= d <= (_e.get('dateEnd') or _e.get('date') or '')
+                               for _e in _evs for d in _new):
+                continue
+            _code = (sitelib.IG_POST_RE.search(_p.get('permalink') or '') or [None, _p.get('permalink')])[1]
+            _resched.append(f"@{_acc}: 変更後 {', '.join(_new)} の回が無い ({_code})")
+    add('organizer_reschedule_unapplied', '主催が告知した日程変更が掲載に入っていない', sorted(set(_resched)),
+        '投稿を開き、該当の回の date / dateEnd / dateDisplay / 説明文 / 出典を直して rescheduled にする'
+        '(プレイブック §3.8)。載せていない催しの日程変更なら、投稿のショートコードを見送りの理由に書く')
+
     # 16z1c. time が、説明文に書いた開催時間と食い違う・欠けている(2026-10-08)。
     #        説明文は告知を読んで書いているので、そこに出た開催時間は time にもあるはず。
     #        主催の投稿が読めない回(個人アカウント・Web の告知・12件より古い投稿)は上の照合が

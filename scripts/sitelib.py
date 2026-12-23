@@ -620,6 +620,44 @@ class UnreadableDocument(Exception):
     """
 
 
+_RESCHED_MARK_RE = re.compile(r'変更後|延期後|振替(?:開催)?日|新(?:しい)?(?:開催)?日程')
+_RESCHED_DATE_RE = re.compile(r'(?:(20\d\d)\s*[年./]\s*)?(\d{1,2})\s*[月./]\s*(\d{1,2})(?!\s*[:：\d])')
+
+
+def rescheduled_dates(caption, posted_on):
+    """日程変更の告知から「変更後」の開催日(YYYY-MM-DD)を取る。年が無ければ投稿日より後の最初のその日。
+
+    読むのは「変更後」などの見出しから次の空き行の塊まで(120字)。変更前の日は数えない。"""
+    import datetime as _dt
+    text = unicodedata.normalize('NFKC', caption or '')
+    if not re.search(r'変更|延期|振替', text) or not re.match(r'\d{4}-\d\d-\d\d$', posted_on or ''):
+        return []
+    out = []
+    for m in _RESCHED_MARK_RE.finditer(text):
+        for d in _RESCHED_DATE_RE.finditer(text[m.end():m.end() + 120]):
+            y, mo, da = d.group(1), int(d.group(2)), int(d.group(3))
+            try:
+                v = _dt.date(int(y or posted_on[:4]), mo, da).isoformat()
+                if not y and v < posted_on:
+                    v = _dt.date(int(posted_on[:4]) + 1, mo, da).isoformat()
+            except ValueError:
+                continue
+            if v not in out:
+                out.append(v)
+    return out
+
+
+def _self_test_rescheduled_dates():
+    cases = [
+        ('【変更後の開催日程】\n2027年5月8日（土）10:00〜16:00\n2027年5月9日（日）10:00〜15:00', '2026-11-03',
+         ['2027-05-08', '2027-05-09']),
+        ('■ 変更前\n4月10日(土)・11日(日)\n■ 変更後\n4月11日(日)（1日開催）', '2026-12-21', ['2027-04-11']),
+        ('営業時間を変更します。5月8日は休み', '2026-11-03', []),
+    ]
+    return [f'{c[:20]!r}: 期待 {w} / 実際 {rescheduled_dates(c, p)}'
+            for c, p, w in cases if rescheduled_dates(c, p) != w]
+
+
 def pdf_page_of(url):
     """URL の #page=N(広報誌の PDF など、その回が載る頁)。無ければ None"""
     m = re.search(r'#(?:.*&)?page=(\d+)', url or '')
