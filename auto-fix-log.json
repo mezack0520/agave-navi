@@ -2205,6 +2205,14 @@
    "action": "fixed",
    "detail": "主催 @collect_plants_official が 11/3 の DfSaDYijwMc で 4/24-25 から 5/8-9 への変更を告知していた。会期を直し、旧日程のフライヤーを外した。同じ見落としを拾う検査を追加",
    "mailedOn": "2026-12-24"
+  },
+  {
+   "on": "2026-12-24",
+   "task": "event-monitor",
+   "kind": "dead_links",
+   "target": "greensnapmarche-yokohama-2027",
+   "action": "reviewed",
+   "detail": "手元の HEAD・GET は 200。403 は CI からだけ"
   }
  ]
 }

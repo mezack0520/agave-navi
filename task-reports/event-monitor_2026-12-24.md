@@ -8,3 +8,5 @@
 - site-health-check: 対象日でない(前回 12-21)
 - pending-judgments: 0件
 - 日次メールの合図: request-run.py mail を実行して push
+- メールに出た公式リンク切れ1件(GreenSnapMarche YOKOHAMA 2027、403): 手元の HEAD・GET は 200。CI からだけの 403 なので掲載はそのまま
+- メール送信を確認(lastMailedOn 2026-12-24)。clone 削除済み
