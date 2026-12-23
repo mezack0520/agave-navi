@@ -67,7 +67,10 @@ jobs:
         with: { python-version: '3.11' }
 
       - name: Install deps
-        run: pip install requests beautifulsoup4 lxml pillow pypdf
+        run: |
+          pip install requests beautifulsoup4 lxml pillow pypdf
+          # pypdf が読めない PDF(広報誌の飾りの多い頁)を pdftotext で読む(sitelib.pdf_to_text)
+          sudo apt-get install -y -q poppler-utils || (sudo apt-get update -q && sudo apt-get install -y -q poppler-utils) || true
 
       # push で入ったときは「何が変わったか」で巡回の要否を決める。
       # 巡回(外部サイトを叩く3ステップ)は6〜9分かかり、cancel-watch.json と

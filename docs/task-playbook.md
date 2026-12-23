@@ -269,7 +269,7 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
   順番は前回のレポートから決めず、`revisit=true` の見送りの reason と name に出る handle のうち、personal のものと watch-sources に居ないものを先に回す。
 - 主催公式サイトの「イベント一覧」と、生産者が投稿の末尾に貼る「出店・販売会予定」は、1回で巡業ぶんが取れる。
   取りこぼしを裏取りするときは、会場のイベント一覧まで開く。
-- 月別の巡回は当月から3か月先まで見る。主催はそのくらい前から告知する。
+- NextMeet の月別は coverage-sweep が当月から5か月先まで見る。大型の回と主催の年間予定はそのくらい前に出る。
 - 掲載済みの回の延期は、新しい回を探す検索語では拾えない。毎回1回 `多肉植物 OR アガベ イベント "中止" OR "延期" <対象月>` を検索する。
   主催の投稿に出たものは `organizer_post_span_differs` と `organizer_unlisted_dates` に出る。
 - アグリゲータとまとめブログは出典に使えない(`blockedUrlDomains`)。拾ったら主催の告知で裏取りする。
@@ -408,7 +408,7 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
 - カルーセルの2枚目以降は `/p/<code>/?img_index=N` で開く。全部の画像の URL は、`embed/captioned` の HTML の `edge_sidecar_to_children` にある `display_url` から取れる。
   ```js
   const html = await (await fetch('/p/<code>/embed/captioned/', {credentials:'include'})).text();
-  let seg = html.slice(html.indexOf('edge_sidecar_to_children'), html.indexOf('edge_sidecar_to_children') + 40000);
+  let seg = html.slice(html.indexOf('edge_sidecar_to_children'), html.indexOf('edge_sidecar_to_children') + 200000);
   for (let k = 0; k < 6; k++) seg = seg.replace(/\\\\/g, '\\').replace(/\\"/g, '"').replace(/\\\//g, '/');
   seg = seg.split('\x5cu0026').join('&').replace(/u00253D/g, '%3D').replace(/u0026/g, '&');
   [...seg.matchAll(/"display_url"\s*:\s*"([^"]+)"/g)].map(m => m[1]);

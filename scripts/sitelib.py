@@ -425,6 +425,7 @@ TAG_SLUG_REDIRECTS = {'tag-22145fa5': 'ポップアップ', 'tag-26e09946': 'ビ
 # 「サンシャインシティ文化会館ビル 2階 展示ホールD-1〜4」等で、この完全一致キーに
 # 当たる回が無く、頁が立たない死んだ対応だった(audit venue_romaji_unused が検出)。
 _VENUE_ROMAJI_RAW = {'山下公園おまつり広場':'yamashita-park-omatsuri-hiroba',
+                'アンフォーレ':'anforet','ツインメッセ静岡':'twin-messe-shizuoka','丸亀市市民交流活動センター マルタス':'marutasu',
                 'キヤッセ羽生':'kiyasse-hanyu',   # 2026-12-18 petit to Wonder Market 第2回で3件
                 '平田ナーセリー小戸店':'hirata-nursery-odo',   # 2026-12-17 キセロフェスティバルで4件
                 'ときわミュージアム':'tokiwa-museum',   # 2026-12-17 ときわ公園表記の回を揃えて3件
@@ -503,6 +504,9 @@ VENUE_ROMAJI_MIN_EVENTS = 3
 # GitHub Pages はサーバ側リダイレクトを持てないので、
 # generate-landing-pages.py が meta refresh + canonical の中継頁を出す。
 _VENUE_REDIRECTS_RAW = {
+    'v-20f46a58': 'アンフォーレ',
+    'v-e4b9e109': 'ツインメッセ静岡',
+    'v-001d0935': '丸亀市市民交流活動センター マルタス',
     'v-d5bc5822': '山下公園おまつり広場',
     'v-20967642': 'キヤッセ羽生',
     'v-a9fd2df4': '平田ナーセリー小戸店',
@@ -616,32 +620,51 @@ class UnreadableDocument(Exception):
     """
 
 
-def pdf_to_text(raw):
-    """PDF の bytes から本文を取る。pypdf → pdftotext の順に試す(2026-10-04)。
+def pdf_page_of(url):
+    """URL の #page=N(広報誌の PDF など、その回が載る頁)。無ければ None"""
+    m = re.search(r'#(?:.*&)?page=(\d+)', url or '')
+    return int(m.group(1)) if m else None
 
-    **出典が PDF の回は、PDF の生バイトを UTF-8 として読んでいた。**
-    mizunomori-aki-saboten-ten-2026-10 (みずの森の月間チラシ) は U+FFFD が
-    57万字になり、中止の語も開催日も1つも拾えないまま「見張っている」状態だった。
-    daily.yml は pypdf を入れる。どちらも無ければ UnreadableDocument。
+
+def pdf_to_text(raw, page=None):
+    """PDF の bytes から本文を取る。pypdf で読めない頁があれば pdftotext で読む。
+
+    page を渡すとその頁だけを読む。広報誌は他の催しの「中止」や日付を何十頁も持つ。
+    1頁の失敗(飾りの多い表紙で LimitReachedError など)で全体を捨てない。
+    どの頁も読めなければ UnreadableDocument。
     """
     import io as _io
+    import shutil as _sh
+    import subprocess as _sp
+    why = 'pypdf も pdftotext も無い'
+    texts, failed = [], 0
     try:
         import pypdf as _pypdf
-        r = _pypdf.PdfReader(_io.BytesIO(raw))
-        return '\n'.join((pg.extract_text() or '') for pg in r.pages)
+        pages = _pypdf.PdfReader(_io.BytesIO(raw)).pages
+        targets = [pages[page - 1]] if page and 0 < page <= len(pages) else list(pages)
+        for pg in targets:
+            try:
+                texts.append(pg.extract_text() or '')
+            except Exception as ex:                   # noqa: BLE001
+                failed += 1
+                why = type(ex).__name__
+        if texts and not failed:
+            return '\n'.join(texts)
     except ImportError:
         pass
     except Exception as ex:                           # noqa: BLE001
-        raise UnreadableDocument(f'PDF を解析できない: {type(ex).__name__}')
-    import shutil as _sh
-    import subprocess as _sp
+        why = type(ex).__name__
     if _sh.which('pdftotext'):
-        p = _sp.run(['pdftotext', '-layout', '-', '-'], input=raw,
+        rng = ['-f', str(page), '-l', str(page)] if page else []
+        p = _sp.run(['pdftotext', '-layout', *rng, '-', '-'], input=raw,
                     capture_output=True, timeout=60)
         if p.returncode == 0:
             return p.stdout.decode('utf-8', 'replace')
-        raise UnreadableDocument(f'pdftotext が失敗した: rc={p.returncode}')
-    raise UnreadableDocument('PDF を読む手段が無い(pypdf も pdftotext も無い)')
+        why += f' / pdftotext rc={p.returncode}'
+    if texts:
+        print(f'  ⚠ PDF の {failed} 頁を読めず飛ばした({why})')
+        return '\n'.join(texts)
+    raise UnreadableDocument(f'PDF を読めない: {why}')
 
 
 def is_pdf(raw, content_type=None):
@@ -649,7 +672,7 @@ def is_pdf(raw, content_type=None):
             or 'application/pdf' in (content_type or '').lower())
 
 
-def decode_html(raw, content_type=None):
+def decode_html(raw, content_type=None, page=None):
     """bytes を文字列にする。応答ヘッダ → meta の charset → UTF-8 の順に見る。
     PDF は pdf_to_text で本文を取る(2026-10-04)。
 
@@ -659,7 +682,7 @@ def decode_html(raw, content_type=None):
     書かれていた。見張っているように見えて、何も読めていなかった。
     """
     if is_pdf(raw, content_type):
-        return pdf_to_text(raw)
+        return pdf_to_text(raw, page)
     cs = None
     m = re.search(r'charset=["\']?([A-Za-z0-9_\-]+)', content_type or '', re.I)
     if m:
@@ -736,7 +759,7 @@ def fetch_text(url, timeout=20, retries=2, wait=3.0, ua=None, headers=None):
     for attempt in range(retries + 1):
         try:
             with _ureq.urlopen(req, timeout=timeout) as r:
-                return decode_html(r.read(), r.headers.get('Content-Type'))
+                return decode_html(r.read(), r.headers.get('Content-Type'), pdf_page_of(url))
         except UnreadableDocument:
             raise                                     # 引き直しても同じ
         except _uerr.HTTPError as ex:

@@ -2,114 +2,6 @@
  "_note": "日次メールの項目を朝のタスクが直した記録。scripts/log-fix.py が書き、build-health-mail.py が未送信分を「今日直したもの」に出して mailedOn を付ける",
  "items": [
   {
-   "on": "2026-11-23",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "VESSEL meets だいだら植物店（FLOWER WAGON POPUP） (2026-11-23)",
-   "action": "rejected",
-   "detail": "主催 @daidara.plants DgAHIY2OlZf。切り花の移動花屋POPUP(outOfScopeGenres)",
-   "mailedOn": "2026-11-23"
-  },
-  {
-   "on": "2026-11-23",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "土に還る言葉 vol.01 (2026-11-28)",
-   "action": "rejected",
-   "detail": "土づくり・コンポストのプログラムで即売会ではない(outOfScopeGenres)",
-   "mailedOn": "2026-11-23"
-  },
-  {
-   "on": "2026-11-23",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "浜町みどりマーケット (2026-12-04)",
-   "action": "reviewed",
-   "detail": "見送り済みの HAMACHO MIDORI MARKET。aliases に NextMeet の呼び名を足した。出展者は6組のまま",
-   "mailedOn": "2026-11-23"
-  },
-  {
-   "on": "2026-11-23",
-   "task": "agave-event-update",
-   "kind": "cancel_suspects",
-   "target": "bsj-meeting-osaka-2026-11",
-   "action": "reviewed",
-   "detail": "公式頁は開催予定のまま。cancel-reviewed.json に記録",
-   "mailedOn": "2026-11-23"
-  },
-  {
-   "on": "2026-11-23",
-   "task": "agave-event-update",
-   "kind": "cancel_suspects",
-   "target": "hanatomofesta-2026",
-   "action": "fixed",
-   "detail": "公式頁は開催予定のまま。admission を前売1,500円・当日2,500円に直した",
-   "mailedOn": "2026-11-23"
-  },
-  {
-   "on": "2026-11-23",
-   "task": "agave-event-update",
-   "kind": "organizer_unlisted_dates",
-   "target": "@goodthings.jp 2026-11-23",
-   "action": "fixed",
-   "detail": "11/23 は前売りチケットの販売の終わり。ig-organizer-watch.py の month_days が『前売り…は11/23まで』を落とすよう直した。掲載中の回の sourceUrl・admission・aliases を DgCfy7GRFr3 で更新",
-   "mailedOn": "2026-11-23"
-  },
-  {
-   "on": "2026-11-23",
-   "task": "agave-event-update",
-   "kind": "rejected_revisit_stale",
-   "target": "monster-plants-kagawa-2027-03",
-   "action": "reviewed",
-   "detail": "@heart_plants に新しい情報なし。revisitedOn を更新",
-   "mailedOn": "2026-11-23"
-  },
-  {
-   "on": "2026-11-23",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "多肉感謝祭2026（多肉屋GPK） (2026-12-19)",
-   "action": "listed",
-   "detail": "主催 @seiji4240 DgBywC1GqC9。POPUP出店と多肉販売会あり(storeSale.include)",
-   "mailedOn": "2026-11-23"
-  },
-  {
-   "on": "2026-11-23",
-   "task": "agave-event-update",
-   "kind": "organizer_unlisted_dates",
-   "target": "@botalife_pachy 2026-12-26,2026-12-27",
-   "action": "listed",
-   "detail": "焼津 植物忘年会 を主催の告知 Df_8tmxSl18 で掲載",
-   "mailedOn": "2026-11-23"
-  },
-  {
-   "on": "2026-11-23",
-   "task": "agave-event-update",
-   "kind": "truncated_unresolved",
-   "target": "第9回 多肉と雑貨 福山deマルシェ / 時の輪郭 / 多肉感謝祭2026",
-   "action": "listed",
-   "detail": "切れた見出し3件はいずれも主催の告知で裏取りして掲載",
-   "mailedOn": "2026-11-23"
-  },
-  {
-   "on": "2026-11-23",
-   "task": "event-monitor",
-   "kind": "organizer_name_variant",
-   "target": "@heart_plants agave-summit-osaka-2026-11",
-   "action": "fixed",
-   "detail": "主催名 Heartplants を最新の回と主催の表記 Heartplants. に揃えた",
-   "mailedOn": "2026-11-23"
-  },
-  {
-   "on": "2026-11-23",
-   "task": "event-monitor",
-   "kind": "organizer_name_variant",
-   "target": "@temo2929 temonone-hanbaikai-hitotubu-vintage-2026-10",
-   "action": "fixed",
-   "detail": "主催名 てものね を多肉もぶれ2回と同じ temo（てものね）に揃えた",
-   "mailedOn": "2026-11-23"
-  },
-  {
    "on": "2026-11-24",
    "task": "agave-event-update",
    "kind": "rejected_revisit_due",
@@ -2258,6 +2150,46 @@
    "target": "今朝のアイキャッチ4件",
    "action": "fixed",
    "detail": "image-health-check が本番反映前の画像を 404 と見て消した。自サイトの画像は repo のファイルで見るように直し、4件を戻した"
+  },
+  {
+   "on": "2026-12-24",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "桃色マルシェ vol.1 〜初売り〜 (2027-01-17)",
+   "action": "listed",
+   "detail": "主催 @momoiro_tani_club の告知 DgtmbGYn-lM で裏取り"
+  },
+  {
+   "on": "2026-12-24",
+   "task": "agave-event-update",
+   "kind": "organizer_unlisted_dates",
+   "target": "Lier.多肉フェスティバル 2〜5月の巡業",
+   "action": "listed",
+   "detail": "主催 @lier_succulent の日程表 DhSlCMnEtdi。会場の決まった28回と、県まで決まった13回を掲載。県の決まらない2回は保留"
+  },
+  {
+   "on": "2026-12-24",
+   "task": "agave-event-update",
+   "kind": "tbd_start_near",
+   "target": "santafe-shunensai-2027-02",
+   "action": "fixed",
+   "detail": "会場(アンフォーレ)と時間、出店82店が主催 @greensanta2020 DhH_0MFEjbj で出たので記入"
+  },
+  {
+   "on": "2026-12-24",
+   "task": "agave-event-update",
+   "kind": "cancel_watch_undecodable",
+   "target": "yabuki-kokotto-taniku-ten-2026-12",
+   "action": "fixed",
+   "detail": "広報誌の PDF を pypdf が読めなかった。該当の頁だけを pdftotext で読むようにした"
+  },
+  {
+   "on": "2026-12-24",
+   "task": "agave-event-update",
+   "kind": "rejected_revisit_stale",
+   "target": "shokuchu-shokubutsu-vol3-2027-02",
+   "action": "fixed",
+   "detail": "掲載済みの しょくぶつちゅうどく vol.3 と同じ回だった。保留を消し、別の書き方を aliases に追加"
   }
  ]
 }

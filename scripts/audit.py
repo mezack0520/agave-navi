@@ -1439,6 +1439,10 @@ def main():
             if (len(_locs) == len(_es) and None not in _locs and
                     len(_tms) == len(_es) and None not in _tms and '' not in _tms):
                 continue
+            # 主催の巡業の日程表(1投稿)から立てた、県の違う回どうし
+            _prefs = [x.get('prefecture') for x in _es]
+            if all(_prefs) and len(set(_prefs)) == len(_prefs):
+                continue
             dup_src.append(f"{d}: {', '.join(sorted(slugs))} が同じ出典 {u[:60]} を持つ")
     # 9k-3. 詳細頁の本文が「入場は無料です。」と言っているのに admission が有料。
     #     build-detail-pages は同じ規則を2か所に持っていて、FAQ側だけが
