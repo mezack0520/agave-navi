@@ -1,7 +1,627 @@
 {
   "_note": "events.json の差分の記録。scripts/track-updates.py が build-all.sh の先頭で積む。TOPの更新欄と feeds/updates.xml の元。来場の判断が変わることだけを採る(掲載/中止/延期/取り消し/日程変更/会場変更)。status の upcoming→past、説明文・画像・タグの変化は採らない。広く採るとノイズで埋まって読まれなくなる。保持は直近120件。",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "items": [
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "konosu-christmas-market-bizarre-park-2026-12",
+      "name": "鴻巣クリスマスマーケット 〜古着とマルシェ〜",
+      "date": "2026-12-26",
+      "dateEnd": "2026-12-27",
+      "prefecture": "埼玉",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "yamashiro-aisenen-shinshun-2027-01",
+      "name": "山城愛仙園 新春展示即売会（2027年）",
+      "date": "2027-01-02",
+      "dateEnd": "2027-01-11",
+      "prefecture": "大阪",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "ishecolle-shinshun-fukugacha-toyohashi-2027-01",
+      "name": "ISHECOLLE®︎SHOP 2027 新春福ガチャイベント",
+      "date": "2027-01-02",
+      "dateEnd": "2027-01-03",
+      "prefecture": "愛知",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "momoiro-marche-vol1-hatsuuri-fukushima-2027-01",
+      "name": "桃色マルシェ vol.1 〜初売り〜",
+      "date": "2027-01-17",
+      "dateEnd": "2027-01-17",
+      "prefecture": "福島",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "akagi-engei-taniku-hanbaikai-isesaki-2027-01",
+      "name": "花土有楽 あかぎ園芸 多肉植物販売会＆寄植え教室（2027年1月）",
+      "date": "2027-01-24",
+      "dateEnd": "2027-01-24",
+      "prefecture": "群馬",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "tanikuya-mameya-lovely-rose-okayama-2027-01",
+      "name": "多肉屋豆屋 〜ラブリーローズで会いましょう〜",
+      "date": "2027-01-24",
+      "dateEnd": "2027-01-24",
+      "prefecture": "岡山",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-matsumoto-nansho-2027-01",
+      "name": "Lier.多肉フェスティバル in 松本 南松ホール",
+      "date": "2027-01-30",
+      "dateEnd": "2027-01-30",
+      "prefecture": "長野",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-mito-2027-01",
+      "name": "Lier.多肉フェスティバル in 水戸",
+      "date": "2027-01-31",
+      "dateEnd": "2027-01-31",
+      "prefecture": "茨城",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "akagi-engei-taniku-hanbaikai-isesaki-2027-02",
+      "name": "花土有楽 あかぎ園芸 多肉植物販売会＆寄植え教室（2027年2月）",
+      "date": "2027-02-06",
+      "dateEnd": "2027-02-06",
+      "prefecture": "群馬",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-yamanashi-2027-02",
+      "name": "Lier.多肉フェスティバル in 山梨",
+      "date": "2027-02-06",
+      "dateEnd": "2027-02-06",
+      "prefecture": "山梨",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-marugame-2027-02",
+      "name": "Lier.多肉フェスティバル in 丸亀（2027年2月）",
+      "date": "2027-02-12",
+      "dateEnd": "2027-02-12",
+      "prefecture": "香川",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-komatsushima-2027-02",
+      "name": "Lier.多肉フェスティバル in 小松島",
+      "date": "2027-02-13",
+      "dateEnd": "2027-02-13",
+      "prefecture": "徳島",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-kochi-jibasan-2027-02",
+      "name": "Lier.多肉フェスティバル in 高知ぢばさんセンター",
+      "date": "2027-02-14",
+      "dateEnd": "2027-02-14",
+      "prefecture": "高知",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-osaka-2027-02",
+      "name": "Lier.多肉フェスティバル in 大阪 ハナミズキホール",
+      "date": "2027-02-20",
+      "dateEnd": "2027-02-20",
+      "prefecture": "大阪",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "agave-traive-matsusaka-2027-02",
+      "name": "AGAVE TRAIVE アガベトライブ",
+      "date": "2027-02-21",
+      "dateEnd": "2027-02-21",
+      "prefecture": "三重",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-kurashiki-2027-02",
+      "name": "Lier.多肉フェスティバル in 倉敷",
+      "date": "2027-02-21",
+      "dateEnd": "2027-02-21",
+      "prefecture": "岡山",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-hiroshima-2027-02",
+      "name": "Lier.多肉フェスティバル in 広島（2027年2月）",
+      "date": "2027-02-22",
+      "dateEnd": "2027-02-22",
+      "prefecture": "広島",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-munakata-2027-02",
+      "name": "Lier.多肉フェスティバル in 宗像（2027年2月）",
+      "date": "2027-02-23",
+      "dateEnd": "2027-02-23",
+      "prefecture": "福岡",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-yonezawa-2027-02",
+      "name": "Lier.多肉フェスティバル in 米沢",
+      "date": "2027-02-27",
+      "dateEnd": "2027-02-27",
+      "prefecture": "山形",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-nakanojo-2027-02",
+      "name": "Lier.多肉フェスティバル in 中之条",
+      "date": "2027-02-28",
+      "dateEnd": "2027-02-28",
+      "prefecture": "群馬",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-kaisei-2027-03",
+      "name": "Lier.多肉フェスティバル in 開成",
+      "date": "2027-03-05",
+      "dateEnd": "2027-03-05",
+      "prefecture": "神奈川",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-tsuchiura-2027-03",
+      "name": "Lier.多肉フェスティバル in 土浦",
+      "date": "2027-03-06",
+      "dateEnd": "2027-03-06",
+      "prefecture": "茨城",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-utsunomiya-2027-03",
+      "name": "Lier.多肉フェスティバル in 宇都宮（2027年3月）",
+      "date": "2027-03-06",
+      "dateEnd": "2027-03-06",
+      "prefecture": "栃木",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-kumagaya-2027-03",
+      "name": "Lier.多肉フェスティバル in 熊谷",
+      "date": "2027-03-07",
+      "dateEnd": "2027-03-07",
+      "prefecture": "埼玉",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-shizuoka-twinmesse-2027-03",
+      "name": "Lier.多肉フェスティバル in 静岡 ツインメッセ",
+      "date": "2027-03-08",
+      "dateEnd": "2027-03-08",
+      "prefecture": "静岡",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "local-plants-market-oita-2027-03",
+      "name": "LOCAL PLANTS MARKET",
+      "date": "2027-03-13",
+      "dateEnd": "2027-03-14",
+      "prefecture": "大分",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "pavone-giardino-mini-plant-flea-kuki-2027-03",
+      "name": "ミニ植物フリマ（Pavone Giardino）",
+      "date": "2027-03-14",
+      "dateEnd": "2027-03-14",
+      "prefecture": "埼玉",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-wakayama-2027-03",
+      "name": "Lier.多肉フェスティバル in 和歌山",
+      "date": "2027-03-19",
+      "dateEnd": "2027-03-19",
+      "prefecture": "和歌山",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-maibara-2027-03",
+      "name": "Lier.多肉フェスティバル in 米原",
+      "date": "2027-03-20",
+      "dateEnd": "2027-03-20",
+      "prefecture": "滋賀",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-matsumoto-shinmai-2027-03",
+      "name": "Lier.多肉フェスティバル in 松本 信毎メディアガーデン",
+      "date": "2027-03-22",
+      "dateEnd": "2027-03-22",
+      "prefecture": "長野",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-mie-2027-03",
+      "name": "Lier.多肉フェスティバル in 三重",
+      "date": "2027-03-27",
+      "dateEnd": "2027-03-27",
+      "prefecture": "三重",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-kyoto-2027-03",
+      "name": "Lier.多肉フェスティバル in 京都",
+      "date": "2027-03-27",
+      "dateEnd": "2027-03-27",
+      "prefecture": "京都",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-aichi-2027-03",
+      "name": "Lier.多肉フェスティバル in 愛知",
+      "date": "2027-03-28",
+      "dateEnd": "2027-03-28",
+      "prefecture": "愛知",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-hyogo-2027-03",
+      "name": "Lier.多肉フェスティバル in 兵庫",
+      "date": "2027-03-28",
+      "dateEnd": "2027-03-28",
+      "prefecture": "兵庫",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-iwaki-2027-04",
+      "name": "Lier.多肉フェスティバル in いわき",
+      "date": "2027-04-02",
+      "dateEnd": "2027-04-02",
+      "prefecture": "福島",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "bizarreplants-outlet-vol6-tsu-2027-04",
+      "name": "Bizarre plants outlet ver.6",
+      "date": "2027-04-04",
+      "dateEnd": "2027-04-04",
+      "prefecture": "三重",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-hachinohe-2027-04",
+      "name": "Lier.多肉フェスティバル in 八戸",
+      "date": "2027-04-04",
+      "dateEnd": "2027-04-04",
+      "prefecture": "青森",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-akita-2027-04",
+      "name": "Lier.多肉フェスティバル in 秋田",
+      "date": "2027-04-05",
+      "dateEnd": "2027-04-05",
+      "prefecture": "秋田",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "bts-2nd-beppu-taniku-show-oita-2027-04",
+      "name": "BTS 2nd（べっぷ多肉ショー 2回目）",
+      "date": "2027-04-10",
+      "dateEnd": "2027-04-10",
+      "prefecture": "大分",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "sakigake-tanikusai-2nd-oita-2027-04",
+      "name": "魁！多肉祭！（2027年）",
+      "date": "2027-04-10",
+      "dateEnd": "2027-04-10",
+      "prefecture": "大分",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-iwakuni-2027-04",
+      "name": "Lier.多肉フェスティバル in 岩国",
+      "date": "2027-04-16",
+      "dateEnd": "2027-04-16",
+      "prefecture": "山口",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-izumo-2027-04",
+      "name": "Lier.多肉フェスティバル in 出雲",
+      "date": "2027-04-17",
+      "dateEnd": "2027-04-17",
+      "prefecture": "島根",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-fujinomiya-2027-04",
+      "name": "Lier.多肉フェスティバル in 富士宮",
+      "date": "2027-04-17",
+      "dateEnd": "2027-04-17",
+      "prefecture": "静岡",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-kurayoshi-2027-04",
+      "name": "Lier.多肉フェスティバル in 倉吉",
+      "date": "2027-04-18",
+      "dateEnd": "2027-04-18",
+      "prefecture": "鳥取",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-utsunomiya-2027-04",
+      "name": "Lier.多肉フェスティバル in 宇都宮（2027年4月）",
+      "date": "2027-04-18",
+      "dateEnd": "2027-04-18",
+      "prefecture": "栃木",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-okayama-2027-04",
+      "name": "Lier.多肉フェスティバル in 岡山（2027年4月）",
+      "date": "2027-04-19",
+      "dateEnd": "2027-04-19",
+      "prefecture": "岡山",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "hortisan-2nd-shibuya-2027-04",
+      "name": "第2回 HORTISAN ― Branch Out",
+      "date": "2027-04-25",
+      "dateEnd": "2027-04-25",
+      "prefecture": "東京",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "tanifes-vol7-asahikawa-2027-04",
+      "name": "くぅふくあったマルシェ 多肉FESTIVAL Vol.7（タニフェス）",
+      "date": "2027-04-29",
+      "dateEnd": "2027-04-29",
+      "prefecture": "北海道",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "picnic-garden-ais-newbase-aizu-2027-04",
+      "name": "ピクニックガーデン in I'S NEWBASE（あいずニューベース）",
+      "date": "2027-04-29",
+      "dateEnd": "2027-04-29",
+      "prefecture": "福島",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "picnic-garden-okumatsushima-2027-05",
+      "name": "ピクニックガーデン in 奥松島クラブハウス",
+      "date": "2027-05-01",
+      "dateEnd": "2027-05-01",
+      "prefecture": "宮城",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-ehime-2027-05",
+      "name": "Lier.多肉フェスティバル in 愛媛",
+      "date": "2027-05-07",
+      "dateEnd": "2027-05-07",
+      "prefecture": "愛媛",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-marugame-2027-05",
+      "name": "Lier.多肉フェスティバル in 丸亀（2027年5月）",
+      "date": "2027-05-08",
+      "dateEnd": "2027-05-08",
+      "prefecture": "香川",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "green-base-awaji-2027-05",
+      "name": "GREEN BASE AWAJI 2027",
+      "date": "2027-05-09",
+      "dateEnd": "2027-05-09",
+      "prefecture": "兵庫",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-kochi-tsutaya-2027-05",
+      "name": "Lier.多肉フェスティバル in 高知 蔦屋書店（2027年5月）",
+      "date": "2027-05-09",
+      "dateEnd": "2027-05-09",
+      "prefecture": "高知",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "the-botanical-world-vol4-2027-05",
+      "name": "THE BOTANICAL WORLD vol.4",
+      "date": "2027-05-15",
+      "dateEnd": "2027-05-16",
+      "prefecture": "福岡",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-miyazaki-2027-05",
+      "name": "Lier.多肉フェスティバル in 宮崎",
+      "date": "2027-05-22",
+      "dateEnd": "2027-05-22",
+      "prefecture": "宮崎",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-kagoshima-2027-05",
+      "name": "Lier.多肉フェスティバル in 鹿児島",
+      "date": "2027-05-23",
+      "dateEnd": "2027-05-23",
+      "prefecture": "鹿児島",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-tamana-2027-05",
+      "name": "Lier.多肉フェスティバル in 玉名（2027年5月）",
+      "date": "2027-05-24",
+      "dateEnd": "2027-05-24",
+      "prefecture": "熊本",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "lier-taniku-festival-tochigi-taishodo-2027-05",
+      "name": "Lier.多肉フェスティバル in 栃木 大正堂",
+      "date": "2027-05-29",
+      "dateEnd": "2027-05-30",
+      "prefecture": "栃木",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "picnic-garden-takizawa-2027-06",
+      "name": "ピクニックガーデン in ビッグルーフ滝沢（2027年6月）",
+      "date": "2027-06-13",
+      "dateEnd": "2027-06-13",
+      "prefecture": "岩手",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "picnic-garden-sendai-2027-08",
+      "name": "ピクニックガーデン in せんだい農業園芸センター（2027年8月）",
+      "date": "2027-08-01",
+      "dateEnd": "2027-08-01",
+      "prefecture": "宮城",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-24",
+      "kind": "listed",
+      "slug": "picnic-garden-hara-warakuko-aizu-2027-09",
+      "name": "ピクニックガーデン in はら笑楽交",
+      "date": "2027-09-12",
+      "dateEnd": "2027-09-12",
+      "prefecture": "福島",
+      "detail": ""
+    },
     {
       "on": "2026-12-23",
       "kind": "cancelled",
@@ -580,626 +1200,6 @@
       "date": "2027-01-04",
       "dateEnd": "2027-01-04",
       "prefecture": "東京",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-10",
-      "kind": "listed",
-      "slug": "collectors-plant-fair-musashino-kadan-2027-02",
-      "name": "Collectors' Plant Fair（PlantCentre 武蔵野花壇）",
-      "date": "2027-02-20",
-      "dateEnd": "2027-02-21",
-      "prefecture": "埼玉",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-10",
-      "kind": "listed",
-      "slug": "moss-fes-inazawa-2027-03",
-      "name": "第1回 多肉植物イベント「MOSSフェス」",
-      "date": "2027-03-19",
-      "dateEnd": "2027-03-20",
-      "prefecture": "愛知",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-09",
-      "kind": "listed",
-      "slug": "iimono-revolution-26winter-1st-chikushino-2026-12",
-      "name": "イイモノレボリューション26冬 1Stage（Yubisakino Jyunin）",
-      "date": "2026-12-19",
-      "dateEnd": "2026-12-28",
-      "prefecture": "福岡",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-09",
-      "kind": "listed",
-      "slug": "sumori-open-garden-natori-2026-12",
-      "name": "sumori Open garden 冬（スモリの家）",
-      "date": "2026-12-19",
-      "dateEnd": "2026-12-19",
-      "prefecture": "宮城",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-09",
-      "kind": "listed",
-      "slug": "iimono-revolution-26winter-2nd-chikushino-2027-01",
-      "name": "イイモノレボリューション26冬 2Stage（Yubisakino Jyunin）",
-      "date": "2027-01-09",
-      "dateEnd": "2027-01-18",
-      "prefecture": "福岡",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-09",
-      "kind": "listed",
-      "slug": "iimono-revolution-26winter-3rd-chikushino-2027-01",
-      "name": "イイモノレボリューション26冬 3Stage（Yubisakino Jyunin）",
-      "date": "2027-01-23",
-      "dateEnd": "2027-01-25",
-      "prefecture": "福岡",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-09",
-      "kind": "listed",
-      "slug": "itoshima-bariyoka-taniku-ichi-7th-2027-01",
-      "name": "第7回 糸島ばりよか多肉市（リベンジ開催）",
-      "date": "2027-01-17",
-      "dateEnd": "2027-01-17",
-      "prefecture": "福岡",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-09",
-      "kind": "listed",
-      "slug": "succulent-party-vol6-yamaharu-hamamatsu-2027-01",
-      "name": "Succulent Party Vol.6（やまはる園芸）",
-      "date": "2027-01-30",
-      "dateEnd": "2027-01-30",
-      "prefecture": "静岡",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-08",
-      "kind": "listed",
-      "slug": "botalife-euphorbia-fair-2nd-2026-12",
-      "name": "ボタらいふ Euphorbia Fair 第2弾",
-      "date": "2026-12-12",
-      "dateEnd": "2026-12-13",
-      "prefecture": "静岡",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-08",
-      "kind": "listed",
-      "slug": "nouka-taniku-hanbaikai-yoshimi-2026-12",
-      "name": "ビニールハウス「農花」多肉植物販売会",
-      "date": "2026-12-13",
-      "dateEnd": "2026-12-13",
-      "prefecture": "埼玉",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-08",
-      "kind": "listed",
-      "slug": "taniku-viva-marche-wonderland-honjo-2026-12",
-      "name": "多肉と雑貨のビバマルシェ with 多肉ワンダーランド",
-      "date": "2026-12-20",
-      "dateEnd": "2026-12-20",
-      "prefecture": "埼玉",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-08",
-      "kind": "listed",
-      "slug": "king-plants-sunday-iwaki-izumi-2027-01",
-      "name": "キングプランツ in ホームセンターサンデー いわき泉店（2027年1月）",
-      "date": "2027-01-16",
-      "dateEnd": "2027-01-17",
-      "prefecture": "福島",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-08",
-      "kind": "listed",
-      "slug": "taniku-viva-marche-1st-honjo-2027-01",
-      "name": "多肉と雑貨のビバマルシェ 第1回",
-      "date": "2027-01-17",
-      "dateEnd": "2027-01-17",
-      "prefecture": "埼玉",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-08",
-      "kind": "listed",
-      "slug": "taniku-viva-marche-2nd-honjo-2027-02",
-      "name": "多肉と雑貨のビバマルシェ 第2回",
-      "date": "2027-02-28",
-      "dateEnd": "2027-02-28",
-      "prefecture": "埼玉",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-08",
-      "kind": "listed",
-      "slug": "kinshakusai-spring-2027-03",
-      "name": "春の金鯱祭（2027年3月）",
-      "date": "2027-03-07",
-      "dateEnd": "2027-03-07",
-      "prefecture": "愛知",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-07",
-      "kind": "listed",
-      "slug": "mellow-new-year-popup-toon-2027-01",
-      "name": "MELLOW NEW YEAR POP UP",
-      "date": "2027-01-01",
-      "dateEnd": "2027-01-03",
-      "prefecture": "愛媛",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-07",
-      "kind": "listed",
-      "slug": "ibatama-vol10-2027-02",
-      "name": "いばたま vol.10",
-      "date": "2027-02-28",
-      "dateEnd": "2027-02-28",
-      "prefecture": "茨城",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-07",
-      "kind": "listed",
-      "slug": "jss-taniku-ichi-takasaki-2027-04",
-      "name": "JSS多肉市（2027年4月・高崎）",
-      "date": "2027-04-18",
-      "dateEnd": "2027-04-18",
-      "prefecture": "群馬",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-07",
-      "kind": "listed",
-      "slug": "smokeywood-azito-nakayama-plants-higashiosaka-2026-12",
-      "name": "SPECIAL EVENT AZITO（SmokeyWood × NAKAYAMA PLANTS）",
-      "date": "2026-12-20",
-      "dateEnd": "2026-12-20",
-      "prefecture": "大阪",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-07",
-      "kind": "listed",
-      "slug": "mt-fuji-plants-5th-anniversary-chapter1-kofu-2027-01",
-      "name": "Mt.Fuji Plants 5周年祭 5TH ANNIVERSARY — CHAPTER 1",
-      "date": "2027-01-09",
-      "dateEnd": "2027-01-10",
-      "prefecture": "山梨",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-07",
-      "kind": "listed",
-      "slug": "mt-fuji-plants-5th-anniversary-chapter2-kofu-2027-01",
-      "name": "Mt.Fuji Plants 5周年祭 5TH ANNIVERSARY — CHAPTER 2",
-      "date": "2027-01-16",
-      "dateEnd": "2027-01-17",
-      "prefecture": "山梨",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-06",
-      "kind": "listed",
-      "slug": "kashiwaya-shoten-farm-sale-takagi-2026-12",
-      "name": "柏屋商店 農場直売会",
-      "date": "2026-12-12",
-      "dateEnd": "2026-12-13",
-      "prefecture": "長野",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-06",
-      "kind": "listed",
-      "slug": "iggy-popup-daidara-plants-fukui-2026-12",
-      "name": "iggy POP UP ビカクシダ販売会（だいだら植物店）",
-      "date": "2026-12-12",
-      "dateEnd": "2026-12-12",
-      "prefecture": "福井",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-06",
-      "kind": "listed",
-      "slug": "natural-finkees-2nd-kitakyushu-2026-12",
-      "name": "NATURAL FINKEES 2nd（ナチュラルフィンキーズ）",
-      "date": "2026-12-19",
-      "dateEnd": "2026-12-19",
-      "prefecture": "福岡",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-06",
-      "kind": "listed",
-      "slug": "cosmo-fes-3rd-kobayashi-2027-02",
-      "name": "第3回 COSMOフェス",
-      "date": "2027-02-21",
-      "dateEnd": "2027-02-21",
-      "prefecture": "宮崎",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-06",
-      "kind": "listed",
-      "slug": "platycerium-exhibition-2nd-osaka-2027-03",
-      "name": "Platycerium Exhibition 2nd 〜第二回ビカクシダ展示会〜",
-      "date": "2027-03-27",
-      "dateEnd": "2027-03-27",
-      "prefecture": "大阪",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-05",
-      "kind": "listed",
-      "slug": "garden-marche-4th-succulents-plant-niihama-2026-12",
-      "name": "Garden Marche 4th（サキュレントプラント・新居浜）",
-      "date": "2026-12-13",
-      "dateEnd": "2026-12-13",
-      "prefecture": "愛媛",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-05",
-      "kind": "listed",
-      "slug": "necomoss-bikakushida-protoleaf-futako-2026-12",
-      "name": "necomoss ビカクシダ販売会（プロトリーフ二子玉川本店）",
-      "date": "2026-12-13",
-      "dateEnd": "2026-12-13",
-      "prefecture": "東京",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-05",
-      "kind": "listed",
-      "slug": "botanical-market-bampaku-2027-04",
-      "name": "Botanical Market－暮らしを彩る緑の市－（万博記念公園）",
-      "date": "2027-04-24",
-      "dateEnd": "2027-04-25",
-      "prefecture": "大阪",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-04",
-      "kind": "listed",
-      "slug": "plants-peaked-n-basement-kitakyushu-2026-12",
-      "name": "Plants Peaked（2026年12月）",
-      "date": "2026-12-05",
-      "dateEnd": "2026-12-06",
-      "prefecture": "福岡",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-04",
-      "kind": "listed",
-      "slug": "cape-bulb-popup-kakusen-en-ikebukuro-2026-12",
-      "name": "Cape Bulb POP-UP「来て見て聞いて」（鶴仙園池袋店）",
-      "date": "2026-12-05",
-      "dateEnd": "2026-12-06",
-      "prefecture": "東京",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-04",
-      "kind": "listed",
-      "slug": "vandaka-plants-christmas-popup-ebisu-2026-12",
-      "name": "vandaka plants CHRISTMAS POP-UP（恵比寿ガーデンプレイス）",
-      "date": "2026-12-11",
-      "dateEnd": "2026-12-27",
-      "prefecture": "東京",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-04",
-      "kind": "listed",
-      "slug": "odd-scape-grand-open-sapporo-2026-12",
-      "name": "ODD SCAPE グランドオープン",
-      "date": "2026-12-12",
-      "dateEnd": "2026-12-12",
-      "prefecture": "北海道",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-04",
-      "kind": "listed",
-      "slug": "mifune-plants-hybrid-agave-popup-vol1-ogikubo-2026-12",
-      "name": "MIFUNE PLANTS HYBRID AGAVE POPUP EVENT vo.1",
-      "date": "2026-12-13",
-      "dateEnd": "2026-12-13",
-      "prefecture": "東京",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-04",
-      "kind": "listed",
-      "slug": "fuji-taniku-plants-marche-2026-12",
-      "name": "富士多肉プランツマルシェ（2026年12月）",
-      "date": "2026-12-26",
-      "dateEnd": "2026-12-26",
-      "prefecture": "静岡",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-04",
-      "kind": "listed",
-      "slug": "plants-dealer-hatsuuri-2027-oita",
-      "name": "HATSUURI 2027（PLANTS DEALER・BI NOAH CAUDEX 3店舗合同初売り）",
-      "date": "2027-01-01",
-      "dateEnd": "2027-01-02",
-      "prefecture": "大分",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-04",
-      "kind": "listed",
-      "slug": "green-base-market-vol2-nishikata-2027-04",
-      "name": "第2回 GREEN BASE MARKET",
-      "date": "2027-04-25",
-      "dateEnd": "2027-04-25",
-      "prefecture": "栃木",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-03",
-      "kind": "listed",
-      "slug": "granterrace-chikusei-taniku-sokubaikai-2026-12",
-      "name": "多肉植物即売会・ワークショップ（道の駅グランテラス筑西 2026年12月）",
-      "date": "2026-12-05",
-      "dateEnd": "2026-12-06",
-      "prefecture": "茨城",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-03",
-      "kind": "listed",
-      "slug": "the-garden-kohoku-taniku-final-fair-2026-12",
-      "name": "2026FINAL多肉フェア（ザ・ガーデン港北ニュータウン店）",
-      "date": "2026-12-05",
-      "dateEnd": "2026-12-06",
-      "prefecture": "神奈川",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-03",
-      "kind": "listed",
-      "slug": "grateful-days-11th-arakawa-engeiten-2026-12",
-      "name": "Grateful Days 〜 The 11th episode 還暦祭 〜",
-      "date": "2026-12-12",
-      "dateEnd": "2026-12-13",
-      "prefecture": "大阪",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-03",
-      "kind": "listed",
-      "slug": "hamimoro-kitaharima-2026-12",
-      "name": "はみもろ（2026年12月）",
-      "date": "2026-12-13",
-      "dateEnd": "2026-12-13",
-      "prefecture": "兵庫",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-03",
-      "kind": "listed",
-      "slug": "lahaina-rahachu-christmas-2026-12",
-      "name": "らはちゅ〜クリスマス",
-      "date": "2026-12-13",
-      "dateEnd": "2026-12-13",
-      "prefecture": "滋賀",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-03",
-      "kind": "listed",
-      "slug": "shiba-no-kaori-agave-echeveria-green-marche-2026-12",
-      "name": "芝の香×アガベ＆エケベリア Green Marche",
-      "date": "2026-12-13",
-      "dateEnd": "2026-12-13",
-      "prefecture": "栃木",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-03",
-      "kind": "listed",
-      "slug": "hatake-to-atelier-taniku-marche-utsunomiya-2026-12",
-      "name": "畑とアトリエ 多肉愛溢れる特別マルシェ",
-      "date": "2026-12-27",
-      "dateEnd": "2026-12-27",
-      "prefecture": "栃木",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-02",
-      "kind": "listed",
-      "slug": "cominical-fatday-takasaki-2026-12",
-      "name": "COMINICAL（コミニカル）",
-      "date": "2026-12-05",
-      "dateEnd": "2026-12-06",
-      "prefecture": "群馬",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-02",
-      "kind": "listed",
-      "slug": "botanical-plaza-hana-fukushima-2026-12",
-      "name": "BOTANICAL in ガーデンプラザ華 福島店",
-      "date": "2026-12-12",
-      "dateEnd": "2026-12-13",
-      "prefecture": "福島",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-02",
-      "kind": "listed",
-      "slug": "agave-coffee-tokidoki-watashi-fujioka-2026-12",
-      "name": "アガベとコーヒー時々私 × Fの集い × JUNKMEN",
-      "date": "2026-12-12",
-      "dateEnd": "2026-12-12",
-      "prefecture": "群馬",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-02",
-      "kind": "listed",
-      "slug": "plant-freaks-olinas-2026-12",
-      "name": "Plant Freaks in オリナス錦糸町 2026（12月）",
-      "date": "2026-12-19",
-      "dateEnd": "2026-12-20",
-      "prefecture": "東京",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-02",
-      "kind": "listed",
-      "slug": "hachiawase-fes-utazu-2027-01",
-      "name": "HACHIAWASE FES（鉢合わせフェス）",
-      "date": "2027-01-17",
-      "dateEnd": "2027-01-17",
-      "prefecture": "香川",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-01",
-      "kind": "listed",
-      "slug": "hanamichiru-taniku-hanbaikai-joyfulak-tonden-2026-12",
-      "name": "はなみちるさんの多肉販売会（ジョイフルエーケー屯田店）",
-      "date": "2026-12-05",
-      "dateEnd": "2026-12-06",
-      "prefecture": "北海道",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-01",
-      "kind": "listed",
-      "slug": "tanitomo-fes-kurashiki-2026-12",
-      "name": "タニトモフェス2026",
-      "date": "2026-12-06",
-      "dateEnd": "2026-12-06",
-      "prefecture": "岡山",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-01",
-      "kind": "listed",
-      "slug": "shokusai-shinshun-hatsuuri-dcm21-hamamatsu-2027-01",
-      "name": "植祭2027 新春初売り",
-      "date": "2027-01-09",
-      "dateEnd": "2027-01-10",
-      "prefecture": "静岡",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-01",
-      "kind": "listed",
-      "slug": "plants-fes-vol5-ehime-2027-03",
-      "name": "PLANTS FES vol.5",
-      "date": "2027-03-21",
-      "dateEnd": "2027-03-22",
-      "prefecture": "愛媛",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-01",
-      "kind": "listed",
-      "slug": "kkt-taniku-fes-vol7-2027-03",
-      "name": "KKT多肉FES vol.7",
-      "date": "2027-03-28",
-      "dateEnd": "2027-03-28",
-      "prefecture": "東京",
-      "detail": ""
-    },
-    {
-      "on": "2026-11-30",
-      "kind": "listed",
-      "slug": "chie-gotoh-taniku-yoseue-hachi-shironeko-kamakura-2026-12",
-      "name": "chie gotoh 多肉植物寄せ植え＆植木鉢 販売会",
-      "date": "2026-12-19",
-      "dateEnd": "2026-12-19",
-      "prefecture": "神奈川",
-      "detail": ""
-    },
-    {
-      "on": "2026-11-30",
-      "kind": "listed",
-      "slug": "species-nursery-yocto-plants-the-garden-kohoku-2026-12",
-      "name": "SPECIES NURSERY × Yocto plants スペシャル販売イベント（ザ・ガーデン港北ニュータウン店）",
-      "date": "2026-12-19",
-      "dateEnd": "2026-12-20",
-      "prefecture": "神奈川",
-      "detail": ""
-    },
-    {
-      "on": "2026-11-30",
-      "kind": "listed",
-      "slug": "yamaokuya-tandoku-hanbaikai-wako-2026-12",
-      "name": "山奥屋の多肉 単独販売会 in 埼玉",
-      "date": "2026-12-20",
-      "dateEnd": "2026-12-20",
-      "prefecture": "埼玉",
-      "detail": ""
-    },
-    {
-      "on": "2026-11-30",
-      "kind": "listed",
-      "slug": "kisarazu-cs-fair-10th-2027-04",
-      "name": "KISARAZU C&S FAIR 10th Special Edition",
-      "date": "2027-04-29",
-      "dateEnd": "2027-04-29",
-      "prefecture": "千葉",
-      "detail": ""
-    },
-    {
-      "on": "2026-11-29",
-      "kind": "listed",
-      "slug": "familiar-factory-otto-kokirino-sagamihara-2027-01",
-      "name": "familiar（ファミリア） THE FACTORY × コキリノ 販売会",
-      "date": "2027-01-24",
-      "dateEnd": "2027-01-24",
-      "prefecture": "神奈川",
-      "detail": ""
-    },
-    {
-      "on": "2026-11-29",
-      "kind": "listed",
-      "slug": "heartplants-backplain77-toyonaka-2027-02",
-      "name": "Heartplants. × backplain77 育成場イベント（大阪育成場）",
-      "date": "2027-02-06",
-      "dateEnd": "2027-02-06",
-      "prefecture": "大阪",
-      "detail": ""
-    },
-    {
-      "on": "2026-11-29",
-      "kind": "listed",
-      "slug": "taniku-midori-marche-nabana-2027-04",
-      "name": "多肉とみどりのマルシェ in なばなの里 (第14回・春)",
-      "date": "2027-04-09",
-      "dateEnd": "2027-04-11",
-      "prefecture": "三重",
-      "detail": ""
-    },
-    {
-      "on": "2026-11-28",
-      "kind": "listed",
-      "slug": "bikaku-shokubutsu-sagyoshitsu-naha-2026-12",
-      "name": "麋角植物作業室 TOUR 2026 沖縄",
-      "date": "2026-12-12",
-      "dateEnd": "2026-12-13",
-      "prefecture": "沖縄",
       "detail": ""
     }
   ]

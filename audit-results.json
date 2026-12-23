@@ -1,5 +1,5 @@
 {
-  "total": 872,
+  "total": 992,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -224,11 +224,13 @@
     },
     "upcoming_with_image": {
       "title": "開催予定でimageUrlがある",
-      "count": 98,
+      "count": 104,
       "items": [
         "284-niwashi-shinshun-hatsuuri-sanjo-2027-01",
         "aichi-shokuen-vol2-suitopia-konan-2027-04",
         "aichin-shokusai-new-year-party-2027",
+        "akagi-engei-taniku-hanbaikai-isesaki-2027-01",
+        "akagi-engei-taniku-hanbaikai-isesaki-2027-02",
         "art-plants-work-aaaa-botanical-open-naha-2027-01",
         "biku-matsuri-vol2-ozman-2027-04",
         "bizarre-plants-kaiosame-matsuri-2nd-shinjuku-2026-12",
@@ -237,6 +239,7 @@
         "botanical-marche-kanazawa-2027-04",
         "botanical-market-bampaku-2027-04",
         "botanical-monsters-2027-okazaki",
+        "bts-2nd-beppu-taniku-show-oita-2027-04",
         "chinki-plants-flea-market-2027-01",
         "chroma-agave-fair-saginuma-2026-12",
         "collect-plants-2027-04",
@@ -249,6 +252,7 @@
         "fukuyama-de-marche-9th-2027-01",
         "gamagori-taniku-festa-7th-2027-03",
         "gamagori-taniku-festa-hamamatsu-2nd-2027-01",
+        "green-base-awaji-2027-05",
         "green-base-market-vol2-nishikata-2027-04",
         "green-heads-nursery-popup-lilwa-shimizu-2027-01",
         "green-marche-hananoyu-fujinomiya-2027-02",
@@ -261,18 +265,14 @@
         "harupura-sai-yoshida-kanshogyo-hachioji-2027-01",
         "hatake-to-atelier-taniku-marche-utsunomiya-2026-12",
         "honwaka-pappa-4th-2026-12",
-        "hop-bikakushida-ozaki-flowerpark-2026-12",
-        "ibatama-vol10-2027-02",
-        "ishecolle-taiwan-agave-sokubaikai-toyohashi-2026-12",
-        "isij-big-bazaar-2027-01-10",
-        "isij-big-bazaar-2027-03-14"
+        "hop-bikakushida-ozaki-flowerpark-2026-12"
       ],
       "note": "開催予定の母数と一緒に暦で減る。消失の検出は event_image_lost が行う",
       "severity": "metric"
     },
     "events_with_image": {
       "title": "imageUrlがある全イベント",
-      "count": 541,
+      "count": 547,
       "items": [
         "284-niwashi-shinshun-hatsuuri-sanjo-2027-01",
         "agabase-2nd-tomisato-2026-09",
@@ -286,6 +286,8 @@
         "aichi-shokuen-vol2-suitopia-konan-2027-04",
         "aichin-shokusai-new-year-party-2027",
         "aito-margueritestation-taniku-saboten-hanbaikai-2026-10",
+        "akagi-engei-taniku-hanbaikai-isesaki-2027-01",
+        "akagi-engei-taniku-hanbaikai-isesaki-2027-02",
         "aki-no-taniku-picnic-ibusuki-2026-11",
         "american-and-plants-sano-2026-10",
         "anthurium-festival-tokyo-2026-10",
@@ -311,19 +313,19 @@
         "bizarre-farm-autumn-fes-9th-2026-09",
         "bizarre-plants-fair-brew-by-mstr-2026-11-01",
         "bizarre-plants-fair-brew-by-mstr-2026-11-08",
-        "bizarre-plants-kaiosame-matsuri-2nd-shinjuku-2026-12",
-        "bizarre-plants-maniax-tottori-2026-10",
-        "bizarre-plants-nagoya-no-jin-2026-11"
+        "bizarre-plants-kaiosame-matsuri-2nd-shinjuku-2026-12"
       ],
       "note": "暦では減らない。減ったぶんは imageUrl の削除かイベントの削除",
       "severity": "metric"
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 66,
+      "count": 122,
       "items": [
+        "agave-traive-matsusaka-2027-02",
         "asamiya-tanikusai-2027-02",
         "bizarrefarm-spring-fes-10th-2027-03",
+        "bizarreplants-outlet-vol6-tsu-2027-04",
         "botanical-x-2027-03",
         "botanical-x-2027-09",
         "camp-park-garden-4-flarie-2027-04",
@@ -341,9 +343,11 @@
         "greensnap-marche-yokohama-2027-05",
         "hamimoro-kitaharima-2027-03",
         "heartplants-backplain77-toyonaka-2027-02",
+        "hortisan-2nd-shibuya-2027-04",
         "iimono-revolution-26winter-1st-chikushino-2026-12",
         "iimono-revolution-26winter-2nd-chikushino-2027-01",
         "iimono-revolution-26winter-3rd-chikushino-2027-01",
+        "ishecolle-shinshun-fukugacha-toyohashi-2027-01",
         "isij-big-bazaar-2027-05-23",
         "isij-big-bazaar-2027-07-11",
         "isij-big-bazaar-2027-09-26",
@@ -351,17 +355,13 @@
         "jusai-utsunomiya-spring-2027-05",
         "king-plants-sunday-iwaki-izumi-2027-01",
         "kkt-taniku-fes-vol7-2027-03",
+        "lier-taniku-festival-aichi-2027-03",
+        "lier-taniku-festival-akita-2027-04",
+        "lier-taniku-festival-ehime-2027-05",
+        "lier-taniku-festival-fujinomiya-2027-04",
         "lier-taniku-festival-fukuyama-2027-01",
-        "lier-taniku-festival-hyuga-2027-01",
-        "lier-taniku-festival-kitakyushu-2027-01",
-        "lier-taniku-festival-nagasaki-2027-01",
-        "lier-taniku-festival-natori-2026-12",
-        "lier-taniku-festival-oda-2027-01",
-        "lier-taniku-festival-tamana-2027-01",
-        "lier-taniku-festival-tokorozawa-2026-12",
-        "lier-taniku-festival-ube-2027-01",
-        "love-botanicals-flowerpark-konan-2027-02",
-        "midorigakuen-mini-akashi-2027-05"
+        "lier-taniku-festival-hachinohe-2027-04",
+        "lier-taniku-festival-hiroshima-2027-02"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -876,10 +876,8 @@
     },
     "venue_romaji_unused": {
       "title": "VENUE_ROMAJIにあるが会場ページが立たないキー",
-      "count": 1,
-      "items": [
-        "丸亀市市民交流活動センターマルタス"
-      ],
+      "count": 0,
+      "items": [],
       "note": "会場名の表記が変わって当たらなくなった項目。消すか合わせる",
       "severity": "info"
     },
@@ -892,10 +890,8 @@
     },
     "venue_redirect_broken": {
       "title": "会場ページの旧URL中継が壊れている",
-      "count": 1,
-      "items": [
-        "v-001d0935 → /venue/marutasu/ が存在しない"
-      ],
+      "count": 0,
+      "items": [],
       "note": "sitelib._VENUE_REDIRECTS_RAW の宛先会場名を実データに合わせる",
       "severity": "urgent"
     },
@@ -965,33 +961,32 @@
     },
     "coverage_gap_logged_but_open": {
       "title": "掲載済みと記録したのに取りこぼし候補に残っている回",
-      "count": 1,
-      "items": [
-        "2027-01-17 桃色マルシェ vol.1 ～初売り～ ← 2026-12-24 に掲載済みと記録済み。名前が合わない。aliases に他所での呼び名を足す"
-      ],
+      "count": 0,
+      "items": [],
       "note": "各行の末尾が外れている所。名前が合わないなら該当イベントの aliases に他所での呼び名を足す(coverage-sweep.matches が name と aliases を照合する)。名前が当たるのに残るなら、照合(judge)の側を直す。記録を書くだけでは翌日も候補に出る",
       "severity": "urgent"
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 0,
-      "items": [],
+      "count": 8,
+      "items": [
+        "2027-01-17 桃色マルシェ vol.1 ～初売り～(掲載済み)",
+        "2027-01-24 多肉屋豆屋 〜ラブリーローズで会いましょう〜(掲載済み)",
+        "2027-04-10 BTS 2nd(掲載済み)",
+        "2027-04-25 HORTISAN（第2回）(掲載済み)",
+        "2027-04-29 くぅふくあったマルシェ 多肉FESTIVAL Vol.7(掲載済み)",
+        "2027-04-29 ピクニックガーデン あいずニューベース(掲載済み)",
+        "2027-05-09 GREEN BASE AWAJI(掲載済み)",
+        "2027-05-15 THE BOTANICAL WORLD vol.4(掲載済み)"
+      ],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 10,
+      "count": 2,
       "items": [
-        "2027-01-17 桃色マルシェ vol.1 ～初売り～",
-        "2027-01-24 多肉屋豆屋 〜ラブリーローズで会いましょう〜",
-        "2027-04-10 BTS 2nd",
-        "2027-04-25 HORTISAN（第2回）",
-        "2027-04-29 くぅふくあったマルシェ 多肉FESTIVAL Vol.7",
-        "2027-04-29 ピクニックガーデン あいずニューベース",
         "2027-05-08 Collect Plants",
-        "2027-05-09 GREEN BASE AWAJI",
-        "2027-05-15 THE BOTANICAL WORLD vol.4",
         "2027-05-16 がまごおり多肉フェスタ in 三重（2027年5月）"
       ],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
@@ -1020,13 +1015,15 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 66,
+      "count": 122,
       "items": [
         "2026-12-19 iimono-revolution-26winter-1st-chikushino-2026-12",
         "2026-12-26 enjoy-place-bangaihen-2026-12",
         "2026-12-26 lier-taniku-festival-tokorozawa-2026-12",
         "2026-12-27 lier-taniku-festival-natori-2026-12",
         "2026-12-27 yabuki-kokotto-taniku-ten-2026-12",
+        "2027-01-02 ishecolle-shinshun-fukugacha-toyohashi-2027-01",
+        "2027-01-02 yamashiro-aisenen-shinshun-2027-01",
         "2027-01-03 district-a-jingumae-hatsuuri-2027-01",
         "2027-01-08 lier-taniku-festival-hyuga-2027-01",
         "2027-01-09 iimono-revolution-26winter-2nd-chikushino-2027-01",
@@ -1041,27 +1038,25 @@
         "2027-01-23 iimono-revolution-26winter-3rd-chikushino-2027-01",
         "2027-01-23 lier-taniku-festival-ube-2027-01",
         "2027-01-24 lier-taniku-festival-oda-2027-01",
+        "2027-01-24 tanikuya-mameya-lovely-rose-okayama-2027-01",
         "2027-01-25 lier-taniku-festival-fukuyama-2027-01",
+        "2027-01-30 lier-taniku-festival-matsumoto-nansho-2027-01",
         "2027-01-30 succulent-party-vol6-yamaharu-hamamatsu-2027-01",
+        "2027-01-31 lier-taniku-festival-mito-2027-01",
         "2027-02-06 heartplants-backplain77-toyonaka-2027-02",
+        "2027-02-06 lier-taniku-festival-yamanashi-2027-02",
+        "2027-02-12 lier-taniku-festival-marugame-2027-02",
+        "2027-02-13 lier-taniku-festival-komatsushima-2027-02",
         "2027-02-13 love-botanicals-flowerpark-konan-2027-02",
+        "2027-02-14 lier-taniku-festival-kochi-jibasan-2027-02",
         "2027-02-20 enjoy-place-6th-2027-02",
+        "2027-02-20 lier-taniku-festival-osaka-2027-02",
         "2027-02-20 reptiles-fever-hentai-shokubutsu-fes-vol1-intex-osaka-2027-02",
         "2027-02-20 santafe-shunensai-2027-02",
+        "2027-02-21 agave-traive-matsusaka-2027-02",
         "2027-02-21 asamiya-tanikusai-2027-02",
-        "2027-02-27 shokubutsu-chudoku-vol3-2027-02",
-        "2027-02-28 taniku-viva-marche-2nd-honjo-2027-02",
-        "2027-03-07 botanical-x-2027-03",
-        "2027-03-07 taniku-mobure-vol14-2027-03",
-        "2027-03-13 soen-haru-no-jin-fuji-2027-03",
-        "2027-03-14 enichi-vol19-2027-03",
-        "2027-03-14 hamimoro-kitaharima-2027-03",
-        "2027-03-21 plants-fes-vol5-ehime-2027-03",
-        "2027-03-21 roots-market-inage-2027-03",
-        "2027-03-27 bizarrefarm-spring-fes-10th-2027-03",
-        "2027-03-27 gifu-midori-marche-3rd-ono-2027-03",
-        "2027-03-27 minori-kaboku-cactus-agave-2027-03",
-        "2027-03-28 kkt-taniku-fes-vol7-2027-03"
+        "2027-02-21 lier-taniku-festival-kurashiki-2027-02",
+        "2027-02-22 lier-taniku-festival-hiroshima-2027-02"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
@@ -1451,10 +1446,8 @@
     },
     "dead_internal_link": {
       "title": "サイト内リンクの参照先が存在しない",
-      "count": 1,
-      "items": [
-        "/venue/marutasu/ ← 1頁 (例 venue/v-001d0935/index.html)"
-      ],
+      "count": 0,
+      "items": [],
       "note": "生成物の消し忘れか、リンク側がスラッグの変更に追随していない",
       "severity": "urgent"
     },

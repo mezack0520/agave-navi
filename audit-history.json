@@ -1978,29 +1978,25 @@
   },
   {
    "date": "2026-12-24",
-   "urgent": {
-    "venue_redirect_broken": 1,
-    "coverage_gap_logged_but_open": 1,
-    "dead_internal_link": 1
-   },
+   "urgent": {},
    "info": {
-    "venue_romaji_unused": 1,
-    "coverage_gaps": 10,
+    "coverage_gap_stale": 8,
+    "coverage_gaps": 2,
     "organizer_unlisted_dates": 1,
     "eyecatch_candidates_pending": 2
    },
    "metric": {
     "thin_past_with_source": 32,
     "thin_archived": 49,
-    "upcoming_with_image": 98,
-    "events_with_image": 541,
-    "upcoming_no_image": 66,
+    "upcoming_with_image": 104,
+    "events_with_image": 547,
+    "upcoming_no_image": 122,
     "ongoing_events": 3,
     "workflow_secrets": 7,
-    "eyecatch_backlog": 66
+    "eyecatch_backlog": 122
    },
-   "events": 956,
-   "upcoming": 164
+   "events": 1018,
+   "upcoming": 226
   }
  ]
 }
