@@ -3,7 +3,7 @@
 daily(06:32〜06:41)の完了を待ってから反映した。
 
 ## 掲載 63件(new-events.json)
-- Lier.多肉フェスティバル 2〜5月の巡業ほか 42件: 主催 @lier_succulent の日程表 DhSlCMnEtdi(会場は画像の一覧で確認)。会場の決まった28回、県だけ決まった12回(tbd)、栃木 大正堂、魁！多肉祭！
+- Lier.多肉フェスティバル 2〜5月の巡業ほか 41件: 主催 @lier_succulent の日程表 DhSlCMnEtdi(会場は画像の一覧で確認)。会場の決まった28回、県だけ決まった11回(tbd)、栃木 大正堂、魁！多肉祭！
 - 鴻巣クリスマスマーケット(12/26〜27): 主催 @landz_old_land DgXcEdAzpUD。40店のうち植物10店と作家鉢2店
 - 山城愛仙園 新春展示即売会(1/2〜11): @aisenen_togeya DhMKvrcTMqj と公式サイト
 - ISHECOLLE 新春福ガチャ(1/2〜3): @ishecolle_shop DhSVSfRkZNl
