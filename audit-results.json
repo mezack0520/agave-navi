@@ -1,5 +1,5 @@
 {
-  "total": 860,
+  "total": 872,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -876,8 +876,10 @@
     },
     "venue_romaji_unused": {
       "title": "VENUE_ROMAJIにあるが会場ページが立たないキー",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "丸亀市市民交流活動センターマルタス"
+      ],
       "note": "会場名の表記が変わって当たらなくなった項目。消すか合わせる",
       "severity": "info"
     },
@@ -890,8 +892,10 @@
     },
     "venue_redirect_broken": {
       "title": "会場ページの旧URL中継が壊れている",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "v-001d0935 → /venue/marutasu/ が存在しない"
+      ],
       "note": "sitelib._VENUE_REDIRECTS_RAW の宛先会場名を実データに合わせる",
       "severity": "urgent"
     },
@@ -961,8 +965,10 @@
     },
     "coverage_gap_logged_but_open": {
       "title": "掲載済みと記録したのに取りこぼし候補に残っている回",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "2027-01-17 桃色マルシェ vol.1 ～初売り～ ← 2026-12-24 に掲載済みと記録済み。名前が合わない。aliases に他所での呼び名を足す"
+      ],
       "note": "各行の末尾が外れている所。名前が合わないなら該当イベントの aliases に他所での呼び名を足す(coverage-sweep.matches が name と aliases を照合する)。名前が当たるのに残るなら、照合(judge)の側を直す。記録を書くだけでは翌日も候補に出る",
       "severity": "urgent"
     },
@@ -975,9 +981,18 @@
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 1,
+      "count": 10,
       "items": [
-        "2027-01-17 桃色マルシェ vol.1 ～初売り～"
+        "2027-01-17 桃色マルシェ vol.1 ～初売り～",
+        "2027-01-24 多肉屋豆屋 〜ラブリーローズで会いましょう〜",
+        "2027-04-10 BTS 2nd",
+        "2027-04-25 HORTISAN（第2回）",
+        "2027-04-29 くぅふくあったマルシェ 多肉FESTIVAL Vol.7",
+        "2027-04-29 ピクニックガーデン あいずニューベース",
+        "2027-05-08 Collect Plants",
+        "2027-05-09 GREEN BASE AWAJI",
+        "2027-05-15 THE BOTANICAL WORLD vol.4",
+        "2027-05-16 がまごおり多肉フェスタ in 三重（2027年5月）"
       ],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
@@ -1151,10 +1166,8 @@
     },
     "cancel_watch_undecodable": {
       "title": "中止の見張りが出典の文字コードを読めていない",
-      "count": 1,
-      "items": [
-        "文字にできない: yabuki-kokotto-taniku-ten-2026-12: UnreadableDocument https://www.town.yabuki.fukushima.jp/data/doc/1796001010_doc_1_0.pdf#page=13"
-      ],
+      "count": 0,
+      "items": [],
       "note": "頁の charset を sitelib.decode_html が扱えていない。応答ヘッダと <meta charset> を見て decode_html に足す。PDF なら pdf_to_text(daily.yml の pypdf)が効いているかを見る。読めない間はその回の中止の語も開催日も拾えない",
       "severity": "urgent"
     },
@@ -1188,8 +1201,10 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "@ishecolle_shop 2027-01-02,2027-01-04,2027-01-06: 🪴 2026-2027年末年始お休みのお知らせ😊 ISHECOLLE®︎SHOP 2026.12.28〜2027.1.1 https://www.instagram.com/p/DhMRtiqSPMh/"
+      ],
       "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら掲載し、出店告知なら何もしない",
       "severity": "info"
     },
@@ -1436,8 +1451,10 @@
     },
     "dead_internal_link": {
       "title": "サイト内リンクの参照先が存在しない",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "/venue/marutasu/ ← 1頁 (例 venue/v-001d0935/index.html)"
+      ],
       "note": "生成物の消し忘れか、リンク側がスラッグの変更に追随していない",
       "severity": "urgent"
     },
@@ -1590,10 +1607,8 @@
     },
     "rejected_revisit_stale": {
       "title": "再評価待ちの見送りが30日以上動いていない",
-      "count": 1,
-      "items": [
-        "shokuchu-shokubutsu-vol3-2027-02: 最終評価 2026-11-24（30日前）"
-      ],
+      "count": 0,
+      "items": [],
       "note": "一次情報を探し直して、掲載するか revisit を外すかを決める。今回も判断できなければ revisitedOn に実行日を書いて窓を開き直す（見たことの記録が無いと、見ていないのと区別が付かない）。日付が未確定の回はここでしか表に出ない（eventDate が無く期限を持てないため）",
       "severity": "info"
     },

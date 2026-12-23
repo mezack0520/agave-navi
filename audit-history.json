@@ -1979,12 +1979,15 @@
   {
    "date": "2026-12-24",
    "urgent": {
-    "cancel_watch_undecodable": 1
+    "venue_redirect_broken": 1,
+    "coverage_gap_logged_but_open": 1,
+    "dead_internal_link": 1
    },
    "info": {
-    "coverage_gaps": 1,
-    "eyecatch_candidates_pending": 2,
-    "rejected_revisit_stale": 1
+    "venue_romaji_unused": 1,
+    "coverage_gaps": 10,
+    "organizer_unlisted_dates": 1,
+    "eyecatch_candidates_pending": 2
    },
    "metric": {
     "thin_past_with_source": 32,

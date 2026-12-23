@@ -3,15 +3,13 @@
   "sweptOn": "2026-12-24",
   "stats": {
     "targets": 9,
-    "fetched": 8,
+    "fetched": 9,
     "grownSkipped": 1,
     "grownSkippedSlugs": [
       "botanical-monsters-2027-okazaki"
     ]
   },
-  "errors": [
-    "yabuki-kokotto-taniku-ten-2026-12: UnreadableDocument https://www.town.yabuki.fukushima.jp/data/doc/1796001010_doc_1_0.pdf#page=13"
-  ],
+  "errors": [],
   "logicErrors": [],
   "suspects": [],
   "pages": {
@@ -156,7 +154,7 @@
       "url": "https://botanical-monsters.chibigo-tokai.com/",
       "checkedOn": "2026-12-24",
       "signature": {
-        "text": "6e53c45276995f90",
+        "text": "094aa29f06f26c9c",
         "images": "e80154713217c8d8",
         "textLen": 6656,
         "imageCount": 183
@@ -177,7 +175,7 @@
       ],
       "firstSeenOn": "2026-11-18",
       "badChars": 0,
-      "textOnlyChanges": 0,
+      "textOnlyChanges": 1,
       "imageOnlyChanges": 0
     },
     "iimono-revolution-26winter-3rd-chikushino-2027-01": {
@@ -232,6 +230,34 @@
         "大阪"
       ],
       "firstSeenOn": "2026-12-22",
+      "badChars": 0,
+      "textOnlyChanges": 0,
+      "imageOnlyChanges": 0
+    },
+    "yabuki-kokotto-taniku-ten-2026-12": {
+      "url": "https://www.town.yabuki.fukushima.jp/data/doc/1796001010_doc_1_0.pdf#page=13",
+      "checkedOn": "2026-12-24",
+      "signature": {
+        "text": "0f0cea6321549f96",
+        "images": "e3b0c44298fc1c14",
+        "textLen": 2757,
+        "imageCount": 0
+      },
+      "prevTextLen": null,
+      "sigScope": "page",
+      "sigRule": 2,
+      "imgRule": 1,
+      "scopeSince": null,
+      "strong": [],
+      "weak": [],
+      "datesNamed": 3,
+      "eventDateSeen": true,
+      "startDateIsPageMeta": false,
+      "wrongPlace": false,
+      "pagePrefs": [
+        "福島"
+      ],
+      "firstSeenOn": "2026-12-24",
       "badChars": 0,
       "textOnlyChanges": 0,
       "imageOnlyChanges": 0
