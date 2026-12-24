@@ -1,17 +1,7 @@
 {
   "check_date": "2026-12-24",
   "total_events": 1019,
-  "dead_links": [
-    {
-      "slug": "greensnap-marche-yokohama-2027-05",
-      "name": "GreenSnapMarche YOKOHAMA 2027",
-      "sourceUrl": "https://greensnap.jp/event/events/greensnapmarche-yokohama-2027/",
-      "field": "sourceUrl",
-      "statusCode": 403,
-      "alive": false,
-      "failingSince": "2026-12-24"
-    }
-  ],
+  "dead_links": [],
   "unreachable": [],
   "tbd_events": [
     {
@@ -7080,9 +7070,8 @@
       "name": "GreenSnapMarche YOKOHAMA 2027",
       "sourceUrl": "https://greensnap.jp/event/events/greensnapmarche-yokohama-2027/",
       "field": "sourceUrl",
-      "statusCode": 403,
-      "alive": false,
-      "failingSince": "2026-12-24"
+      "statusCode": 200,
+      "alive": true
     },
     {
       "slug": "jusai-utsunomiya-spring-2027-05",
