@@ -4,7 +4,7 @@
 
     python3 scripts/apply-eyecatch.py --list
     python3 scripts/apply-eyecatch.py --approve slug-a slug-b
-    python3 scripts/apply-eyecatch.py --add "slug-f=/tmp/x/r1.img=https://www.instagram.com/p/XXXX/"
+    python3 scripts/apply-eyecatch.py --add "slug-f=r1.img=https://www.instagram.com/p/XXXX/"
     python3 scripts/apply-eyecatch.py --reject "slug-c=出店者募集の投稿"
     python3 scripts/apply-eyecatch.py --reject-post "slug-d=https://www.instagram.com/p/XXXX/=出店者募集の投稿"
     python3 scripts/apply-eyecatch.py --not-flyer --reject "slug-e=苗の写真。告知ではない"

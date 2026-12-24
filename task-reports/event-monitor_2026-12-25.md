@@ -7,3 +7,5 @@
 - site-health-check: 対象日でない(前回 12-21)
 - pending-judgments: 0件
 - 日次メールの合図: request-run.py mail を実行して push
+- メールに出た「誰も読まない出力」1件は、今朝足した apply-eyecatch.py の説明に書いた例のパスを監査が拾ったもの。例を直して 0 になった
+- メール送信を確認(lastMailedOn 2026-12-25)。clone は release の push を確かめてから削除
