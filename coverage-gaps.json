@@ -1,6 +1,6 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2026-12-24",
+  "sweptOn": "2026-12-25",
   "sweptSources": {
     "leafla": {
       "ok": true,
@@ -31,102 +31,31 @@
   "daysAhead": 45,
   "stats": {
     "fetched": 45,
-    "candidates": 800,
-    "in_scope": 192,
-    "covered": 122,
-    "known_rejected": 60,
+    "candidates": 793,
+    "in_scope": 187,
+    "covered": 132,
+    "known_rejected": 55,
     "truncated_resolved": 0,
     "truncated_unresolved": 6,
     "fetched_nextmeet": 6,
     "fetched_matome": 1,
     "fetched_organizer_index": 5,
     "fetched_pukubook": 13,
-    "in_scope_leafla": 81,
+    "in_scope_leafla": 76,
     "truncated_unresolved_hits": 270,
     "in_scope_nextmeet": 99,
     "in_scope_organizer-index": 1,
     "in_scope_pukubook": 11,
-    "gaps_raw": 10
+    "gaps_raw": 0
   },
   "errors": [],
   "truncatedUnresolved": [
+    "追加 ダリアガーデンマーケット2026が川西ダリヤ園...",
     "追加 tsumuguがHOUSEPLANTSUMME...",
-    "追加 青山フラワーマーケット大井町トラックス店で盆栽...",
     "追加 フィンガーライム試食会を開催！プチプチ食感の果...",
     "追加 近江庭園サロンで山野草寄せ植えワークショップを...",
-    "追加 ダリアガーデンマーケット2026が川西ダリヤ園...",
-    "12/23 追加 安城市で開催予定の多肉植物とガーデン雑貨イベン..."
+    "追加 青山フラワーマーケット大井町トラックス店で盆栽...",
+    "12/24 追加 ニコライ バーグマンのフラワースクールで1月3..."
   ],
-  "gaps": [
-    {
-      "date": "2027-01-17",
-      "title": "桃色マルシェ vol.1 ～初売り～",
-      "source": "nextmeet",
-      "pref": "福島",
-      "place": "四季の里 工芸館 / 福島県福島市荒井字上鷺西1-1"
-    },
-    {
-      "date": "2027-01-24",
-      "title": "多肉屋豆屋 〜ラブリーローズで会いましょう〜",
-      "source": "nextmeet",
-      "pref": "岡山",
-      "place": "岡山市サウスヴィレッジ ファーマーズハウス ホール・ロビー / 岡山県岡山市南区片岡2468"
-    },
-    {
-      "date": "2027-04-10",
-      "title": "BTS 2nd",
-      "source": "nextmeet",
-      "pref": "大分",
-      "place": "平和市民公園 催し広場"
-    },
-    {
-      "date": "2027-04-25",
-      "title": "HORTISAN（第2回）",
-      "source": "nextmeet",
-      "pref": "東京",
-      "place": "Shibuya Stream Hall / 東京都渋谷区渋谷三丁目21番3号"
-    },
-    {
-      "date": "2027-04-29",
-      "title": "くぅふくあったマルシェ 多肉FESTIVAL Vol.7",
-      "source": "nextmeet",
-      "pref": "北海道",
-      "place": "道の駅あさひかわ 旭川地場産業振興センター / 日本、〒070-8004 北海道旭川市神楽4条6丁目1−12 あさひかわ"
-    },
-    {
-      "date": "2027-04-29",
-      "title": "ピクニックガーデン あいずニューベース",
-      "source": "nextmeet",
-      "pref": "福島",
-      "place": "あいずニューベース"
-    },
-    {
-      "date": "2027-05-08",
-      "title": "Collect Plants",
-      "source": "nextmeet",
-      "pref": "熊本",
-      "place": "グランメッセ熊本 / 〒861-2235 熊本県上益城郡益城町福富1010"
-    },
-    {
-      "date": "2027-05-09",
-      "title": "GREEN BASE AWAJI",
-      "source": "nextmeet",
-      "pref": "兵庫",
-      "place": "赤煉瓦倉庫S' BRICK / 兵庫県洲本市塩屋1丁目1-8"
-    },
-    {
-      "date": "2027-05-15",
-      "title": "THE BOTANICAL WORLD vol.4",
-      "source": "nextmeet",
-      "pref": "福岡",
-      "place": "糸島志摩中央公園 プロムナード / 〒819-1312 福岡県糸島市志摩初1丁目1 志摩中央公園"
-    },
-    {
-      "date": "2027-05-16",
-      "title": "がまごおり多肉フェスタ in 三重（2027年5月）",
-      "source": "nextmeet",
-      "pref": "三重",
-      "place": "北勢中央公園 多目的広場 / 三重県四日市市西村町1080"
-    }
-  ]
+  "gaps": []
 }
