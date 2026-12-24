@@ -1,5 +1,5 @@
 {
-  "total": 991,
+  "total": 1002,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -783,7 +783,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 3 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 3 件を見た(親が手元に無い 1 件は判定していない)",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -1109,8 +1109,21 @@
     },
     "new_events_unmerged": {
       "title": "new-events.json が取り込まれずに残っている",
-      "count": 0,
-      "items": [],
+      "count": 12,
+      "items": [
+        "2026-12-27 seedling-laboratory-hm-plan2-hiroshima-2026-12: new-events.json に残ったまま events.json に無い",
+        "2027-01-01 nbgarden-gantan-hatsuuri-iwata-2027-01: new-events.json に残ったまま events.json に無い",
+        "2027-01-09 simijimi-no-arittake-garden-messe-hachioji-2027-01: new-events.json に残ったまま events.json に無い",
+        "2027-01-17 felicita-hanbaikai-protoleaf-yumegaoka-2027-01: new-events.json に残ったまま events.json に無い",
+        "2027-02-21 tubu-messe-garden-messe-hachioji-2027-02: new-events.json に残ったまま events.json に無い",
+        "2027-02-23 plants-family-suzuka-flowerpark-2027-02: new-events.json に残ったまま events.json に無い",
+        "2027-02-27 akashi-park-fuyu-taniku-marche-2027-02: new-events.json に残ったまま events.json に無い",
+        "2027-03-07 fukuyama-de-marche-2027-03: new-events.json に残ったまま events.json に無い",
+        "2027-04-04 haru-no-taniku-picnic-ibusuki-2027-04: new-events.json に残ったまま events.json に無い",
+        "2027-04-17 moromoro-plants-izumi-2027-04: new-events.json に残ったまま events.json に無い",
+        "2027-04-25 nbgarden-festa-hamamatsu-2027-04: new-events.json に残ったまま events.json に無い",
+        "2027-05-23 eternal-plants-maebashi-park-2027-05: new-events.json に残ったまま events.json に無い"
+      ],
       "note": "sync-events.yml は取り込んだらこのファイルを消す。残っているなら取り込みが走っていない。Actions で Sync New Events が cancelled になっていないか見る。**events.json と new-events.json を同じ push に入れないこと。**再実行の手段は new-events.json を単独で push し直すこと(workflow_dispatch は PAT でも403)",
       "severity": "urgent"
     },
@@ -1186,10 +1199,9 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 2,
+      "count": 1,
       "items": [
-        "@en_joy_unite_69 2027-02-23: 🎅🎄🎁🪅 🌵 PLANTS FAMILY in 鈴鹿フラワーパーク 🌵 \\ 開催決定!! / 植物で繋がる人と人とのen https://www.instagram.com/p/DhTwtK4o-DZ/",
-        "@taniten_kengo202 2027-05-20: ☆ . . Merry Christmas 🎄♪♪ エンプレまであと2日!!️ 📍ピン留めしてあります 交通アクセスにつ https://www.instagram.com/p/DhU0C0zlHgh/"
+        "@en_joy_unite_69 2027-02-23: 🎅🎄🎁🪅 🌵 PLANTS FAMILY in 鈴鹿フラワーパーク 🌵 \\ 開催決定!! / 植物で繋がる人と人とのen https://www.instagram.com/p/DhTwtK4o-DZ/"
       ],
       "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら掲載し、出店告知なら何もしない",
       "severity": "info"
