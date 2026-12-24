@@ -424,7 +424,7 @@ TAG_SLUG_REDIRECTS = {'tag-22145fa5': 'ポップアップ', 'tag-26e09946': 'ビ
 # 'サンシャインシティ' は削除(2026-08-21)。実データの location は
 # 「サンシャインシティ文化会館ビル 2階 展示ホールD-1〜4」等で、この完全一致キーに
 # 当たる回が無く、頁が立たない死んだ対応だった(audit venue_romaji_unused が検出)。
-_VENUE_ROMAJI_RAW = {'山下公園おまつり広場':'yamashita-park-omatsuri-hiroba',
+_VENUE_ROMAJI_RAW = {'ガーデンメッセ八王子店':'garden-messe-hachioji','山下公園おまつり広場':'yamashita-park-omatsuri-hiroba',
                 'アンフォーレ':'anforet','ツインメッセ静岡':'twin-messe-shizuoka','丸亀市市民交流活動センター マルタス':'marutasu',
                 'キヤッセ羽生':'kiyasse-hanyu',   # 2026-12-18 petit to Wonder Market 第2回で3件
                 '平田ナーセリー小戸店':'hirata-nursery-odo',   # 2026-12-17 キセロフェスティバルで4件
@@ -504,6 +504,7 @@ VENUE_ROMAJI_MIN_EVENTS = 3
 # GitHub Pages はサーバ側リダイレクトを持てないので、
 # generate-landing-pages.py が meta refresh + canonical の中継頁を出す。
 _VENUE_REDIRECTS_RAW = {
+    'v-1808e102': 'ガーデンメッセ八王子店',
     'v-20f46a58': 'アンフォーレ',
     'v-e4b9e109': 'ツインメッセ静岡',
     'v-001d0935': '丸亀市市民交流活動センター マルタス',
