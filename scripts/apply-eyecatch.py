@@ -4,6 +4,7 @@
 
     python3 scripts/apply-eyecatch.py --list
     python3 scripts/apply-eyecatch.py --approve slug-a slug-b
+    python3 scripts/apply-eyecatch.py --add "slug-f=/tmp/x/r1.img=https://www.instagram.com/p/XXXX/"
     python3 scripts/apply-eyecatch.py --reject "slug-c=出店者募集の投稿"
     python3 scripts/apply-eyecatch.py --reject-post "slug-d=https://www.instagram.com/p/XXXX/=出店者募集の投稿"
     python3 scripts/apply-eyecatch.py --not-flyer --reject "slug-e=苗の写真。告知ではない"
@@ -13,6 +14,7 @@ Business Discovery の原寸画像から作る。**採否は画像を1枚ずつ�
 照合の点数は根拠にならない(eyecatchlib の冒頭)。迷ったら捨てる。
 
 採用: 画像を images/events/<slug>.jpg に移し、imageUrl / imageSource / updatedAt を書く。
+--add: ブラウザ経路で取った画像を、目で見たあとで採用する。縮小と余白は save_image が行う。
 不採用: scripts/eyecatch-rejected.json に投稿URLと理由を残す。
         同じ投稿は二度と候補に出ない。同じ主催の別の投稿は出る。
 --not-flyer: 画像がどの回の告知でもない(苗・商品の写真、店の案内やカレンダー、出店者紹介、
@@ -42,6 +44,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--list', action='store_true')
     ap.add_argument('--approve', nargs='*', default=[])
+    ap.add_argument('--add', nargs='*', default=[],
+                    help='slug=画像ファイル=投稿URL(ブラウザ経路で取って目で見たもの)')
     ap.add_argument('--reject', nargs='*', default=[], help='slug=理由')
     ap.add_argument('--reject-post', nargs='*', default=[],
                     help='slug=投稿URL=理由(staging に無い投稿。ブラウザ経路で捨てたもの)')
@@ -51,7 +55,7 @@ def main():
 
     stage = ec.load_json(ec.STAGE_JSON, {'items': {}})
     items = stage.get('items') or {}
-    if a.list or not (a.approve or a.reject or a.reject_post):
+    if a.list or not (a.approve or a.add or a.reject or a.reject_post):
         for sl, it in sorted(items.items(), key=lambda x: x[1].get('date') or ''):
             print(json.dumps({'slug': sl, 'image': f'staging/eyecatch/{sl}.jpg', **it},
                              ensure_ascii=False))
@@ -79,6 +83,20 @@ def main():
         items.pop(sl)
         changed = True
         print(f'✓ {sl}: 採用 ← {it["post"]}')
+
+    for arg in a.add:
+        sl, _, rest = arg.partition('=')
+        path, _, post = rest.partition('=')
+        if sl not in by_slug or not ec.post_code(post) or not os.path.isfile(path):
+            print(f'✗ {sl}: 回か画像が無いか、投稿URLの形でない')
+            continue
+        os.makedirs(ec.IMG_DIR, exist_ok=True)
+        with open(path, 'rb') as f:
+            ec.save_image(f.read(), os.path.join(ec.IMG_DIR, f'{sl}.jpg'))
+        by_slug[sl].update(imageUrl=f'{sitelib.DOMAIN}/images/events/{sl}.jpg',
+                           imageSource=post, updatedAt=today)
+        changed = True
+        print(f'✓ {sl}: 採用 ← {post}')
 
     rej = ec.load_json(ec.REJECTED_JSON, {})
     rej.setdefault('_note', 'アイキャッチ候補として見て、採らなかった投稿。'
