@@ -1,5 +1,5 @@
 {
-  "total": 1046,
+  "total": 1042,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -224,7 +224,7 @@
     },
     "upcoming_with_image": {
       "title": "開催予定でimageUrlがある",
-      "count": 109,
+      "count": 117,
       "items": [
         "284-niwashi-shinshun-hatsuuri-sanjo-2027-01",
         "aichi-shokuen-vol2-suitopia-konan-2027-04",
@@ -244,11 +244,14 @@
         "chroma-agave-fair-saginuma-2026-12",
         "collectors-plant-fair-musashino-kadan-2027-02",
         "cosmo-fes-3rd-kobayashi-2027-02",
+        "cross-craft-botanical-kamakura-2027-01",
         "eastern-kyushu-mimitsu-2027-01",
+        "ecg-taniku-chokubaikai-greenplaza-yamacho-ikoma-2026-12",
         "familiar-factory-otto-kokirino-sagamihara-2027-01",
         "felicita-hanbaikai-protoleaf-yumegaoka-2027-01",
         "fuji-taniku-plants-marche-2026-12",
         "fukuoka-green-party-8th-2027-05",
+        "fukuyama-de-marche-2027-03",
         "fukuyama-de-marche-9th-2027-01",
         "gamagori-taniku-festa-7th-2027-03",
         "gamagori-taniku-festa-hamamatsu-2nd-2027-01",
@@ -258,21 +261,18 @@
         "green-marche-hananoyu-fujinomiya-2027-02",
         "green-marche-hananoyu-fujinomiya-2027-04",
         "green-marche-hananoyu-fujinomiya-2027-06",
+        "greendays-shinshun-hatsuuri-ceramall-2027-01",
         "hachiawase-fes-utazu-2027-01",
         "hana-midori-zakka-marche-3rd-aikawa-2027-04",
         "hanatomofesta-10th-makuhari-2027-04",
-        "happy-green-days-3rd-minaterrace-tochigi-2027-03",
-        "harupura-sai-yoshida-kanshogyo-hachioji-2027-01",
-        "hatake-to-atelier-taniku-marche-utsunomiya-2026-12",
-        "honwaka-pappa-4th-2026-12",
-        "hop-bikakushida-ozaki-flowerpark-2026-12"
+        "happy-green-days-3rd-minaterrace-tochigi-2027-03"
       ],
       "note": "開催予定の母数と一緒に暦で減る。消失の検出は event_image_lost が行う",
       "severity": "metric"
     },
     "events_with_image": {
       "title": "imageUrlがある全イベント",
-      "count": 552,
+      "count": 560,
       "items": [
         "284-niwashi-shinshun-hatsuuri-sanjo-2027-01",
         "agabase-2nd-tomisato-2026-09",
@@ -320,7 +320,7 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 141,
+      "count": 133,
       "items": [
         "agave-traive-matsusaka-2027-02",
         "akashi-park-fuyu-taniku-marche-2027-02",
@@ -332,10 +332,8 @@
         "camp-park-garden-4-flarie-2027-04",
         "chinki-plants-flea-market-2027-04",
         "collect-plants-2027-04",
-        "cross-craft-botanical-kamakura-2027-01",
         "district-a-jingumae-hatsuuri-2027-01",
         "domannaka-en-vol4-nagoya-2027-07",
-        "ecg-taniku-chokubaikai-greenplaza-yamacho-ikoma-2026-12",
         "enichi-vol19-2027-03",
         "enjoy-place-6th-2027-02",
         "enjoy-place-bangaihen-2026-12",
@@ -343,16 +341,13 @@
         "eternal-plants-maebashi-park-2027-05",
         "fujisan-garden-marche-2027-04",
         "fujiyama-days-little-green-park-2027-04",
-        "fukuyama-de-marche-2027-03",
         "gamagori-taniku-festa-hyogo-5th-2027-04",
         "gamagori-taniku-festa-mie-yokkaichi-2027-05",
         "gifu-midori-marche-3rd-ono-2027-03",
-        "greendays-shinshun-hatsuuri-ceramall-2027-01",
         "greensnap-marche-yokohama-2027-05",
         "hamimoro-kitaharima-2027-03",
         "haru-no-taniku-picnic-ibusuki-2027-04",
         "heartplants-backplain77-toyonaka-2027-02",
-        "igiyama-fes-kakamigahara-2027-01",
         "iimono-revolution-26winter-1st-chikushino-2026-12",
         "iimono-revolution-26winter-2nd-chikushino-2027-01",
         "iimono-revolution-26winter-3rd-chikushino-2027-01",
@@ -361,7 +356,12 @@
         "isij-big-bazaar-2027-09-26",
         "isij-big-bazaar-2027-11-28",
         "jusai-utsunomiya-spring-2027-05",
-        "kakusen-en-ikebukuro-shinshun-sale-2027-01"
+        "king-plants-sunday-iwaki-izumi-2027-01",
+        "kkt-taniku-fes-vol7-2027-03",
+        "lien-chikusei-house-preopen-2027-01",
+        "lier-taniku-festival-aichi-2027-03",
+        "lier-taniku-festival-akita-2027-04",
+        "lier-taniku-festival-ehime-2027-05"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -783,7 +783,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 5 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た(親が手元に無い 1 件は判定していない)",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -867,10 +867,8 @@
     },
     "venue_key_split": {
       "title": "同じ施設が会場ページで割れている(location に区画まで書いている)",
-      "count": 1,
-      "items": [
-        "愛知 とこなめセラモール(1件) / とこなめセラモール内の公園(1件)"
-      ],
+      "count": 0,
+      "items": [],
       "note": "location を施設名(＋住所の括弧書き)に揃え、区画は venue に「施設名 区画」で書く(venue が無い回は旧 location の名前部分を venue に移す。消すと区画が分からなくなる)。頁が立っていた旧slugは sitelib._VENUE_REDIRECTS_RAW に残し、3件以上になった会場は _VENUE_ROMAJI_RAW に足す。別の施設なら sitelib.VENUE_SPLIT_OK に理由付きで足す",
       "severity": "urgent"
     },
@@ -1021,22 +1019,16 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 141,
+      "count": 133,
       "items": [
         "2026-12-19 iimono-revolution-26winter-1st-chikushino-2026-12",
         "2026-12-26 enjoy-place-bangaihen-2026-12",
         "2026-12-26 lier-taniku-festival-tokorozawa-2026-12",
-        "2026-12-27 ecg-taniku-chokubaikai-greenplaza-yamacho-ikoma-2026-12",
         "2026-12-27 lier-taniku-festival-natori-2026-12",
         "2026-12-27 yabuki-kokotto-taniku-ten-2026-12",
-        "2027-01-01 kakusen-en-ikebukuro-shinshun-sale-2027-01",
-        "2027-01-01 ta2qlo-shinshun-dai-hatsuuri-hamamatsu-2027-01",
         "2027-01-02 yamashiro-aisenen-shinshun-2027-01",
         "2027-01-03 district-a-jingumae-hatsuuri-2027-01",
-        "2027-01-03 greendays-shinshun-hatsuuri-ceramall-2027-01",
-        "2027-01-03 igiyama-fes-kakamigahara-2027-01",
         "2027-01-08 lier-taniku-festival-hyuga-2027-01",
-        "2027-01-09 cross-craft-botanical-kamakura-2027-01",
         "2027-01-09 iimono-revolution-26winter-2nd-chikushino-2027-01",
         "2027-01-09 lier-taniku-festival-tamana-2027-01",
         "2027-01-10 lier-taniku-festival-nagasaki-2027-01",
@@ -1062,7 +1054,13 @@
         "2027-02-13 lier-taniku-festival-komatsushima-2027-02",
         "2027-02-13 love-botanicals-flowerpark-konan-2027-02",
         "2027-02-14 lier-taniku-festival-kochi-jibasan-2027-02",
-        "2027-02-20 enjoy-place-6th-2027-02"
+        "2027-02-20 enjoy-place-6th-2027-02",
+        "2027-02-20 lier-taniku-festival-osaka-2027-02",
+        "2027-02-20 plant-freaks-olinas-2027-02",
+        "2027-02-20 reptiles-fever-hentai-shokubutsu-fes-vol1-intex-osaka-2027-02",
+        "2027-02-20 santafe-shunensai-2027-02",
+        "2027-02-21 agave-traive-matsusaka-2027-02",
+        "2027-02-21 asamiya-tanikusai-2027-02"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
@@ -1258,12 +1256,8 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 3,
-      "items": [
-        "2027-03-07 fukuyama-de-marche-2027-03: https://www.instagram.com/reel/DhUaMOBMBMJ/（sourcePost）",
-        "2027-04-17 moromoro-plants-izumi-2027-04: https://www.instagram.com/p/DhRTsDRNZ-5/（sourcePost）",
-        "2027-05-08 collect-plants-2027-04: https://www.instagram.com/p/DfSaDYijwMc/（sourcePost）"
-      ],
+      "count": 0,
+      "items": [],
       "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
       "severity": "info"
     },
