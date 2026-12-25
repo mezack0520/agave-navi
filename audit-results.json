@@ -1,5 +1,5 @@
 {
-  "total": 1023,
+  "total": 1046,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -320,7 +320,7 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 130,
+      "count": 141,
       "items": [
         "agave-traive-matsusaka-2027-02",
         "akashi-park-fuyu-taniku-marche-2027-02",
@@ -332,8 +332,10 @@
         "camp-park-garden-4-flarie-2027-04",
         "chinki-plants-flea-market-2027-04",
         "collect-plants-2027-04",
+        "cross-craft-botanical-kamakura-2027-01",
         "district-a-jingumae-hatsuuri-2027-01",
         "domannaka-en-vol4-nagoya-2027-07",
+        "ecg-taniku-chokubaikai-greenplaza-yamacho-ikoma-2026-12",
         "enichi-vol19-2027-03",
         "enjoy-place-6th-2027-02",
         "enjoy-place-bangaihen-2026-12",
@@ -345,10 +347,12 @@
         "gamagori-taniku-festa-hyogo-5th-2027-04",
         "gamagori-taniku-festa-mie-yokkaichi-2027-05",
         "gifu-midori-marche-3rd-ono-2027-03",
+        "greendays-shinshun-hatsuuri-ceramall-2027-01",
         "greensnap-marche-yokohama-2027-05",
         "hamimoro-kitaharima-2027-03",
         "haru-no-taniku-picnic-ibusuki-2027-04",
         "heartplants-backplain77-toyonaka-2027-02",
+        "igiyama-fes-kakamigahara-2027-01",
         "iimono-revolution-26winter-1st-chikushino-2026-12",
         "iimono-revolution-26winter-2nd-chikushino-2027-01",
         "iimono-revolution-26winter-3rd-chikushino-2027-01",
@@ -357,11 +361,7 @@
         "isij-big-bazaar-2027-09-26",
         "isij-big-bazaar-2027-11-28",
         "jusai-utsunomiya-spring-2027-05",
-        "king-plants-sunday-iwaki-izumi-2027-01",
-        "kkt-taniku-fes-vol7-2027-03",
-        "lier-taniku-festival-aichi-2027-03",
-        "lier-taniku-festival-akita-2027-04",
-        "lier-taniku-festival-ehime-2027-05"
+        "kakusen-en-ikebukuro-shinshun-sale-2027-01"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -867,8 +867,10 @@
     },
     "venue_key_split": {
       "title": "同じ施設が会場ページで割れている(location に区画まで書いている)",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "愛知 とこなめセラモール(1件) / とこなめセラモール内の公園(1件)"
+      ],
       "note": "location を施設名(＋住所の括弧書き)に揃え、区画は venue に「施設名 区画」で書く(venue が無い回は旧 location の名前部分を venue に移す。消すと区画が分からなくなる)。頁が立っていた旧slugは sitelib._VENUE_REDIRECTS_RAW に残し、3件以上になった会場は _VENUE_ROMAJI_RAW に足す。別の施設なら sitelib.VENUE_SPLIT_OK に理由付きで足す",
       "severity": "urgent"
     },
@@ -980,19 +982,19 @@
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 0,
-      "items": [],
+      "count": 3,
+      "items": [
+        "2026-12-26 SEEDRIC PLANTS 2026 LAST Instagram LIVE（オテロイ実生販売企画）(見送り)",
+        "2027-01-15 麻布台植木市2027 powered by WORKSIGHT(見送り)",
+        "2027-02-20 PLANT FREAKS 2027 Feb.(掲載済み)"
+      ],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 3,
-      "items": [
-        "2026-12-26 SEEDRIC PLANTS 2026 LAST Instagram LIVE（オテロイ実生販売企画）",
-        "2027-01-15 麻布台植木市2027 powered by WORKSIGHT",
-        "2027-02-20 PLANT FREAKS 2027 Feb."
-      ],
+      "count": 0,
+      "items": [],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -1019,22 +1021,30 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 130,
+      "count": 141,
       "items": [
         "2026-12-19 iimono-revolution-26winter-1st-chikushino-2026-12",
         "2026-12-26 enjoy-place-bangaihen-2026-12",
         "2026-12-26 lier-taniku-festival-tokorozawa-2026-12",
+        "2026-12-27 ecg-taniku-chokubaikai-greenplaza-yamacho-ikoma-2026-12",
         "2026-12-27 lier-taniku-festival-natori-2026-12",
         "2026-12-27 yabuki-kokotto-taniku-ten-2026-12",
+        "2027-01-01 kakusen-en-ikebukuro-shinshun-sale-2027-01",
+        "2027-01-01 ta2qlo-shinshun-dai-hatsuuri-hamamatsu-2027-01",
         "2027-01-02 yamashiro-aisenen-shinshun-2027-01",
         "2027-01-03 district-a-jingumae-hatsuuri-2027-01",
+        "2027-01-03 greendays-shinshun-hatsuuri-ceramall-2027-01",
+        "2027-01-03 igiyama-fes-kakamigahara-2027-01",
         "2027-01-08 lier-taniku-festival-hyuga-2027-01",
+        "2027-01-09 cross-craft-botanical-kamakura-2027-01",
         "2027-01-09 iimono-revolution-26winter-2nd-chikushino-2027-01",
         "2027-01-09 lier-taniku-festival-tamana-2027-01",
         "2027-01-10 lier-taniku-festival-nagasaki-2027-01",
         "2027-01-10 tanitopia-daiisshou-fukaya-2027-01",
         "2027-01-11 lier-taniku-festival-kitakyushu-2027-01",
         "2027-01-16 king-plants-sunday-iwaki-izumi-2027-01",
+        "2027-01-16 lien-chikusei-house-preopen-2027-01",
+        "2027-01-16 owl-workspace-create-plants-popup-hatsukaichi-2027-01",
         "2027-01-16 yurutto-taniku-marche-3rd-2027-01",
         "2027-01-17 taniku-viva-marche-1st-honjo-2027-01",
         "2027-01-17 yamaokuya-tandoku-hanbaikai-nirasaki-2027-01",
@@ -1052,15 +1062,7 @@
         "2027-02-13 lier-taniku-festival-komatsushima-2027-02",
         "2027-02-13 love-botanicals-flowerpark-konan-2027-02",
         "2027-02-14 lier-taniku-festival-kochi-jibasan-2027-02",
-        "2027-02-20 enjoy-place-6th-2027-02",
-        "2027-02-20 lier-taniku-festival-osaka-2027-02",
-        "2027-02-20 reptiles-fever-hentai-shokubutsu-fes-vol1-intex-osaka-2027-02",
-        "2027-02-20 santafe-shunensai-2027-02",
-        "2027-02-21 agave-traive-matsusaka-2027-02",
-        "2027-02-21 asamiya-tanikusai-2027-02",
-        "2027-02-21 lier-taniku-festival-kurashiki-2027-02",
-        "2027-02-21 tubu-messe-garden-messe-hachioji-2027-02",
-        "2027-02-22 lier-taniku-festival-hiroshima-2027-02"
+        "2027-02-20 enjoy-place-6th-2027-02"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
