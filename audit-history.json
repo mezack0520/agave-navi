@@ -2,35 +2,6 @@
  "_note": "監査結果の推移。scripts/audit.py が追記する。直近90件のみ保持。改善/悪化の判断に使う。",
  "runs": [
   {
-   "date": "2026-09-27",
-   "urgent": {
-    "date_range_vs_time": 1,
-    "rejected_revisit_expired": 3
-   },
-   "info": {
-    "coverage_gaps": 7,
-    "cancel_suspects": 3,
-    "cancel_watch_unreachable": 1,
-    "organizer_unlisted_dates": 1,
-    "eyecatch_candidates_pending": 3,
-    "inquiry_review_gap": 1,
-    "task_run_never_recorded": 1,
-    "task_run_gap": 2
-   },
-   "metric": {
-    "thin_past_with_source": 33,
-    "thin_archived": 48,
-    "upcoming_with_image": 106,
-    "events_with_image": 195,
-    "upcoming_no_image": 55,
-    "ongoing_events": 22,
-    "workflow_secrets": 6,
-    "eyecatch_backlog": 55
-   },
-   "events": 480,
-   "upcoming": 161
-  },
-  {
    "date": "2026-09-28",
    "urgent": {},
    "info": {
@@ -1982,6 +1953,26 @@
     "events_with_image": 552,
     "upcoming_no_image": 130,
     "ongoing_events": 5,
+    "workflow_secrets": 7,
+    "eyecatch_backlog": 130
+   },
+   "events": 1031,
+   "upcoming": 239
+  },
+  {
+   "date": "2026-12-26",
+   "urgent": {},
+   "info": {
+    "coverage_gaps": 3,
+    "eyecatch_candidates_pending": 3
+   },
+   "metric": {
+    "thin_past_with_source": 32,
+    "thin_archived": 49,
+    "upcoming_with_image": 109,
+    "events_with_image": 552,
+    "upcoming_no_image": 130,
+    "ongoing_events": 15,
     "workflow_secrets": 7,
     "eyecatch_backlog": 130
    },

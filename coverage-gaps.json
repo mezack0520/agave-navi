@@ -1,6 +1,6 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2026-12-25",
+  "sweptOn": "2026-12-26",
   "sweptSources": {
     "leafla": {
       "ok": true,
@@ -31,9 +31,9 @@
   "daysAhead": 45,
   "stats": {
     "fetched": 45,
-    "candidates": 793,
-    "in_scope": 187,
-    "covered": 132,
+    "candidates": 850,
+    "in_scope": 195,
+    "covered": 137,
     "known_rejected": 55,
     "truncated_resolved": 0,
     "truncated_unresolved": 6,
@@ -41,21 +41,41 @@
     "fetched_matome": 1,
     "fetched_organizer_index": 5,
     "fetched_pukubook": 13,
-    "in_scope_leafla": 76,
+    "in_scope_leafla": 77,
     "truncated_unresolved_hits": 270,
-    "in_scope_nextmeet": 99,
+    "in_scope_nextmeet": 106,
     "in_scope_organizer-index": 1,
     "in_scope_pukubook": 11,
-    "gaps_raw": 0
+    "gaps_raw": 3
   },
   "errors": [],
   "truncatedUnresolved": [
     "追加 ダリアガーデンマーケット2026が川西ダリヤ園...",
-    "追加 tsumuguがHOUSEPLANTSUMME...",
     "追加 フィンガーライム試食会を開催！プチプチ食感の果...",
+    "追加 tsumuguがHOUSEPLANTSUMME...",
     "追加 近江庭園サロンで山野草寄せ植えワークショップを...",
     "追加 青山フラワーマーケット大井町トラックス店で盆栽...",
-    "12/24 追加 ニコライ バーグマンのフラワースクールで1月3..."
+    "12/25 追加 YEBISUマルシェが2026年12月27日に..."
   ],
-  "gaps": []
+  "gaps": [
+    {
+      "date": "2026-12-26",
+      "title": "SEEDRIC PLANTS 2026 LAST Instagram LIVE（オテロイ実生販売企画）",
+      "source": "leafla"
+    },
+    {
+      "date": "2027-01-15",
+      "title": "麻布台植木市2027 powered by WORKSIGHT",
+      "source": "nextmeet",
+      "pref": "東京",
+      "place": "麻布台ヒルズ 神谷町駅前広場(ガーデンプラザA・B 地下1F) / 東京都港区虎ノ門5丁目8番1号"
+    },
+    {
+      "date": "2027-02-20",
+      "title": "PLANT FREAKS 2027 Feb.",
+      "source": "nextmeet",
+      "pref": "東京",
+      "place": "オリナス錦糸町 エントリーコート・1F通路 / 東京都墨田区太平4-1-2"
+    }
+  ]
 }

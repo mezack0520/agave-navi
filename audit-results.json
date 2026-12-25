@@ -1,5 +1,5 @@
 {
-  "total": 1007,
+  "total": 1023,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -809,13 +809,23 @@
     },
     "ongoing_events": {
       "title": "現在開催中のイベント(会期4日以上は一覧の「開催中」枠)",
-      "count": 5,
+      "count": 15,
       "items": [
         "chroma-agave-fair-saginuma-2026-12(2026-12-19〜2026-12-27/9日/長期)",
+        "enjoy-place-bangaihen-2026-12(2026-12-26〜2026-12-27/2日)",
+        "fuji-taniku-plants-marche-2026-12(2026-12-26〜2026-12-26/1日)",
+        "hop-bikakushida-ozaki-flowerpark-2026-12(2026-12-26〜2026-12-27/2日)",
         "iimono-revolution-26winter-1st-chikushino-2026-12(2026-12-19〜2026-12-28/10日/長期)",
+        "ishecolle-taiwan-agave-sokubaikai-toyohashi-2026-12(2026-12-26〜2026-12-26/1日)",
+        "konosu-christmas-market-bizarre-park-2026-12(2026-12-26〜2026-12-27/2日)",
+        "lier-taniku-festival-tokorozawa-2026-12(2026-12-26〜2026-12-26/1日)",
+        "mandara-taniku-matsuri-hibikinada-2026-12(2026-12-26〜2026-12-26/1日)",
+        "mokopuyu-marche-sanyoonoda-2026-12(2026-12-26〜2026-12-26/1日)",
         "motto-chiisana-shokubutsuten-takamatsu-2026-12(2026-12-25〜2026-12-26/2日)",
         "pakipo-ten-3rd-koyuradou-motomachi-2026-12(2026-12-25〜2026-12-27/3日)",
-        "vandaka-plants-christmas-popup-ebisu-2026-12(2026-12-11〜2026-12-27/17日/長期)"
+        "the-last-popup-of-the-year-plants-heaven-kumamoto-2026-12(2026-12-26〜2026-12-26/1日)",
+        "vandaka-plants-christmas-popup-ebisu-2026-12(2026-12-11〜2026-12-27/17日/長期)",
+        "yaizu-plants-bonenkai-2026-12(2026-12-26〜2026-12-27/2日)"
       ],
       "note": "status は upcoming のままでよい。past にすると一覧から消える。開催期間中は必ず出るので、減らす対象ではない",
       "severity": "metric"
@@ -977,8 +987,12 @@
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 0,
-      "items": [],
+      "count": 3,
+      "items": [
+        "2026-12-26 SEEDRIC PLANTS 2026 LAST Instagram LIVE（オテロイ実生販売企画）",
+        "2027-01-15 麻布台植木市2027 powered by WORKSIGHT",
+        "2027-02-20 PLANT FREAKS 2027 Feb."
+      ],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -1242,8 +1256,12 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 0,
-      "items": [],
+      "count": 3,
+      "items": [
+        "2027-03-07 fukuyama-de-marche-2027-03: https://www.instagram.com/reel/DhUaMOBMBMJ/（sourcePost）",
+        "2027-04-17 moromoro-plants-izumi-2027-04: https://www.instagram.com/p/DhRTsDRNZ-5/（sourcePost）",
+        "2027-05-08 collect-plants-2027-04: https://www.instagram.com/p/DfSaDYijwMc/（sourcePost）"
+      ],
       "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
       "severity": "info"
     },
