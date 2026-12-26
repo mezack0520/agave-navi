@@ -1,5 +1,5 @@
 {
-  "total": 1052,
+  "total": 1058,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -320,13 +320,14 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 132,
+      "count": 138,
       "items": [
         "agave-traive-matsusaka-2027-02",
         "akashi-park-fuyu-taniku-marche-2027-02",
         "asamiya-tanikusai-2027-02",
         "bizarrefarm-spring-fes-10th-2027-03",
         "bizarreplants-outlet-vol6-tsu-2027-04",
+        "blueocean-shinshun-hatsuuri-tsuboikenjuen-2027-01",
         "botanical-x-2027-03",
         "botanical-x-2027-09",
         "camp-park-garden-4-flarie-2027-04",
@@ -360,8 +361,7 @@
         "kkt-taniku-fes-vol7-2027-03",
         "lien-chikusei-house-preopen-2027-01",
         "lier-taniku-festival-aichi-2027-03",
-        "lier-taniku-festival-akita-2027-04",
-        "lier-taniku-festival-ehime-2027-05"
+        "lier-taniku-festival-akita-2027-04"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -809,7 +809,7 @@
     },
     "ongoing_events": {
       "title": "現在開催中のイベント(会期4日以上は一覧の「開催中」枠)",
-      "count": 18,
+      "count": 19,
       "items": [
         "bizarre-plants-kaiosame-matsuri-2nd-shinjuku-2026-12(2026-12-27〜2026-12-27/1日)",
         "chroma-agave-fair-saginuma-2026-12(2026-12-19〜2026-12-27/9日/長期)",
@@ -823,6 +823,7 @@
         "lier-taniku-festival-natori-2026-12(2026-12-27〜2026-12-27/1日)",
         "otsujiya-popup-engeiya-tanaka-2026-12(2026-12-27〜2026-12-27/1日)",
         "pakipo-ten-3rd-koyuradou-motomachi-2026-12(2026-12-25〜2026-12-27/3日)",
+        "primitivetribe-hybrid-aloe-popup-everfree-hiroshima-2026-12(2026-12-25〜2026-12-27/3日)",
         "seedling-laboratory-hm-plan2-hiroshima-2026-12(2026-12-27〜2026-12-27/1日)",
         "tanitopia-joshou-tatebayashi-2026-12(2026-12-27〜2026-12-27/1日)",
         "vandaka-plants-christmas-popup-ebisu-2026-12(2026-12-11〜2026-12-27/17日/長期)",
@@ -870,8 +871,10 @@
     },
     "venue_key_split": {
       "title": "同じ施設が会場ページで割れている(location に区画まで書いている)",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "沖縄 メイクマン浦添本店(1件) / メイクマン浦添本店1F催事場(1件)"
+      ],
       "note": "location を施設名(＋住所の括弧書き)に揃え、区画は venue に「施設名 区画」で書く(venue が無い回は旧 location の名前部分を venue に移す。消すと区画が分からなくなる)。頁が立っていた旧slugは sitelib._VENUE_REDIRECTS_RAW に残し、3件以上になった会場は _VENUE_ROMAJI_RAW に足す。別の施設なら sitelib.VENUE_SPLIT_OK に理由付きで足す",
       "severity": "urgent"
     },
@@ -976,17 +979,16 @@
     },
     "coverage_gap_logged_but_open": {
       "title": "掲載済みと記録したのに取りこぼし候補に残っている回",
-      "count": 1,
-      "items": [
-        "2026-12-27 PrimitiveTribe ハイブリッドアロエ POP UP ← 2026-12-27 に掲載済みと記録済み。名前が合わない。aliases に他所での呼び名を足す"
-      ],
+      "count": 0,
+      "items": [],
       "note": "各行の末尾が外れている所。名前が合わないなら該当イベントの aliases に他所での呼び名を足す(coverage-sweep.matches が name と aliases を照合する)。名前が当たるのに残るなら、照合(judge)の側を直す。記録を書くだけでは翌日も候補に出る",
       "severity": "urgent"
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 3,
+      "count": 4,
       "items": [
+        "2026-12-27 PrimitiveTribe ハイブリッドアロエ POP UP(掲載済み)",
         "2026-12-27 ハコネコ年末クジ（植物購入者向け年末抽選販売企画）(見送り)",
         "2026-12-31 OSP AGAVE 年越しライブ販売(見送り)",
         "2027-01-22 PLANTS2306 POP UP-STORE「植物のある暮らしを、もっと身近に」安濃古道具店(見送り)"
@@ -996,10 +998,8 @@
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 1,
-      "items": [
-        "2026-12-27 PrimitiveTribe ハイブリッドアロエ POP UP"
-      ],
+      "count": 0,
+      "items": [],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -1026,18 +1026,23 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 132,
+      "count": 138,
       "items": [
         "2026-12-19 iimono-revolution-26winter-1st-chikushino-2026-12",
+        "2026-12-25 primitivetribe-hybrid-aloe-popup-everfree-hiroshima-2026-12",
         "2026-12-26 enjoy-place-bangaihen-2026-12",
         "2026-12-27 lier-taniku-festival-natori-2026-12",
         "2026-12-27 yabuki-kokotto-taniku-ten-2026-12",
         "2027-01-02 yamashiro-aisenen-shinshun-2027-01",
+        "2027-01-03 blueocean-shinshun-hatsuuri-tsuboikenjuen-2027-01",
         "2027-01-03 district-a-jingumae-hatsuuri-2027-01",
         "2027-01-08 lier-taniku-festival-hyuga-2027-01",
         "2027-01-09 iimono-revolution-26winter-2nd-chikushino-2027-01",
         "2027-01-09 lier-taniku-festival-tamana-2027-01",
+        "2027-01-09 plants-hub-vol14-kagoshima-2027-01",
         "2027-01-10 lier-taniku-festival-nagasaki-2027-01",
+        "2027-01-10 miyajimaengei-lagurus-sennooto-satsumasendai-2027-01",
+        "2027-01-10 sunnydrop-popup-engeiya-tanaka-2027-01",
         "2027-01-10 tanitopia-daiisshou-fukaya-2027-01",
         "2027-01-11 lier-taniku-festival-kitakyushu-2027-01",
         "2027-01-16 king-plants-sunday-iwaki-izumi-2027-01",
@@ -1056,18 +1061,13 @@
         "2027-01-31 lier-taniku-festival-mito-2027-01",
         "2027-02-06 heartplants-backplain77-toyonaka-2027-02",
         "2027-02-06 lier-taniku-festival-yamanashi-2027-02",
+        "2027-02-06 mog-makeman-okinawa-green-market-2027",
         "2027-02-12 lier-taniku-festival-marugame-2027-02",
         "2027-02-13 lier-taniku-festival-komatsushima-2027-02",
         "2027-02-13 love-botanicals-flowerpark-konan-2027-02",
         "2027-02-14 lier-taniku-festival-kochi-jibasan-2027-02",
         "2027-02-20 enjoy-place-6th-2027-02",
-        "2027-02-20 lier-taniku-festival-osaka-2027-02",
-        "2027-02-20 plant-freaks-olinas-2027-02",
-        "2027-02-20 reptiles-fever-hentai-shokubutsu-fes-vol1-intex-osaka-2027-02",
-        "2027-02-20 santafe-shunensai-2027-02",
-        "2027-02-21 agave-traive-matsusaka-2027-02",
-        "2027-02-21 asamiya-tanikusai-2027-02",
-        "2027-02-21 lier-taniku-festival-kurashiki-2027-02"
+        "2027-02-20 lier-taniku-festival-osaka-2027-02"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
@@ -1130,15 +1130,8 @@
     },
     "new_events_unmerged": {
       "title": "new-events.json が取り込まれずに残っている",
-      "count": 6,
-      "items": [
-        "2026-12-25 primitivetribe-hybrid-aloe-popup-everfree-hiroshima-2026-12: new-events.json に残ったまま events.json に無い",
-        "2027-01-03 blueocean-shinshun-hatsuuri-tsuboikenjuen-2027-01: new-events.json に残ったまま events.json に無い",
-        "2027-01-09 plants-hub-vol14-kagoshima-2027-01: new-events.json に残ったまま events.json に無い",
-        "2027-01-10 miyajimaengei-lagurus-sennooto-satsumasendai-2027-01: new-events.json に残ったまま events.json に無い",
-        "2027-01-10 sunnydrop-popup-engeiya-tanaka-2027-01: new-events.json に残ったまま events.json に無い",
-        "2027-02-06 mog-makeman-okinawa-green-market-2027: new-events.json に残ったまま events.json に無い"
-      ],
+      "count": 0,
+      "items": [],
       "note": "sync-events.yml は取り込んだらこのファイルを消す。残っているなら取り込みが走っていない。Actions で Sync New Events が cancelled になっていないか見る。**events.json と new-events.json を同じ push に入れないこと。**再実行の手段は new-events.json を単独で push し直すこと(workflow_dispatch は PAT でも403)",
       "severity": "urgent"
     },
@@ -1214,10 +1207,8 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 1,
-      "items": [
-        "@kobe_agave_shop 2027-01-10: . . PLANTS HUB vol.14 【初商 初笑】 前回も年明けに開催して好評頂きましたこのイベント。 来年1発 https://www.instagram.com/p/DhZ7FRzgxi5/"
-      ],
+      "count": 0,
+      "items": [],
       "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら掲載し、出店告知なら何もしない",
       "severity": "info"
     },
