@@ -76,7 +76,6 @@
 7. **スケジュール済みタスクとプロンプト。**
    - 定期タスクは claude-code-remote の trigger で、`list_triggers` で一覧と最後の実行が見える。時刻は architecture §2。
    - agave の定期タスクは「agave-navi 朝」の1本で、工程を順に回す。
-     event-listing-review の trigger を、名前とプロンプトを変えて引き継いだ。
    - 「このPCが必要」で、PC 4750GE で動いている。フォルダはタスクの編集画面でしか付けられない。
    - プロンプトは、4750GE がリンクされている会話のセッションが `update_trigger` で書き換える。
      結果に「prompt re-signed by 4750GE」と出れば反映済みで、フォルダ、承認の設定、スケジュール、実行の履歴はそのまま残る。
@@ -146,7 +145,7 @@ push できなかった日の起動日は、パッチを当てた回が `task-ru
   CI が `GITHUB_TOKEN` で押したコミットはワークフローを起こさないので、ループしない。
 - 新しい回は `new-events.json` に書き、sync-events が取り込む。既存の回は `events.json` を直接直す。
   `new-events.json` に既存の slug を入れると sanity-check が黙って落とし、ワークフローは成功で終わる。
-- `events.json` と `new-events.json` を同じ push に入れない。daily と sync-events が同時に走り、片方が cancelled になるか衝突する。
+- `events.json` と `new-events.json` を同じ push に入れない。`scripts/`(sitelib.py の会場ローマ字など)も daily を起こすので同じ。daily と sync-events が同時に走り、片方が cancelled になるか衝突する。
   押す前に、データを書くワークフロー(daily、sync-events、health)が走っていないことを確かめる。
   events.json の push は daily を起こす(約8分。`daily.yml` の paths)。続けて new-events.json を押すなら、その daily が終わるのを待つ。
   daily、health、週次は同じ concurrency group で、待ちは1本しか置けない。
@@ -443,6 +442,7 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
 - 投稿ページで `igGrabHere`(`scripts/browser/ig-eyecatch.js`)を呼び、表示中のスライドと候補の数を確かめる。
   画像は `embed/captioned` の `EmbeddedMediaImage` の src をcurl し、目で見てから `apply-eyecatch.py --add "<slug>=<画像ファイル>=<投稿URL>"` で採用する。
   src を device_bash へ写すときは `&` で区切って返させ、`src.length` と写した URL の長さを突き合わせる。1字違うと CDN は `URL signature mismatch` を返す。
+  数字の並びが伏せ字(card number redacted)で返った画像は、数字を分けて取り直さず翌日に回す。
   og:image とグリッドのサムネイルは切り出し版なので使わない。`/reel/<code>` は `/p/<code>/` に読み替える。
   screenshot を挟んで20秒待っても img が無く video だけなら動画。
 - 候補の画像を Read で見るには、`mzplants\agave-navi\work\_eyecatch_tmp` に置いて `device_stage_files` で取り込む。`/tmp` は stage できない。
