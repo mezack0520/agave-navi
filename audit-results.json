@@ -1,5 +1,5 @@
 {
-  "total": 1052,
+  "total": 1053,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -718,8 +718,10 @@
     },
     "startup_doc_oversize": {
       "title": "タスクが起動時に読む文書が上限を超えている",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "docs/task-playbook.md: 72,037 バイト / 上限 72,000 バイト"
+      ],
       "note": "プレイブック §4 の書き方に戻して縮める。コードや listing-policy に移した規則と古くなった行を消し、同じ話題の行は1つにまとめる。経緯は docs/history.md とコミットメッセージへ移す。listing-policy は判断の規則だけを残し、経緯の注記を縮める",
       "severity": "urgent"
     },
@@ -783,7 +785,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 3 件を見た",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -1201,6 +1203,13 @@
       "count": 0,
       "items": [],
       "note": "投稿を開いて確認する。中止なら events.json の eventStatus を cancelled にして cancelledOn / cancelReason を入れる(削除しない)。空振りなら scripts/cancel-reviewed.json に判断を書けば黙る",
+      "severity": "urgent"
+    },
+    "organizer_cancel_tentative": {
+      "title": "主催が開催直前に中止の可能性を告知している",
+      "count": 0,
+      "items": [],
+      "note": "主催のプロフィールで決行・中止の投稿を確かめる。中止なら cancelled、未定なら説明文の先頭に書いて url をその投稿に替える。無関係なら scripts/cancel-reviewed.json に書けば黙る",
       "severity": "urgent"
     },
     "organizer_unlisted_dates": {
