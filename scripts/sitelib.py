@@ -430,6 +430,7 @@ _VENUE_ROMAJI_RAW = {'ガーデンメッセ八王子店':'garden-messe-hachioji'
                 '平田ナーセリー小戸店':'hirata-nursery-odo',   # 2026-12-17 キセロフェスティバルで4件
                 'ときわミュージアム':'tokiwa-museum',   # 2026-12-17 ときわ公園表記の回を揃えて3件
                 '農マル園芸 吉備路農園':'noumaru-kibiji-noen',   # 3件(なごみ多肉の販売会・ノウマルシェ)
+                'キラメキテラス':'kirameki-terrace',   # 2026-12-27 PLANTS HUB vol.14 で3件
                 '園芸屋たなか':'engeiya-tanaka',   # 2026-12-12 大辻屋さん出張販売会(12月)で3件
                 '鶴仙園池袋店':'kakusen-en-ikebukuro',   # 2026-12-10 O’plants POP UP で3件
                 'ビバモール本庄':'viva-mall-honjo','ボタらいふ':'botalife',   # 2026-12-08 ビバマルシェ3回・Euphorbia Fair 第2弾で3件
@@ -512,6 +513,7 @@ _VENUE_REDIRECTS_RAW = {
     'v-20967642': 'キヤッセ羽生',
     'v-a9fd2df4': '平田ナーセリー小戸店',
     'v-17453b26': 'ときわミュージアム',
+    'v-2aea4e06': 'キラメキテラス',   # 2026-12-27 2件で立っていたハッシュの頁
     'v-5336d26b': '園芸屋たなか',
     'v-fb6f3f31': '鶴仙園池袋店',
     'v-14dd80a8': 'ビバモール本庄',
