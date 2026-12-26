@@ -197,7 +197,7 @@ push できなかった日の起動日は、パッチを当てた回が `task-ru
 |---|---|---|
 | 他所に出ていて当サイトに無い(`coverage_gaps`) | 主催の一次情報で裏取り。載せる回は `new-events.json`、載せない回は `rejected-events.json`(listing-policy の規則どおり) | listed / rejected |
 | 主催の投稿に当サイトに無い日付(`organizer_unlisted_dates`) | 同上。ワークショップ単独などは workshopOnly で見送り。主催の日程変更なら既存の回を直す(§3.8) | listed / rejected / fixed |
-| 中止・延期の兆候(`organizer_cancel_signal` / `cancel_suspects`) | 投稿と公式頁を開く(§3.8)。中止なら cancelled にする。違えば `scripts/cancel-reviewed.json`。中止の可能性だけの予告(`organizer_cancel_tentative`)は説明文の先頭に書き、url をその投稿に替える | fixed / reviewed |
+| 中止・延期の兆候(`organizer_cancel_signal` / `cancel_suspects`) | 投稿と公式頁を開く(§3.8)。中止なら cancelled にする。違えば `scripts/cancel-reviewed.json`。可能性だけの予告(`organizer_cancel_tentative`)は監査の note のとおり | fixed / reviewed |
 | 再評価待ちの見送りが開催日を過ぎた(`rejected_revisit_expired`) | `revisit=false` にして理由に一文足す | fixed |
 | 再評価待ちの見送りが開催10日前を切ったのに見ていない(`rejected_revisit_due`)。30日以上動いていない(`rejected_revisit_stale`、info でメールに出ない)も agave-event-update が1日3件まで同じやり方で見る | 保留の理由に書いた一次情報(出店者の一覧、施設の告知)が出ていないかを見て、掲載するか見送りを確定する。出店者の一覧が出ていれば数える(breakdownPublished)。決められなければ `revisitedOn` に実行日、理由の末尾に見たことを一文 | listed / rejected / reviewed |
 | アイキャッチ候補(`eyecatch_candidates_pending`) | 画像を Read で見て `apply-eyecatch.py` で採否(§3.7) | fixed |
