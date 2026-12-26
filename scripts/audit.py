@@ -3660,6 +3660,30 @@ def main():
         '投稿を開いて確認する。中止なら events.json の eventStatus を cancelled に'
         'して cancelledOn / cancelReason を入れる(削除しない)。空振りなら '
         'scripts/cancel-reviewed.json に判断を書けば黙る')
+    # 「中止の可能性が高い。決行は当日朝に判断」の予告は言い切りでないので signals.cancel に入らない。
+    # 開催の3日前からの投稿だけを見る。その投稿を url / sourceUrl に載せるか、cancel-reviewed に書けば黙る
+    _tent_re = re.compile(r'中止[^。\n]{0,12}可能性[^。\n]{0,6}(?:高|大き|あり|出て)|(?:決行|開催|中止)[^。\n]{0,12}(?:最終)?判断[^。\n]{0,20}(?:投稿|お知らせ|ご連絡)')
+    _tent = []
+    for _e in events:
+        _d0, _d1 = str(_e.get('date') or ''), str(_e.get('dateEnd') or _e.get('date') or '')
+        if not _d0 or _d1 < today or sitelib.is_cancelled(_e):
+            continue
+        _from = (_dt.date.fromisoformat(_d0) - _dt.timedelta(days=3)).isoformat()
+        if _from > today:
+            continue
+        for _h in sitelib.organizer_ig_handles(_e):
+            for _p in (((_ow.get('results') or {}).get(_h) or {}).get('posts') or []):
+                _on, _lk = str(_p.get('timestamp') or '')[:10], _p.get('permalink') or ''
+                _m = _tent_re.search(_p.get('caption') or '')
+                if (not _m or '中止' not in (_p.get('caption') or '') or not _from <= _on <= _d1
+                        or _lk in (_e.get('url'), _e.get('sourceUrl'))
+                        or _reviewed.get(_e.get('slug'), '') >= _on):
+                    continue
+                _tent.append(f"{_d0} {_e.get('slug')}: @{_h} の {_on} の投稿に「{_m.group(0)}」 {_lk}")
+    add('organizer_cancel_tentative', '主催が開催直前に中止の可能性を告知している', sorted(set(_tent)),
+        '主催のプロフィールで決行・中止の投稿を確かめる。中止なら cancelled、未定なら説明文の先頭に書いて '
+        'url をその投稿に替える。無関係なら scripts/cancel-reviewed.json に書けば黙る')
+
     # 信号は巡回の時点の写し。巡回の後にその投稿を出典に載せた回が会期で日付を覆っていれば対応済み
     def _ow_listed_after(_u):
         _code = (re.search(r'/(?:p|reel)/([^/?#]+)', _u.get('permalink') or '') or [None, ''])[1]

@@ -4,8 +4,7 @@
 タスクは自分のプロンプトを編集できないので、運用の知識はプロンプトではなくこのファイルに書く。
 **タスク自身がこのファイルを更新してよい。**書き方は §4 に従う。
 
-2026-11-08 に話題別に書き直した。
-それまでの全文と経緯は `git show 79e146e491f1:docs/task-playbook.md` で読める。
+2026-11-08 より前の全文と経緯は `git show 79e146e491f1:docs/task-playbook.md` で読める。
 手順として読むのはこのファイルだけにする。
 
 ---
@@ -198,7 +197,7 @@ push できなかった日の起動日は、パッチを当てた回が `task-ru
 |---|---|---|
 | 他所に出ていて当サイトに無い(`coverage_gaps`) | 主催の一次情報で裏取り。載せる回は `new-events.json`、載せない回は `rejected-events.json`(listing-policy の規則どおり) | listed / rejected |
 | 主催の投稿に当サイトに無い日付(`organizer_unlisted_dates`) | 同上。ワークショップ単独などは workshopOnly で見送り。主催の日程変更なら既存の回を直す(§3.8) | listed / rejected / fixed |
-| 中止・延期の兆候(`organizer_cancel_signal` / `cancel_suspects`) | 投稿と公式頁を開く(§3.8)。中止なら cancelled にする。違えば `scripts/cancel-reviewed.json` | fixed / reviewed |
+| 中止・延期の兆候(`organizer_cancel_signal` / `cancel_suspects`) | 投稿と公式頁を開く(§3.8)。中止なら cancelled にする。違えば `scripts/cancel-reviewed.json`。中止の可能性だけの予告(`organizer_cancel_tentative`)は説明文の先頭に書き、url をその投稿に替える | fixed / reviewed |
 | 再評価待ちの見送りが開催日を過ぎた(`rejected_revisit_expired`) | `revisit=false` にして理由に一文足す | fixed |
 | 再評価待ちの見送りが開催10日前を切ったのに見ていない(`rejected_revisit_due`)。30日以上動いていない(`rejected_revisit_stale`、info でメールに出ない)も agave-event-update が1日3件まで同じやり方で見る | 保留の理由に書いた一次情報(出店者の一覧、施設の告知)が出ていないかを見て、掲載するか見送りを確定する。出店者の一覧が出ていれば数える(breakdownPublished)。決められなければ `revisitedOn` に実行日、理由の末尾に見たことを一文 | listed / rejected / reviewed |
 | アイキャッチ候補(`eyecatch_candidates_pending`) | 画像を Read で見て `apply-eyecatch.py` で採否(§3.7) | fixed |
@@ -442,7 +441,7 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
 - 投稿ページで `igGrabHere`(`scripts/browser/ig-eyecatch.js`)を呼び、表示中のスライドと候補の数を確かめる。
   画像は `embed/captioned` の `EmbeddedMediaImage` の src をcurl し、目で見てから `apply-eyecatch.py --add "<slug>=<画像ファイル>=<投稿URL>"` で採用する。
   src を device_bash へ写すときは `&` で区切って返させ、`src.length` と写した URL の長さを突き合わせる。1字違うと CDN は `URL signature mismatch` を返す。
-  数字の並びが伏せ字(card number redacted)で返った画像は、数字を分けて取り直さず翌日に回す。
+  URL の数字が伏せ字で返った画像は、分けて取り直さず翌日に回す。
   og:image とグリッドのサムネイルは切り出し版なので使わない。`/reel/<code>` は `/p/<code>/` に読み替える。
   screenshot を挟んで20秒待っても img が無く video だけなら動画。
 - 候補の画像を Read で見るには、`mzplants\agave-navi\work\_eyecatch_tmp` に置いて `device_stage_files` で取り込む。`/tmp` は stage できない。
