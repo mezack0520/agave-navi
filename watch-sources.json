@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-27 06:40 JST",
+ "generated": "2026-12-27 06:46 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
   "igAccounts": 511,
   "awaitingNextEdition": 653,
   "officialSiteCandidates": 92,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 125,
-  "igDead": 7
+  "igNeedsBrowser": 122,
+  "igDead": 10
  },
  "igAccounts": [
   {
@@ -1498,7 +1498,8 @@
    "lastEventDate": "2026-12-06",
    "hasUpcoming": false,
    "priority": 1,
-   "apiStatus": "personal"
+   "apiStatus": "dead",
+   "deadCheckedOn": "2026-12-27"
   },
   {
    "handle": "tunpuku",
@@ -2493,7 +2494,8 @@
    "lastEventDate": "2026-07-11",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "personal"
+   "apiStatus": "dead",
+   "deadCheckedOn": "2026-12-27"
   },
   {
    "handle": "niigata_sabotenclub",
@@ -2573,7 +2575,8 @@
    "lastEventDate": "2026-07-25",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "personal"
+   "apiStatus": "dead",
+   "deadCheckedOn": "2026-12-27"
   },
   {
    "handle": "lucky_gardening",

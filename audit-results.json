@@ -1,5 +1,5 @@
 {
-  "total": 1048,
+  "total": 1052,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -783,7 +783,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た(親が手元に無い 1 件は判定していない)",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 5 件を見た",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -976,26 +976,29 @@
     },
     "coverage_gap_logged_but_open": {
       "title": "掲載済みと記録したのに取りこぼし候補に残っている回",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "2026-12-27 PrimitiveTribe ハイブリッドアロエ POP UP ← 2026-12-27 に掲載済みと記録済み。名前が合わない。aliases に他所での呼び名を足す"
+      ],
       "note": "各行の末尾が外れている所。名前が合わないなら該当イベントの aliases に他所での呼び名を足す(coverage-sweep.matches が name と aliases を照合する)。名前が当たるのに残るなら、照合(judge)の側を直す。記録を書くだけでは翌日も候補に出る",
       "severity": "urgent"
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 0,
-      "items": [],
+      "count": 3,
+      "items": [
+        "2026-12-27 ハコネコ年末クジ（植物購入者向け年末抽選販売企画）(見送り)",
+        "2026-12-31 OSP AGAVE 年越しライブ販売(見送り)",
+        "2027-01-22 PLANTS2306 POP UP-STORE「植物のある暮らしを、もっと身近に」安濃古道具店(見送り)"
+      ],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 4,
+      "count": 1,
       "items": [
-        "2026-12-27 PrimitiveTribe ハイブリッドアロエ POP UP",
-        "2026-12-27 ハコネコ年末クジ（植物購入者向け年末抽選販売企画）",
-        "2026-12-31 OSP AGAVE 年越しライブ販売",
-        "2027-01-22 PLANTS2306 POP UP-STORE「植物のある暮らしを、もっと身近に」安濃古道具店"
+        "2026-12-27 PrimitiveTribe ハイブリッドアロエ POP UP"
       ],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
@@ -1127,8 +1130,15 @@
     },
     "new_events_unmerged": {
       "title": "new-events.json が取り込まれずに残っている",
-      "count": 0,
-      "items": [],
+      "count": 6,
+      "items": [
+        "2026-12-25 primitivetribe-hybrid-aloe-popup-everfree-hiroshima-2026-12: new-events.json に残ったまま events.json に無い",
+        "2027-01-03 blueocean-shinshun-hatsuuri-tsuboikenjuen-2027-01: new-events.json に残ったまま events.json に無い",
+        "2027-01-09 plants-hub-vol14-kagoshima-2027-01: new-events.json に残ったまま events.json に無い",
+        "2027-01-10 miyajimaengei-lagurus-sennooto-satsumasendai-2027-01: new-events.json に残ったまま events.json に無い",
+        "2027-01-10 sunnydrop-popup-engeiya-tanaka-2027-01: new-events.json に残ったまま events.json に無い",
+        "2027-02-06 mog-makeman-okinawa-green-market-2027: new-events.json に残ったまま events.json に無い"
+      ],
       "note": "sync-events.yml は取り込んだらこのファイルを消す。残っているなら取り込みが走っていない。Actions で Sync New Events が cancelled になっていないか見る。**events.json と new-events.json を同じ push に入れないこと。**再実行の手段は new-events.json を単独で push し直すこと(workflow_dispatch は PAT でも403)",
       "severity": "urgent"
     },
@@ -1204,11 +1214,9 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 3,
+      "count": 1,
       "items": [
-        "@hirata_ns.odo 2027-02-11,2027-02-12,2027-02-13,2027-02-14: クリスマスローズ2027✨ 【ズーニィガーデン移動展示即売会】開催決定✨ ozno_zoonygarden クリスマスロ https://www.instagram.com/p/DhaSJoJn0wU/",
-        "@kobe_agave_shop 2027-01-10: . . PLANTS HUB vol.14 【初商 初笑】 前回も年明けに開催して好評頂きましたこのイベント。 来年1発 https://www.instagram.com/p/DhZ7FRzgxi5/",
-        "@plants2306.fe 2027-01-22,2027-01-24: 【POP UP開催のご案内】 いつも当店のInstagramをご覧いただきありがとうございます。 この度、いつもお世話に https://www.instagram.com/p/DhZdtgcE5sB/"
+        "@kobe_agave_shop 2027-01-10: . . PLANTS HUB vol.14 【初商 初笑】 前回も年明けに開催して好評頂きましたこのイベント。 来年1発 https://www.instagram.com/p/DhZ7FRzgxi5/"
       ],
       "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら掲載し、出店告知なら何もしない",
       "severity": "info"
@@ -1622,10 +1630,8 @@
     },
     "rejected_revisit_stale": {
       "title": "再評価待ちの見送りが30日以上動いていない",
-      "count": 1,
-      "items": [
-        "nara-kite-marche-2nd-2027-03: 最終評価 2026-11-27（30日前）"
-      ],
+      "count": 0,
+      "items": [],
       "note": "一次情報を探し直して、掲載するか revisit を外すかを決める。今回も判断できなければ revisitedOn に実行日を書いて窓を開き直す（見たことの記録が無いと、見ていないのと区別が付かない）。日付が未確定の回はここでしか表に出ない（eventDate が無く期限を持てないため）",
       "severity": "info"
     },

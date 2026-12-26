@@ -1957,13 +1957,16 @@
   },
   {
    "date": "2026-12-27",
-   "urgent": {},
+   "urgent": {
+    "coverage_gap_logged_but_open": 1,
+    "new_events_unmerged": 6
+   },
    "info": {
-    "coverage_gaps": 4,
-    "organizer_unlisted_dates": 3,
+    "coverage_gap_stale": 3,
+    "coverage_gaps": 1,
+    "organizer_unlisted_dates": 1,
     "organizer_post_span_differs": 1,
-    "eyecatch_candidates_pending": 5,
-    "rejected_revisit_stale": 1
+    "eyecatch_candidates_pending": 5
    },
    "metric": {
     "thin_past_with_source": 32,
