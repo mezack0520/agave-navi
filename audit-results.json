@@ -1,5 +1,5 @@
 {
-  "total": 1042,
+  "total": 1048,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -224,7 +224,7 @@
     },
     "upcoming_with_image": {
       "title": "開催予定でimageUrlがある",
-      "count": 117,
+      "count": 111,
       "items": [
         "284-niwashi-shinshun-hatsuuri-sanjo-2027-01",
         "aichi-shokuen-vol2-suitopia-konan-2027-04",
@@ -249,7 +249,6 @@
         "ecg-taniku-chokubaikai-greenplaza-yamacho-ikoma-2026-12",
         "familiar-factory-otto-kokirino-sagamihara-2027-01",
         "felicita-hanbaikai-protoleaf-yumegaoka-2027-01",
-        "fuji-taniku-plants-marche-2026-12",
         "fukuoka-green-party-8th-2027-05",
         "fukuyama-de-marche-2027-03",
         "fukuyama-de-marche-9th-2027-01",
@@ -265,7 +264,8 @@
         "hachiawase-fes-utazu-2027-01",
         "hana-midori-zakka-marche-3rd-aikawa-2027-04",
         "hanatomofesta-10th-makuhari-2027-04",
-        "happy-green-days-3rd-minaterrace-tochigi-2027-03"
+        "happy-green-days-3rd-minaterrace-tochigi-2027-03",
+        "harupura-sai-yoshida-kanshogyo-hachioji-2027-01"
       ],
       "note": "開催予定の母数と一緒に暦で減る。消失の検出は event_image_lost が行う",
       "severity": "metric"
@@ -320,7 +320,7 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 133,
+      "count": 132,
       "items": [
         "agave-traive-matsusaka-2027-02",
         "akashi-park-fuyu-taniku-marche-2027-02",
@@ -783,7 +783,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 5 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た(親が手元に無い 1 件は判定していない)",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -809,23 +809,26 @@
     },
     "ongoing_events": {
       "title": "現在開催中のイベント(会期4日以上は一覧の「開催中」枠)",
-      "count": 15,
+      "count": 18,
       "items": [
+        "bizarre-plants-kaiosame-matsuri-2nd-shinjuku-2026-12(2026-12-27〜2026-12-27/1日)",
         "chroma-agave-fair-saginuma-2026-12(2026-12-19〜2026-12-27/9日/長期)",
+        "ecg-taniku-chokubaikai-greenplaza-yamacho-ikoma-2026-12(2026-12-27〜2026-12-27/1日)",
         "enjoy-place-bangaihen-2026-12(2026-12-26〜2026-12-27/2日)",
-        "fuji-taniku-plants-marche-2026-12(2026-12-26〜2026-12-26/1日)",
+        "hatake-to-atelier-taniku-marche-utsunomiya-2026-12(2026-12-27〜2026-12-27/1日)",
+        "honwaka-pappa-4th-2026-12(2026-12-27〜2026-12-27/1日)",
         "hop-bikakushida-ozaki-flowerpark-2026-12(2026-12-26〜2026-12-27/2日)",
         "iimono-revolution-26winter-1st-chikushino-2026-12(2026-12-19〜2026-12-28/10日/長期)",
-        "ishecolle-taiwan-agave-sokubaikai-toyohashi-2026-12(2026-12-26〜2026-12-26/1日)",
         "konosu-christmas-market-bizarre-park-2026-12(2026-12-26〜2026-12-27/2日)",
-        "lier-taniku-festival-tokorozawa-2026-12(2026-12-26〜2026-12-26/1日)",
-        "mandara-taniku-matsuri-hibikinada-2026-12(2026-12-26〜2026-12-26/1日)",
-        "mokopuyu-marche-sanyoonoda-2026-12(2026-12-26〜2026-12-26/1日)",
-        "motto-chiisana-shokubutsuten-takamatsu-2026-12(2026-12-25〜2026-12-26/2日)",
+        "lier-taniku-festival-natori-2026-12(2026-12-27〜2026-12-27/1日)",
+        "otsujiya-popup-engeiya-tanaka-2026-12(2026-12-27〜2026-12-27/1日)",
         "pakipo-ten-3rd-koyuradou-motomachi-2026-12(2026-12-25〜2026-12-27/3日)",
-        "the-last-popup-of-the-year-plants-heaven-kumamoto-2026-12(2026-12-26〜2026-12-26/1日)",
+        "seedling-laboratory-hm-plan2-hiroshima-2026-12(2026-12-27〜2026-12-27/1日)",
+        "tanitopia-joshou-tatebayashi-2026-12(2026-12-27〜2026-12-27/1日)",
         "vandaka-plants-christmas-popup-ebisu-2026-12(2026-12-11〜2026-12-27/17日/長期)",
-        "yaizu-plants-bonenkai-2026-12(2026-12-26〜2026-12-27/2日)"
+        "yabuki-kokotto-taniku-ten-2026-12(2026-12-27〜2027-01-24/29日/長期)",
+        "yaizu-plants-bonenkai-2026-12(2026-12-26〜2026-12-27/2日)",
+        "yurutto-taniku-marche-2nd-inabe-2026-12(2026-12-27〜2026-12-27/1日)"
       ],
       "note": "status は upcoming のままでよい。past にすると一覧から消える。開催期間中は必ず出るので、減らす対象ではない",
       "severity": "metric"
@@ -980,19 +983,20 @@
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 3,
-      "items": [
-        "2026-12-26 SEEDRIC PLANTS 2026 LAST Instagram LIVE（オテロイ実生販売企画）(見送り)",
-        "2027-01-15 麻布台植木市2027 powered by WORKSIGHT(見送り)",
-        "2027-02-20 PLANT FREAKS 2027 Feb.(掲載済み)"
-      ],
+      "count": 0,
+      "items": [],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 0,
-      "items": [],
+      "count": 4,
+      "items": [
+        "2026-12-27 PrimitiveTribe ハイブリッドアロエ POP UP",
+        "2026-12-27 ハコネコ年末クジ（植物購入者向け年末抽選販売企画）",
+        "2026-12-31 OSP AGAVE 年越しライブ販売",
+        "2027-01-22 PLANTS2306 POP UP-STORE「植物のある暮らしを、もっと身近に」安濃古道具店"
+      ],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -1019,11 +1023,10 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 133,
+      "count": 132,
       "items": [
         "2026-12-19 iimono-revolution-26winter-1st-chikushino-2026-12",
         "2026-12-26 enjoy-place-bangaihen-2026-12",
-        "2026-12-26 lier-taniku-festival-tokorozawa-2026-12",
         "2026-12-27 lier-taniku-festival-natori-2026-12",
         "2026-12-27 yabuki-kokotto-taniku-ten-2026-12",
         "2027-01-02 yamashiro-aisenen-shinshun-2027-01",
@@ -1060,7 +1063,8 @@
         "2027-02-20 reptiles-fever-hentai-shokubutsu-fes-vol1-intex-osaka-2027-02",
         "2027-02-20 santafe-shunensai-2027-02",
         "2027-02-21 agave-traive-matsusaka-2027-02",
-        "2027-02-21 asamiya-tanikusai-2027-02"
+        "2027-02-21 asamiya-tanikusai-2027-02",
+        "2027-02-21 lier-taniku-festival-kurashiki-2027-02"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
@@ -1200,8 +1204,12 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 0,
-      "items": [],
+      "count": 3,
+      "items": [
+        "@hirata_ns.odo 2027-02-11,2027-02-12,2027-02-13,2027-02-14: クリスマスローズ2027✨ 【ズーニィガーデン移動展示即売会】開催決定✨ ozno_zoonygarden クリスマスロ https://www.instagram.com/p/DhaSJoJn0wU/",
+        "@kobe_agave_shop 2027-01-10: . . PLANTS HUB vol.14 【初商 初笑】 前回も年明けに開催して好評頂きましたこのイベント。 来年1発 https://www.instagram.com/p/DhZ7FRzgxi5/",
+        "@plants2306.fe 2027-01-22,2027-01-24: 【POP UP開催のご案内】 いつも当店のInstagramをご覧いただきありがとうございます。 この度、いつもお世話に https://www.instagram.com/p/DhZdtgcE5sB/"
+      ],
       "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら掲載し、出店告知なら何もしない",
       "severity": "info"
     },
@@ -1228,8 +1236,10 @@
     },
     "organizer_post_span_differs": {
       "title": "主催の最新の告知が、掲載の会期と1〜3日ずれた会期を書いている",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "ecg-taniku-chokubaikai-greenplaza-yamacho-ikoma-2026-12: 掲載 2026-12-27〜2026-12-27 / 主催の 2026-12-25 の告知は 2026-12-25〜2026-12-28 (DhWwDw_Cog9)"
+      ],
       "note": "投稿を開いて、主催が会期を動かしたのか、別の回・上位の催しの会期なのかを見る。動かしたなら date / dateEnd / dateDisplay と説明文の会期を直し、出典をその投稿に替える。掲載が正しければ何もしない(投稿が最新12件から外れるか、会期を過ぎれば消える)",
       "severity": "info"
     },
@@ -1256,8 +1266,14 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 0,
-      "items": [],
+      "count": 5,
+      "items": [
+        "2027-01-16 lien-chikusei-house-preopen-2027-01: https://www.instagram.com/p/DhZvFopkXHz/（caption）",
+        "2027-01-16 yurutto-taniku-marche-3rd-2027-01: https://www.instagram.com/p/DhZ0SEaH6nY/（caption）",
+        "2027-02-20 plant-freaks-olinas-2027-02: https://www.instagram.com/p/DhRq1kbO0Aa/（sourcePost）",
+        "2027-06-26 plant-freaks-olinas-2027-06: https://www.instagram.com/p/DhWH9sMO8pD/（sourcePost）",
+        "2027-08-21 plant-freaks-olinas-2027-08: https://www.instagram.com/p/DhWH9sMO8pD/（sourcePost）"
+      ],
       "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
       "severity": "info"
     },
@@ -1606,8 +1622,10 @@
     },
     "rejected_revisit_stale": {
       "title": "再評価待ちの見送りが30日以上動いていない",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "nara-kite-marche-2nd-2027-03: 最終評価 2026-11-27（30日前）"
+      ],
       "note": "一次情報を探し直して、掲載するか revisit を外すかを決める。今回も判断できなければ revisitedOn に実行日を書いて窓を開き直す（見たことの記録が無いと、見ていないのと区別が付かない）。日付が未確定の回はここでしか表に出ない（eventDate が無く期限を持てないため）",
       "severity": "info"
     },

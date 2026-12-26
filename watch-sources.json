@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-26 13:52 JST",
+ "generated": "2026-12-27 06:40 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
   "igAccounts": 511,
-  "awaitingNextEdition": 647,
+  "awaitingNextEdition": 653,
   "officialSiteCandidates": 92,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 130,
+  "igNeedsBrowser": 125,
   "igDead": 7
  },
  "igAccounts": [
@@ -126,16 +126,6 @@
    "eventCount": 7,
    "lastEventName": "サボテン・アガベ・多肉・塊根植物 展示即売会（みのり花木センター 2027年8月）",
    "lastEventDate": "2027-08-21",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "fuji_taniku",
-   "url": "https://www.instagram.com/fuji_taniku/",
-   "eventCount": 6,
-   "lastEventName": "富士多肉プランツマルシェ（2026年12月）",
-   "lastEventDate": "2026-12-26",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -505,16 +495,6 @@
    "url": "https://www.instagram.com/ozakiflowerpark/",
    "eventCount": 2,
    "lastEventName": "HOP（ビカクシダ販売会）",
-   "lastEventDate": "2026-12-26",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "_plantsheaven_",
-   "url": "https://www.instagram.com/_plantsheaven_/",
-   "eventCount": 2,
-   "lastEventName": "THE LAST POP-UP OF THE YEAR（植物天國 × Lia）",
    "lastEventDate": "2026-12-26",
    "hasUpcoming": true,
    "priority": 0,
@@ -966,6 +946,16 @@
    "eventCount": 7,
    "lastEventName": "森の多肉園販売会 in 鹿児島",
    "lastEventDate": "2026-12-13",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "fuji_taniku",
+   "url": "https://www.instagram.com/fuji_taniku/",
+   "eventCount": 6,
+   "lastEventName": "富士多肉プランツマルシェ（2026年12月）",
+   "lastEventDate": "2026-12-26",
    "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "api"
@@ -1571,6 +1561,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "_plantsheaven_",
+   "url": "https://www.instagram.com/_plantsheaven_/",
+   "eventCount": 2,
+   "lastEventName": "THE LAST POP-UP OF THE YEAR（植物天國 × Lia）",
+   "lastEventDate": "2026-12-26",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
    "handle": "flowervillage_saginuma",
    "url": "https://www.instagram.com/flowervillage_saginuma/",
    "eventCount": 1,
@@ -1589,36 +1589,6 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "api"
-  },
-  {
-   "handle": "ku.t.m.23",
-   "url": "https://www.instagram.com/ku.t.m.23/",
-   "eventCount": 1,
-   "lastEventName": "もっと小さな植物展",
-   "lastEventDate": "2026-12-25",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "personal"
-  },
-  {
-   "handle": "bakyuu.kitchen",
-   "url": "https://www.instagram.com/bakyuu.kitchen/",
-   "eventCount": 1,
-   "lastEventName": "曼荼羅多肉まつり（響灘ビオトープ・2026年12月）",
-   "lastEventDate": "2026-12-26",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "plants_ring2980",
-   "url": "https://www.instagram.com/plants_ring2980/",
-   "eventCount": 1,
-   "lastEventName": "もこぷゆマルシェ（2026年12月）",
-   "lastEventDate": "2026-12-26",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "personal"
   },
   {
    "handle": "landz_old_land",
@@ -1648,7 +1618,7 @@
    "lastEventDate": "2026-12-27",
    "hasUpcoming": true,
    "priority": 1,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "ta2qlo",
@@ -1658,7 +1628,7 @@
    "lastEventDate": "2027-01-01",
    "hasUpcoming": true,
    "priority": 1,
-   "apiStatus": "unchecked"
+   "apiStatus": "personal"
   },
   {
    "handle": "artplantswork",
@@ -1718,7 +1688,7 @@
    "lastEventDate": "2027-01-03",
    "hasUpcoming": true,
    "priority": 1,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "tanikujam",
@@ -1738,7 +1708,7 @@
    "lastEventDate": "2027-01-09",
    "hasUpcoming": true,
    "priority": 1,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "lilwalilwa",
@@ -1788,7 +1758,7 @@
    "lastEventDate": "2027-01-16",
    "hasUpcoming": true,
    "priority": 1,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "lien_succulent_",
@@ -1798,7 +1768,7 @@
    "lastEventDate": "2027-01-16",
    "hasUpcoming": true,
    "priority": 1,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "chibigo.fes",
@@ -5144,6 +5114,36 @@
    "hasUpcoming": false,
    "priority": 2,
    "apiStatus": "api"
+  },
+  {
+   "handle": "ku.t.m.23",
+   "url": "https://www.instagram.com/ku.t.m.23/",
+   "eventCount": 1,
+   "lastEventName": "もっと小さな植物展",
+   "lastEventDate": "2026-12-25",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "personal"
+  },
+  {
+   "handle": "bakyuu.kitchen",
+   "url": "https://www.instagram.com/bakyuu.kitchen/",
+   "eventCount": 1,
+   "lastEventName": "曼荼羅多肉まつり（響灘ビオトープ・2026年12月）",
+   "lastEventDate": "2026-12-26",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "plants_ring2980",
+   "url": "https://www.instagram.com/plants_ring2980/",
+   "eventCount": 1,
+   "lastEventName": "もこぷゆマルシェ（2026年12月）",
+   "lastEventDate": "2026-12-26",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "personal"
   }
  ],
  "awaitingNextEdition": [
