@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-27 16:03 JST",
+ "generated": "2026-12-28 06:41 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
   "igAccounts": 514,
-  "awaitingNextEdition": 653,
+  "awaitingNextEdition": 668,
   "officialSiteCandidates": 92,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 125,
+  "igNeedsBrowser": 123,
   "igDead": 10
  },
  "igAccounts": [
@@ -131,16 +131,6 @@
    "apiStatus": "api"
   },
   {
-   "handle": "felicita_plants",
-   "url": "https://www.instagram.com/felicita_plants/",
-   "eventCount": 6,
-   "lastEventName": "第二回 ビザールプランツ買い納め祭り",
-   "lastEventDate": "2026-12-27",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
    "handle": "taniten_kengo202",
    "url": "https://www.instagram.com/taniten_kengo202/",
    "eventCount": 6,
@@ -176,16 +166,6 @@
    "eventCount": 5,
    "lastEventName": "珍奇植物フリーマーケット（2027年4月）",
    "lastEventDate": "2027-04-11",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "botalife_pachy",
-   "url": "https://www.instagram.com/botalife_pachy/",
-   "eventCount": 4,
-   "lastEventName": "焼津 植物忘年会 -PLANTS BONENKAI-",
-   "lastEventDate": "2026-12-26",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -489,46 +469,6 @@
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "personal"
-  },
-  {
-   "handle": "vandaka_plants",
-   "url": "https://www.instagram.com/vandaka_plants/",
-   "eventCount": 2,
-   "lastEventName": "vandaka plants CHRISTMAS POP-UP（恵比寿ガーデンプレイス）",
-   "lastEventDate": "2026-12-11",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "ozakiflowerpark",
-   "url": "https://www.instagram.com/ozakiflowerpark/",
-   "eventCount": 2,
-   "lastEventName": "HOP（ビカクシダ販売会）",
-   "lastEventDate": "2026-12-26",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "homwaka_pappa",
-   "url": "https://www.instagram.com/homwaka_pappa/",
-   "eventCount": 2,
-   "lastEventName": "ホンワカパッパ 第4回",
-   "lastEventDate": "2026-12-27",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "personal"
-  },
-  {
-   "handle": "tyutyu_ivt",
-   "url": "https://www.instagram.com/tyutyu_ivt/",
-   "eventCount": 2,
-   "lastEventName": "畑とアトリエ 多肉愛溢れる特別マルシェ",
-   "lastEventDate": "2026-12-27",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
   },
   {
    "handle": "kakusen_en_ikebukuro",
@@ -971,6 +911,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "felicita_plants",
+   "url": "https://www.instagram.com/felicita_plants/",
+   "eventCount": 6,
+   "lastEventName": "第二回 ビザールプランツ買い納め祭り",
+   "lastEventDate": "2026-12-27",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
    "handle": "_myoko_plants_market_",
    "url": "https://www.instagram.com/_myoko_plants_market_/",
    "eventCount": 5,
@@ -1066,6 +1016,16 @@
    "eventCount": 4,
    "lastEventName": "キセロフェスティバル & CONTAINER ポップアップストア（平田ナーセリー小戸店）",
    "lastEventDate": "2026-12-20",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "botalife_pachy",
+   "url": "https://www.instagram.com/botalife_pachy/",
+   "eventCount": 4,
+   "lastEventName": "焼津 植物忘年会 -PLANTS BONENKAI-",
+   "lastEventDate": "2026-12-26",
    "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "api"
@@ -1522,6 +1482,16 @@
    "apiStatus": "personal"
   },
   {
+   "handle": "vandaka_plants",
+   "url": "https://www.instagram.com/vandaka_plants/",
+   "eventCount": 2,
+   "lastEventName": "vandaka plants CHRISTMAS POP-UP（恵比寿ガーデンプレイス）",
+   "lastEventDate": "2026-12-11",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
    "handle": "plant.guild",
    "url": "https://www.instagram.com/plant.guild/",
    "eventCount": 2,
@@ -1572,6 +1542,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "ozakiflowerpark",
+   "url": "https://www.instagram.com/ozakiflowerpark/",
+   "eventCount": 2,
+   "lastEventName": "HOP（ビカクシダ販売会）",
+   "lastEventDate": "2026-12-26",
+   "hasUpcoming": false,
+   "priority": 1,
+   "apiStatus": "api"
+  },
+  {
    "handle": "_plantsheaven_",
    "url": "https://www.instagram.com/_plantsheaven_/",
    "eventCount": 2,
@@ -1582,62 +1562,22 @@
    "apiStatus": "api"
   },
   {
-   "handle": "flowervillage_saginuma",
-   "url": "https://www.instagram.com/flowervillage_saginuma/",
-   "eventCount": 1,
-   "lastEventName": "AGAVE FAIR（CHROMA 鷺沼）",
-   "lastEventDate": "2026-12-19",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "inaho_plants",
-   "url": "https://www.instagram.com/inaho_plants/",
-   "eventCount": 1,
-   "lastEventName": "第3回 パキポ展 〜Christmas ver.〜（横濱元町パキポディウム展）",
-   "lastEventDate": "2026-12-25",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "everfree_hiroshima",
-   "url": "https://www.instagram.com/everfree_hiroshima/",
-   "eventCount": 1,
-   "lastEventName": "PrimitiveTribe ハイブリッドアロエ POP UP（ever free）",
-   "lastEventDate": "2026-12-25",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "unchecked"
-  },
-  {
-   "handle": "landz_old_land",
-   "url": "https://www.instagram.com/landz_old_land/",
-   "eventCount": 1,
-   "lastEventName": "鴻巣クリスマスマーケット 〜古着とマルシェ〜",
-   "lastEventDate": "2026-12-26",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "seedling_laboratory",
-   "url": "https://www.instagram.com/seedling_laboratory/",
-   "eventCount": 1,
-   "lastEventName": "SEEDLING LABORATORY 歳末セール × hm plan2 コラボ出店",
+   "handle": "homwaka_pappa",
+   "url": "https://www.instagram.com/homwaka_pappa/",
+   "eventCount": 2,
+   "lastEventName": "ホンワカパッパ 第4回",
    "lastEventDate": "2026-12-27",
-   "hasUpcoming": true,
+   "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "personal"
   },
   {
-   "handle": "sento_0322",
-   "url": "https://www.instagram.com/sento_0322/",
-   "eventCount": 1,
-   "lastEventName": "E.C.G. 年内最後の多肉植物直売会",
+   "handle": "tyutyu_ivt",
+   "url": "https://www.instagram.com/tyutyu_ivt/",
+   "eventCount": 2,
+   "lastEventName": "畑とアトリエ 多肉愛溢れる特別マルシェ",
    "lastEventDate": "2026-12-27",
-   "hasUpcoming": true,
+   "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "api"
   },
@@ -1739,7 +1679,7 @@
    "lastEventDate": "2027-01-10",
    "hasUpcoming": true,
    "priority": 1,
-   "apiStatus": "unchecked"
+   "apiStatus": "personal"
   },
   {
    "handle": "lilwalilwa",
@@ -1869,7 +1809,7 @@
    "lastEventDate": "2027-02-06",
    "hasUpcoming": true,
    "priority": 1,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "sorairo_labo",
@@ -5039,6 +4979,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "flowervillage_saginuma",
+   "url": "https://www.instagram.com/flowervillage_saginuma/",
+   "eventCount": 1,
+   "lastEventName": "AGAVE FAIR（CHROMA 鷺沼）",
+   "lastEventDate": "2026-12-19",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
    "handle": "shironekokamakura",
    "url": "https://www.instagram.com/shironekokamakura/",
    "eventCount": 1,
@@ -5149,6 +5099,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "inaho_plants",
+   "url": "https://www.instagram.com/inaho_plants/",
+   "eventCount": 1,
+   "lastEventName": "第3回 パキポ展 〜Christmas ver.〜（横濱元町パキポディウム展）",
+   "lastEventDate": "2026-12-25",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
    "handle": "ku.t.m.23",
    "url": "https://www.instagram.com/ku.t.m.23/",
    "eventCount": 1,
@@ -5157,6 +5117,16 @@
    "hasUpcoming": false,
    "priority": 2,
    "apiStatus": "personal"
+  },
+  {
+   "handle": "everfree_hiroshima",
+   "url": "https://www.instagram.com/everfree_hiroshima/",
+   "eventCount": 1,
+   "lastEventName": "PrimitiveTribe ハイブリッドアロエ POP UP（ever free）",
+   "lastEventDate": "2026-12-25",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
   },
   {
    "handle": "bakyuu.kitchen",
@@ -5177,6 +5147,36 @@
    "hasUpcoming": false,
    "priority": 2,
    "apiStatus": "personal"
+  },
+  {
+   "handle": "landz_old_land",
+   "url": "https://www.instagram.com/landz_old_land/",
+   "eventCount": 1,
+   "lastEventName": "鴻巣クリスマスマーケット 〜古着とマルシェ〜",
+   "lastEventDate": "2026-12-26",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "seedling_laboratory",
+   "url": "https://www.instagram.com/seedling_laboratory/",
+   "eventCount": 1,
+   "lastEventName": "SEEDLING LABORATORY 歳末セール × hm plan2 コラボ出店",
+   "lastEventDate": "2026-12-27",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "personal"
+  },
+  {
+   "handle": "sento_0322",
+   "url": "https://www.instagram.com/sento_0322/",
+   "eventCount": 1,
+   "lastEventName": "E.C.G. 年内最後の多肉植物直売会",
+   "lastEventDate": "2026-12-27",
+   "hasUpcoming": false,
+   "priority": 2,
+   "apiStatus": "api"
   }
  ],
  "awaitingNextEdition": [
@@ -5234,6 +5234,17 @@
    "officialUrl": "http://isij.net/event",
    "recurring": true,
    "apiStatus": "api"
+  },
+  {
+   "series": "ホンワカパッパ 第4回",
+   "lastSlug": "honwaka-pappa-4th-2026-12",
+   "lastDate": "2026-12-27",
+   "lastEnd": "2026-12-27",
+   "monthsSinceLast": 0,
+   "igHandle": "homwaka_pappa",
+   "officialUrl": "https://www.instagram.com/homwaka_pappa/",
+   "recurring": true,
+   "apiStatus": "personal"
   },
   {
    "series": "BOTANICAL BOTANICAL OSAKA",
@@ -5606,17 +5617,6 @@
    "monthsSinceLast": 7,
    "igHandle": null,
    "officialUrl": null,
-   "recurring": true,
-   "apiStatus": "none"
-  },
-  {
-   "series": "ボタニカルマーケットVol.6",
-   "lastSlug": "botanical-market-vol6-urasoe-2026",
-   "lastDate": "2026-05-30",
-   "lastEnd": "2026-05-31",
-   "monthsSinceLast": 7,
-   "igHandle": null,
-   "officialUrl": "https://makeman.co.jp/event/event-10904/",
    "recurring": true,
    "apiStatus": "none"
   }
