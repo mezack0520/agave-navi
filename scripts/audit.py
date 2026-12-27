@@ -1147,6 +1147,22 @@ def main():
         'log-fix.py --kind tbd_start_near --target <slug> --action reviewed で見たことを残す',
         severity='urgent')
 
+    # 9c-2d. 詳細未定(tbd)の回のアイキャッチが、出典より新しい告知から採られている。
+    #        画像の告知には会場や時刻が出ているのに、値は古い出典のまま残る。
+    tbd_newer = []
+    for e in events:
+        if e.get('eventStatus') != 'tbd' or not is_upcoming(e, today_s):
+            continue
+        _img = sitelib.ig_post_time(sitelib.ig_post_code(e.get('imageSource') or '') or '')
+        _src = sitelib.ig_post_time(sitelib.ig_post_code(e.get('sourceUrl') or e.get('url') or '') or '')
+        if _img and _src and _img > _src:
+            tbd_newer.append(f"{e['date']} {e['slug']}: 出典 {_src:%Y-%m-%d} / 画像の告知 {_img:%Y-%m-%d}")
+    add('tbd_newer_notice', '詳細未定(tbd)の回の画像が、出典より新しい告知から採られている',
+        sorted(tbd_newer),
+        'imageSource の投稿を開き、会場・時刻・入場料が出ていれば埋めて eventStatus を confirmed にする。'
+        '出ていなくても sourceUrl をその投稿に替える',
+        severity='urgent')
+
     # 9c-2c. 終わった回が詳細未定(tbd)のまま。tbd は開催前の印で、終わった回では
     #        日付も会場も確かめないまま記録に残っていることを示す(JSON-LD は EventScheduled を出す)
     past_tbd = [f"{e['date']} {e['slug']}: {(e.get('location') or '会場なし')[:20]}"

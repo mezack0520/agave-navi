@@ -615,6 +615,41 @@
    "by": "agave-event-update",
    "change": "ビバモール本庄のイベントを検索。多肉と雑貨のビバマルシェは 12/20・1/17・第2回とも掲載済みで、未掲載の回は無い",
    "noChange": true
+  },
+  {
+   "id": "revert:page:/guides/agave-winter-hardiness.html@2026-11-23",
+   "action": "page:/guides/agave-winter-hardiness.html",
+   "type": "page",
+   "page": "/guides/agave-winter-hardiness.html",
+   "takenOn": "2026-12-28",
+   "by": "site-health-check",
+   "change": "題名と description を 2026-11-23 より前の文言に戻した。冒頭の耐寒温度の表は残した",
+   "revertOf": "page:/guides/agave-winter-hardiness.html@2026-11-23"
+  },
+  {
+   "id": "event_page:shikokuzouen-taniku-hatsuuri-2027-01@2026-12-28",
+   "action": "event_page:shikokuzouen-taniku-hatsuuri-2027-01",
+   "type": "event_page",
+   "page": "/events/shikokuzouen-taniku-hatsuuri-2027-01.html",
+   "queries": [
+    "四国造園 イベント"
+   ],
+   "takenOn": "2026-12-28",
+   "by": "site-health-check",
+   "change": "description の書き出し『阿見町の園芸店 四国造園が毎年開く多肉植物の初売り。』→『四国造園のイベントのうち、毎年正月に開く多肉植物の初売り。会場は阿見町の園芸店 四国造園。』"
+  },
+  {
+   "id": "series_page:yubisakinojyunin@2026-12-28",
+   "action": "series_page:yubisakinojyunin",
+   "type": "series_page",
+   "page": "/venue/yubisakinojyunin/",
+   "queries": [
+    "yubisakino jyunin"
+   ],
+   "takenOn": "2026-12-28",
+   "by": "site-health-check",
+   "change": "主催に Instagram が無く(organizerIgNone)、主催の頁は立たない。会場の頁に3回とも出ている",
+   "noChange": true
   }
  ]
 }

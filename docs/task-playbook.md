@@ -234,8 +234,6 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
 
 ## 3. 作業ごとの規則
 
-規則のうちコードや監査が見張っているものは、ここではその場所を指すだけにする。
-
 ### 3.1 取りこぼしを探す(Step0)
 
 - 機械の巡回は `scripts/coverage-sweep.py`(daily)。LEAFLA の日付別(先45日)、NextMeet の月別、まとめブログ、主催公式の一覧、PUKUBOOK を読み、
@@ -317,7 +315,7 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
 - 店の月例の案内の中に即売会の告知が紛れていることがある。個人主催のマルシェは、会場の施設の公式サイトに主催と出店者一覧が出ていることが多い。
 - 見送りの記録:
   - `reasonType` は `_reasonTypes` の値(`policy`、`unverified`、`undisclosed`、`cancelled`)だけを使う。
-  - name には県名まで書く。一般語1つだと掲載済みの回と衝突する。
+  - name には県名まで書く。一般語1つや短い店名だと掲載済みの回と衝突する(`rejected_but_listed`)。
   - `eventDate` は開始日。決定日を入れない。会期があれば `eventDateEnd` も書く。
   - 日付が未確定で見送った回は、日付が確定した日に記録ごと消して載せる。
   - 毎月同じ型で開くシリーズ(交換会など)を1件で見送るときは `seriesWide: true` を付ける。coverage-sweep と主催の見張り(`known_elsewhere`)が日付で絞らずに当てる。
@@ -441,13 +439,13 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
 - 投稿ページで `igGrabHere`(`scripts/browser/ig-eyecatch.js`)を呼び、表示中のスライドと候補の数を確かめる。
   画像は `embed/captioned` の `EmbeddedMediaImage` の src をcurl し、目で見てから `apply-eyecatch.py --add "<slug>=<画像ファイル>=<投稿URL>"` で採用する。
   src を device_bash へ写すときは `&` で区切って返させ、`src.length` と写した URL の長さを突き合わせる。1字違うと CDN は `URL signature mismatch` を返す。
-  URL の数字が伏せ字で返った画像は、分けて取り直さず翌日に回す。
+  URL の数字が伏せ字で返った画像は URL を使わない。`resize_window` で 800x1300 にして `/p/<code>/embed/` を開き、screenshot を画像の枠(`img.EmbeddedMediaImage` の位置)で切り抜いて `device_commit_files` で送る。
   og:image とグリッドのサムネイルは切り出し版なので使わない。`/reel/<code>` は `/p/<code>/` に読み替える。
   screenshot を挟んで20秒待っても img が無く video だけなら動画。
 - 候補の画像を Read で見るには、`mzplants\agave-navi\work\_eyecatch_tmp` に置いて `device_stage_files` で取り込む。`/tmp` は stage できない。
   フォルダもファイル名も固定(`cand1.jpg`〜)で毎回上書きする。日付や slug を付けると、無人の実行は削除できず残骸が増える。
 - 採った画像に時刻、入場料、会場が書いてあって回の値に無ければ、その場で埋める。
-  会場が分かった tbd の回は venue と location を埋めて eventStatus を confirmed にする(`tbd_with_named_venue`)。
+  画像だけでなく投稿の本文も読む。会場が分かった tbd の回は venue と location を埋めて eventStatus を confirmed にする(`tbd_with_named_venue`、`tbd_newer_notice`)。
 - 取得元は `imageSource` に必ず残す。詳細ページの脚注に出る。
 
 ### 3.8 中止と日程変更の見張り
@@ -509,7 +507,6 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
 - CSS は `style.src.css` を直す。配信用の `style.css` は `scripts/build-css.py` がコメントを落として作る生成物で、直接直すと次のビルドで消える(`css_source_drift`)。
 - JS と CSS の中身を変えたら `scripts/sitelib.py` の `JS_VERSION` と `CSS_VERSION` を上げ、`bash scripts/build-all.sh` を通す。
   上げ忘れると CDN と閲覧者のブラウザが旧版を配り続け、検査では見つからない(`css_version_drift`、`js_version_drift` が見るのは頁の参照だけ)。
-  確かめるときは本番のファイルを `?cb=` 付きで取得して中身を見る。
 - 「今日」は `sitelib.today_jst()` と `status-auto.js` の `AEN_TIME` だけで決める。
   JS は `new Date(Date.now() + 9*3600000)` に `getUTC*()` を使い、`getTimezoneOffset()` は使わない(`js_local_timezone_math`)。
 - 開催中の回は本体の一覧に混ぜ、件数で節を出し分けない。絞り込みのたびに変わる数を、読み込み時に1回だけ決める分岐の条件にしない。
@@ -590,7 +587,6 @@ add('key_name', '日本語のタイトル', items, note='対処のヒント', se
 - push と本番の確認に `raw.githubusercontent.com` や素の URL の web_fetch を使わない。古い版が返ると、直したのに直っていないと読むことも、消したのに残っていると読むこともある。
 - 前回より悪化していたら、まず自分の変更を疑う(`audit-history.json`)。
 - レポートに書く件数は前回のレポートから写さず、数え直す。
-- 指標の差だけで働きを測らない。残数は母数が増えれば増える。
 
 ---
 
