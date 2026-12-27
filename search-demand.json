@@ -376,21 +376,6 @@
  },
  "actions": [
   {
-   "id": "event_page:agave-meeting-2027-utsunomiya",
-   "type": "event_page",
-   "page": "/events/agave-meeting-2027-utsunomiya.html",
-   "queries": [
-    "アガベミーティング 2027"
-   ],
-   "impressions": 51,
-   "clicks": 2,
-   "position": 6.1,
-   "gain": 5.1,
-   "landed": "/",
-   "by": "site-health-check",
-   "priority": 3.42
-  },
-  {
    "id": "event_page:blueocean-shinshun-hatsuuri-tsuboikenjuen-2027-01",
    "type": "event_page",
    "page": "/events/blueocean-shinshun-hatsuuri-tsuboikenjuen-2027-01.html",
@@ -404,23 +389,6 @@
    "landed": "/organizer/jusai_japan/",
    "by": "site-health-check",
    "priority": 0.94
-  },
-  {
-   "id": "coverage:next:ibaraki-sky-palette-2026",
-   "type": "coverage",
-   "page": "/events/ibaraki-sky-palette-2026.html",
-   "queries": [
-    "スカイ パレット"
-   ],
-   "impressions": 11,
-   "clicks": 0,
-   "position": 11.2,
-   "gain": 0.55,
-   "events": [
-    "ibaraki-sky-palette-2026"
-   ],
-   "by": "agave-event-update",
-   "priority": 0.37
   }
  ],
  "queues": {
@@ -438,7 +406,7 @@
     "coverage"
    ],
    "idleDays": 7,
-   "since": "2026-12-28"
+   "since": null
   }
  },
  "evaluations": [
@@ -821,6 +789,32 @@
     "impressions": 21,
     "ctr": 0.1429,
     "position": 4.6
+   },
+   "after": {
+    "days": 0,
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": null,
+    "position": null
+   },
+   "reverted": false,
+   "revert": false
+  },
+  {
+   "id": "event_page:agave-meeting-2027-utsunomiya@2026-12-28",
+   "action": "event_page:agave-meeting-2027-utsunomiya",
+   "type": "event_page",
+   "page": "/events/agave-meeting-2027-utsunomiya.html",
+   "takenOn": "2026-12-28",
+   "change": "description の書き出し『アガベの展示品評会を軸に、全国の販売店が植物とグッズを売るアガベのイベント。』→『アガベミーティングの2027年の回。アガベの展示品評会を軸に、全国の販売店が植物とグッズを売る。』",
+   "verdict": "waiting",
+   "final": false,
+   "before": {
+    "days": 28,
+    "clicks": 2,
+    "impressions": 28,
+    "ctr": 0.0714,
+    "position": 5.4
    },
    "after": {
     "days": 0,
