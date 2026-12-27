@@ -650,6 +650,31 @@
    "by": "site-health-check",
    "change": "主催に Instagram が無く(organizerIgNone)、主催の頁は立たない。会場の頁に3回とも出ている",
    "noChange": true
+  },
+  {
+   "id": "event_page:agave-meeting-2027-utsunomiya@2026-12-28",
+   "action": "event_page:agave-meeting-2027-utsunomiya",
+   "type": "event_page",
+   "page": "/events/agave-meeting-2027-utsunomiya.html",
+   "queries": [
+    "アガベミーティング 2027"
+   ],
+   "takenOn": "2026-12-28",
+   "by": "site-health-check",
+   "change": "description の書き出し『アガベの展示品評会を軸に、全国の販売店が植物とグッズを売るアガベのイベント。』→『アガベミーティングの2027年の回。アガベの展示品評会を軸に、全国の販売店が植物とグッズを売る。』"
+  },
+  {
+   "id": "coverage:next:ibaraki-sky-palette-2026@2026-12-28",
+   "action": "coverage:next:ibaraki-sky-palette-2026",
+   "type": "coverage",
+   "page": "/events/ibaraki-sky-palette-2026.html",
+   "queries": [
+    "スカイ パレット"
+   ],
+   "takenOn": "2026-12-28",
+   "by": "agave-event-update",
+   "change": "同じ会場の次の回は掲載済み(kyoto-midori-marche-ibaraki-2027-03)。2027-02-20 の回は主催の告知が無く保留のまま",
+   "noChange": true
   }
  ]
 }

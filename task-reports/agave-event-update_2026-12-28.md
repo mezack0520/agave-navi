@@ -21,4 +21,4 @@ daily(06:32〜06:42)の完了を待ってから反映した。
 - scan-organizer-posts: 161投稿の一覧を読んだ
 - LEAFLA 記事番号: 前回の右端 8371。8372〜8422 を見た。右端 8404
 - Google 検索 10本: 中止・延期 1月ほか。掲載済みの回の中止は無い
-- search-demand: agave-event-update の指示は無い
+- search-demand: coverage:next:ibaraki-sky-palette-2026 は、次の回が掲載済みなので --no-change で記録

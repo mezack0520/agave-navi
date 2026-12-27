@@ -10,12 +10,13 @@
   - revert 1件: agave-winter-hardiness の題名と description を 11-23 より前の文言に戻した(クリック率 5.0% → 1.3%、順位 3.7 → 7.4)。冒頭の耐寒温度の表は残した
   - event_page:shikokuzouen-taniku-hatsuuri-2027-01: 説明文の書き出しに「四国造園のイベント」を入れた。aliases には足していない(一般語で、以後の四国造園の回を重複として落とすため)
   - series_page:yubisakinojyunin: 主催に Instagram が無く主催の頁が立たない(--no-change)
+  - event_page:agave-meeting-2027-utsunomiya: 今日載せた回の説明文の書き出しに「アガベミーティングの2027年の回」を入れた
 - キュー: pending-judgments 0件
 
 ## 週次の自己点検
 1. 直近7日のレポート(12-21〜12-27、4〜5本ずつそろう): 画像 URL の伏せ字で取れない失敗が3回。embed の頁の screenshot で取る手順に変え、プレイブック §3.7 に書いた
 2. audit-history: urgent と info に、何週も動かない項目は無い。upcoming_no_image は 57 → 126。Lier. の巡業など新規掲載が先の回に集中したため
-3. search-demand: 上記3件を記録
+3. search-demand: 上記4件を記録
 4. pending-judgments: 0件
 5. task-runs-unpushed.json の runs は空。work\ に patch の残りなし
 6. プレイブック: 72,101 byte になったので重複した行を削り、71,960 byte(上限 72,000)
