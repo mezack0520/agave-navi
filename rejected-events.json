@@ -4984,6 +4984,74 @@
    "eventDateEnd": "2027-01-11",
    "decided": "2026-12-27",
    "reason": "outOfScopeGenres。再生盆栽アートの展示販売(@withers_bonsai DhZtPc7GPx2、LEAFLA topics8371)"
+  },
+  {
+   "key": "greenfeel-nenmatsu-garapon-2026-12",
+   "name": "GREENFEEL 年末感謝セール ガラポン抽選割引 (2026-12-26〜28 GREENFEEL・福島県福島市)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2026-12-26",
+   "eventDateEnd": "2026-12-28",
+   "aliases": [
+    "GREENFEEL 福島市観葉植物専門店 年末感謝セール"
+   ],
+   "decided": "2026-12-28",
+   "reason": "storeSale.exclude。観葉植物店の年末の割引くじ(@greenfeel_fukukaen DhY7SL5SItg、LEAFLA topics8377)で、外部の出店者も新着株の放出も無い"
+  },
+  {
+   "key": "higashimachi-plants-naha-2027-01",
+   "name": "ひがしまちプランツ 東町植物市 (2027-01-10 HAVE A GOOD DAY・沖縄県那覇市)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-10",
+   "aliases": [
+    "ひがしまちプランツ（東町植物市）",
+    "ヒガシマチプランツ",
+    "東町植物市"
+   ],
+   "decided": "2026-12-28",
+   "reason": "主催 @higashimachi_botanical Dgml_--okOZ。出店者紹介で全8組のうち対象ジャンルが主体なのは安美園(サボテン)と小さな多肉屋さんの2組(25%)。ほかは観葉・アロイド3組、ブロメリアと観葉1組、メダカ1組、品目の分からない1組で、主催も多肉が主体の店は1組だけと書く。3割に届かない(breakdownPublished)"
+  },
+  {
+   "key": "aquafesta-plantsfesta-asakusa-2027-03",
+   "name": "AQUAFESTA ＆ PLANTSFESTA (2027-03-07 東京都立産業貿易センター台東館・東京都台東区)",
+   "reasonType": "undisclosed",
+   "revisit": true,
+   "eventDate": "2027-03-07",
+   "aliases": [
+    "AQUAFESTA ×PLANTSFESTA"
+   ],
+   "decided": "2026-12-28",
+   "reason": "coTitledEvents。主催 @aquafesta.reeffesta2027 DhZ3uDmv_tY。取扱いは熱帯魚・水草・メダカ・金魚・サンゴなど水生生物が先に並び、ビカクシダ・アガベ・塊根植物は後ろに並記。出展者の紹介は年明けから出る予定で、出たら数える"
+  },
+  {
+   "key": "sprout-hatsuseri-2027-01",
+   "name": "スプラウト 初競り・お正月B品市・新春ワゴンSALE (2027-01-02〜03 SPROUT BRITOMART店・福島県三春町)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-02",
+   "eventDateEnd": "2027-01-03",
+   "decided": "2026-12-28",
+   "reason": "storeSale.exclude。主催 @sprout_2010817 DhaFjySyoTN・Dhcmsb5y6Av・DhcqI2cy8b8。傷みのある植物と訳あり雑貨を安く出す店頭の催しで、外部の出店者も新着株の放出も無い。秋まつりと同じ型"
+  },
+  {
+   "key": "sumorisu-fuyugomori-2027-01",
+   "name": "SUMORISU リスの冬籠り (2027-01-24 スモリの家展示場・宮城県名取市)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-24",
+   "decided": "2026-12-28",
+   "reason": "主催 @kokobanaankoh1 DhMSbp1DiXF。予約不要のクラフトのワークショップの会で、植物の販売会ではない(workshopOnly)"
+  },
+  {
+   "key": "plantswork-hatsuuri-2027-01",
+   "name": "Plant's Work 初売り (2027-01-02〜04 Plant's Work)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-02",
+   "eventDateEnd": "2027-01-04",
+   "decided": "2026-12-28",
+   "reason": "storeSale.exclude。主催 @plants_work DhXMMYgH8Qk・DhaMf15n66y は植物20%OFFと購入者への景品だけで、企画も外部の出店者も無い"
   }
  ],
  "_reasonTypes": {
@@ -4993,6 +5061,6 @@
   "cancelled": "主催者の一次情報で中止・休会が確認できた回。アグリゲータが掲載を続けていても再提案しない",
   "optout": "主催が掲載の取り下げを求めた(listing-policy.organizerOptOut)。主催の回をすべて載せない。再提案しない"
  },
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "_note": "1件の形: {key, name, decided, reason, reasonType, revisit?, eventDate?, revisitedOn?}。eventDate は開催日(名称に書いてある回だけ。日付未確定が見送り理由の回は空でよい)。revisit=true は「一次情報が出たら再評価する」保留。再評価したら revisitedOn に実行日を書く。監査の rejected_revisit_expired が eventDate を過ぎた保留を、rejected_revisit_stale が最終評価から30日以上動いていない保留を拾う。reasonType は _reasonTypes の語彙だけを使う(監査 rejected_reason_vocab)。"
 }
