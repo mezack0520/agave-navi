@@ -1,5 +1,5 @@
 {
-  "total": 1017,
+  "total": 1023,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -66,8 +66,10 @@
     },
     "rejected_but_listed": {
       "title": "見送り記録があるのに掲載されているイベント",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "2027-01-02: 見送り plantswork-hatsuuri-2027-01 と掲載 art-plants-work-aaaa-botanical-open-naha-2027-01 が名称「Art Plants Work × AAAA BOTANICAL オープンイベント」と会場「Art Plants Work／AAAA BOTANICAL」で一致"
+      ],
       "note": "同じ回なら見送り記録のほうを消す(掲載が正しいと判断し直した結果なので、見送りを残すと revisit の期限切れが誤って鳴り、判断の履歴も二重になる)。同じ会期・会場で併催される別イベントなら、見送り側に coexistsWith=<掲載slug> を書いて除外する",
       "severity": "urgent"
     },
@@ -320,8 +322,9 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 129,
+      "count": 132,
       "items": [
+        "agave-meeting-2027-utsunomiya",
         "agave-traive-matsusaka-2027-02",
         "akashi-park-fuyu-taniku-marche-2027-02",
         "asamiya-tanikusai-2027-02",
@@ -330,6 +333,7 @@
         "botanical-x-2027-03",
         "botanical-x-2027-09",
         "camp-park-garden-4-flarie-2027-04",
+        "chikabota-sapporo-2027-02",
         "chinki-plants-flea-market-2027-04",
         "collect-plants-2027-04",
         "district-a-jingumae-hatsuuri-2027-01",
@@ -359,9 +363,7 @@
         "lien-chikusei-house-preopen-2027-01",
         "lier-taniku-festival-aichi-2027-03",
         "lier-taniku-festival-akita-2027-04",
-        "lier-taniku-festival-ehime-2027-05",
-        "lier-taniku-festival-fujinomiya-2027-04",
-        "lier-taniku-festival-fukuyama-2027-01"
+        "lier-taniku-festival-ehime-2027-05"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -967,19 +969,19 @@
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 0,
-      "items": [],
+      "count": 3,
+      "items": [
+        "2026-12-28 GREENFEEL 福島市観葉植物専門店 年末感謝セール（ガラポン抽選割引）(見送り)",
+        "2027-01-10 ひがしまちプランツ（東町植物市）(見送り)",
+        "2027-04-18 AGAVE MEETING 2027 UTSUNOMIYA(掲載済み)"
+      ],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 3,
-      "items": [
-        "2026-12-28 GREENFEEL 福島市観葉植物専門店 年末感謝セール（ガラポン抽選割引）",
-        "2027-01-10 ひがしまちプランツ（東町植物市）",
-        "2027-04-18 AGAVE MEETING 2027 UTSUNOMIYA"
-      ],
+      "count": 0,
+      "items": [],
       "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -1006,12 +1008,13 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 129,
+      "count": 132,
       "items": [
         "2026-12-19 iimono-revolution-26winter-1st-chikushino-2026-12",
         "2026-12-27 yabuki-kokotto-taniku-ten-2026-12",
         "2027-01-02 yamashiro-aisenen-shinshun-2027-01",
         "2027-01-03 district-a-jingumae-hatsuuri-2027-01",
+        "2027-01-03 ozman-shinshun-hatsuuri-bikaku-kaitai-2027-01",
         "2027-01-08 lier-taniku-festival-hyuga-2027-01",
         "2027-01-09 iimono-revolution-26winter-2nd-chikushino-2027-01",
         "2027-01-09 lier-taniku-festival-tamana-2027-01",
@@ -1045,9 +1048,8 @@
         "2027-02-20 santafe-shunensai-2027-02",
         "2027-02-21 agave-traive-matsusaka-2027-02",
         "2027-02-21 asamiya-tanikusai-2027-02",
-        "2027-02-21 lier-taniku-festival-kurashiki-2027-02",
-        "2027-02-21 tubu-messe-garden-messe-hachioji-2027-02",
-        "2027-02-22 lier-taniku-festival-hiroshima-2027-02"
+        "2027-02-21 chikabota-sapporo-2027-02",
+        "2027-02-21 lier-taniku-festival-kurashiki-2027-02"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
@@ -1194,10 +1196,8 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 1,
-      "items": [
-        "@sprout_2010817 2027-01-02: .⁡ ⁡🎍✨ 新春ワゴンSALE開催! ✨🎍 \\ ガーデン雑貨をお得にGET! / 商品入れ替えのため、ガーデン雑貨を  https://www.instagram.com/p/DhcqI2cy8b8/"
-      ],
+      "count": 0,
+      "items": [],
       "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら掲載し、出店告知なら何もしない",
       "severity": "info"
     },

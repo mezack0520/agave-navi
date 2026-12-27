@@ -1958,11 +1958,11 @@
   {
    "date": "2026-12-28",
    "urgent": {
+    "rejected_but_listed": 1,
     "time_vs_organizer_post": 1
    },
    "info": {
-    "coverage_gaps": 3,
-    "organizer_unlisted_dates": 1,
+    "coverage_gap_stale": 3,
     "eyecatch_candidates_pending": 2
    },
    "metric": {
@@ -1970,13 +1970,13 @@
     "thin_archived": 49,
     "upcoming_with_image": 103,
     "events_with_image": 566,
-    "upcoming_no_image": 129,
+    "upcoming_no_image": 132,
     "ongoing_events": 2,
     "workflow_secrets": 7,
-    "eyecatch_backlog": 129
+    "eyecatch_backlog": 132
    },
-   "events": 1048,
-   "upcoming": 232
+   "events": 1051,
+   "upcoming": 235
   }
  ]
 }

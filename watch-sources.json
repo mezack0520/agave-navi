@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-28 06:41 JST",
+ "generated": "2026-12-28 06:46 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
-  "igAccounts": 514,
+  "igAccounts": 516,
   "awaitingNextEdition": 668,
   "officialSiteCandidates": 92,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 123,
+  "igNeedsBrowser": 125,
   "igDead": 10
  },
  "igAccounts": [
@@ -401,6 +401,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "b.g_ozman",
+   "url": "https://www.instagram.com/b.g_ozman/",
+   "eventCount": 3,
+   "lastEventName": "麋祭 vol.02",
+   "lastEventDate": "2027-04-11",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
+  },
+  {
    "handle": "botapara_botanical_paradise",
    "url": "https://www.instagram.com/botapara_botanical_paradise/",
    "eventCount": 3,
@@ -481,16 +491,6 @@
    "apiStatus": "api"
   },
   {
-   "handle": "ishecolle_shop",
-   "url": "https://www.instagram.com/ishecolle_shop/",
-   "eventCount": 2,
-   "lastEventName": "ISHECOLLE®︎SHOP 2027 新春福ガチャイベント",
-   "lastEventDate": "2027-01-02",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
    "handle": "yu_taniku_",
    "url": "https://www.instagram.com/yu_taniku_/",
    "eventCount": 2,
@@ -499,6 +499,16 @@
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "personal"
+  },
+  {
+   "handle": "ishecolle_shop",
+   "url": "https://www.instagram.com/ishecolle_shop/",
+   "eventCount": 2,
+   "lastEventName": "ISHECOLLE®︎SHOP 2027 新春福ガチャイベント",
+   "lastEventDate": "2027-01-02",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
   },
   {
    "handle": "miyaki0415",
@@ -726,16 +736,6 @@
    "eventCount": 2,
    "lastEventName": "富士山Garden marche",
    "lastEventDate": "2027-04-10",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "b.g_ozman",
-   "url": "https://www.instagram.com/b.g_ozman/",
-   "eventCount": 2,
-   "lastEventName": "麋祭 vol.02",
-   "lastEventDate": "2027-04-11",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -1542,20 +1542,20 @@
    "apiStatus": "api"
   },
   {
-   "handle": "ozakiflowerpark",
-   "url": "https://www.instagram.com/ozakiflowerpark/",
+   "handle": "_plantsheaven_",
+   "url": "https://www.instagram.com/_plantsheaven_/",
    "eventCount": 2,
-   "lastEventName": "HOP（ビカクシダ販売会）",
+   "lastEventName": "THE LAST POP-UP OF THE YEAR（植物天國 × Lia）",
    "lastEventDate": "2026-12-26",
    "hasUpcoming": false,
    "priority": 1,
    "apiStatus": "api"
   },
   {
-   "handle": "_plantsheaven_",
-   "url": "https://www.instagram.com/_plantsheaven_/",
+   "handle": "ozakiflowerpark",
+   "url": "https://www.instagram.com/ozakiflowerpark/",
    "eventCount": 2,
-   "lastEventName": "THE LAST POP-UP OF THE YEAR（植物天國 × Lia）",
+   "lastEventName": "HOP（ビカクシダ販売会）",
    "lastEventDate": "2026-12-26",
    "hasUpcoming": false,
    "priority": 1,
@@ -1852,6 +1852,16 @@
    "apiStatus": "personal"
   },
   {
+   "handle": "chikabota",
+   "url": "https://www.instagram.com/chikabota/",
+   "eventCount": 1,
+   "lastEventName": "チカボタ -Sapporo Underground Botanical Market-",
+   "lastEventDate": "2027-02-21",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
+  },
+  {
    "handle": "kansai.ss",
    "url": "https://www.instagram.com/kansai.ss/",
    "eventCount": 1,
@@ -1940,6 +1950,16 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "api"
+  },
+  {
+   "handle": "agave_meeting",
+   "url": "https://www.instagram.com/agave_meeting/",
+   "eventCount": 1,
+   "lastEventName": "AGAVE MEETING 2027 UTSUNOMIYA",
+   "lastEventDate": "2027-04-18",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "botanicalmarket_bampaku",
@@ -5623,12 +5643,6 @@
  ],
  "officialSiteCandidates": [
   {
-   "domain": "note.com",
-   "url": "https://note.com/mandara_medaka/n/n52786d54e55c",
-   "eventName": "曼荼羅多肉まつり（響灘ビオトープ・2026年12月）",
-   "eventDate": "2026-12-26"
-  },
-  {
    "domain": "town.yabuki.fukushima.jp",
    "url": "https://www.town.yabuki.fukushima.jp/data/doc/1796001010_doc_1_0.pdf#page=13",
    "eventName": "多肉植物展（矢吹町複合施設KOKOTTO）",
@@ -5801,6 +5815,12 @@
    "url": "https://www.sakuyakonohana.jp/event/22013/",
    "eventName": "サボテン・多肉植物展 ーユーフォルビア属ー",
    "eventDate": "2026-06-11"
+  },
+  {
+   "domain": "seibu-green.co.jp",
+   "url": "https://www.seibu-green.co.jp/wako-jurin/event/2026050316455312458.html",
+   "eventName": "エミパーク和光樹林 ゆにーくしょくぶつ販売会",
+   "eventDate": "2026-06-13"
   }
  ],
  "unresolvedIgHandles": []
