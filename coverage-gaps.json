@@ -1,6 +1,6 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2026-12-28",
+  "sweptOn": "2026-12-29",
   "sweptSources": {
     "leafla": {
       "ok": true,
@@ -31,9 +31,9 @@
   "daysAhead": 45,
   "stats": {
     "fetched": 45,
-    "candidates": 773,
-    "in_scope": 165,
-    "covered": 113,
+    "candidates": 777,
+    "in_scope": 167,
+    "covered": 117,
     "known_rejected": 49,
     "truncated_resolved": 0,
     "truncated_unresolved": 6,
@@ -41,39 +41,29 @@
     "fetched_matome": 1,
     "fetched_organizer_index": 5,
     "fetched_pukubook": 13,
-    "in_scope_leafla": 57,
+    "in_scope_leafla": 54,
     "truncated_unresolved_hits": 270,
-    "in_scope_nextmeet": 96,
+    "in_scope_nextmeet": 101,
     "in_scope_organizer-index": 1,
     "in_scope_pukubook": 11,
-    "gaps_raw": 3
+    "gaps_raw": 1
   },
   "errors": [],
   "truncatedUnresolved": [
-    "追加 フィンガーライム試食会を開催！プチプチ食感の果...",
     "追加 近江庭園サロンで山野草寄せ植えワークショップを...",
-    "追加 ダリアガーデンマーケット2026が川西ダリヤ園...",
+    "追加 フィンガーライム試食会を開催！プチプチ食感の果...",
     "追加 青山フラワーマーケット大井町トラックス店で盆栽...",
     "追加 tsumuguがHOUSEPLANTSUMME...",
-    "12/27 追加 ジョイフル本田瑞穂店でビカクシダ板付ワークショ..."
+    "追加 ダリアガーデンマーケット2026が川西ダリヤ園...",
+    "12/28 追加 第3回 密厳寺 冬牡丹まつりが徳島県三好市で開..."
   ],
   "gaps": [
     {
-      "date": "2026-12-28",
-      "title": "GREENFEEL 福島市観葉植物専門店 年末感謝セール（ガラポン抽選割引）",
-      "source": "leafla"
-    },
-    {
-      "date": "2027-01-10",
-      "title": "ひがしまちプランツ（東町植物市）",
-      "source": "leafla"
-    },
-    {
-      "date": "2027-04-18",
-      "title": "AGAVE MEETING 2027 UTSUNOMIYA",
+      "date": "2027-05-29",
+      "title": "GREEN FIELD BOTANICAL FESTIVAL in GREEN PARK",
       "source": "nextmeet",
-      "pref": "栃木",
-      "place": "ライトキューブ宇都宮 / 栃木県宇都宮市宮みらい1-20"
+      "pref": "福岡",
+      "place": "響灘緑地 グリーンパーク / 福岡県北九州市若松区大字竹並1006番地"
     }
   ]
 }
