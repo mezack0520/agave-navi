@@ -23,6 +23,7 @@
   同じ日の掲載・見送り(ig-organizer-watch.known_elsewhere)にも当たらないもの。
   CI の信号に既に出ているもの(_looks_like_own_announcement を通るもの)は「CI」と印を付ける。
 読み方:
+  冒頭の抜粋に入らない日付は、その前後の文を「 … 」で続けて出す。
   1行ずつ本文の抜粋を見て、主催の告知なら一次情報として裏取りに進む。ワークショップ単独・値引きだけ・
   店の営業日案内は listing-policy の規則で見送る(多ければ rejected-events.json に記録して翌日から消す)。
 """
@@ -59,6 +60,20 @@ def month_days_wide(text):
         if 1 <= mo <= 12 and 1 <= d <= 31:
             out.add((mo, d))
     return out
+
+
+def around_dates(cap, dates, head=140, limit=4):
+    """冒頭の抜粋に入らない日付の前後の文。投稿の末尾に並べた販売会の予定は、冒頭だけでは読めない。"""
+    out = []
+    for iso in dates:
+        mo, d = int(iso[5:7]), int(iso[8:10])
+        m = re.search(rf'(?<!\d)0?{mo}\s*(?:月|/|\.)\s*0?{d}(?!\d)', cap)
+        if not m or m.start() < head:
+            continue
+        out.append(cap[max(0, m.start() - 20):m.end() + 45])
+        if len(out) == limit:
+            break
+    return ''.join(f' … {x}' for x in out)
 
 
 def known_days(org_events):
@@ -117,9 +132,10 @@ def scan(days_back, ahead):
                         future.append(iso)
             if future:
                 code = (re.search(r'/(?:p|reel)/([A-Za-z0-9_-]+)', p.get('permalink') or '') or [None, ''])[1]
+                flat = re.sub(r'\s+', ' ', cap)
                 rows.append((future[0], future, user, code, posted.strftime('%Y-%m-%d'),
                              'CI' if w._looks_like_own_announcement(cap) else '  ',
-                             re.sub(r'\s+', ' ', cap)[:140]))
+                             flat[:140] + around_dates(flat, future)))
     return sorted(rows)
 
 
