@@ -1,5 +1,5 @@
 {
-  "total": 1031,
+  "total": 1028,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -224,7 +224,7 @@
     },
     "upcoming_with_image": {
       "title": "開催予定でimageUrlがある",
-      "count": 109,
+      "count": 114,
       "items": [
         "284-niwashi-shinshun-hatsuuri-sanjo-2027-01",
         "agave-meeting-2027-utsunomiya",
@@ -247,6 +247,7 @@
         "cosmo-fes-3rd-kobayashi-2027-02",
         "cross-craft-botanical-kamakura-2027-01",
         "eastern-kyushu-mimitsu-2027-01",
+        "engeiya-tanaka-shinshun-hatsuuri-amagasaki-2027-01",
         "familiar-factory-otto-kokirino-sagamihara-2027-01",
         "felicita-hanbaikai-protoleaf-yumegaoka-2027-01",
         "fukuoka-green-party-8th-2027-05",
@@ -256,6 +257,7 @@
         "gamagori-taniku-festa-hamamatsu-2nd-2027-01",
         "green-base-awaji-2027-05",
         "green-base-market-vol2-nishikata-2027-04",
+        "green-field-botanical-festival-kitakyushu-2027-05",
         "green-heads-nursery-popup-lilwa-shimizu-2027-01",
         "green-marche-hananoyu-fujinomiya-2027-02",
         "green-marche-hananoyu-fujinomiya-2027-04",
@@ -263,16 +265,14 @@
         "greendays-shinshun-hatsuuri-ceramall-2027-01",
         "greensnap-marche-yokohama-2027-05",
         "hachiawase-fes-utazu-2027-01",
-        "hana-midori-zakka-marche-3rd-aikawa-2027-04",
-        "hanatomofesta-10th-makuhari-2027-04",
-        "happy-green-days-3rd-minaterrace-tochigi-2027-03"
+        "hana-midori-zakka-marche-3rd-aikawa-2027-04"
       ],
       "note": "開催予定の母数と一緒に暦で減る。消失の検出は event_image_lost が行う",
       "severity": "metric"
     },
     "events_with_image": {
       "title": "imageUrlがある全イベント",
-      "count": 572,
+      "count": 577,
       "items": [
         "284-niwashi-shinshun-hatsuuri-sanjo-2027-01",
         "agabase-2nd-tomisato-2026-09",
@@ -320,7 +320,7 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 132,
+      "count": 127,
       "items": [
         "agave-traive-matsusaka-2027-02",
         "akashi-park-fuyu-taniku-marche-2027-02",
@@ -334,7 +334,6 @@
         "collect-plants-2027-04",
         "district-a-jingumae-hatsuuri-2027-01",
         "domannaka-en-vol4-nagoya-2027-07",
-        "engeiya-tanaka-shinshun-hatsuuri-amagasaki-2027-01",
         "enichi-vol19-2027-03",
         "enjoy-place-6th-2027-02",
         "enjoy-place-outside-3rd-2027-05",
@@ -344,13 +343,10 @@
         "gamagori-taniku-festa-hyogo-5th-2027-04",
         "gamagori-taniku-festa-mie-yokkaichi-2027-05",
         "gifu-midori-marche-3rd-ono-2027-03",
-        "green-field-botanical-festival-kitakyushu-2027-05",
         "hamimoro-kitaharima-2027-03",
-        "haru-no-taniku-picnic-ibusuki-2027-04",
         "heartplants-backplain77-toyonaka-2027-02",
         "iimono-revolution-26winter-2nd-chikushino-2027-01",
         "iimono-revolution-26winter-3rd-chikushino-2027-01",
-        "ise-shima-caravan-hibiki-hall-ise-2027-03",
         "isij-big-bazaar-2027-05-23",
         "isij-big-bazaar-2027-07-11",
         "isij-big-bazaar-2027-09-26",
@@ -361,7 +357,11 @@
         "lier-taniku-festival-aichi-2027-03",
         "lier-taniku-festival-akita-2027-04",
         "lier-taniku-festival-ehime-2027-05",
-        "lier-taniku-festival-fujinomiya-2027-04"
+        "lier-taniku-festival-fujinomiya-2027-04",
+        "lier-taniku-festival-fukuyama-2027-01",
+        "lier-taniku-festival-hachinohe-2027-04",
+        "lier-taniku-festival-hiroshima-2027-02",
+        "lier-taniku-festival-hyogo-2027-03"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -790,7 +790,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 5 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 3 件を見た",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -1010,14 +1010,12 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 132,
+      "count": 127,
       "items": [
         "2026-12-27 yabuki-kokotto-taniku-ten-2026-12",
         "2027-01-02 yamashiro-aisenen-shinshun-2027-01",
         "2027-01-03 district-a-jingumae-hatsuuri-2027-01",
-        "2027-01-03 engeiya-tanaka-shinshun-hatsuuri-amagasaki-2027-01",
         "2027-01-03 ozman-shinshun-hatsuuri-bikaku-kaitai-2027-01",
-        "2027-01-03 sekaiju-no-shizuku-omiya-marui-2027-01",
         "2027-01-08 lier-taniku-festival-hyuga-2027-01",
         "2027-01-09 iimono-revolution-26winter-2nd-chikushino-2027-01",
         "2027-01-09 lier-taniku-festival-tamana-2027-01",
@@ -1051,7 +1049,9 @@
         "2027-02-21 lier-taniku-festival-kurashiki-2027-02",
         "2027-02-21 tubu-messe-garden-messe-hachioji-2027-02",
         "2027-02-22 lier-taniku-festival-hiroshima-2027-02",
-        "2027-02-23 lier-taniku-festival-munakata-2027-02"
+        "2027-02-23 lier-taniku-festival-munakata-2027-02",
+        "2027-02-27 akashi-park-fuyu-taniku-marche-2027-02",
+        "2027-02-27 lier-taniku-festival-yonezawa-2027-02"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
@@ -1254,12 +1254,8 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 3,
-      "items": [
-        "2027-01-03 ozman-shinshun-hatsuuri-bikaku-kaitai-2027-01: https://www.instagram.com/reel/DgwaYnkxxej/（caption）",
-        "2027-01-03 district-a-jingumae-hatsuuri-2027-01: https://www.instagram.com/reel/Dhfz0jzh35E/（caption）",
-        "2027-04-18 taniku-no-matsuri-manyo-2027-04: https://www.instagram.com/p/DhfNa_koTqh/（caption）"
-      ],
+      "count": 0,
+      "items": [],
       "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
       "severity": "info"
     },
