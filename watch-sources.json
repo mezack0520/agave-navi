@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-29 06:41 JST",
+ "generated": "2026-12-29 06:45 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
-  "igAccounts": 516,
-  "awaitingNextEdition": 668,
+  "igAccounts": 517,
+  "awaitingNextEdition": 667,
   "officialSiteCandidates": 92,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 125,
+  "igNeedsBrowser": 126,
   "igDead": 10
  },
  "igAccounts": [
@@ -111,6 +111,16 @@
    "apiStatus": "personal"
   },
   {
+   "handle": "yamaokuya_ta29",
+   "url": "https://www.instagram.com/yamaokuya_ta29/",
+   "eventCount": 7,
+   "lastEventName": "山奥屋の多肉 単独販売会 in 二本松",
+   "lastEventDate": "2027-04-11",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
+  },
+  {
    "handle": "greensnap.jp",
    "url": "https://www.instagram.com/greensnap.jp/",
    "eventCount": 7,
@@ -151,6 +161,16 @@
    "apiStatus": "personal"
   },
   {
+   "handle": "engeiyatanaka",
+   "url": "https://www.instagram.com/engeiyatanaka/",
+   "eventCount": 5,
+   "lastEventName": "サニードロップさん 交配苗 出張販売会（園芸屋たなか）",
+   "lastEventDate": "2027-01-10",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
+  },
+  {
    "handle": "taniku_moromoro_ichiba",
    "url": "https://www.instagram.com/taniku_moromoro_ichiba/",
    "eventCount": 5,
@@ -176,26 +196,6 @@
    "eventCount": 4,
    "lastEventName": "四国造園 多肉初売り（2027年）",
    "lastEventDate": "2027-01-03",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "engeiyatanaka",
-   "url": "https://www.instagram.com/engeiyatanaka/",
-   "eventCount": 4,
-   "lastEventName": "サニードロップさん 交配苗 出張販売会（園芸屋たなか）",
-   "lastEventDate": "2027-01-10",
-   "hasUpcoming": true,
-   "priority": 0,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "yamaokuya_ta29",
-   "url": "https://www.instagram.com/yamaokuya_ta29/",
-   "eventCount": 4,
-   "lastEventName": "山奥屋の多肉 単独販売会 in 韮崎",
-   "lastEventDate": "2027-01-17",
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
@@ -511,6 +511,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "sekaijunosizuku",
+   "url": "https://www.instagram.com/sekaijunosizuku/",
+   "eventCount": 2,
+   "lastEventName": "世界樹の雫 大宮マルイ（2027年1月）",
+   "lastEventDate": "2027-01-03",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "personal"
+  },
+  {
    "handle": "miyaki0415",
    "url": "https://www.instagram.com/miyaki0415/",
    "eventCount": 2,
@@ -675,6 +685,16 @@
    "url": "https://www.instagram.com/vivi_succulent/",
    "eventCount": 2,
    "lastEventName": "ROOTS MARKET",
+   "lastEventDate": "2027-03-21",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "api"
+  },
+  {
+   "handle": "kumakiri55",
+   "url": "https://www.instagram.com/kumakiri55/",
+   "eventCount": 2,
+   "lastEventName": "伊勢志摩キャラバン",
    "lastEventDate": "2027-03-21",
    "hasUpcoming": true,
    "priority": 0,
@@ -1990,6 +2010,16 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "personal"
+  },
+  {
+   "handle": "greenfield_botanicalfes",
+   "url": "https://www.instagram.com/greenfield_botanicalfes/",
+   "eventCount": 1,
+   "lastEventName": "GREEN FIELD BOTANICAL FESTIVAL in GREEN PARK",
+   "lastEventDate": "2027-05-29",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "on_the_plants",
@@ -3709,16 +3739,6 @@
    "apiStatus": "api"
   },
   {
-   "handle": "kumakiri55",
-   "url": "https://www.instagram.com/kumakiri55/",
-   "eventCount": 1,
-   "lastEventName": "プランツボックス 甲府",
-   "lastEventDate": "2026-10-24",
-   "hasUpcoming": false,
-   "priority": 2,
-   "apiStatus": "api"
-  },
-  {
    "handle": "minefarm_okinawa",
    "url": "https://www.instagram.com/minefarm_okinawa/",
    "eventCount": 1,
@@ -4227,16 +4247,6 @@
    "hasUpcoming": false,
    "priority": 2,
    "apiStatus": "api"
-  },
-  {
-   "handle": "sekaijunosizuku",
-   "url": "https://www.instagram.com/sekaijunosizuku/",
-   "eventCount": 1,
-   "lastEventName": "世界樹の雫 大宮マルイ（2026年11月）",
-   "lastEventDate": "2026-11-13",
-   "hasUpcoming": false,
-   "priority": 2,
-   "apiStatus": "personal"
   },
   {
    "handle": "kanik_jp",
