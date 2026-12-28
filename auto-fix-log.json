@@ -2,60 +2,6 @@
  "_note": "日次メールの項目を朝のタスクが直した記録。scripts/log-fix.py が書き、build-health-mail.py が未送信分を「今日直したもの」に出して mailedOn を付ける",
  "items": [
   {
-   "on": "2026-11-28",
-   "task": "agave-event-update",
-   "kind": "time_vs_organizer_post",
-   "target": "roots-plus-vol2-2027-03",
-   "action": "fixed",
-   "detail": "主催 @roots_plus_livingwithstyle DgPB113lJ2R(会場決定)で time 10:00〜16:00、会場 天王川公園、confirmed に。出典も差し替え",
-   "mailedOn": "2026-11-28"
-  },
-  {
-   "on": "2026-11-28",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "AMONG PLANTS - 植物を愛でる - (2026-11-28)",
-   "action": "rejected",
-   "detail": "主催 @fukiage_unison Dfg4jv9md8_。植物の出店は各日1店で compositeEvents",
-   "mailedOn": "2026-11-28"
-  },
-  {
-   "on": "2026-11-28",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "麋角植物作業室 TOUR 2026 (2026-12-12)",
-   "action": "listed",
-   "detail": "主催 @pine.field.garage Dft0hwGFMte / @tompots_501 DgMquNXyY-G で裏取り",
-   "mailedOn": "2026-11-28"
-  },
-  {
-   "on": "2026-11-28",
-   "task": "agave-event-update",
-   "kind": "truncated_unresolved",
-   "target": "関根京子展覧会 (2026-12-05)",
-   "action": "rejected",
-   "detail": "作家の作品展。主題が対象の植物でない",
-   "mailedOn": "2026-11-28"
-  },
-  {
-   "on": "2026-11-28",
-   "task": "event-monitor",
-   "kind": "venue_key_split",
-   "target": "must-buy-market-okinawa-2026-05",
-   "action": "fixed",
-   "detail": "location を ESTINATE HOTEL → ESTINATE HOTEL NAHA（沖縄県那覇市松山2丁目3-11）に揃え mapQuery を追加。12/12 麋角植物作業室 沖縄と同じ施設。merge-new-events.py が載せた時点で VENUE-SPLIT を出すようにした",
-   "mailedOn": "2026-11-28"
-  },
-  {
-   "on": "2026-11-28",
-   "task": "event-monitor",
-   "kind": "cancel_suspects",
-   "target": "botanical-monsters-2027-okazaki",
-   "action": "reviewed",
-   "detail": "公式は 2027/1/17 のまま。中止の語は荒天中止の条件文だけ。cancel-reviewed.json に記録",
-   "mailedOn": "2026-11-28"
-  },
-  {
    "on": "2026-11-29",
    "task": "agave-event-update",
    "kind": "coverage_gaps",
@@ -2088,6 +2034,46 @@
    "action": "fixed",
    "detail": "主催の告知 Dg8-Fo2H6vE で会場・時間・入場料を確かめ、tbd を confirmed に",
    "mailedOn": "2026-12-28"
+  },
+  {
+   "on": "2026-12-29",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "GREEN FIELD BOTANICAL FESTIVAL in GREEN PARK (2027-05-29)",
+   "action": "listed",
+   "detail": "企画運営 @earthwalk_plants と公式の共同投稿 DhdMkTyHXX_ で裏取り"
+  },
+  {
+   "on": "2026-12-29",
+   "task": "agave-event-update",
+   "kind": "organizer_unlisted_dates",
+   "target": "@yamaokuya_ta29 単独販売会 (2027-02-28・03-14・04-11)",
+   "action": "listed",
+   "detail": "主催の告知 DhU5T92BYPd の3会場を会場ごとに掲載"
+  },
+  {
+   "on": "2026-12-29",
+   "task": "agave-event-update",
+   "kind": "organizer_unlisted_dates",
+   "target": "@engeiyatanaka 新春初売り (2027-01-03)",
+   "action": "listed",
+   "detail": "主催の告知 DhfTy0uSlVK で裏取り"
+  },
+  {
+   "on": "2026-12-29",
+   "task": "agave-event-update",
+   "kind": "organizer_unlisted_dates",
+   "target": "@sekaijunosizuku 大宮マルイ (2027-01-03)",
+   "action": "listed",
+   "detail": "主催の告知 Dhb8QHCkUqC で裏取り"
+  },
+  {
+   "on": "2026-12-29",
+   "task": "agave-event-update",
+   "kind": "rejected_revisit",
+   "target": "popup-store-hinome-midori-2027-01",
+   "action": "rejected",
+   "detail": "品目が投稿に出ない形のため見送りで確定"
   }
  ]
 }
