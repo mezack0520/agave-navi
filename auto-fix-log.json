@@ -2,51 +2,6 @@
  "_note": "日次メールの項目を朝のタスクが直した記録。scripts/log-fix.py が書き、build-health-mail.py が未送信分を「今日直したもの」に出して mailedOn を付ける",
  "items": [
   {
-   "on": "2026-11-29",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "いい多肉の日！！／GREEN FEEL 29の日!!! (2026-11-29)",
-   "action": "rejected",
-   "detail": "主催 @greenfeel_fukukaen の店頭の月例『29の日』。storeSale.recurringShopHours で見送り(seriesWide)",
-   "mailedOn": "2026-11-29"
-  },
-  {
-   "on": "2026-11-29",
-   "task": "agave-event-update",
-   "kind": "organizer_unlisted_dates",
-   "target": "@aobouzu_caudex 2026-12-18",
-   "action": "rejected",
-   "detail": "THE YEAR は既存の見送り aobouzu-osaka-group-ten-2026-12 と同じ回(琉球盆栽中心)。DgR0rSOkzBh を理由に追記",
-   "mailedOn": "2026-11-29"
-  },
-  {
-   "on": "2026-11-29",
-   "task": "agave-event-update",
-   "kind": "organizer_unlisted_dates",
-   "target": "@the_factory_otto 2027-01-24",
-   "action": "listed",
-   "detail": "familiar(THE FACTORY × コキリノ)を主催告知 DgPTd7rzjXm で掲載",
-   "mailedOn": "2026-11-29"
-  },
-  {
-   "on": "2026-11-29",
-   "task": "event-monitor",
-   "kind": "duplicate_venue_date",
-   "target": "週末ボタニカル in 静岡展示場 (2026-12-20)",
-   "action": "fixed",
-   "detail": "既存 nbgarden-festa-shizuoka-2026-12(aliases に同名あり・同じ出典頁)と二重。新しい回を消し、呼び名と塊根植物タグを既存へ統合。前の回の画像は image-rejected に記録。sanity-check に呼び名・出典頁の重複判定を追加",
-   "mailedOn": "2026-11-29"
-  },
-  {
-   "on": "2026-11-29",
-   "task": "event-monitor",
-   "kind": "series_organizer_ig_missing",
-   "target": "多肉とみどりのマルシェ in なばなの里 (第13回・秋)",
-   "action": "fixed",
-   "detail": "url の @nagashima_marche を organizerIg に入れた",
-   "mailedOn": "2026-11-29"
-  },
-  {
    "on": "2026-11-30",
    "task": "agave-event-update",
    "kind": "rejected_revisit_expired",
@@ -2106,6 +2061,22 @@
    "action": "reviewed",
    "detail": "告知の画像ではないため不採用",
    "mailedOn": "2026-12-29"
+  },
+  {
+   "on": "2026-12-30",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "第五回 珍奇植物フェア (2027-02-27)",
+   "action": "listed",
+   "detail": "主催 @chinki_shokubutsu_fair の告知 Dhg1XkzSATk で裏取り"
+  },
+  {
+   "on": "2026-12-30",
+   "task": "agave-event-update",
+   "kind": "rejected_revisit_due",
+   "target": "charm-shinshun-hatsuuri-chiyoda-2027-01",
+   "action": "rejected",
+   "detail": "主催の告知 DhhqYvVGbEA で内容が海水生体・サンゴと分かり見送りで確定"
   }
  ]
 }

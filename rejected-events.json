@@ -4891,13 +4891,13 @@
   {
    "key": "charm-shinshun-hatsuuri-chiyoda-2027-01",
    "name": "charm 新春初売り直売会 (2027-01-09〜10 千代田ハウス・CORALROOM・群馬県)",
-   "reasonType": "undisclosed",
-   "revisit": true,
+   "reasonType": "policy",
+   "revisit": false,
    "eventDate": "2027-01-09",
    "eventDateEnd": "2027-01-10",
    "decided": "2026-12-26",
-   "reason": "主催 @coralroom_plantstech Dg_mLIijkXm は「詳細は後日発表」で、販売する品目が出ていない。charm はアクアリウムと水草が主の店(outOfScopeGenres)なので、多肉・塊根・アガベが主役と分かる告知が出たときだけ載せる / 2026-12-27 再評価: @coralroom_plantstech の最新は 12/27〜31 の年末charm市(サンゴ・海水生体)で、1/9〜10 の品目は出ていない。継続 / 2026-12-29 再評価: @coralroom_plantstech は年末charm市の海水生体と年末年始の営業日の告知だけで、1/9〜10 の品目は出ていない。継続",
-   "revisitedOn": "2026-12-29"
+   "reason": "主催 @coralroom_plantstech Dg_mLIijkXm は「詳細は後日発表」で、販売する品目が出ていない。charm はアクアリウムと水草が主の店(outOfScopeGenres)なので、多肉・塊根・アガベが主役と分かる告知が出たときだけ載せる / 2026-12-27 再評価: @coralroom_plantstech の最新は 12/27〜31 の年末charm市(サンゴ・海水生体)で、1/9〜10 の品目は出ていない。継続 / 2026-12-29 再評価: @coralroom_plantstech は年末charm市の海水生体と年末年始の営業日の告知だけで、1/9〜10 の品目は出ていない。継続 / 2026-12-30 確定: @coralroom_plantstech DhhqYvVGbEA で内容が海水生体・サンゴ・海水用品の初売りと告知された。同日の charm 直売会もアクアリウムの店の催しで、対象の植物が主役の告知は無い。outOfScopeGenres で見送り",
+   "revisitedOn": "2026-12-30"
   },
   {
    "key": "niwanoso-hatsuuri-2027-01",
@@ -5131,6 +5131,54 @@
    "decided": "2026-12-29",
    "revisitedOn": "2026-12-29",
    "reason": "@yokoen_tk DhM7DDwk_It の出店情報だけで、催しの名前と主催が分からない。告知の「1/12(水)」は暦では火曜で会期も確定しない。浦部陽向園は盆栽とサボテン・多肉を扱う店で、1店だけの区画か上位の催事かも読めない(vendorBoothInHostEvent)。西宮阪急か同園の告知が出たら判断する"
+  },
+  {
+   "key": "natur-hatsuuri-hirokawa-2027-01",
+   "name": "natur 初売り (2027-01-03 福岡県八女郡広川町)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-03",
+   "decided": "2026-12-30",
+   "reason": "storeSale.exclude。@natur21412 DhcHNADk5H7 の告知は営業時間とおしるこの用意だけで、ミナミ園芸のアガベは毎月の委託販売の入荷(12月分は 11/29)。通常営業と違う販売企画は無い"
+  },
+  {
+   "key": "associate-square-hatsuuri-matsuyama-2027-01",
+   "name": "アソシエイトスクエア 初売り (2027-01-03〜04 愛媛県松山市)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-03",
+   "eventDateEnd": "2027-01-04",
+   "decided": "2026-12-30",
+   "reason": "storeSale.exclude。@associate_square DhfmOojBRG9 の告知は初売り価格とクジ引きだけで、外部の出店者も新着株の放出も無い"
+  },
+  {
+   "key": "ks-fun-garden-hatsuuri-nakijin-2027-01",
+   "name": "K's Fun Garden 新春初売り2027 (2027-01-04〜11 沖縄県国頭郡今帰仁村)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-04",
+   "eventDateEnd": "2027-01-11",
+   "decided": "2026-12-30",
+   "reason": "storeSale.exclude。福袋と多肉ガチャだけの店頭企画(DhfukQEkhhB)"
+  },
+  {
+   "key": "tanikuya365-hatsuuri-2027-01",
+   "name": "tanikuya365 直売所の初売り (2027-01-01〜03)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-01",
+   "eventDateEnd": "2027-01-03",
+   "decided": "2026-12-30",
+   "reason": "storeSale.exclude。@tanikuya365 の告知は福袋・ガチャ・くじだけ"
+  },
+  {
+   "key": "akatsuka-ffc-christmas-rose-2027-01",
+   "name": "クリスマスローズ講習会＆特別即売会 (2027-01-23 アカツカFFCパビリオン・三重県津市)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-23",
+   "decided": "2026-12-30",
+   "reason": "outOfScopeGenres。主題はクリスマスローズ(Dhg4jnTOlan)。横山直樹氏の催しは平田ナーセリー小戸店の回も同じ判断"
   }
  ],
  "_reasonTypes": {
@@ -5140,6 +5188,6 @@
   "cancelled": "主催者の一次情報で中止・休会が確認できた回。アグリゲータが掲載を続けていても再提案しない",
   "optout": "主催が掲載の取り下げを求めた(listing-policy.organizerOptOut)。主催の回をすべて載せない。再提案しない"
  },
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "_note": "1件の形: {key, name, decided, reason, reasonType, revisit?, eventDate?, revisitedOn?}。eventDate は開催日(名称に書いてある回だけ。日付未確定が見送り理由の回は空でよい)。revisit=true は「一次情報が出たら再評価する」保留。再評価したら revisitedOn に実行日を書く。監査の rejected_revisit_expired が eventDate を過ぎた保留を、rejected_revisit_stale が最終評価から30日以上動いていない保留を拾う。reasonType は _reasonTypes の語彙だけを使う(監査 rejected_reason_vocab)。"
 }
