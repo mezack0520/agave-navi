@@ -1,6 +1,6 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2026-12-29",
+  "sweptOn": "2026-12-30",
   "sweptSources": {
     "leafla": {
       "ok": true,
@@ -31,39 +31,38 @@
   "daysAhead": 45,
   "stats": {
     "fetched": 45,
-    "candidates": 777,
-    "in_scope": 167,
-    "covered": 117,
-    "known_rejected": 49,
-    "truncated_resolved": 0,
-    "truncated_unresolved": 6,
+    "candidates": 794,
+    "in_scope": 170,
+    "covered": 119,
+    "known_rejected": 50,
+    "truncated_resolved": 45,
+    "truncated_unresolved": 5,
     "fetched_nextmeet": 6,
     "fetched_matome": 1,
     "fetched_organizer_index": 5,
     "fetched_pukubook": 13,
-    "in_scope_leafla": 54,
-    "truncated_unresolved_hits": 270,
-    "in_scope_nextmeet": 101,
+    "in_scope_leafla": 56,
+    "truncated_unresolved_hits": 225,
+    "in_scope_nextmeet": 102,
     "in_scope_organizer-index": 1,
     "in_scope_pukubook": 11,
     "gaps_raw": 1
   },
   "errors": [],
   "truncatedUnresolved": [
-    "追加 近江庭園サロンで山野草寄せ植えワークショップを...",
-    "追加 フィンガーライム試食会を開催！プチプチ食感の果...",
-    "追加 青山フラワーマーケット大井町トラックス店で盆栽...",
-    "追加 tsumuguがHOUSEPLANTSUMME...",
     "追加 ダリアガーデンマーケット2026が川西ダリヤ園...",
-    "12/28 追加 第3回 密厳寺 冬牡丹まつりが徳島県三好市で開..."
+    "追加 tsumuguがHOUSEPLANTSUMME...",
+    "追加 青山フラワーマーケット大井町トラックス店で盆栽...",
+    "追加 近江庭園サロンで山野草寄せ植えワークショップを...",
+    "追加 フィンガーライム試食会を開催！プチプチ食感の果..."
   ],
   "gaps": [
     {
-      "date": "2027-05-29",
-      "title": "GREEN FIELD BOTANICAL FESTIVAL in GREEN PARK",
+      "date": "2027-02-27",
+      "title": "第五回 珍奇植物フェア",
       "source": "nextmeet",
-      "pref": "福岡",
-      "place": "響灘緑地 グリーンパーク / 福岡県北九州市若松区大字竹並1006番地"
+      "pref": "愛知",
+      "place": "ナゴヤハウジングセンター日進梅森会場 / 愛知県日進市梅森町西田面15"
     }
   ]
 }
