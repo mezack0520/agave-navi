@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-30 06:44 JST",
+ "generated": "2026-12-30 06:47 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
-  "igAccounts": 519,
+  "igAccounts": 518,
   "awaitingNextEdition": 667,
   "officialSiteCandidates": 92,
   "unresolvedIgHandles": 0,
@@ -649,6 +649,16 @@
    "hasUpcoming": true,
    "priority": 0,
    "apiStatus": "api"
+  },
+  {
+   "handle": "chinki_shokubutsu_fair",
+   "url": "https://www.instagram.com/chinki_shokubutsu_fair/",
+   "eventCount": 2,
+   "lastEventName": "第五回 珍奇植物フェア",
+   "lastEventDate": "2027-02-27",
+   "hasUpcoming": true,
+   "priority": 0,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "tanical2929",
@@ -1890,16 +1900,6 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "api"
-  },
-  {
-   "handle": "chinki_shokubutsu_fair",
-   "url": "https://www.instagram.com/chinki_shokubutsu_fair/",
-   "eventCount": 1,
-   "lastEventName": "第五回 珍奇植物フェア",
-   "lastEventDate": "2027-02-27",
-   "hasUpcoming": true,
-   "priority": 1,
-   "apiStatus": "unchecked"
   },
   {
    "handle": "succulent_groove",
@@ -4654,16 +4654,6 @@
    "eventCount": 1,
    "lastEventName": "年忘れTony'sFES2026",
    "lastEventDate": "2026-11-28",
-   "hasUpcoming": false,
-   "priority": 2,
-   "apiStatus": "api"
-  },
-  {
-   "handle": "chinki_syokubutu_5",
-   "url": "https://www.instagram.com/chinki_syokubutu_5/",
-   "eventCount": 1,
-   "lastEventName": "第四回 珍奇植物フェア",
-   "lastEventDate": "2026-11-29",
    "hasUpcoming": false,
    "priority": 2,
    "apiStatus": "api"
