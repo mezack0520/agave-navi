@@ -1,7 +1,27 @@
 {
   "_note": "events.json の差分の記録。scripts/track-updates.py が build-all.sh の先頭で積む。TOPの更新欄と feeds/updates.xml の元。来場の判断が変わることだけを採る(掲載/中止/延期/取り消し/日程変更/会場変更)。status の upcoming→past、説明文・画像・タグの変化は採らない。広く採るとノイズで埋まって読まれなくなる。保持は直近120件。",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "items": [
+    {
+      "on": "2026-12-30",
+      "kind": "listed",
+      "slug": "chinki-shokubutsu-fair-5th-nisshin-2027",
+      "name": "第五回 珍奇植物フェア",
+      "date": "2027-02-27",
+      "dateEnd": "2027-02-27",
+      "prefecture": "愛知",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-30",
+      "kind": "listed",
+      "slug": "taniku-to-zakka-hokusei-chuo-park-marche-2027-03",
+      "name": "多肉植物と雑貨・北勢中央公園マルシェ",
+      "date": "2027-03-07",
+      "dateEnd": "2027-03-07",
+      "prefecture": "三重",
+      "detail": ""
+    },
     {
       "on": "2026-12-29",
       "kind": "listed",
@@ -1180,26 +1200,6 @@
       "date": "2027-09-03",
       "dateEnd": "2027-09-05",
       "prefecture": "東京",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-22",
-      "kind": "listed",
-      "slug": "okibota-december-2027-sunshine",
-      "name": "オキボタ December 2027 in サンシャインシティ",
-      "date": "2027-12-03",
-      "dateEnd": "2027-12-05",
-      "prefecture": "東京",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-21",
-      "kind": "listed",
-      "slug": "ishecolle-taiwan-agave-sokubaikai-toyohashi-2026-12",
-      "name": "ISHECOLLE®︎SHOP 台湾アガベ新着便即売会",
-      "date": "2026-12-26",
-      "dateEnd": "2026-12-26",
-      "prefecture": "愛知",
       "detail": ""
     }
   ]
