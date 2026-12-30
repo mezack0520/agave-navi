@@ -496,7 +496,7 @@ def main():
         y, m = ym.split('-'); m_int=int(m)
         is_future = ym > cur_ym_str
         _rc = Counter(e.get('region') for e in evs if e.get('region')).most_common(4)
-        by_area = '・'.join(f'{r}{n}件' for r, n in _rc)
+        by_area = '、'.join(f'{sitelib.REGION_TITLE.get(r, r)}{n}件' for r, n in _rc)
         label = '開かれる' if is_future or ym == cur_ym_str else '開かれた'
         write_page(os.path.join(REPO_ROOT, 'archive', ym, 'index.html'),
             render(f'{y}年{m_int}月の植物イベント 全国{len(evs)}件｜{PLANTS}の即売会',
