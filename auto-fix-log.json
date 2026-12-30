@@ -2,123 +2,6 @@
  "_note": "日次メールの項目を朝のタスクが直した記録。scripts/log-fix.py が書き、build-health-mail.py が未送信分を「今日直したもの」に出して mailedOn を付ける",
  "items": [
   {
-   "on": "2026-11-30",
-   "task": "agave-event-update",
-   "kind": "rejected_revisit_expired",
-   "target": "lala-botaniq-vol2-2026-11",
-   "action": "fixed",
-   "detail": "開催日を過ぎたので revisit=false、見送りを確定",
-   "mailedOn": "2026-11-30"
-  },
-  {
-   "on": "2026-11-30",
-   "task": "agave-event-update",
-   "kind": "rejected_revisit_expired",
-   "target": "niku-palette-festival-marugame-2026-11",
-   "action": "fixed",
-   "detail": "開催日を過ぎたので revisit=false、見送りを確定",
-   "mailedOn": "2026-11-30"
-  },
-  {
-   "on": "2026-11-30",
-   "task": "agave-event-update",
-   "kind": "updates_section_drift",
-   "target": "shumatsu-botanical-shizuoka-2026-12",
-   "action": "fixed",
-   "detail": "既存回へ統合して消えた回の掲載記録を更新欄から外した。track-updates.py が統合(name が他の回の name/aliases)を merged として扱い記録を外すように修正",
-   "mailedOn": "2026-11-30"
-  },
-  {
-   "on": "2026-11-30",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "SPECIES NURSERY × Yocto plants スペシャル販売イベント (2026-12-19)",
-   "action": "listed",
-   "detail": "主催 @thegarden_kouhoku.nt の告知 DgCsMXbB9G3 で裏取り",
-   "mailedOn": "2026-11-30"
-  },
-  {
-   "on": "2026-11-30",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "第39回アガベ好きの集い (2026-12-13)",
-   "action": "rejected",
-   "detail": "@welcome_showhey DgCqOotj5nq。交流会で販売会ではない(closedGatherings.openMeetupPrecedent)。seriesWide",
-   "mailedOn": "2026-11-30"
-  },
-  {
-   "on": "2026-11-30",
-   "task": "agave-event-update",
-   "kind": "organizer_unlisted_dates",
-   "target": "@yamaokuya_ta29 2026-12-20",
-   "action": "listed",
-   "detail": "主催告知 DgTrnyVAZoa で掲載(和光市わぴあ)",
-   "mailedOn": "2026-11-30"
-  },
-  {
-   "on": "2026-11-30",
-   "task": "agave-event-update",
-   "kind": "organizer_unlisted_dates",
-   "target": "@sabosabostore.jp 2027-04-29",
-   "action": "listed",
-   "detail": "KISARAZU C&S FAIR 10th を告知 DgT-LezSmg6 で掲載",
-   "mailedOn": "2026-11-30"
-  },
-  {
-   "on": "2026-11-30",
-   "task": "agave-event-update",
-   "kind": "organizer_unlisted_dates",
-   "target": "@plants2306.fe 2026-12-13",
-   "action": "reviewed",
-   "detail": "DgUoZZayN3h はご褒美マルシェ(12/5-6、既に見送り)と店の12月案内",
-   "mailedOn": "2026-11-30"
-  },
-  {
-   "on": "2026-11-30",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "chie gotoh 多肉植物寄せ植え＆植木鉢 販売会 (2026-12-19)",
-   "action": "listed",
-   "detail": "Google 検索で発見、主催 @shironekokamakura の告知 Df0xvMAGHyI で裏取り",
-   "mailedOn": "2026-11-30"
-  },
-  {
-   "on": "2026-11-30",
-   "task": "event-monitor",
-   "kind": "cancel_suspects",
-   "target": "第9回 花友フェスタ (2026-12-19)",
-   "action": "reviewed",
-   "detail": "hanatomofesta.com は 12/19 インテックス大阪のままで中止・延期の語なし。新着欄の記事が画像ごと押し出された変化(1229→1109字・44→43枚)で4回目の誤検知。check-cancelled.py の body_change_benign が本文10%以内の減りと画像枚数の減りを数えないよう修正",
-   "mailedOn": "2026-11-30"
-  },
-  {
-   "on": "2026-11-30",
-   "task": "event-monitor",
-   "kind": "cancel_suspects",
-   "target": "ボタニカルガーデン in ホコテン！ 2026 (2026-12-13)",
-   "action": "reviewed",
-   "detail": "岡山市の頁に 12/13 の開催日程が残り、中止の語は荒天中止の条件文だけ。cancel-reviewed.json に記録",
-   "mailedOn": "2026-11-30"
-  },
-  {
-   "on": "2026-11-30",
-   "task": "event-monitor",
-   "kind": "organizer_unlisted_dates",
-   "target": "葉牡丹の迎春ハンギング教室 (2026-12-11 @greenfarmkanazawa)",
-   "action": "rejected",
-   "detail": "定員5名・予約制の教室単独(workshopOnly)。DgRsBMGy_QU",
-   "mailedOn": "2026-11-30"
-  },
-  {
-   "on": "2026-11-30",
-   "task": "event-monitor",
-   "kind": "organizer_unlisted_dates",
-   "target": "暮らしを彩るマルシェ (2026-12-13 鈴鹿 @plants2306.fe)",
-   "action": "rejected",
-   "detail": "主催は housecraft.jp で PLANTS2306 は出店者の告知(vendorAnnouncementsOnly)。unverified・revisit で記録。DgUoZZayN3h",
-   "mailedOn": "2026-11-30"
-  },
-  {
    "on": "2026-12-01",
    "task": "agave-event-update",
    "kind": "coverage_gaps",
@@ -2088,6 +1971,38 @@
    "action": "fixed",
    "detail": "候補の画像は交配株の写真だったので不採用",
    "mailedOn": "2026-12-30"
+  },
+  {
+   "on": "2026-12-31",
+   "task": "agave-event-update",
+   "kind": "rejected_revisit_due",
+   "target": "ichigo-shokubutsuichi-kurashiki-2027-01",
+   "action": "listed",
+   "detail": "主催 @11111works の告知 DgwyESKGH0q で裏取り"
+  },
+  {
+   "on": "2026-12-31",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "sol×sol POP UP（acht8） (2027-01-27)",
+   "action": "listed",
+   "detail": "会場 @acht8_food の告知 DhfeibpP9hd で裏取り"
+  },
+  {
+   "on": "2026-12-31",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "CROSSFORM VOL.00 (2027-01-30)",
+   "action": "listed",
+   "detail": "主催 togemaru.jp の告知頁で裏取り"
+  },
+  {
+   "on": "2026-12-31",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "台湾民族植物ノート（全6回） (2027-02-13)",
+   "action": "rejected",
+   "detail": "講座のため workshopOnly"
   }
  ]
 }

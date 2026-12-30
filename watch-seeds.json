@@ -86,6 +86,12 @@
       "label": "Lia〜Life Is Art〜（オベサ・熊本市）",
       "why": "植物天國との共催の告知と次回営業がこちらに出る",
       "addedOn": "2026-12-23"
+    },
+    {
+      "handle": "garden_marche.succupla",
+      "label": "GARDEN MARCHE（サキュレントプラント・愛媛県新居浜市）",
+      "why": "2026-12-13 の4回目まで一度も掲載しておらず、watch-sources に入らない",
+      "addedOn": "2026-12-31"
     }
   ],
   "_deadHandles": "ブラウザで開いて『ページが見つかりません』だった handle。Business Discovery は個人アカウントと存在しないアカウントを同じ code 110 で返すので、API だけでは見分けられない。generate-watchlist.py がこの handle を apiStatus=dead にして igNeedsBrowser から外す。現行の handle が分かったら events.json の organizerIg を直し、ここから消す",
