@@ -17,7 +17,7 @@ import json
 DOMAIN = 'https://agave-navi.com'
 DOMAIN_HOST = 'agave-navi.com'      # スキーム無しが要る場所(iCal の UID 等)
 JST = timezone(timedelta(hours=9))
-CSS_VERSION = '20261231a'
+CSS_VERSION = '20261231b'
 JS_VERSION = '20261230b'
 ADSENSE_CLIENT = 'ca-pub-0790348660030345'
 GA_ID = 'G-NKY8V1H8HY'
@@ -4707,6 +4707,18 @@ def season_is_near(season, today=None):
     t = today or today_jst()
     from_day = (date.fromisoformat(season['start']) - timedelta(days=SEASON_NEAR_DAYS)).isoformat()
     return from_day <= t <= season['end'] and any(is_upcoming(e, t) for e in season['events'])
+
+
+def season_bar_html(events, today=None):
+    """トップの一覧の上に出す、季節の一覧への帯(目崎、2026-12-31)。季節が近いあいだだけ。無ければ空"""
+    t = today or today_jst()
+    out = []
+    for x in seasons_now(events, t):
+        if season_is_near(x, t):
+            n = sum(1 for e in x['events'] if is_upcoming(e, t))
+            out.append(f'<a class="season-bar" href="{x["url"]}"><span>{html_escape(x["name"])} {x["year"]}</span>'
+                       f'<span class="season-bar-n">{n}件</span></a>')
+    return ''.join(out)
 
 
 def month_counts(evs, today=None, months=3):

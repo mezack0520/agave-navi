@@ -29,7 +29,7 @@ from sitelib import (today_jst, is_recent_past, event_span,
                      updates_section_html, load_updates,
                      updates_scopes, area_filter_html, date_filter_html,
                      region_map_js, top_title,
-                     time_consts_js, HEART_SVG, use_heart_sprite, thumb_url)
+                     time_consts_js, HEART_SVG, use_heart_sprite, thumb_url, season_bar_html)
 EVENTS_JSON = os.path.join(ROOT, 'events.json')
 INDEX_HTML = os.path.join(ROOT, 'index.html')
 
@@ -335,10 +335,15 @@ def main():
                     f.write(_sas[:_he] + _w + _sas[_j:])
                 print('TIME-CONSTS: status-auto.js を更新')
 
-    # エリアと日程の絞り込み。どちらも sitelib が唯一の元
+    # エリアと日程の絞り込み、季節の一覧への帯。どれも sitelib が唯一の元
+    _grid = '<div class="events-grid" id="eventsGrid">'
+    if '<!-- SEASON-BAR:START' not in html and _grid in html:
+        html = html.replace(_grid, '<!-- SEASON-BAR:START 生成物。scripts/sync-index-cards.py が sitelib から貼り替える。手で書かない -->\n'
+                                   '<!-- SEASON-BAR:END -->\n                ' + _grid, 1)
     for _tag, _body in (
             ('AREA-FILTER', area_filter_html(events)),
             ('DATE-FILTER', date_filter_html(today_jst())),
+            ('SEASON-BAR', season_bar_html(events, today_jst())),
     ):
         _i = html.find(f'<!-- {_tag}:START')
         _j = html.find(f'<!-- {_tag}:END -->')
