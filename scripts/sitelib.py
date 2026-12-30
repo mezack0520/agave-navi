@@ -18,7 +18,7 @@ DOMAIN = 'https://agave-navi.com'
 DOMAIN_HOST = 'agave-navi.com'      # スキーム無しが要る場所(iCal の UID 等)
 JST = timezone(timedelta(hours=9))
 CSS_VERSION = '20261118a'
-JS_VERSION = '20261116a'
+JS_VERSION = '20261230a'
 ADSENSE_CLIENT = 'ca-pub-0790348660030345'
 GA_ID = 'G-NKY8V1H8HY'
 
@@ -3311,6 +3311,49 @@ def organizer_post_hours_missing(e, posts_by_account, org_events=()):
             if not {r[0], r[1]} <= have and not {r[0], r[1]} <= sibling.get(d, set()):
                 out.append((d, r, link, ts[:10]))
     return out
+
+
+_ADMISSION_LINE = re.compile(r'(?:入場|入園|入館|観覧)無料|入場(?:料|券)[^。]{0,24}?\d[\d,]*\s*円|'
+                             r'(?:前売|当日券|先行入場|一般入場)[^。]{0,24}?\d[\d,]*\s*円')
+
+
+def organizer_post_admission(e, posts_by_account):
+    """主催の投稿に書かれた、この回の入場料の行。新しい投稿から [(行, permalink, 投稿日)](2026-12-30)
+
+    見る投稿は、会期の全日を書いていて、回の名前(event_name_keys)があるもの。行の中に別の日付があれば
+    その行は採らない(Lier の巡業の投稿は、回の日程の下に直売所の「12/26・27 入場無料」を書いている)。
+    """
+    md = event_month_days(e)
+    if not md:
+        return []
+    keys, out = event_name_keys(e), []
+    for acc in organizer_ig_handles(e):
+        for p in posts_by_account.get(acc) or []:
+            cap = p.get('caption') or ''
+            if not md <= announced_month_days(cap) or (keys and not any(k in name_key_text(cap) for k in keys)):
+                continue
+            for line in unicodedata.normalize('NFKC', event_section(cap, e)).split('\n'):
+                # 「27日:先行入場…」は月が前の行にある。別の回の日付も書いた投稿では、どの回の27日か決められない
+                days = {int(d) for d in re.findall(r'(?<![\d月/])(\d{1,2})日', line)}
+                if (_ADMISSION_LINE.search(line) and not announced_month_days(line) - md
+                        and days <= {d for _m, d in md} and not (days and announced_month_days(cap) - md)):
+                    out.append((line.strip()[:60], p.get('permalink') or '', (p.get('timestamp') or '')[:10]))
+    return sorted(out, key=lambda x: x[2], reverse=True)
+
+
+def _self_test_organizer_post_admission():
+    """返り値は食い違いの一覧(空なら合格)。audit.admission_in_organizer_post が毎回呼ぶ"""
+    ev = {'slug': 'a', 'name': '春の植物市', 'date': '2027-04-03', 'dateEnd': '2027-04-04', 'organizerIg': 'org'}
+    def got(cap):
+        return bool(organizer_post_admission(ev, {'org': [{'timestamp': '2026-12-01T00:00:00+0000', 'permalink': 'u', 'caption': cap}]}))
+    cases = [('入場無料', '春の植物市\n2027年4月3日(土)・4日(日)\n入場無料', True),
+             ('前売と当日', '春の植物市\n4月3日・4月4日\n前売り券 700円、当日券 1,000円', True),
+             ('別の日の催し', '春の植物市 4月3日・4月4日\n直売所 12/26(土) 10時〜17時・入場無料', False),
+             ('年間日程の中の別の回', '春の植物市 4月3日・4月4日 / 冬の植物市 2月27日・28日\n27日:先行入場 1,000円', False),
+             ('日が同じで月の違う回', '春の植物市 4月3日・4月4日 / 冬の植物市 2月3日\n3日:先行入場 1,000円', False),
+             ('別の催しの投稿', '秋の植物市 4月3日・4月4日 会場\n入場無料', False),
+             ('出店料', '春の植物市 4月3日・4月4日\n出店料 5,000円', False)]
+    return [n for n, cap, want in cases if got(cap) != want]
 
 
 def _self_test_guest_visit_hours():

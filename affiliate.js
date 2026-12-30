@@ -569,6 +569,9 @@
         window.gtag('event', 'affiliate_click', {
           shop: a.getAttribute('data-shop') || 'other',
           placement: placement,
+          // GA4 に登録済みの名前(outbound.js と共用)でも送る。shop と placement は未登録で内訳が出ない
+          dest: a.getAttribute('data-shop') || 'other',
+          role: placement,
           page_path: location.pathname
         });
       } catch (e) { /* 計測の失敗で遷移を止めない */ }

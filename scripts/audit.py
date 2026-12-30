@@ -3944,6 +3944,20 @@ def main():
         'enrich が書いた値なら、出所は sync-events / weekly-enrichment のログの Found: の行で分かる。'
         '主催の投稿どうしで時刻が割れて掲載の値を残すなら、scripts/time-reviewed.json に slug と投稿コードを書く')
 
+    # 開催前の回で、主催の投稿が入場料を書いているのに admission が空(2026-12-30)。
+    # 載せたあとの投稿で入場料が出ても、読み直す工程が無かった。開催予定243件のうち入場料があるのは32件で、
+    # 手元の投稿に書いてあるのに空の回が5件あった
+    _adm_post = [f"{e.get('slug')}: 「{_g[0][0]}」({(sitelib.IG_POST_RE.search(_g[0][1]) or [None, _g[0][1]])[1]}, {_g[0][2]})"
+                 for e in events
+                 if is_upcoming(e, today_s) and not is_cancelled(e) and not (e.get('admission') or '').strip()
+                 and (_g := sitelib.organizer_post_admission(e, _posts_by_acc))]
+    _adm_post += [f'自己テスト失敗(sitelib._self_test_organizer_post_admission): {_b}'
+                  for _b in sitelib._self_test_organizer_post_admission()]
+    add('admission_in_organizer_post', '開催前の回で、主催の投稿が入場料を書いているのに admission が空',
+        sorted(_adm_post),
+        '投稿を開いて admission に書く。無料なら「入場無料」、日や時間帯で違えば「2/27 先行入場1,000円・一般500円、2/28 入場無料」の形。'
+        '同じ投稿に開場の時刻があり time が空なら一緒に入れる', severity='urgent')
+
     # 16z1b. 主催の最新の告知が書く会期が、掲載の会期と1〜3日ずれている(2026-10-16)。
     #        hugcoffee 南町店の PLANTS and COFFEE は 10-15 の告知が「CHAM POP UP 10月23日(金)〜11月1日(日)」、
     #        掲載は 09-20・10-07 の投稿どおり 10/24 からのままだった。organizer_unlisted_dates は 10/23 を
