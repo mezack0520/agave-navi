@@ -17,7 +17,7 @@ daily(06:37〜06:46)の完了を待ってから反映した。
 - coverage-gaps: errors 0、候補 1件(見送り)。truncatedUnresolved 5件は前日と同じ対象外
 - scan-organizer-posts: 178行を読んだ。未掲載の植物の催しは無い
 - LEAFLA 記事番号: 8460〜8544 を見た。右端 8524。未掲載の催しは無い(初売りの福袋・値引き、らん展の出店、商談会)
-- Google 検索 17本: 中止・延期 1月と2月ほか。掲載済みの回の中止は無い
+- Google 検索 23本: 中止・延期 1月と2月ほか。掲載済みの回の中止は無い
 - 主催を API で読めない直前の回: @nb_garden2015、@ta2qlo、@yu_taniku_ の最新の告知は開催の案内。@artplantswork の投稿一覧に中止の告知は見当たらない。矢吹町の多肉植物展は主催の IG が無く確かめていない
 - watch-seeds に @garden_marche.succupla(愛媛県新居浜市)を追加。12/13 の4回目まで未掲載だった
 - search-demand: agave-event-update の指示は0件
