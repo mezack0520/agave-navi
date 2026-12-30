@@ -1,6 +1,6 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2026-12-30",
+  "sweptOn": "2026-12-31",
   "sweptSources": {
     "leafla": {
       "ok": true,
@@ -31,10 +31,10 @@
   "daysAhead": 45,
   "stats": {
     "fetched": 45,
-    "candidates": 794,
-    "in_scope": 170,
-    "covered": 119,
-    "known_rejected": 50,
+    "candidates": 809,
+    "in_scope": 171,
+    "covered": 124,
+    "known_rejected": 46,
     "truncated_resolved": 45,
     "truncated_unresolved": 5,
     "fetched_nextmeet": 6,
@@ -43,26 +43,24 @@
     "fetched_pukubook": 13,
     "in_scope_leafla": 56,
     "truncated_unresolved_hits": 225,
-    "in_scope_nextmeet": 102,
+    "in_scope_nextmeet": 103,
     "in_scope_organizer-index": 1,
     "in_scope_pukubook": 11,
     "gaps_raw": 1
   },
   "errors": [],
   "truncatedUnresolved": [
-    "追加 ダリアガーデンマーケット2026が川西ダリヤ園...",
     "追加 tsumuguがHOUSEPLANTSUMME...",
+    "追加 フィンガーライム試食会を開催！プチプチ食感の果...",
     "追加 青山フラワーマーケット大井町トラックス店で盆栽...",
     "追加 近江庭園サロンで山野草寄せ植えワークショップを...",
-    "追加 フィンガーライム試食会を開催！プチプチ食感の果..."
+    "追加 ダリアガーデンマーケット2026が川西ダリヤ園..."
   ],
   "gaps": [
     {
-      "date": "2027-02-27",
-      "title": "第五回 珍奇植物フェア",
-      "source": "nextmeet",
-      "pref": "愛知",
-      "place": "ナゴヤハウジングセンター日進梅森会場 / 愛知県日進市梅森町西田面15"
+      "date": "2027-02-13",
+      "title": "台湾民族植物ノート（全6回）―葉・茎・根・実・花から読み解く、台湾先住民族と50の植物",
+      "source": "leafla"
     }
   ]
 }
