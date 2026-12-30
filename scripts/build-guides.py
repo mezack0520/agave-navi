@@ -46,6 +46,7 @@ HEAD = sitelib.head_open('article') + '''  <script type="application/ld+json">
     .guide-body .callout p{{margin:.25rem 0;font-size:.92rem;color:#444}}
     .guide-table{{overflow-x:auto;margin:1rem 0}}
     .guide-body table{{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.6}}
+    .guide-body td:first-child{{overflow-wrap:anywhere}}
     .guide-body th,.guide-body td{{border:1px solid #e0e0e0;padding:.4rem .55rem;vertical-align:top;text-align:left;word-break:keep-all;overflow-wrap:break-word}}
     .guide-body th{{background:#f6f6f1;font-weight:700;white-space:nowrap}}
     .guide-related{{margin:2.5rem 0 1.5rem;padding:1.2rem;background:#fafaf7;border-radius:6px}}
