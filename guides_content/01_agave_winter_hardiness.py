@@ -38,6 +38,7 @@ META = {
 }
 RELATED = [
     ('チタノタを長く美しく育てる', '/guides/agave-titanota-care.html'),
+    ('多肉植物・塊根植物・サボテンの耐寒温度一覧', '/guides/succulent-hardiness.html'),
     ('東京近郊での冬越し実体験', '/guides/wintering-tokyo.html'),
     ('開催中のアガベイベント', '/tag/sokubaikai/'),
 ]
