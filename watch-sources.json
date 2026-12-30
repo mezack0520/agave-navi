@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-30 21:19 JST",
+ "generated": "2026-12-30 21:30 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
-  "igAccounts": 518,
+  "igAccounts": 519,
   "awaitingNextEdition": 667,
-  "officialSiteCandidates": 92,
+  "officialSiteCandidates": 93,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 128,
+  "igNeedsBrowser": 129,
   "igDead": 10
  },
  "igAccounts": [
@@ -1720,6 +1720,16 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "api"
+  },
+  {
+   "handle": "method_inc_tokyo",
+   "url": "https://www.instagram.com/method_inc_tokyo/",
+   "eventCount": 1,
+   "lastEventName": "麻布台植木市2027",
+   "lastEventDate": "2027-01-15",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "nyanko.and.taniku",
@@ -5675,6 +5685,12 @@
    "eventDate": "2027-01-10"
   },
   {
+   "domain": "azabudai-hills.com",
+   "url": "https://www.azabudai-hills.com/whats_on/2027/01/0493.html",
+   "eventName": "麻布台植木市2027",
+   "eventDate": "2027-01-15"
+  },
+  {
    "domain": "botanical-monsters.chibigo-tokai.com",
    "url": "https://botanical-monsters.chibigo-tokai.com/",
    "eventName": "BOTANICAL MONSTERS 2027",
@@ -5835,12 +5851,6 @@
    "url": "https://www.sakuyakonohana.jp/event/22013/",
    "eventName": "サボテン・多肉植物展 ーユーフォルビア属ー",
    "eventDate": "2026-06-11"
-  },
-  {
-   "domain": "seibu-green.co.jp",
-   "url": "https://www.seibu-green.co.jp/wako-jurin/event/2026050316455312458.html",
-   "eventName": "エミパーク和光樹林 ゆにーくしょくぶつ販売会",
-   "eventDate": "2026-06-13"
   }
  ],
  "unresolvedIgHandles": []
