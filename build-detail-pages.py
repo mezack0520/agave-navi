@@ -1042,6 +1042,9 @@ def make_nearby_events(ev, ctx):
         more.append(f'<a href="/pref/{sitelib.pref_slug(pref)}/">{html_escape(pref)}の植物イベント({n[("pref", pref)]}件)</a>')
     if region and region != pref and n.get(('region', region)):
         more.append(f'<a href="/region/{sitelib.region_slug(region)}/">{html_escape(rt)}の植物イベント({n[("region", region)]}件)</a>')
+    # 札は横に送るので、いちばん関係の深い季節の一覧(福袋・初売りなど)を先頭に置く
+    more = [sitelib.season_link_html(x, today) for x in ctx['seasons']
+            if any(e.get('slug') == ev.get('slug') for e in x['events'])] + more
     if not more:
         more.append('<a href="/">全国の植物イベント</a>')
     return (
@@ -1155,7 +1158,8 @@ def build_context(events):
             counts[('region', e.get('region') or '')] += 1
     return {'events': events, 'today': today, 'series': series, 'venues': venues,
             'venue_labels': venue_labels, 'upcoming_counts': counts,
-            'vendors': sitelib.event_vendors(), 'shops': sitelib.shop_book(events), 'orgs': sitelib.organizer_pages(events)}
+            'vendors': sitelib.event_vendors(), 'shops': sitelib.shop_book(events), 'orgs': sitelib.organizer_pages(events),
+            'seasons': sitelib.seasons_now(events, today)}
 
 
 # --- インラインSVGアイコン (モノクロ・16px・currentColor) ---

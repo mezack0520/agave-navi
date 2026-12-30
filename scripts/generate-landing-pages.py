@@ -10,6 +10,7 @@ SEOランディングページ一括生成
 - /this-weekend/      - 今週末のイベント
 - /this-month/        - 今月のイベント
 - /venue/<slug>/      - 会場別(2件以上)
+- /season/<slug>/     - 福袋・初売り、ゴールデンウィークなど季節の一覧
 
 題名は 地域・種類 + 植物イベント + 年 + 扱う植物 の順に組む(2026-12-30。根拠は sitelib の
 「検索結果に出る題名・説明・robots」)。日ごとに中身が変わる頁(今日・週末・今月)は、
@@ -176,7 +177,9 @@ def render(title, desc, kw, canon, bc, h1, lead, evs, root='../../',
            noindex=False, intro_html='', fallback_evs=None, rel_path=None,
            canonical_of=None, feed_href=None,
            upd_region=None, upd_prefecture=None, aff_tags='', aff_mercari=False,
-           crumb_html=None, tail_html=''):
+           crumb_html=None, head_html='', tail_html='', aff_guide=None):
+    # head_html: 一覧の前に置く節。tail_html: 一覧の後に続ける節
+    # aff_guide: (affiliate-links.json の guides の名前, 枠の見出し)。買う物を探して来る頁で、枠を一覧の前に置く
     # canonical_of: 別URLと内容が完全に重複する頁で、正規URLをそちらに寄せる。
     # noindexにはしない(利用者には見える・リンクも辿らせる)が、
     # 自分自身を指さないcanonicalとsitemap掲載は矛盾するのでsitemapからは外す。
@@ -226,21 +229,23 @@ def render(title, desc, kw, canon, bc, h1, lead, evs, root='../../',
             prefecture=upd_prefecture, show_feed=False, root=root)
         if upd:
             upd = '\n  ' + upd
-    aff, aff_js = aff_block(root, noindex=noindex, tags=aff_tags, mercari=aff_mercari)
+    aff, aff_js = aff_block(root, noindex=noindex, tags=aff_tags, mercari=aff_mercari, guide=aff_guide)
+    listing = head_html + (f'{aff}\n{grid}' if aff_guide else f'\n{grid}{aff}')
     body = (f'<body>\n{HEADER}\n{bch}\n  <main>\n  <section class="landing-hero"><h1>{h1}</h1>'
-            f'<p class="lead">{lead}</p></section>{intro}\n{grid}{aff}\n  </main>\n{upd}\n{FOOTER}\n'
+            f'<p class="lead">{lead}</p></section>{intro}{listing}\n  </main>\n{upd}\n{FOOTER}\n'
             f'{aff_js}  <script src="{root}status-auto.js?v={sitelib.JS_VERSION}"></script>\n'
             f'</body>\n</html>\n')
     return head + '\n' + body
 
-def aff_block(root, noindex=False, tags='', mercari=False):
+def aff_block(root, noindex=False, tags='', mercari=False, guide=None):
     """アフィリエイト枠。noindexの薄いページには出さない(薄頁×広告を避ける)。
     mercari: メルカリで株を見る1行を出す頁(タグ頁だけ。2026-10-20 目崎指定)。
     どの検索を出すかは affiliate.js が data-tags と affiliate-links.json で決める"""
     if noindex:
         return '', ''
-    attr = (f' data-tags="{tags}"' if tags else '') + (' data-mercari' if mercari else '')
-    return (f'\n  <section class="affiliate-section"{attr} style="max-width:960px;margin:1.5rem auto 0;"></section>',
+    attr = ((f' data-guide="{guide[0]}" data-heading="{html_escape(guide[1])}"' if guide else '')
+            + (f' data-tags="{tags}"' if tags else '') + (' data-mercari' if mercari else ''))
+    return (f'\n  <section class="affiliate-section"{attr}></section>',
             f'  <script src="{root}affiliate.js?v={sitelib.JS_VERSION}"></script>\n')
 
 GENERATED_PAGES = set()
@@ -251,7 +256,7 @@ def write_page(path, html):
     GENERATED_PAGES.add(os.path.abspath(path))
 
 # このスクリプトが所有するディレクトリ。ここ配下の index.html は毎回生成される前提。
-OWNED_DIRS = ['tag', 'pref', 'region', 'archive', 'venue', 'organizer', 'shop', 'category',
+OWNED_DIRS = ['tag', 'pref', 'region', 'archive', 'venue', 'organizer', 'shop', 'category', 'season',
               'today', 'this-weekend', 'this-month', 'new']
 
 
@@ -395,7 +400,32 @@ def next_fact(evs, today_str):
     if cur:
         return (f"「{html_escape(cur.get('name') or '')}」を"
                 f"{sitelib.span_ja(cur.get('dateEnd') or cur['date'], year=False)}まで開催中です。")
-    return ''
+    prev = prev_fact(evs, today_str)
+    return f'次の日程はまだ確認できていません。{prev}。' if prev else ''
+
+
+def prev_fact(evs, today_str):
+    """予定が1件も無い頁で、最後に開かれた回を1文で(句点なし)。予定があれば空。
+
+    「前回はいつどこで」は、次の日程が出ていない催しを検索した人がいちばん知りたいこと。
+    それまでは件数しか書いておらず、開いて一覧まで見ないと分からなかった(2026-12-30)。
+    """
+    if any(is_upcoming(e, today_str) for e in evs):
+        return ''
+    held = [e for e in evs if e.get('date') and not sitelib.is_cancelled(e)]
+    if not held:
+        return ''
+    e = max(held, key=lambda x: (event_span(x)[1], event_span(x)[0]))
+    return (f"前回は{sitelib.span_ja(e['date'], e.get('dateEnd'))}の"
+            f"「{html_escape(e.get('name') or '')}」")
+
+
+def held_tail(evs, today_str, what='開催'):
+    """件数の1文。予定が無い頁に「過去の開催とあわせて」と書かない"""
+    if any(is_upcoming(e, today_str) for e in evs):
+        head = '過去の開催' if what == '開催' else f'これまでの{what}'
+        return f'{head}とあわせて{len(evs)}件を掲載しています。'
+    return f'これまでの{what}{len(evs)}件を掲載しています。'
 
 
 def main():
@@ -407,6 +437,42 @@ def main():
     upcoming_all = _up_ongoing + _up_rest
     fallback5 = upcoming_all[:5]
     counters = defaultdict(int)
+
+    # 季節の一覧(2026-12-30)。どの季節をどの年で出すかは sitelib.seasons_now だけが決める
+    seasons = sitelib.seasons_now(events, today_str)
+    near_links = '、'.join(sitelib.season_link_html(x, today_str) for x in seasons if sitelib.season_is_near(x, today_str))
+    for x in seasons:
+        c, y = sitelib.SEASONS[x['slug']], x['year']
+        evs, hi = x['events'], [e for e in x['highlight'] if is_upcoming(e, today_str)] or x['highlight']
+        # 前の年までの回も続けて載せる。毎年開く店は、日程が出る前でも前の年の回から見当がつく
+        older = [e for yy in range(int(min(e['date'] for e in events if e.get('date'))[:4]), y)
+                 for e in sitelib.season_events(x['slug'], events, yy)]
+        s_ja = sitelib.span_ja(x['start'], x['end'], year=False)
+        coming = [e for e in evs if is_upcoming(e, today_str)]
+        by_area = '・'.join(f'{sitelib.REGION_TITLE.get(r, r)}{n}件' for r, n in
+                            Counter(e.get('region') for e in coming or evs if e.get('region')).most_common(4))
+        lead = (f'開催予定は{len(coming)}件({by_area})。' if coming else f'{y}年は{len(evs)}件が開かれました({by_area})。')
+        desc = f'{c["name"]} {y}。' + ('' if c.get('words') else f'{s_ja}に全国で開かれる即売会、マルシェ、展示会。') + lead
+        hi_name = (c['highlight'][0] if coming else c['highlight'][0].replace('出る', '出た')) if hi else ''
+        if hi:
+            lead += f'{hi_name}は{len(hi)}件です。'
+            names = '、'.join(f"{e.get('venue') or e['name']}({e.get('prefecture')})" for e in
+                              sorted(hi, key=lambda e: list_sort_key(e, today_str))[:4])
+            desc += f'{hi_name}は{names}{"など" if len(hi) > 4 else ""}{len(hi)}件。'
+        rail = ('\n  <section class="landing-rail">' + section_heading_html(hi_name, f'{len(hi)}件') + '\n  '
+                + sitelib.event_rail_html(sorted(hi, key=lambda e: list_sort_key(e, today_str)), today_str)
+                + '</section>') if hi else ''
+        write_page(os.path.join(REPO_ROOT, 'season', x['slug'], 'index.html'),
+            render(c['title'].format(year=y),
+                   html_escape(desc) + DESC_TAIL,
+                   c['keywords'], f'{DOMAIN}/season/{x["slug"]}/',
+                   [sitelib.CRUMB_ROOT, (c['name'], None)],
+                   f'{c["name"]} {y}', lead, upcoming_then_past(evs + [e for e in older if e not in evs]), '../../',
+                   intro_html=f'<p>{c.get("intro") or f"{y}年は{s_ja}に開かれるイベントです。"}</p>', head_html=rail,
+                   rel_path=f'season/{x["slug"]}/index.html',
+                   # 季節の品の枠は、季節が近いあいだだけ。過ぎたら他の一覧と同じ資材の枠
+                   aff_guide=c.get('aff') if sitelib.season_is_near(x, today_str) else None))
+        counters['season'] += 1
 
     # Tag pages
     by_tag = defaultdict(list)
@@ -425,7 +491,7 @@ def main():
                    f'{t}のイベントを全国から{len(evs)}件掲載。' + (f'{plan}。' if plan else '') + DESC_TAIL,
                    f'{t},アガベ,多肉植物,イベント,即売会', f'{DOMAIN}/tag/{sl}/',
                    [sitelib.CRUMB_ROOT,('タグ別','/tag/'),(t,None)],
-                   f'{t}のイベント', (f'{plan}。' if plan else '') + f'過去の開催とあわせて{len(evs)}件を掲載しています。',
+                   f'{t}のイベント', (f'{plan}。' if plan else '') + held_tail(evs, today_str),
                    upcoming_then_past(evs), '../../',
                    noindex=(len(evs) < THIN_THRESHOLD), intro_html=intro_html,
                    fallback_evs=fallback5, rel_path=f'tag/{sl}/index.html',
@@ -477,7 +543,7 @@ def main():
         write_page(os.path.join(REPO_ROOT, 'pref', sl, 'index.html'),
             render(f'{p}の植物イベント {sitelib.year_label(evs, today_str)}｜{PLANTS}の即売会',
                    f'{full}で開かれる植物イベントの日程一覧。{PLANTS}・観葉植物の即売会、マルシェ、展示会。'
-                   + (f'{plan}。' if plan else f'これまでの開催{len(evs)}件を掲載。') + DESC_TAIL,
+                   + (f'{plan}。' if plan else f'{prev_fact(evs, today_str)}。これまでの開催{len(evs)}件を掲載。') + DESC_TAIL,
                    f'{p},{full},植物イベント,アガベ,多肉植物,即売会', f'{DOMAIN}/pref/{sl}/',
                    pref_crumb(p, region),
                    f'{p}の植物イベント',
@@ -535,6 +601,9 @@ def main():
         _rc = Counter(e.get('region') for e in evs if e.get('region')).most_common(4)
         by_area = '、'.join(f'{sitelib.REGION_TITLE.get(r, r)}{n}件' for r, n in _rc)
         label = '開かれる' if is_future or ym == cur_ym_str else '開かれた'
+        in_month = {e['slug'] for e in evs}
+        s_links = '、'.join(sitelib.season_link_html(x, today_str) for x in seasons
+                           if sum(e['slug'] in in_month for e in x['events']) * 2 >= len(x['events']))
         write_page(os.path.join(REPO_ROOT, 'archive', ym, 'index.html'),
             render(f'{y}年{m_int}月の植物イベント 全国{len(evs)}件｜{PLANTS}の即売会',
                    f'{y}年{m_int}月に全国で{label}植物イベント{len(evs)}件の日程一覧({by_area})。'
@@ -543,7 +612,8 @@ def main():
                    [sitelib.CRUMB_ROOT,('アーカイブ','/archive/'),(f'{y}年{m_int}月',None)],
                    f'{y}年{m_int}月の植物イベント', f'全国で{label}{len(evs)}件を開催日順に載せています({by_area})。',
                    sorted(evs, key=lambda e:e.get('date','')), '../../',  # start-date-ok: 月別アーカイブは開始日の時系列
-                   noindex=(len(evs) < 2), rel_path=f'archive/{ym}/index.html'))
+                   noindex=(len(evs) < 2), rel_path=f'archive/{ym}/index.html',
+                   intro_html=f'<p>{s_links}</p>' if s_links else ''))
         counters['archive_ym']+=1
 
     # Archive Y
@@ -584,7 +654,7 @@ def main():
     n_tm = sum(1 for e in on if (e.get('dateEnd') or e['date']) >= tm.isoformat())
     soon = [e for e in upcoming_all if e.get('date') and e not in on][:24]
     dates_nav = ('<p><a href="/this-weekend/">今週末のイベント</a>、<a href="/this-month/">今月のイベント</a>、'
-                 '<a href="/">地域と県で絞り込む</a></p>')
+                 '<a href="/">地域と県で絞り込む</a>' + (f'、{near_links}' if near_links else '') + '</p>')
     write_page(os.path.join(REPO_ROOT, 'today', 'index.html'),
         render(f'今日・明日の植物イベント｜全国の{PLANTS}の即売会・マルシェ',
                f'今日と明日に開かれている植物イベントを全国から。{PLANTS}・観葉植物の即売会、マルシェ、展示会。'
@@ -605,7 +675,8 @@ def main():
                [sitelib.CRUMB_ROOT,('今週末',None)],
                '今週末の植物イベント', f'{label}に開かれる{len(we)}件を載せています。',
                listed(we, today_str), '../',
-               intro_html='<p><a href="/today/">今日・明日のイベント</a>、<a href="/this-month/">今月のイベント</a></p>',
+               intro_html=('<p><a href="/today/">今日・明日のイベント</a>、<a href="/this-month/">今月のイベント</a>'
+                           + (f'、{near_links}' if near_links else '') + '</p>'),
                noindex=(len(we) == 0), fallback_evs=fallback5, rel_path='this-weekend/index.html'))
     counters['this_weekend']+=1
 
@@ -634,6 +705,7 @@ def main():
                listed(me, today_str), '../',
                intro_html=('<p><a href="/today/">今日・明日のイベント</a>、<a href="/this-weekend/">今週末のイベント</a>'
                            + (f'、<a href="/archive/{nm}/">来月({int(nm[5:7])}月)のイベント</a>' if nm in by_ym else '')
+                           + (f'、{near_links}' if near_links else '')
                            + '</p>'),
                noindex=(len(me) == 0), fallback_evs=fallback5, rel_path='this-month/index.html'))
     counters['this_month']+=1
@@ -662,13 +734,14 @@ def main():
         facts = next_fact(evs, today_str)
         n_up = sum(1 for e in evs if is_upcoming(e, today_str))
         plan = plan_summary(evs, today_str)
+        prev = prev_fact(evs, today_str)
         write_page(os.path.join(REPO_ROOT, 'venue', sl, 'index.html'),
             render(f'{v}の植物イベント {sitelib.year_label(evs, today_str)}｜日程と過去の開催',
-                   f'{v}({pref_v})で開かれる植物イベントの日程。' + (f'{plan}。' if plan else '')
-                   + f'過去の開催とあわせて{len(evs)}件を掲載しています。',
+                   f'{v}({pref_v})で開かれる植物イベントの日程。' + (f'{plan}。' if plan else f'{prev}。' if prev else '')
+                   + held_tail(evs, today_str),
                    f'{v},植物イベント,アガベ,多肉植物', f'{DOMAIN}/venue/{sl}/',
                    [sitelib.CRUMB_ROOT,('会場別','/venue/'),(v,None)],
-                   v, f'{v}({pref_v})で開かれる植物イベント。過去の開催とあわせて{len(evs)}件を掲載しています。',
+                   v, f'{v}({pref_v})で開かれる植物イベント。' + held_tail(evs, today_str),
                    upcoming_then_past(evs), '../../',
                    # 2件だけで予定も無い会場は、どちらも終わった回の札が2枚並ぶだけの頁になる。
                    # 回の頁からのたどり先としては残し、検索と広告の対象からは外す(2026-12-30。106頁のうち53頁)
@@ -703,7 +776,10 @@ def main():
                     else nxt.get('dateDisplay') or '')
             desc += (f"次回は{when}の「{nxt.get('name', '')}」"
                      + (f'({where})' if where else '') + '。')
-        desc += f'開催予定と過去の回を会場つきで{len(evs)}件まとめています。'
+            desc += f'開催予定と過去の回を会場つきで{len(evs)}件まとめています。'
+        else:
+            prev = prev_fact(evs, today_str)
+            desc += (f'{prev}。' if prev else '') + f'これまでの開催{len(evs)}件を会場つきでまとめています。'
         write_page(os.path.join(REPO_ROOT, 'organizer', h, 'index.html'),
             render((f'{brand}の日程 {sitelib.year_label(evs, today_str)}｜{nm}' if brand
                     else f'{nm}のイベント日程 {sitelib.year_label(evs, today_str)}'), desc,
@@ -711,7 +787,7 @@ def main():
                    [sitelib.CRUMB_ROOT, ('主催別', '/organizer/'), (nm, None)],
                    f'{brand}の日程' if brand else f'{nm}のイベント',
                    (f'主催は{nm}。' if brand else '')
-                   + (f'{plan}。' if plan else '') + f'過去の開催とあわせて{len(evs)}件を掲載しています。',
+                   + (f'{plan}。' if plan else '') + held_tail(evs, today_str),
                    upcoming_then_past(evs), '../../',
                    noindex=len(evs) < sitelib.ORGANIZER_INDEX_MIN,
                    intro_html=intro_html, rel_path=f'organizer/{h}/index.html', tail_html=away_html))
@@ -730,15 +806,16 @@ def main():
             continue
         n_up = sum(1 for e in evs if is_upcoming(e, today_str))
         plan = f'出店予定は{n_up}件({sitelib.month_counts(evs, today_str)})' if n_up else ''
+        prev = prev_fact(evs, today_str)
         ig = sitelib.ext_link('https://www.instagram.com/' + h + '/', '@' + h)
         nm_h = html_escape(nm)
         write_page(os.path.join(REPO_ROOT, 'shop', h, 'index.html'),
             render(f'{nm_h}の出店イベント {sitelib.year_label(evs, today_str)}｜出店予定とこれまでの出店',
-                   f'{nm_h}(@{h})が出店する植物イベントの日程。' + (f'{plan}。' if plan else '')
-                   + f'これまでの出店とあわせて{len(evs)}件を、会場つきで掲載しています。',
+                   f'{nm_h}(@{h})が出店する植物イベントの日程。' + (f'{plan}。' if plan else f'{prev}。' if prev else '')
+                   + held_tail(evs, today_str, '出店'),
                    f'{nm_h},出店,イベント,植物イベント', f'{DOMAIN}/shop/{h}/',
                    [sitelib.CRUMB_ROOT, ('お店から探す', '/shop/'), (nm_h, None)],
-                   f'{nm_h}の出店', (f'{plan}。' if plan else '') + f'これまでの出店とあわせて{len(evs)}件を掲載しています。',
+                   f'{nm_h}の出店', (f'{plan}。' if plan else '') + held_tail(evs, today_str, '出店'),
                    upcoming_then_past(evs), '../../', noindex=not sitelib.shop_indexable(evs),
                    intro_html=f'<p>{next_fact(evs, today_str)}品揃えや当日の変更は店の Instagram {ig} で確かめられます。</p>',
                    rel_path=f'shop/{h}/index.html'))
@@ -786,7 +863,7 @@ def main():
                    f'全国で開かれる{page_h1}の日程一覧。{PLANTS}・観葉植物。' + (f'{plan}。' if plan else '') + DESC_TAIL,
                    f'{tag_name},植物イベント,アガベ,多肉植物', f'{DOMAIN}/category/{fname}',
                    [sitelib.CRUMB_ROOT,('カテゴリ',None),(tag_name,None)],
-                   page_h1, (f'{plan}。' if plan else '') + f'過去の開催とあわせて{len(evs)}件を掲載しています。',
+                   page_h1, (f'{plan}。' if plan else '') + held_tail(evs, today_str),
                    upcoming_then_past(evs), '../',
                    noindex=(len(evs) < THIN_THRESHOLD), intro_html=intro_html,
                    fallback_evs=fallback5, rel_path=f'category/{fname}'))

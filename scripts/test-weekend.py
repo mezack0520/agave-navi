@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""test-weekend.py — 今週末・来週末の範囲(sitelib.weekend_blocks)の検算。
+"""test-weekend.py — 今週末・来週末の範囲(sitelib.weekend_blocks)、季節の一覧の期間、題名の年の検算。
 
 週末は土日と、それに続く祝日のひとまとまり。トップの日程チップ、/this-weekend/、
 日次メール、Instagram の週末投稿が同じ関数を読むので、ここが崩れると全部が同時にずれる。
@@ -32,9 +32,55 @@ WEEKEND_LABELS = {
     ('2026-12-26', '2027-01-03', False): '12/26-1/3',
 }
 
+# 季節の一覧(/season/)の期間。連休は続く土日祝まで広げる
+SEASON_SPANS = {
+    ('hatsuuri', 2027): ('2026-12-26', '2027-01-31'),
+    ('golden-week', 2026): ('2026-04-29', '2026-05-06'),   # 5/6 は振替休日
+    ('golden-week', 2027): ('2027-04-29', '2027-05-05'),
+    ('golden-week', 2028): ('2028-04-29', '2028-05-07'),   # 5/5(金)に土日が続く
+    ('silver-week', 2026): ('2026-09-19', '2026-09-23'),
+    ('silver-week', 2027): ('2027-09-18', '2027-09-23'),
+}
+
+
+def _ev(d, **k):
+    return {'slug': d, 'name': 'x', 'date': d, 'dateEnd': d, **k}
+
+
+# (今日, 回, 期待する年)。予定の無い頁が、年の明けた日に新しい年だけを名乗らないこと
+YEAR_LABELS = [
+    ('2026-12-30', [_ev('2026-11-08')], '2026'),
+    ('2027-01-01', [_ev('2026-11-08')], '2026-2027'),
+    ('2027-01-01', [_ev('2026-11-08'), _ev('2026-12-01', eventStatus='cancelled')], '2026-2027'),
+    ('2026-12-30', [_ev('2026-11-08'), _ev('2027-02-01')], '2026-2027'),
+    ('2027-01-05', [_ev('2026-11-08'), _ev('2027-02-01')], '2027'),
+    ('2027-01-05', [], '2027'),
+]
+
+_GW = [_ev(f'2027-05-0{i}') for i in range(1, 6)]
+# (今日, 回, 頁を出す季節の年)。5件に届かない季節は頁を作らず、終わった季節は次の年の回がそろうまで残す
+SEASON_PICKS = [
+    ('2027-03-01', _GW, {'golden-week': 2027}),
+    ('2027-05-10', _GW, {'golden-week': 2027}),
+    ('2027-03-01', _GW[:4], {}),
+    ('2028-04-01', _GW + [_ev(f'2028-05-0{i}') for i in range(1, 6)], {'golden-week': 2028}),
+]
+
 
 def main():
     bad = []
+    for (slug, y), want in SEASON_SPANS.items():
+        got = tuple(d.isoformat() for d in sitelib.SEASONS[slug]['span'](y))
+        if got != want:
+            bad.append(f'季節 {slug} {y}: {got} (期待 {want})')
+    for today, evs, want in YEAR_LABELS:
+        got = sitelib.year_label(evs, today)
+        if got != want:
+            bad.append(f'year_label {today} {[e["date"] for e in evs]}: {got} (期待 {want})')
+    for today, evs, want in SEASON_PICKS:
+        got = {x['slug']: x['year'] for x in sitelib.seasons_now(evs, today)}
+        if got != want:
+            bad.append(f'seasons_now {today} {len(evs)}件: {got} (期待 {want})')
     for today, want in WEEKEND_CASES.items():
         got = tuple((s.isoformat(), e.isoformat()) for s, e in sitelib.weekend_blocks(today, 2))
         if got != want:
@@ -50,7 +96,7 @@ def main():
         for b in bad:
             print('  ' + b)
         sys.exit(1)
-    print(f'test-weekend: OK ({len(WEEKEND_CASES)}日・表記{len(WEEKEND_LABELS)}件)')
+    print(f'test-weekend: OK ({len(WEEKEND_CASES)}日・表記{len(WEEKEND_LABELS)}件・季節{len(SEASON_SPANS) + len(SEASON_PICKS)}件・年{len(YEAR_LABELS)}件)')
 
 
 if __name__ == '__main__':

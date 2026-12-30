@@ -66,7 +66,7 @@ EVAL_Z = 1.64                 # 率の差の確からしさ(片側95%)。これ�
 # 種類ごとに日別の数字を取って測る(2026-12-30)。'top' はトップの1頁だけ
 PAGE_TYPES = {'top': '/', 'events': '/events/', 'region': '/region/', 'pref': '/pref/', 'archive': '/archive/',
               'today': '/today/', 'this': '/this-', 'category': '/category/', 'tag': '/tag/', 'venue': '/venue/',
-              'organizer': '/organizer/', 'shop': '/shop/', 'guides': '/guides/'}
+              'organizer': '/organizer/', 'shop': '/shop/', 'season': '/season/', 'guides': '/guides/'}
 REVERT_TYPES = {'page'}       # worse なら戻す型。頁の文言だけ。別名・主催・掲載は事実の訂正なので戻さない
 MAX_ACTIONS = 10              # 直すタスクごと
 # 指示の型ごとに直すタスクと、手が付かなければ輪が止まっているとみなす日数(週1回と毎日)

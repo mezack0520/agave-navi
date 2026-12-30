@@ -5233,7 +5233,8 @@ def main():
     # インデックスさせる頁に、トップか回の頁から1本もリンクが無ければ鳴らす
     _hub_bad = []
     for _pat in ('region/*/index.html', 'pref/*/index.html', 'venue/*/index.html',
-                 'organizer/*/index.html', 'this-weekend/index.html', 'this-month/index.html'):
+                 'organizer/*/index.html', 'season/*/index.html',
+                 'this-weekend/index.html', 'this-month/index.html'):
         for _f in sorted(glob.glob(rp(*_pat.split('/')))):
             _rel = os.path.relpath(_f, REPO)
             try:

@@ -2292,6 +2292,18 @@ main {
     .event-rail{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem .9rem}
 }
 
+/* 一覧の頁の広告の枠。スマホで画面の端に触れていた(2026-12-31) */
+.landing-hero ~ .affiliate-section{max-width:960px;margin:1.5rem auto 0}
+@media (max-width:992px){.landing-hero ~ .affiliate-section{margin-inline:1rem}}
+
+/* 一覧の頁で、一覧の前に見せる回の帯(/season/) 2026-12-30 */
+.landing-rail{max-width:1200px;margin:1.6rem auto 0;padding:0 1rem}
+.landing-rail .section-heading{margin:0 0 .8rem;padding:1.5rem 0 0}
+.landing-rail .event-rail{--edge:1rem}
+@media (min-width:769px){
+    .landing-rail .event-rail{--edge:0px;grid-template-columns:repeat(5,1fr)}
+}
+
 /* 出店者(回の頁)と、お店から探す(/shop/) 2026-12-30 */
 .shop-list{list-style:none;margin:.6rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:1.1rem}
 .shop-list li{min-width:0;border-bottom:1px solid #ececec}

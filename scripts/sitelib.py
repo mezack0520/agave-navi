@@ -17,7 +17,7 @@ import json
 DOMAIN = 'https://agave-navi.com'
 DOMAIN_HOST = 'agave-navi.com'      # スキーム無しが要る場所(iCal の UID 等)
 JST = timezone(timedelta(hours=9))
-CSS_VERSION = '20261230b'
+CSS_VERSION = '20261231a'
 JS_VERSION = '20261230b'
 ADSENSE_CLIENT = 'ca-pub-0790348660030345'
 GA_ID = 'G-NKY8V1H8HY'
@@ -38,13 +38,17 @@ def _nth_monday(y, m, n):
     d += timedelta(days=(7 - d.weekday()) % 7)
     return d + timedelta(weeks=n - 1)
 
-def _jp_base_holidays(y):
+def _equinoxes(y):
+    """春分の日と秋分の日"""
     k = y - 1980
-    vernal = int(20.8431 + 0.242194 * k - k // 4)
-    autumnal = int(23.2488 + 0.242194 * k - k // 4)
-    hs = {date(y, 1, 1), date(y, 2, 11), date(y, 2, 23), date(y, 3, vernal),
+    return (date(y, 3, int(20.8431 + 0.242194 * k - k // 4)),
+            date(y, 9, int(23.2488 + 0.242194 * k - k // 4)))
+
+def _jp_base_holidays(y):
+    vernal, autumnal = _equinoxes(y)
+    hs = {date(y, 1, 1), date(y, 2, 11), date(y, 2, 23), vernal,
           date(y, 4, 29), date(y, 5, 3), date(y, 5, 4), date(y, 5, 5),
-          date(y, 8, 11), date(y, 9, autumnal), date(y, 11, 3), date(y, 11, 23),
+          date(y, 8, 11), autumnal, date(y, 11, 3), date(y, 11, 23),
           _nth_monday(y, 1, 2), _nth_monday(y, 7, 3),
           _nth_monday(y, 9, 3), _nth_monday(y, 10, 2)}
     return hs
@@ -4584,11 +4588,125 @@ def robots_meta(noindex=False):
 
 
 def year_label(evs, today=None):
-    """題名に出す年。今年と、開催予定がある年まで。'2026-2027'、年が明けて来年の回が無ければ '2027'"""
+    """題名に出す年。今年と、開催予定がある年まで。'2026-2027'、年が明けて来年の回が無ければ '2027'。
+
+    予定が1件も無い頁は、最後に開かれた年から今年まで。そうしないと年が明けた日に、去年の回しか
+    載っていない頁(2027-01-01 の時点で141頁)が「2027」だけを名乗る。
+    """
     t = today or today_jst()
-    ys = {t[:4]} | {(e.get('date') or t)[:4] for e in evs if is_upcoming(e, t)}
-    ys = sorted(y for y in ys if y >= t[:4])
+    ys = {(e.get('date') or t)[:4] for e in evs if is_upcoming(e, t)}
+    if not ys:
+        ys = {max((event_span(e)[1][:4] for e in evs if e.get('date') and not is_cancelled(e)), default=t[:4])}
+    else:
+        ys = {y for y in ys if y >= t[:4]}
+    ys = sorted(ys | {t[:4]})
     return ys[0] if len(ys) == 1 else f'{ys[0]}-{ys[-1]}'
+
+
+# --- 季節の一覧 /season/ (2026-12-30) ---
+# 毎年同じ時期に探される言葉を、年をまたいで同じ URL の頁で受ける。きっかけは福袋。「アガベ 福袋 2027」
+# 「塊根植物 福袋」など16の語句で90日に77回表示され8回クリックされていたのに、出ていたのは福袋を扱う
+# 回の頁が1つだけだった。
+# 頁を作るのは、今か次の季節の回が SEASON_MIN 件そろってから。季節が終わっても、次の年の回がそろうまでは
+# 前の年のまま残す(URL を消すと、翌年また一から拾われ直す)。
+SEASON_MIN = 5
+SEASON_NEAR_DAYS = 45     # 今日・今週末・今月の頁から案内を出すのは、始まりの何日前からか
+
+
+def rest_run(start, end):
+    """始まりと終わりを、続いている土日・祝日まで広げる"""
+    while is_rest_day(start - timedelta(days=1)):
+        start -= timedelta(days=1)
+    while is_rest_day(end + timedelta(days=1)):
+        end += timedelta(days=1)
+    return start, end
+
+
+# slug: 頁の URL。since: この年の季節から頁を作る。span: その年の季節の (始まり, 終わり)。
+# words: 名前・説明・別名に要る語(無ければ会期だけで決める)。highlight: 先に見せる回の見出しと、その回を選ぶ語
+SEASONS = {
+    'hatsuuri': {
+        'name': '植物の福袋・初売り', 'since': 2027,
+        'title': '植物の福袋・初売り {year}｜アガベ・多肉植物・塊根植物の新春イベント一覧',
+        'span': lambda y: (date(y - 1, 12, 26), date(y, 1, 31)),
+        'words': re.compile(r'初売|福袋|福箱|福ガチャ|新春|初商|元旦|お年玉|お正月|新年|NEW ?YEAR', re.I),
+        'highlight': ('福袋・福箱が出る回', re.compile(r'福袋|福箱|福ガチャ')),
+        'intro': 'アガベ・塊根植物・多肉植物を扱う店の初売りと、新春のイベントを日付順に載せています。',
+        'keywords': '福袋,初売り,植物,アガベ,多肉植物,塊根植物',
+        'aff': ('season-hatsuuri', '通販で買える福袋'),
+    },
+    'golden-week': {
+        'name': 'ゴールデンウィークの植物イベント', 'since': 2027,
+        'title': 'ゴールデンウィークの植物イベント {year}｜アガベ・多肉植物・塊根植物の即売会',
+        'span': lambda y: rest_run(date(y, 4, 29), date(y, 5, 5)),
+        'keywords': 'ゴールデンウィーク,GW,植物イベント,多肉植物,アガベ',
+    },
+    'obon': {
+        'name': 'お盆の植物イベント', 'since': 2027,
+        'title': 'お盆の植物イベント {year}｜アガベ・多肉植物・塊根植物の即売会',
+        'span': lambda y: rest_run(date(y, 8, 11), date(y, 8, 16)),
+        'keywords': 'お盆,夏休み,植物イベント,多肉植物,アガベ',
+    },
+    'silver-week': {
+        'name': 'シルバーウィークの植物イベント', 'since': 2027,
+        'title': 'シルバーウィークの植物イベント {year}｜アガベ・多肉植物・塊根植物の即売会',
+        'span': lambda y: rest_run(_nth_monday(y, 9, 3) - timedelta(days=2), _equinoxes(y)[1]),
+        'keywords': 'シルバーウィーク,連休,植物イベント,多肉植物,アガベ',
+    },
+}
+
+
+def _season_text(e):
+    return ' '.join([e.get('name') or '', e.get('description') or '', *(e.get('aliases') or [])])
+
+
+def season_events(slug, events, year):
+    """その年の季節に会期が掛かる回。中止の回は入れない"""
+    c = SEASONS[slug]
+    s, t = (d.isoformat() for d in c['span'](year))
+    words = c.get('words')
+    out = []
+    for e in events:
+        a, b = event_span(e)
+        if a and a <= t and b >= s and not is_cancelled(e) and (not words or words.search(_season_text(e))):
+            out.append(e)
+    return out
+
+
+def seasons_now(events, today=None):
+    """頁を出す季節。[{slug, name, year, start, end, events, highlight}]。
+
+    今か次の季節に SEASON_MIN 件あればその年。無ければ、直近に終わった季節の年をそのまま出す。
+    """
+    t = today or today_jst()
+    y0 = int(t[:4])
+    out = []
+    for slug, c in SEASONS.items():
+        nxt = next(y for y in range(y0, y0 + 3) if c['span'](y)[1].isoformat() >= t)
+        for y in (nxt, nxt - 1):
+            evs = season_events(slug, events, y) if y >= c['since'] else []
+            if len(evs) >= SEASON_MIN:
+                s, e = c['span'](y)
+                hi = c.get('highlight')
+                out.append({'slug': slug, 'name': c['name'], 'year': y, 'start': s.isoformat(), 'end': e.isoformat(),
+                            'events': evs, 'url': f'/season/{slug}/',
+                            'highlight': [x for x in evs if hi and hi[1].search(_season_text(x))]})
+                break
+    return out
+
+
+def season_link_html(season, today=None):
+    """季節の一覧への案内。予定が残っているあいだは件数を付ける"""
+    n = sum(1 for e in season['events'] if is_upcoming(e, today))
+    return (f'<a href="{season["url"]}">{html_escape(season["name"])} {season["year"]}'
+            + (f'({n}件)' if n else '') + '</a>')
+
+
+def season_is_near(season, today=None):
+    """案内を出す時期か。始まりの SEASON_NEAR_DAYS 日前から、予定の回が残っているあいだ"""
+    t = today or today_jst()
+    from_day = (date.fromisoformat(season['start']) - timedelta(days=SEASON_NEAR_DAYS)).isoformat()
+    return from_day <= t <= season['end'] and any(is_upcoming(e, t) for e in season['events'])
 
 
 def month_counts(evs, today=None, months=3):

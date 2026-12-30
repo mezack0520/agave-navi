@@ -35,6 +35,7 @@ def changed_urls(events, today, in_sitemap, guide_dates):
     since = (date.fromisoformat(today) - timedelta(days=1)).isoformat()
     evs = [e for e in events if max(str(e.get('addedDate') or ''), str(e.get('updatedAt') or ''))[:10] >= since]
     paths = ['/', '/today/', '/this-weekend/', '/this-month/']
+    paths += [x['url'] for x in sitelib.seasons_now(events, today) if sitelib.season_is_near(x, today)]
     if evs:
         paths.append('/new/')
     for e in evs:

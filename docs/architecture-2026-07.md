@@ -84,7 +84,7 @@ build-guides.py         ガイド(原稿は guides_content/NN_*.py。統計記�
 build-static-html.py    map/calendar SSR埋め込み(冪等・除去→再挿入)
 sync-index-cards.py     indexサムネ同期+削除イベントのカード自動除去+開催予定バッジ更新
 generate-rss.py / generate-itemlist-jsonld.py
-generate-landing-pages.py  tag/pref/region/venue/archive/category/new/today/this-weekend等
+generate-landing-pages.py  tag/pref/region/venue/archive/category/new/today/this-weekend/season等
                         (イベント<3件はnoindex,follow+sitemap除外、固有解説文、空頁fallback)
 generate-ical.py / generate-csv.py
 generate-watchlist.py   watch-sources.json自動導出(自己拡張ループの心臓)

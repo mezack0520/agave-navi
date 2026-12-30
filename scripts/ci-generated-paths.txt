@@ -96,7 +96,8 @@ terms.html
 style.css
 # 主催別の頁(2026-11-09。generate-landing-pages.py)
 organizer/
-# 店の頁(2026-12-30。generate-landing-pages.py)
+# 店の頁と季節の一覧(2026-12-30。generate-landing-pages.py)
 shop/
+season/
 # 回ごとの出店者。extract-vendors.py が organizer-posts.json から積み足す。remote の版に乗せて回し直せば同じ形で戻る
 event-vendors.json
