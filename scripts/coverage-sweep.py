@@ -347,8 +347,7 @@ def pref_short(p):
 
 
 # 都道府県の接尾辞つきの形(「東京都」「京都府」「北海道」「茨城県」)
-PREF_FULL = {p: (p if p == '北海道' else p + ('都' if p == '東京' else '府' if p in ('大阪', '京都') else '県'))
-             for p in sitelib.PREF_TO_REGION}
+PREF_FULL = sitelib.PREF_FULL
 _PREF_FULL_RE = re.compile('|'.join(sorted(map(re.escape, PREF_FULL.values()), key=len, reverse=True)))
 # 都道府県の直後の市区町村。句読点・空白・数字・括弧の手前まで、9字以内
 _MUNI_RE = re.compile(r'[^\s\d()（）/／|｜・,、。:：〒]{1,9}?[市区町村]')

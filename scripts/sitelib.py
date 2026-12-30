@@ -395,6 +395,11 @@ VAGUE_VENUES |= {p if p == '北海道'
                  for p in PREF_ROMAJI}
 
 
+# 接尾辞つきの呼び名(大阪府・茨城県)。住所の読み取り(coverage-sweep)と、県の頁の説明文が使う
+PREF_FULL = {p: (p if p == '北海道' else p + ('都' if p == '東京' else '府' if p in ('大阪', '京都') else '県'))
+             for p in PREF_TO_REGION}
+
+
 def pref_to_region(pref):
     """都道府県名から地域を返す。「京都府」「東京都」等の接尾辞も受ける。"""
     p = (pref or '').strip()
