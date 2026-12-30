@@ -595,6 +595,13 @@ def main():
         d = e.get('date','')
         if len(d)>=7: by_ym[d[:7]].append(e)
     cur_ym_str = today.strftime('%Y-%m')
+    yms = sorted(by_ym)
+
+    def near_months(ym):
+        """前の月と次の月の頁"""
+        i = yms.index(ym)
+        return '、'.join(f'<a href="/archive/{x}/">{int(x[:4])}年{int(x[5:7])}月</a>'
+                        for x in (yms[i - 1] if i else '', yms[i + 1] if i + 1 < len(yms) else '') if x)
     for ym, evs in by_ym.items():
         y, m = ym.split('-'); m_int=int(m)
         is_future = ym > cur_ym_str
@@ -613,7 +620,7 @@ def main():
                    f'{y}年{m_int}月の植物イベント', f'全国で{label}{len(evs)}件を開催日順に載せています({by_area})。',
                    sorted(evs, key=lambda e:e.get('date','')), '../../',  # start-date-ok: 月別アーカイブは開始日の時系列
                    noindex=(len(evs) < 2), rel_path=f'archive/{ym}/index.html',
-                   intro_html=f'<p>{s_links}</p>' if s_links else ''))
+                   intro_html=f'<p>{"、".join(x for x in (near_months(ym), s_links) if x)}</p>'))
         counters['archive_ym']+=1
 
     # Archive Y

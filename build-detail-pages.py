@@ -104,6 +104,11 @@ def _name_key(s):
     return re.sub(r'[\s　・（）()「」]+', '', unicodedata.normalize('NFKC', s or '')).lower()
 
 
+# 説明文に主催の言う店の数がある回。一覧は handle ごとに数えるので、1店で2つ持つ店や2日間の入れ替わりで
+# 主催の数と合わない(サンタフェ 82店舗と101)。同じ頁に2つの数を出さない
+_SHOP_COUNT = re.compile(r'\d+\s*(?:店舗?|組|社|軒|ブース)')
+
+
 def make_page_title(ev):
     """検索結果と共有カードに出す題名。名前に会期と場所を足す(2026-12-30)。
 
@@ -160,7 +165,7 @@ def make_meta_description(ev, shops=0):
         elif admission and len(admission) <= 14:
             head += f'入場料は{admission}。'
         if shops >= VENDOR_MIN:   # 「花友フェスタ 出店者 一覧」のように、出る店を調べる人がいる
-            head += f'出店者{shops}店の一覧つき。'
+            head += f'出店者{shops}店の一覧つき。' if not _SHOP_COUNT.search(ev.get('description') or '') else '出店者の一覧つき。'
     elif d:
         head = f'{sitelib.span_ja(d, ev.get("dateEnd") or d)}の回は{sitelib.cancel_label(ev)}になりました。'
     text = head + (ev.get('description') or '')
@@ -979,7 +984,8 @@ def make_vendor_section(ev, ctx):
         rows.append(((not url, -times, i), li))
     lis = [li for _k, li in sorted(rows, key=lambda x: x[0])]
     head, rest = lis[:VENDOR_OPEN], lis[VENDOR_OPEN:]
-    more = (f'          <details class="shop-more"><summary>残り{len(rest)}店を見る</summary>'
+    said = _SHOP_COUNT.search(ev.get('description') or '')   # 主催の言う数が概要にある
+    more = (f'          <details class="shop-more"><summary>残り{"の" if said else len(rest)}店を見る</summary>'
             f'<ul class="shop-list">{"".join(rest)}</ul></details>\n' if rest else '')
     on = v.get('on') or ''
     when = f'{int(on[5:7])}月{int(on[8:10])}日' if len(on) == 10 else ''
@@ -987,7 +993,7 @@ def make_vendor_section(ev, ctx):
     note = (f'主催の{sitelib.ext_link(v.get("src") or "", when + "の投稿")}から。'
             + ('' if ended else '当日までに変わることがあります。'))
     return ('        <div class="detail-section">\n'
-            f'          <h2 class="detail-section-title" data-kicker="SHOPS">出店者一覧({len(lis)}店)</h2>\n'
+            f'          <h2 class="detail-section-title" data-kicker="SHOPS">出店者一覧{"" if said else f"({len(lis)}店)"}</h2>\n'
             f'          <ul class="shop-list">{"".join(head)}</ul>\n{more}'
             f'          <p class="shop-note">{note}<a href="/shop/">お店から探す</a></p>\n'
             '        </div>\n')
@@ -1050,6 +1056,10 @@ def make_nearby_events(ev, ctx):
     # 札は横に送るので、いちばん関係の深い季節の一覧(福袋・初売りなど)を先頭に置く
     more = [sitelib.season_link_html(x, today) for x in ctx['seasons']
             if any(e.get('slug') == ev.get('slug') for e in x['events'])] + more
+    # その月の一覧。月別の頁へは月別の索引からしかリンクが無く、Google が一度も見に来ていない月があった(2026-12-31)
+    ym = (ev.get('date') or '')[:7]
+    if ctx['by_month'].get(ym, 0) >= 2:
+        more.append(f'<a href="/archive/{ym}/">{int(ym[:4])}年{int(ym[5:7])}月の植物イベント({ctx["by_month"][ym]}件)</a>')
     if not more:
         more.append('<a href="/">全国の植物イベント</a>')
     return (
@@ -1164,7 +1174,8 @@ def build_context(events):
     return {'events': events, 'today': today, 'series': series, 'venues': venues,
             'venue_labels': venue_labels, 'upcoming_counts': counts,
             'vendors': sitelib.event_vendors(), 'shops': sitelib.shop_book(events), 'orgs': sitelib.organizer_pages(events),
-            'seasons': sitelib.seasons_now(events, today)}
+            'seasons': sitelib.seasons_now(events, today),
+            'by_month': Counter((e.get('date') or '')[:7] for e in events if e.get('date'))}
 
 
 # --- インラインSVGアイコン (モノクロ・16px・currentColor) ---
