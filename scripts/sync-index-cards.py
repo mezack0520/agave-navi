@@ -28,7 +28,7 @@ from sitelib import (today_jst, is_recent_past, event_span,
                      list_sort_key, is_cancelled, cancel_label, is_upcoming,
                      updates_section_html, load_updates,
                      updates_scopes, area_filter_html, date_filter_html,
-                     region_map_js,
+                     region_map_js, top_title,
                      time_consts_js, HEART_SVG, use_heart_sprite)
 EVENTS_JSON = os.path.join(ROOT, 'events.json')
 INDEX_HTML = os.path.join(ROOT, 'index.html')
@@ -350,6 +350,13 @@ def main():
         if html[_he:_j] != _wrapped:
             html = html[:_he] + _wrapped + html[_j:]
             print(f'{_tag}: 更新')
+
+    # 題名。年は開催予定から決まるので、手で書かず毎ビルド貼り替える(2026-12-30)
+    _t = html_escape(top_title(events, today_jst()))
+    for _pat in (r'(<title>)[^<]*(</title>)', r'(<meta property="og:title" content=")[^"]*(">)'):
+        html, _n = re.subn(_pat, lambda m: m.group(1) + _t + m.group(2), html, count=1)
+        if not _n:
+            print(f'::warning::index.html に題名の受け口が無い: {_pat}')
 
     # 更新のお知らせ。site-updates.json から毎ビルド貼り替える。
     # index.html を手で書き換える運用にすると、中止を記録したのに

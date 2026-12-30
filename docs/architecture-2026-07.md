@@ -53,6 +53,7 @@ schedule はどちらも合図が来なかった日の保険で、合図で済�
        build-all.sh で作り直して監査し直す(メールの「残っていること」はこの監査)
        check_events.py: 本日開催/URL死活(終わっていない回のみ)/TBD(開催前のみ)/内容妥当性
        → 判断が必要なこと・サイトに反映したこと・直せず残ったことだけを送る。無い日は送らない
+       最後に indexnow.py が、昨日から載せた回・直した回の頁を Bing などに知らせる
 保険    daily.yml schedule 21:00 UTC(実際 9〜11時)/ health.yml schedule 00:00 UTC(実際 11時台)
 随時    [GitHub] sync-events.yml (dispatch: sync-events)
        new-events.json → sanity-check(チケット/aggregator/無関係イベントドメイン拒否)
@@ -82,7 +83,7 @@ build-guides.py         ガイド(原稿は guides_content/NN_*.py。統計記�
 build-static-html.py    map/calendar SSR埋め込み(冪等・除去→再挿入)
 sync-index-cards.py     indexサムネ同期+削除イベントのカード自動除去+開催予定バッジ更新
 generate-rss.py / generate-itemlist-jsonld.py
-generate-landing-pages.py  tag/pref/region/venue/archive/category/new/this-weekend等
+generate-landing-pages.py  tag/pref/region/venue/archive/category/new/today/this-weekend等
                         (イベント<3件はnoindex,follow+sitemap除外、固有解説文、空頁fallback)
 generate-ical.py / generate-csv.py
 generate-watchlist.py   watch-sources.json自動導出(自己拡張ループの心臓)

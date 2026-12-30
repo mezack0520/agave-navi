@@ -675,6 +675,96 @@
    "by": "agave-event-update",
    "change": "同じ会場の次の回は掲載済み(kyoto-midori-marche-ibaraki-2027-03)。2027-02-20 の回は主催の告知が無く保留のまま",
    "noChange": true
+  },
+  {
+   "id": "template:events@2026-12-30",
+   "action": "template:events",
+   "type": "template",
+   "pageType": "events",
+   "page": "/events/",
+   "takenOn": "2026-12-30",
+   "by": "conversation",
+   "change": "題名『{名前}』→『{名前}｜{会期} {会場}({県})』。説明文の頭に会期・会場・入場料を置いた。JSON-LD の主催名と開始・終了の時刻も直した"
+  },
+  {
+   "id": "template:region@2026-12-30",
+   "action": "template:region",
+   "type": "template",
+   "pageType": "region",
+   "page": "/region/",
+   "takenOn": "2026-12-30",
+   "by": "conversation",
+   "change": "題名『{地域}の多肉植物・アガベイベント一覧(2026年)』→『{地域}の植物イベント {年}｜アガベ・多肉植物・塊根植物の即売会』。見出し『{地域}地方の植物イベント』→『{地域}の植物イベント』"
+  },
+  {
+   "id": "template:pref@2026-12-30",
+   "action": "template:pref",
+   "type": "template",
+   "pageType": "pref",
+   "page": "/pref/",
+   "takenOn": "2026-12-30",
+   "by": "conversation",
+   "change": "題名『{県}のアガベ・植物イベント』→『{県}の植物イベント {年}｜アガベ・多肉植物・塊根植物の即売会』。見出し『{県}のイベント』→『{県}の植物イベント』"
+  },
+  {
+   "id": "template:archive@2026-12-30",
+   "action": "template:archive",
+   "type": "template",
+   "pageType": "archive",
+   "page": "/archive/",
+   "takenOn": "2026-12-30",
+   "by": "conversation",
+   "change": "題名『{年}年{月}月のアガベ・植物イベント』→『{年}年{月}月の植物イベント 全国{件数}件｜アガベ・多肉植物・塊根植物の即売会』"
+  },
+  {
+   "id": "template:top@2026-12-30",
+   "action": "template:top",
+   "type": "template",
+   "pageType": "top",
+   "page": "/",
+   "takenOn": "2026-12-30",
+   "by": "conversation",
+   "change": "題名『アガベイベントナビ - 全国のアガベ・多肉植物・塊根植物の植物イベント情報』→『植物イベント {年} 全国の日程一覧｜アガベ・多肉植物・塊根植物 - アガベイベントナビ』"
+  },
+  {
+   "id": "template:category@2026-12-30",
+   "action": "template:category",
+   "type": "template",
+   "pageType": "category",
+   "page": "/category/",
+   "takenOn": "2026-12-30",
+   "by": "conversation",
+   "change": "題名『即売会イベント一覧』など→『植物の即売会 {年}｜アガベ・多肉植物・塊根植物の全国日程』など"
+  },
+  {
+   "id": "template:organizer@2026-12-30",
+   "action": "template:organizer",
+   "type": "template",
+   "pageType": "organizer",
+   "page": "/organizer/",
+   "takenOn": "2026-12-30",
+   "by": "conversation",
+   "change": "題名『{主催}のイベント』→『{催しの名前}の日程 {年}｜{主催}』"
+  },
+  {
+   "id": "template:venue@2026-12-30",
+   "action": "template:venue",
+   "type": "template",
+   "pageType": "venue",
+   "page": "/venue/",
+   "takenOn": "2026-12-30",
+   "by": "conversation",
+   "change": "題名『{会場}でのアガベ・植物イベント』→『{会場}の植物イベント {年}｜日程と過去の開催』。予定が無く掲載2件だけの53頁を noindex"
+  },
+  {
+   "id": "template:this@2026-12-30",
+   "action": "template:this",
+   "type": "template",
+   "pageType": "this",
+   "page": "/this-",
+   "takenOn": "2026-12-30",
+   "by": "conversation",
+   "change": "題名『今週末のアガベ・植物イベント』『今月のアガベ・植物イベント』→『今週末の植物イベント｜全国の…』『今月の植物イベント｜全国の…』"
   }
  ]
 }

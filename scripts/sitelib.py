@@ -132,6 +132,23 @@ def span_md(start, end, dow=False):
     return one(start, True) + sep + one(end, end.month != start.month)
 
 
+def span_ja(start, end=None, year=True):
+    """題名と説明文に出す会期。'2027年2月27日(土)・28日(日)'、3日以上は '3月19日(金)〜21日(日)'。
+
+    year=False は年を省く(名前に年が入っている回)。年をまたぐ会期は終わりの年も書く。
+    """
+    s, e = _as_date(start), _as_date(end or start)
+
+    def one(d, y, m):
+        return ((f'{d.year}年' if y else '') + (f'{d.month}月' if m else '')
+                + f'{d.day}日({WEEKDAYS_JA[d.weekday()]})')
+    head = one(s, year, True)
+    if e <= s:
+        return head
+    return (head + ('・' if (e - s).days == 1 else '〜')
+            + one(e, year and e.year != s.year, (e.year, e.month) != (s.year, s.month)))
+
+
 # トップの日程チップ。キーは URL の when= にも使う。
 WHEN_CHOICES = (('all', '全日程'), ('this-weekend', '今週末'),
                 ('next-weekend', '来週末'), ('this-month', '今月'))
@@ -398,6 +415,9 @@ VAGUE_VENUES |= {p if p == '北海道'
 # 接尾辞つきの呼び名(大阪府・茨城県)。住所の読み取り(coverage-sweep)と、県の頁の説明文が使う
 PREF_FULL = {p: (p if p == '北海道' else p + ('都' if p == '東京' else '府' if p in ('大阪', '京都') else '県'))
              for p in PREF_TO_REGION}
+# 地域の頁の題名に出す呼び名。北陸の枠に新潟・山梨・長野、九州の枠に沖縄を入れているので、
+# 中身と題名を合わせる(絞り込みのチップは短い名前のまま)
+REGION_TITLE = {'北陸': '北陸・甲信越', '九州': '九州・沖縄'}
 
 
 def pref_to_region(pref):
@@ -1245,6 +1265,7 @@ _IG_NON_HANDLES = frozenset({'p', 'reel', 'reels', 'tv', 'explore', 'stories', '
 
 ORGANIZER_PAGE_MIN = 2   # 主催の頁を作る掲載件数の下限。会場の頁と同じ
 ORGANIZER_INDEX_MIN = 3  # これ未満の主催の頁は noindex(薄い頁にしない)
+VENUE_INDEX_MIN = 3      # 予定が無く、掲載がこれ未満の会場の頁は noindex(同じ理由)
 
 
 def organizer_key(e):
@@ -1284,6 +1305,47 @@ def organizer_pages(events):
         if seen[o['name']] > 1:
             o['name'] = f"{o['name']}(@{k})"
     return out
+
+
+def _brand_head(name):
+    """回の名前から、回ごとに変わる部分(回数・年月・会場・括弧書き)を落とした頭"""
+    n = re.sub(r'^\s*第\s*[0-9０-９]+\s*回\s*', '', str(name or '').strip())
+    n = re.split(r'\s+in\s+|\s+at\s+|\s+IN\s+|[（(【「]|\s*[-－–—]\s*|\s+vol\.?|\s+ver\.?|\s*(?:19|20)\d\d', n, maxsplit=1,
+                 flags=re.I)[0]
+    return re.sub(r'\s*\d+(?:st|nd|rd|th)?\s*$', '', n).strip(' 　・,、')
+
+
+def organizer_brand(name, evs):
+    """主催の回に共通する催しの名前。無いか、主催名と同じなら空(2026-12-30)。
+
+    「オキボタ MAX 2027 in …」「オキボタ 有楽町マルイ」→ オキボタ。半分以上の回(3回以上)の名前が
+    同じ語で始まるとき、その語までを催しの名前とみなす。表記(大文字・空白)は多い書き方を採る。
+    """
+    from collections import Counter
+    heads = [h for h in (_brand_head(e.get('name')) for e in evs) if h]
+    need = max(3, -(-len(evs) // 2))
+    c, label = Counter(), {}
+    for h in heads:
+        words = h.split()
+        seen = set()
+        for i in range(1, len(words) + 1):
+            head = ' '.join(words[:i])
+            k = name_key_text(head)
+            if len(k) >= 3 and k not in seen:
+                seen.add(k)
+                c[k] += 1
+                label.setdefault(k, Counter())[head] += 1
+    ok = [k for k, n in c.items() if n >= need]
+    if not ok:
+        return ''
+    # 同じ数だけ共通するなら長いほう(Lier.多肉フェスティバル)。数が違えば、主催名と重ならない長いものから
+    k = max(ok, key=lambda x: (c[x], len(x)))
+    nk = name_key_text(re.sub(r'[（(]?@[\w.]+[)）]?', '', name))
+    # 主催名が催しの名前そのものか、その頭なら、主催名だけで足りる。「ボタニカル横丁実行委員会」のように
+    # 主催名のほうが長いときは、探す人が打つ催しの名前を出す
+    if nk and (nk in k or (k in nk and '実行委員会' not in name)):
+        return ''
+    return label[k].most_common(1)[0][0]
 
 
 def _organizer_name_forms(name):
@@ -2343,6 +2405,7 @@ def site_footer():
              「全国」はイベントの範囲を指す言葉なので、パンくずだけで使う -->
         <a href="/">ホーム</a>
         <a href="/new/">新着</a>
+        <a href="/today/">今日・明日</a>
         <a href="/calendar.html">カレンダー</a>
         <a href="/map.html">マップ</a>
         <a href="/ikitai.html">行きたいリスト</a>
@@ -4384,6 +4447,46 @@ def page_is_wrong_place(html, event):
         return False
     named = page_prefectures(html)
     return bool(named) and pref not in named
+
+
+# --- 検索結果に出る題名・説明・robots (2026-12-30) ---
+# 28日の検索語句を頁の種類ごとに見て決めた。地域・県の頁に来る語句は「植物イベント 2026 関東」
+# 「大阪 植物 イベント」「多肉植物イベント 兵庫」で、地域・県・年・植物イベントの4つが要る。
+# 県の頁の見出しは「大阪のイベント」、地域の頁の題名は年が明けるまで「(2026年)」で、
+# 来年の回を探す「植物イベント 2027 関東」に応えていなかった。
+
+def robots_content(noindex=False):
+    """robots の値の単一情報源。index する頁は大きい画像の表示を許す。
+
+    Google の Discover は max-image-preview:large の無い頁を小さいサムネイルでしか出さない。
+    """
+    return 'noindex,follow' if noindex else 'index,follow,max-image-preview:large'
+
+
+def robots_meta(noindex=False):
+    return f'<meta name="robots" content="{robots_content(noindex)}">'
+
+
+def year_label(evs, today=None):
+    """題名に出す年。今年と、開催予定がある年まで。'2026-2027'、年が明けて来年の回が無ければ '2027'"""
+    t = today or today_jst()
+    ys = {t[:4]} | {(e.get('date') or t)[:4] for e in evs if is_upcoming(e, t)}
+    ys = sorted(y for y in ys if y >= t[:4])
+    return ys[0] if len(ys) == 1 else f'{ys[0]}-{ys[-1]}'
+
+
+def month_counts(evs, today=None, months=3):
+    """開催予定の月ごとの件数。'1月32件・2月14件・3月13件'。始まっている回は今月に数える"""
+    from collections import Counter
+    t = today or today_jst()
+    c = Counter(max(e['date'][:7], t[:7]) for e in evs if e.get('date') and is_upcoming(e, t))
+    return '・'.join(f'{int(ym[5:7])}月{n}件' for ym, n in sorted(c.items())[:months])
+
+
+def top_title(events, today=None):
+    """トップの題名。サイト名は検索結果で別に出るので、植物イベントと年を先に置く"""
+    return (f'植物イベント {year_label(events, today)} 全国の日程一覧｜'
+            'アガベ・多肉植物・塊根植物 - アガベイベントナビ')
 
 
 def head_open(og_type='website'):

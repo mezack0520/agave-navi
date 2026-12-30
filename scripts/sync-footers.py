@@ -2,6 +2,7 @@
 """sync-footers.py — ルート直下の静的HTML(404.html含む)を sitelib の正規値に同期する。
   1. フッターを sitelib.site_footer() に合わせる(フッター乖離=過去の404バグの再発防止)
   2. style.css の版数を sitelib.CSS_VERSION に合わせる
+  3. AdSense のタグと robots を sitelib に合わせる
 
 版数同期の理由(2026-07-30): 手書きの静的ページは版数がジェネレータに追随せず、
 index.html だけ 20260504d のまま等の乖離が起きていた。版数が古いままだと
@@ -16,6 +17,10 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # 生成物(events/guides/landing)はジェネレータ側がsitelibを使うため対象外。
 TARGETS = [f for f in glob.glob(os.path.join(REPO_ROOT, '*.html'))
            if not os.path.basename(f).startswith('google')]
+
+# 検索に出さない手書きの頁。行きたいリストは中身が閲覧者の localStorage にしか無く、
+# 検索エンジンと広告の審査からは空の頁に見える(2026-12-30)。dashboard.html は自前の noindex を持つ
+NOINDEX_STATIC = {'404.html', 'ikitai.html'}
 
 FOOTER_RE = re.compile(r'[ \t]*<footer class="footer">.*?</footer>', re.S)
 CSSVER_RE = re.compile(r'(style\.css)(\?v=[0-9a-zA-Z]*)?')
@@ -46,6 +51,23 @@ def main():
         if n and new_html != html:
             html = new_html
             reasons.append('cssver')
+
+        # robots(2026-12-30)。index する頁は大きい画像の表示を許す(sitelib.robots_content)。
+        # 手書きの頁には robots が無く、生成する頁だけに付けるとトップ・地図・カレンダーが抜ける。
+        # AdSense の判定が noindex を見るので、それより前に置く
+        base = os.path.basename(fp)
+        if base != 'dashboard.html':
+            want_rb = sitelib.robots_meta(base in NOINDEX_STATIC)
+            m_rb = re.search(r'<meta name="robots"[^>]*>', html)
+            if m_rb is None:
+                h3, n = re.subn(r'([ \t]*)(<meta name="viewport"[^>]*>\n)',
+                                lambda mo: mo.group(0) + mo.group(1) + want_rb + '\n', html, count=1)
+                if n:
+                    html = h3
+                    reasons.append('robots')
+            elif m_rb.group(0) != want_rb:
+                html = html[:m_rb.start()] + want_rb + html[m_rb.end():]
+                reasons.append('robots')
 
         # AdSense。2026-07-30 に撤去したが 2026-09-16 に再申請を決めて**注入に反転**した。
         # ここは root 直下の手書きHTML(index / calendar / map / about / 404)だけが対象。

@@ -152,3 +152,10 @@ jobs:
           # 以後の再試行が全て失敗していた(daily #160)。詳細はスクリプト冒頭。
           # 3 で作り直した生成物も載るので、拒否されたら remote の版で作り直して押し直す
           bash scripts/ci-push.sh "chore(health): auto cleanup [skip ci]" "bash scripts/build-all.sh"
+
+      - name: Notify changed pages (IndexNow)
+        # 朝の作業で載せた回・直した回の頁を Bing などに知らせる(2026-12-30)。1日1回、朝の最後の回だけ。
+        # 送れなくても掲載には影響しないので、落ちても止めない。理由は警告としてログに出る
+        if: steps.mode.outputs.full == 'true'
+        continue-on-error: true
+        run: python3 scripts/indexnow.py

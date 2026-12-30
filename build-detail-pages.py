@@ -14,6 +14,7 @@ import os
 import re
 import sys
 import argparse
+import unicodedata
 from datetime import datetime, timedelta
 from urllib.parse import quote
 
@@ -95,12 +96,73 @@ def make_gcal_url(ev):
     venue_enc = quote(venue)
     return f'https://calendar.google.com/calendar/render?action=TEMPLATE&text={name_enc}&dates={start}%2F{end}&location={venue_enc}'
 
+# 「9:00〜16:00」のように1つの時間帯だけを書いた time。日ごとに違う回は当たらない
+_ONE_SPAN = re.compile(r'^(\d{1,2}):(\d{2})\s*[〜~\-–]\s*(\d{1,2}):(\d{2})$')
+
+
+def _name_key(s):
+    return re.sub(r'[\s　・（）()「」]+', '', unicodedata.normalize('NFKC', s or '')).lower()
+
+
+def make_page_title(ev):
+    """検索結果と共有カードに出す題名。名前に会期と場所を足す(2026-12-30)。
+
+    題名は名前だけだった。「花友フェスタ 2027」(28日で表示1,385回・クリック12)に出ていた頁の題名は
+    「第10回 花友フェスタ in 幕張メッセ」で、年も日付も無かった。名前にある年・会場・県は繰り返さない。
+    """
+    name = (ev.get('name') or '').strip()
+    label = sitelib.cancel_label(ev)
+    if label:
+        name = f'【{label}】{name}'
+    d = ev.get('date') or ''
+    if not d:
+        return name
+    nk = _name_key(name)
+    when = sitelib.span_ja(d, ev.get('dateEnd') or d, year=d[:4] not in nk)
+    venue, _addr = split_venue(ev)
+    pref = (ev.get('prefecture') or '').strip()
+    if (not venue or _is_vague(venue) or len(venue) > 18 or _name_key(venue) in nk
+            or venue.rstrip('都道府県') in sitelib.PREF_TO_REGION):
+        venue = ''
+    place = venue
+    if pref and pref not in name and pref not in venue:
+        place = f'{venue}({pref})' if venue else pref
+    return f'{name}｜{when}' + (f' {place}' if place else '')
+
+
+def make_plain_description(ev):
+    """説明文だけ。構造化データの description に入れる"""
+    desc = ev.get('description') or ''
+    return desc[:157] + '...' if len(desc) > 160 else desc
+
+
 def make_meta_description(ev):
-    """OG description / meta description"""
-    desc = ev.get('description', '')
-    if len(desc) > 160:
-        desc = desc[:157] + '...'
-    return desc
+    """検索結果と共有カードの説明文。探す人が先に知りたい会期・会場・入場料を頭に置き、説明文を続ける"""
+    d = ev.get('date') or ''
+    head = ''
+    if d and not sitelib.is_cancelled(ev):
+        end = ev.get('dateEnd') or d
+        when = sitelib.span_ja(d, end)
+        time_str = (ev.get('time') or '').strip()
+        if _ONE_SPAN.match(time_str):
+            when += f' {time_str}'
+        venue, _addr = split_venue(ev)
+        pref = (ev.get('prefecture') or '').strip()
+        if not venue or _is_vague(venue):
+            place = pref
+        else:
+            place = venue if not pref or pref in venue else f'{venue}({pref})'
+        verb = '開催されました' if end < sitelib.today_jst() else '開催'
+        head = f'{when}、{place}で{verb}。' if place else f'{when}に{verb}。'
+        admission = (ev.get('admission') or '').strip()
+        if sitelib.admission_is_free(admission):
+            head += '入場無料。'
+        elif admission and len(admission) <= 14:
+            head += f'入場料は{admission}。'
+    elif d:
+        head = f'{sitelib.span_ja(d, ev.get("dateEnd") or d)}の回は{sitelib.cancel_label(ev)}になりました。'
+    text = head + (ev.get('description') or '')
+    return text[:157] + '...' if len(text) > 160 else text
 
 def make_instagram_section(ev):
     """Instagram embed section (if instagramPostId exists)"""
@@ -452,8 +514,8 @@ def make_robots_meta(ev):
         slug = ev.get('slug')
         if slug and slug not in NOINDEX_EVENT_SLUGS:
             NOINDEX_EVENT_SLUGS.append(slug)
-        return 'noindex,follow'
-    return 'index,follow'
+        return sitelib.robots_content(noindex=True)
+    return sitelib.robots_content()
 
 
 def breadcrumb_items(ev):
@@ -504,7 +566,7 @@ def make_event_jsonld(ev):
     street_field = (f'\n        "streetAddress": "{html_escape(_vaddr)}",'
                     if _vaddr else '')
     pref = ev.get('prefecture', '') or ev.get('region', '')
-    desc = html_escape(make_meta_description(ev))
+    desc = html_escape(make_plain_description(ev))
     image_url = (ev.get('imageUrl') or '').replace('"', '&quot;')
     image_field = f',\n    "image": "{image_url}"' if image_url else ''
     # eventStatus の対応表は sitelib が単一情報源(一覧の ItemList と同じ表)
@@ -512,6 +574,20 @@ def make_event_jsonld(ev):
     # 日程を変えた回は当初の開始日も出す。Google は EventRescheduled とだけ組ませる
     prev_start = sitelib.previous_start_date(ev)
     prev_field = f',\n    "previousStartDate": "{prev_start}"' if prev_start else ''
+    # 開場と終了の時刻。1つの時間帯だけが書かれた回に限る(日ごとに違う回で初日の時刻を全日の時刻にしない)
+    _t = _ONE_SPAN.match((ev.get('time') or '').strip())
+    t_from = f'T{int(_t.group(1)):02d}:{_t.group(2)}:00+09:00' if _t else ''
+    t_to = f'T{int(_t.group(3)):02d}:{_t.group(4)}:00+09:00' if _t else ''
+    # 主催。2026-12-30 まで回の名前を主催名として入れていた(全頁)。分からない回はキーごと省く
+    _oh = sitelib.organizer_key(ev)
+    _on = str(ev.get('organizer') or '').strip()
+    if not _on and _oh in ORGANIZER_PAGES:
+        _on = ORGANIZER_PAGES[_oh]['name']
+    organizer_field = ''
+    if _on and not _on.startswith('@'):
+        _ou = f',\n      "url": "https://www.instagram.com/{_oh}/"' if _oh else ''
+        organizer_field = (f',\n    "organizer": {{\n      "@type": "Organization",\n'
+                           f'      "name": "{html_escape(_on)}"{_ou}\n    }}')
     # offers (admission)
     admission = (ev.get('admission') or '').strip()
     offers_field = ''
@@ -540,8 +616,8 @@ def make_event_jsonld(ev):
     "@context": "https://schema.org",
     "@type": "Event",
     "name": "{name}",
-    "startDate": "{date}",
-    "endDate": "{end}"{prev_field}{image_field},
+    "startDate": "{date}{t_from}",
+    "endDate": "{end}{t_to}"{prev_field}{image_field},
     "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
     "eventStatus": "https://schema.org/{schema_status}",
     "location": {{
@@ -552,11 +628,7 @@ def make_event_jsonld(ev):
         "addressCountry": "JP"
       }}
     }}{offers_field},
-    "description": "{desc}",
-    "organizer": {{
-      "@type": "Organization",
-      "name": "{name}"
-    }}
+    "description": "{desc}"{organizer_field}
   }}
   </script>'''
 
@@ -690,6 +762,7 @@ def build_page(template, ev, ctx):
         '{{prefectureRow}}': make_prefecture_row(ev),
         '{{description}}': html_escape(ev.get('description', '')),
         '{{metaDescription}}': html_escape(make_meta_description(ev)),
+        '{{pageTitle}}': html_escape(make_page_title(ev)),
         # gcalUrl は {{gcalButton}} に取り込んだ(2026-09-08)。
         # 中止の回はカウントダウンを出さない。「あと14日」は開催を約束する表示。
         # カレンダー登録も出さない。中止の予定を人の予定表に入れさせない

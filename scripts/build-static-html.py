@@ -500,17 +500,32 @@ def rewrite_cal_html(html_src, events_list, inline_data_block):
     return new_html
 
 
+def set_head(html_src, title, desc):
+    """題名と説明。年と件数は開催予定から決まるので、手で書かず毎ビルド入れる(2026-12-30)"""
+    t, d = sitelib.html_escape(title), sitelib.html_escape(desc)
+    for pat, val in ((r'(<title>)[^<]*(</title>)', f'{t} | アガベイベントナビ'),
+                     (r'(<meta name="description" content=")[^"]*(">)', d),
+                     (r'(<meta property="og:title" content=")[^"]*(">)', f'{t} | アガベイベントナビ'),
+                     (r'(<meta property="og:description" content=")[^"]*(">)', d)):
+        html_src = _re_cleanup.sub(pat, lambda m: m.group(1) + val + m.group(2), html_src, count=1)
+    return html_src
+
+
 def main():
     with open(EVENTS_JSON, encoding='utf-8') as f:
         events = json.load(f)
     upcoming = upcoming_events(events)
+    yl = sitelib.year_label(events)
     print(f'upcoming events: {len(upcoming)}')
     inline_data_block = render_inline_events_json(upcoming)
 
     # map.html
     with open(MAP_HTML, encoding='utf-8') as f:
         map_src = f.read()
-    new_map = rewrite_map_html(map_src, upcoming, inline_data_block)
+    new_map = set_head(rewrite_map_html(map_src, upcoming, inline_data_block),
+                       f'植物イベントマップ {yl}｜全国の即売会・マルシェを地図で探す',
+                       f'開催予定の植物イベント{len(upcoming)}件を地図で。アガベ・多肉植物・塊根植物・観葉植物の'
+                       '即売会、マルシェ、展示会を、行ける範囲から探せます。毎朝更新。')
     if new_map != map_src:
         with open(MAP_HTML, 'w', encoding='utf-8') as f:
             f.write(new_map)
@@ -521,7 +536,10 @@ def main():
     # calendar.html
     with open(CAL_HTML, encoding='utf-8') as f:
         cal_src = f.read()
-    new_cal = rewrite_cal_html(cal_src, upcoming, inline_data_block)
+    new_cal = set_head(rewrite_cal_html(cal_src, upcoming, inline_data_block),
+                       f'植物イベントカレンダー {yl}｜全国の即売会・マルシェの日程',
+                       f'開催予定の植物イベント{len(upcoming)}件をカレンダーで。アガベ・多肉植物・塊根植物・観葉植物の'
+                       '即売会、マルシェ、展示会の日程をひと月ごとに見られます。毎朝更新。')
     if new_cal != cal_src:
         with open(CAL_HTML, 'w', encoding='utf-8') as f:
             f.write(new_cal)

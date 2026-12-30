@@ -6,13 +6,18 @@ SEOランディングページ一括生成
 - /region/<slug>/     - 地域別アーカイブ
 - /archive/YYYY-MM/   - 月別アーカイブ
 - /archive/YYYY/      - 年別アーカイブ
+- /today/             - 今日・明日のイベント
 - /this-weekend/      - 今週末のイベント
 - /this-month/        - 今月のイベント
 - /venue/<slug>/      - 会場別(2件以上)
+
+題名は 地域・種類 + 植物イベント + 年 + 扱う植物 の順に組む(2026-12-30。根拠は sitelib の
+「検索結果に出る題名・説明・robots」)。日ごとに中身が変わる頁(今日・週末・今月)は、
+題名と説明に日付を書かない。検索結果に残った古い日付が、終わった頁に見えるため。
 """
 import os, re, json
-from datetime import datetime
-from collections import defaultdict
+from datetime import datetime, timedelta
+from collections import Counter, defaultdict
 
 import sitelib
 from sitelib import (
@@ -54,6 +59,16 @@ TAG_INTROS = {
     'アロイド': 'サトイモ科(モンステラ・フィロデンドロン・アンスリウム等)の植物群。斑入り品種を中心に近年注目度が高いジャンルです。',
     '着生植物': '土に根を張らず樹木や岩に着生して育つ植物の総称。チランジア・ビカクシダ・着生ランなどが含まれます。',
 }
+
+# 開催の形ごとの頁。/tag/ の同じ種類と中身が同じなので、タグの側の canonical をここへ向ける。
+# (ファイル名, タグ, 見出し, 題名の頭)
+CATEGORY_PAGES = [
+    ('sokubai.html', '即売会', '植物の即売会', '植物の即売会'),
+    ('marche.html', 'マルシェ', '植物マルシェ', '植物マルシェ・多肉マルシェ'),
+    ('exhibition.html', '展示会', '植物の展示会', '植物の展示会'),
+    ('large.html', '大型', '大型の植物イベント・フェス', '植物フェス・大型の植物イベント'),
+]
+CATEGORY_OF_TAG = {tag: fname for fname, tag, _h, _t in CATEGORY_PAGES}
 
 REGION_DESCS = {
     '関東': '東京・神奈川・埼玉・千葉を中心に、全国で最も植物イベントの開催数が多いエリアです。都市型の大型即売会から神社・公園でのマルシェまで形式も多彩で、週末に複数イベントが重なることも珍しくありません。',
@@ -169,7 +184,7 @@ def render(title, desc, kw, canon, bc, h1, lead, evs, root='../../',
         canon = canonical_of
         if rel_path:
             CANONICALIZED_PATHS.append(rel_path)
-    robots_meta = '<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow">'
+    robots_meta = sitelib.robots_meta(noindex)
     if noindex and rel_path:
         NOINDEX_PATHS.append(rel_path)
     head = HEAD.format(title=title, description=desc, keywords=kw, canonical=canon,
@@ -237,7 +252,7 @@ def write_page(path, html):
 
 # このスクリプトが所有するディレクトリ。ここ配下の index.html は毎回生成される前提。
 OWNED_DIRS = ['tag', 'pref', 'region', 'archive', 'venue', 'organizer', 'category',
-              'this-weekend', 'this-month', 'new']
+              'today', 'this-weekend', 'this-month', 'new']
 
 
 def cleanup_orphans():
@@ -286,12 +301,12 @@ def upcoming_then_past(evs):
                 key=lambda e:e.get('date',''), reverse=True)
     return ongoing + rest + past
 
-def index_page(out_path, title, desc, kw, canon, h1, lead, items, root='../'):
-    """items: list of (name, url, count)"""
+def index_page(out_path, title, desc, kw, canon, h1, lead, items, crumb, root='../'):
+    """items: list of (name, url, count)。crumb はパンくずに出すこの頁の名前"""
     cards = ''.join(f'<article class="landing-card"><a href="{u}"><h2 class="lc-name">{n}</h2><div class="lc-meta">{c}件</div></a></article>' for n,u,c in items)  # 索引のリンクタイル(イベントカードではない)
     grid = f'  <div class="landing-grid">\n{cards}\n  </div>'
-    bc = [sitelib.CRUMB_ROOT, (title.replace('一覧','').replace('別',''), None)]
-    head = HEAD.format(title=title, description=desc, keywords=kw, canonical=canon, root=root, breadcrumb_jsonld=bc_jsonld(bc), robots_meta='<meta name="robots" content="index,follow">',
+    bc = [sitelib.CRUMB_ROOT, (crumb, None)]
+    head = HEAD.format(title=title, description=desc, keywords=kw, canonical=canon, root=root, breadcrumb_jsonld=bc_jsonld(bc), robots_meta=sitelib.robots_meta(),
                        adsense_head=sitelib.adsense_head(False))
     bch = bc_html(bc)
     aff, aff_js = aff_block(root)
@@ -318,6 +333,34 @@ def dyn_facts(evs, today_str):
         parts.append(f"今後の開催予定は{len(up)}件掲載しています。")
     return ' '.join(parts)
 
+# 検索結果の説明文の結び。どの一覧でも同じ約束なので1か所に置く
+DESC_TAIL = '会場・開催時間・入場料を主催者の告知で確かめ、毎朝更新しています。'
+PLANTS = 'アガベ・多肉植物・塊根植物'
+
+
+def plan_summary(evs, today_str, months=3):
+    """'開催予定は77件(1月32件・2月14件・3月13件)' 予定が無ければ空"""
+    n = sum(1 for e in evs if is_upcoming(e, today_str))
+    if not n:
+        return ''
+    by_month = sitelib.month_counts(evs, today_str, months)
+    return f'開催予定は{n}件' + (f'({by_month})' if by_month else '')
+
+
+def next_fact(evs, today_str):
+    """直近に始まる回を1文で。開催中の回しか無ければその回"""
+    ongoing, rest = split_ongoing([e for e in evs if is_upcoming(e, today_str)], today_str)
+    nxt = next((e for e in rest if e.get('date') and not is_ongoing(e, today_str)), None)
+    if nxt:
+        return (f"直近は{sitelib.span_ja(nxt['date'], nxt.get('dateEnd'), year=False)}の"
+                f"「{html_escape(nxt.get('name') or '')}」です。")
+    cur = next((e for e in ongoing + rest if e.get('date')), None)
+    if cur:
+        return (f"「{html_escape(cur.get('name') or '')}」を"
+                f"{sitelib.span_ja(cur.get('dateEnd') or cur['date'], year=False)}まで開催中です。")
+    return ''
+
+
 def main():
     with open(EVENTS_JSON, encoding='utf-8') as f:
         events = json.load(f)
@@ -335,17 +378,22 @@ def main():
     for t, evs in by_tag.items():
         sl = tag_slug(t)
         intro = TAG_INTROS.get(t, '')
-        facts = dyn_facts(evs, today_str)
+        facts = next_fact(evs, today_str)
         intro_html = f'<p>{intro}</p>' if intro else ''
         if facts:
             intro_html += f'<p>{facts}</p>'
+        plan = plan_summary(evs, today_str)
         write_page(os.path.join(REPO_ROOT, 'tag', sl, 'index.html'),
-            render(f'{t}のイベント一覧', f'{t}に該当するアガベ・多肉植物・塊根植物のイベント情報。{len(evs)}件掲載。',
+            render(f'{t}のイベント {sitelib.year_label(evs, today_str)}｜全国の即売会・展示会の日程一覧',
+                   f'{t}のイベントを全国から{len(evs)}件掲載。' + (f'{plan}。' if plan else '') + DESC_TAIL,
                    f'{t},アガベ,多肉植物,イベント,即売会', f'{DOMAIN}/tag/{sl}/',
                    [sitelib.CRUMB_ROOT,('タグ別','/tag/'),(t,None)],
-                   f'タグ: {t}', f'「{t}」のイベント一覧。直近の開催から過去の実績まで。', upcoming_then_past(evs), '../../',
+                   f'{t}のイベント', (f'{plan}。' if plan else '') + f'過去の開催とあわせて{len(evs)}件を掲載しています。',
+                   upcoming_then_past(evs), '../../',
                    noindex=(len(evs) < THIN_THRESHOLD), intro_html=intro_html,
                    fallback_evs=fallback5, rel_path=f'tag/{sl}/index.html',
+                   # 種類のタグは /category/ と中身が同じ。検索に出すのは /category/ の側
+                   canonical_of=(f'{DOMAIN}/category/{CATEGORY_OF_TAG[t]}' if t in CATEGORY_OF_TAG else None),
                    feed_href=f'/feeds/tag-{sl}.xml', aff_tags=t, aff_mercari=True))
         counters['tag']+=1
 
@@ -379,19 +427,24 @@ def main():
     for p, evs in by_pref.items():
         sl = pref_slug(p)
         region = next((e.get('region') for e in evs if e.get('region')), None)
-        facts = dyn_facts(evs, today_str)
         # 前置きは lead と intro の2つに畳む。h1・lead・intro・stats で
         # 同じことを言い直して画面の1/4を使っていた(2026-08-20)。
-        intro_html = f'<p>{facts}</p>' if facts else ''
-        if region and region in REGION_ROMAJI:
-            intro_html += f'<p>近隣で開催されるイベントは<a href="/region/{REGION_ROMAJI[region]}/">{region}地方のイベント一覧</a>からも探せます。</p>'
+        full = sitelib.PREF_FULL.get(p, p)
+        plan = plan_summary(evs, today_str)
         rg = region or sitelib.pref_to_region(p)
+        intro_html = f'<p>{next_fact(evs, today_str)}'
+        if rg and rg in REGION_ROMAJI:
+            intro_html += (f'近くの県は<a href="/region/{REGION_ROMAJI[rg]}/">'
+                           f'{sitelib.REGION_TITLE.get(rg, rg)}の植物イベント</a>で探せます。')
+        intro_html += '</p>'
         write_page(os.path.join(REPO_ROOT, 'pref', sl, 'index.html'),
-            render(f'{p}のアガベ・植物イベント', f'{p}で開催されるアガベ・多肉植物・塊根植物のイベント情報。{len(evs)}件掲載。',
-                   f'{p},アガベ,多肉植物,イベント,即売会', f'{DOMAIN}/pref/{sl}/',
+            render(f'{p}の植物イベント {sitelib.year_label(evs, today_str)}｜{PLANTS}の即売会',
+                   f'{full}で開かれる植物イベントの日程一覧。{PLANTS}・観葉植物の即売会、マルシェ、展示会。'
+                   + (f'{plan}。' if plan else f'これまでの開催{len(evs)}件を掲載。') + DESC_TAIL,
+                   f'{p},{full},植物イベント,アガベ,多肉植物,即売会', f'{DOMAIN}/pref/{sl}/',
                    pref_crumb(p, region),
-                   f'{p}のイベント',
-                   f'{p}で開催されるアガベ・塊根植物・多肉植物・ビザールプランツのイベントをまとめています。掲載{len(evs)}件。',
+                   f'{p}の植物イベント',
+                   f'{full}で開かれる{PLANTS}のイベント。' + (f'{plan}。' if plan else ''),
                    upcoming_then_past(evs), '../../',
                    noindex=(len(evs) < THIN_THRESHOLD), intro_html=intro_html,
                    fallback_evs=fallback5, rel_path=f'pref/{sl}/index.html',
@@ -406,14 +459,13 @@ def main():
     for r, evs in by_region.items():
         sl = region_slug(r)
         desc_txt = REGION_DESCS.get(r, '')
-        facts = dyn_facts(evs, today_str)
-        prefs_in = sorted({e.get('prefecture') for e in evs if e.get('prefecture')})
-        intro_html = f'<p>{desc_txt}</p>' if desc_txt else ''
-        if facts:
-            intro_html += f'<p>{facts}</p>'
-        if prefs_in:
-            links = '、'.join(f'<a href="/pref/{pref_slug(pp)}/">{pp}</a>' for pp in prefs_in)
-            intro_html += f'<p>都道府県別: {links}</p>'
+        _order = {pp: i for i, pp in enumerate(sitelib.PREF_TO_REGION)}
+        prefs_in = sorted({e.get('prefecture') for e in evs if e.get('prefecture')},
+                          key=lambda pp: _order.get(pp, 99))
+        # 県へのリンクはパンくずのチップにあるので、本文では繰り返さない
+        intro_html = f'<p>{next_fact(evs, today_str)}{desc_txt}</p>'
+        rt = sitelib.REGION_TITLE.get(r, r)
+        plan = plan_summary(evs, today_str)
         # 掲載イベントが1県に閉じている地域は /pref/<県>/ と掲載内容もtitleも完全に一致する。
         # 北海道は PREF_TO_REGION 上そもそも1県=1地方なので構造的に必ずこうなる。
         # 両方をindexさせると同一内容の2URLが競合するため、正規URLを県頁に寄せる。
@@ -421,10 +473,13 @@ def main():
         if len(prefs_in) == 1:
             canonical_of = f'{DOMAIN}/pref/{pref_slug(prefs_in[0])}/'
         write_page(os.path.join(REPO_ROOT, 'region', sl, 'index.html'),
-            render(f'{r}の多肉植物・アガベイベント一覧({today_str[:4]}年)', f'{r}地方で開催される多肉植物・アガベ・塊根植物のイベント(即売会・マルシェ・展示会)情報。{len(evs)}件掲載。',
-                   f'{r},アガベ,イベント', f'{DOMAIN}/region/{sl}/',
+            render(f'{rt}の植物イベント {sitelib.year_label(evs, today_str)}｜{PLANTS}の即売会',
+                   f"{rt}{'(' + '・'.join(prefs_in) + ')' if len(prefs_in) > 1 else ''}で開かれる植物イベントの日程一覧。{PLANTS}・観葉植物の即売会、マルシェ、展示会。"
+                   + (f'{plan}。' if plan else '') + DESC_TAIL,
+                   f'{r},植物イベント,多肉植物,アガベ,即売会', f'{DOMAIN}/region/{sl}/',
                    [sitelib.CRUMB_ROOT, (r, None)],
-                   f'{r}地方の植物イベント', f'{r}地方で開催される植物イベント一覧。', upcoming_then_past(evs), '../../',
+                   f'{rt}の植物イベント', (f'{plan}。' if plan else f'{rt}で開かれる植物イベントの一覧です。'),
+                   upcoming_then_past(evs), '../../',
                    noindex=(len(evs) < THIN_THRESHOLD), intro_html=intro_html,
                    fallback_evs=fallback5, rel_path=f'region/{sl}/index.html',
                    canonical_of=canonical_of, feed_href=f'/feeds/region-{sl}.xml',
@@ -440,12 +495,16 @@ def main():
     for ym, evs in by_ym.items():
         y, m = ym.split('-'); m_int=int(m)
         is_future = ym > cur_ym_str
-        label = '開催予定のイベント' if is_future else '開催されたイベント'
+        _rc = Counter(e.get('region') for e in evs if e.get('region')).most_common(4)
+        by_area = '・'.join(f'{r}{n}件' for r, n in _rc)
+        label = '開かれる' if is_future or ym == cur_ym_str else '開かれた'
         write_page(os.path.join(REPO_ROOT, 'archive', ym, 'index.html'),
-            render(f'{y}年{m_int}月のアガベ・植物イベント', f'{y}年{m_int}月の植物イベント{len(evs)}件。',
-                   f'{y}年{m_int}月,アガベ,イベント', f'{DOMAIN}/archive/{ym}/',
+            render(f'{y}年{m_int}月の植物イベント 全国{len(evs)}件｜{PLANTS}の即売会',
+                   f'{y}年{m_int}月に全国で{label}植物イベント{len(evs)}件の日程一覧({by_area})。'
+                   f'{PLANTS}・観葉植物の即売会、マルシェ、展示会を開催日順に載せています。',
+                   f'{y}年{m_int}月,植物イベント,アガベ,多肉植物', f'{DOMAIN}/archive/{ym}/',
                    [sitelib.CRUMB_ROOT,('アーカイブ','/archive/'),(f'{y}年{m_int}月',None)],
-                   f'{y}年{m_int}月のイベント', f'{y}年{m_int}月に{label}の一覧です。',
+                   f'{y}年{m_int}月の植物イベント', f'全国で{label}{len(evs)}件を開催日順に載せています({by_area})。',
                    sorted(evs, key=lambda e:e.get('date','')), '../../',  # start-date-ok: 月別アーカイブは開始日の時系列
                    noindex=(len(evs) < 2), rel_path=f'archive/{ym}/index.html'))
         counters['archive_ym']+=1
@@ -459,9 +518,9 @@ def main():
         _up_y = sum(1 for e in evs if e.get('status') == 'upcoming')
         _up_txt = f'これから開催の{_up_y}件も載せています。' if _up_y else ''
         write_page(os.path.join(REPO_ROOT, 'archive', y, 'index.html'),
-            render(f'{y}年の植物イベントまとめ（アガベ・多肉植物・塊根植物）',
+            render(f'{y}年の植物イベント 全国{len(evs)}件まとめ｜{PLANTS}',
                    f'{y}年に全国で開かれる植物イベント{len(evs)}件を開催日順にまとめています。'
-                   f'アガベ・多肉植物・塊根植物の即売会、展示会、マルシェ。{_up_txt}',
+                   f'{PLANTS}・観葉植物の即売会、展示会、マルシェ。{_up_txt}',
                    f'{y}年,アガベ,イベント,まとめ', f'{DOMAIN}/archive/{y}/',
                    [sitelib.CRUMB_ROOT,('アーカイブ','/archive/'),(f'{y}年',None)],
                    f'{y}年の植物イベントまとめ', f'{y}年に全国で開かれるアガベ・多肉植物・塊根植物の植物イベント{len(evs)}件。{_up_txt}',
@@ -477,17 +536,45 @@ def main():
         d=e.get('date',''); de=e.get('dateEnd') or d
         if d and de and d <= wend_d and de >= ws_d: we.append(e)
     label = sitelib.span_md(ws, wend, dow=True)
+
+    # 今日・明日(2026-12-30)。「多肉植物イベント 今日」「植物イベント 明日」のような語句が
+    # 28日で40種・表示593回あり、応える頁が無くてトップが4〜5位に出ていた。
+    # 平日は0件の日もあるので、週末の回と、その先の予定まで続けて載せる。index は毎日変えない
+    td, tm = today.date(), (today + timedelta(days=1)).date()
+    on = [e for e in events if e.get('date') and is_upcoming(e, today_str)
+          and e['date'] <= tm.isoformat() and (e.get('dateEnd') or e['date']) >= today_str]
+    n_td = sum(1 for e in on if e['date'] <= today_str)
+    n_tm = sum(1 for e in on if (e.get('dateEnd') or e['date']) >= tm.isoformat())
+    soon = [e for e in upcoming_all if e.get('date') and e not in on][:24]
+    dates_nav = ('<p><a href="/this-weekend/">今週末のイベント</a>、<a href="/this-month/">今月のイベント</a>、'
+                 '<a href="/">地域と県で絞り込む</a></p>')
+    write_page(os.path.join(REPO_ROOT, 'today', 'index.html'),
+        render(f'今日・明日の植物イベント｜全国の{PLANTS}の即売会・マルシェ',
+               f'今日と明日に開かれている植物イベントを全国から。{PLANTS}・観葉植物の即売会、マルシェ、展示会。'
+               '当日の開場時間・会場・入場料も確かめられます。毎朝更新。',
+               '今日,明日,植物イベント,多肉植物,アガベ', f'{DOMAIN}/today/',
+               [sitelib.CRUMB_ROOT, ('今日・明日', None)],
+               '今日・明日の植物イベント',
+               f'今日{td.month}月{td.day}日({sitelib.WEEKDAYS_JA[td.weekday()]})は{n_td}件、'
+               f'明日{tm.month}月{tm.day}日({sitelib.WEEKDAYS_JA[tm.weekday()]})は{n_tm}件。続けて、この先の予定を日付順に載せています。',
+               listed(on, today_str) + soon, '../', intro_html=dates_nav, rel_path='today/index.html'))
+    counters['today'] += 1
+
     write_page(os.path.join(REPO_ROOT, 'this-weekend', 'index.html'),
-        render('今週末のアガベ・植物イベント', f'今週末({label})開催のイベント情報。',
-               '今週末,アガベ,イベント', f'{DOMAIN}/this-weekend/',
+        render(f'今週末の植物イベント｜全国の{PLANTS}の即売会・マルシェ',
+               f'今週末に開かれる植物イベントを全国から。{PLANTS}・観葉植物の即売会、マルシェ、展示会。'
+               '開場時間・会場・入場料も確かめられます。毎朝更新。',
+               '今週末,植物イベント,多肉植物,アガベ', f'{DOMAIN}/this-weekend/',
                [sitelib.CRUMB_ROOT,('今週末',None)],
-               '今週末のイベント', f'今週末({label})に開催されるイベント一覧。',
+               '今週末の植物イベント', f'{label}に開かれる{len(we)}件を載せています。',
                listed(we, today_str), '../',
+               intro_html='<p><a href="/today/">今日・明日のイベント</a>、<a href="/this-month/">今月のイベント</a></p>',
                noindex=(len(we) == 0), fallback_evs=fallback5, rel_path='this-weekend/index.html'))
     counters['this_weekend']+=1
 
     # this-month
     cur_ym = today.strftime('%Y-%m')
+    nm = (today.replace(day=1) + timedelta(days=32)).strftime('%Y-%m')
     # 開始日ではなく「会期が今月に掛かるか」で採る。
     # 先月に始まって今月まで続く展示(会期39〜49日の回が実在する)が
     # startswith(cur_ym) だと落ち、今行ける催しが今月の一覧から消える。
@@ -501,11 +588,16 @@ def main():
     # 同titleになり、同一内容のindex対象URLが2つ並ぶ(2026-08-18に検出)。
     # アーカイブ側はその月の恒久URL、こちらは毎月中身が入れ替わる常設URLで役割が違う。
     write_page(os.path.join(REPO_ROOT, 'this-month', 'index.html'),
-        render('今月のアガベ・植物イベント', f'今月({today.year}年{today.month}月)開催の全{len(me)}件。',
-               f'今月,{today.year}年{today.month}月,アガベ,イベント', f'{DOMAIN}/this-month/',
+        render(f'今月の植物イベント｜全国の{PLANTS}の即売会・マルシェ',
+               f'今月開かれる植物イベントを全国から。{PLANTS}・観葉植物の即売会、マルシェ、展示会を日付順に。'
+               '開場時間・会場・入場料も確かめられます。毎朝更新。',
+               '今月,植物イベント,多肉植物,アガベ', f'{DOMAIN}/this-month/',
                [sitelib.CRUMB_ROOT,(f'{today.year}年{today.month}月',None)],
-               f'今月のイベント({today.year}年{today.month}月)', '今月開催されるイベント一覧。',
+               f'今月の植物イベント({today.year}年{today.month}月)', f'{len(me)}件を載せています。',
                listed(me, today_str), '../',
+               intro_html=('<p><a href="/today/">今日・明日のイベント</a>、<a href="/this-weekend/">今週末のイベント</a>'
+                           + (f'、<a href="/archive/{nm}/">来月({int(nm[5:7])}月)のイベント</a>' if nm in by_ym else '')
+                           + '</p>'),
                noindex=(len(me) == 0), fallback_evs=fallback5, rel_path='this-month/index.html'))
     counters['this_month']+=1
 
@@ -530,16 +622,21 @@ def main():
         v = venue_label[k]
         sl = venue_slug(k)
         pref_v = next((e.get('prefecture') for e in evs if e.get('prefecture')), '')
-        facts = dyn_facts(evs, today_str)
-        intro_html = f'<p>{v}({pref_v})で開催される植物イベントの開催実績・予定をまとめています。同じ会場の過去回の様子は、規模感やアクセスの参考になります。</p>'
-        if facts:
-            intro_html += f'<p>{facts}</p>'
+        facts = next_fact(evs, today_str)
+        n_up = sum(1 for e in evs if is_upcoming(e, today_str))
+        plan = plan_summary(evs, today_str)
         write_page(os.path.join(REPO_ROOT, 'venue', sl, 'index.html'),
-            render(f'{v}でのアガベ・植物イベント', f'{v}で開催されるイベント情報。{len(evs)}件。',
-                   f'{v},アガベ,イベント', f'{DOMAIN}/venue/{sl}/',
+            render(f'{v}の植物イベント {sitelib.year_label(evs, today_str)}｜日程と過去の開催',
+                   f'{v}({pref_v})で開かれる植物イベントの日程。' + (f'{plan}。' if plan else '')
+                   + f'過去の開催とあわせて{len(evs)}件を掲載しています。',
+                   f'{v},植物イベント,アガベ,多肉植物', f'{DOMAIN}/venue/{sl}/',
                    [sitelib.CRUMB_ROOT,('会場別','/venue/'),(v,None)],
-                   v, f'{v}で過去/今後に開催されるイベント一覧。', upcoming_then_past(evs), '../../',
-                   intro_html=intro_html, rel_path=f'venue/{sl}/index.html'))
+                   v, f'{v}({pref_v})で開かれる植物イベント。過去の開催とあわせて{len(evs)}件を掲載しています。',
+                   upcoming_then_past(evs), '../../',
+                   # 2件だけで予定も無い会場は、どちらも終わった回の札が2枚並ぶだけの頁になる。
+                   # 回の頁からのたどり先としては残し、検索と広告の対象からは外す(2026-12-30。106頁のうち53頁)
+                   noindex=(not n_up and len(evs) < sitelib.VENUE_INDEX_MIN),
+                   intro_html=f'<p>{facts}</p>' if facts else '', rel_path=f'venue/{sl}/index.html'))
         counters['venue']+=1
 
     # 主催(2件以上。2026-11-09)。主催の名前で探す人に、予定と実績をまとめて見せる。
@@ -547,25 +644,33 @@ def main():
     orgs = sitelib.organizer_pages(events)
     for h, o in orgs.items():
         evs, nm = o['events'], o['name']
-        facts = dyn_facts(evs, today_str)
-        intro_html = (f'<p>最新の告知は主催の Instagram '
+        # 探す人が打つのは主催の名前より催しの名前(「オキボタ 2027」「プラントフリークス」)。
+        # 回の名前に共通する頭を催しの名前とみなし、題名と見出しに出す(2026-12-30)
+        brand = sitelib.organizer_brand(nm, evs)
+        facts = next_fact(evs, today_str)
+        plan = plan_summary(evs, today_str)
+        intro_html = (f'<p>{facts}最新の告知は主催の Instagram '
                       f'{sitelib.ext_link("https://www.instagram.com/" + h + "/", "@" + h)} で確かめられます。</p>')
-        if facts:
-            intro_html += f'<p>{facts}</p>'
         # 主催の名前で検索する人は次回の日付と場所を探している。description の書き出しで答える
         _on, _rest = split_ongoing([e for e in evs if is_upcoming(e, today_str)], today_str)
         nxt = (_on + _rest)[0] if (_on or _rest) else None
-        desc = f'{nm}が主催する植物イベントの日程。'
+        desc = (f'{brand}の日程。主催は{nm}。' if brand else f'{nm}が主催する植物イベントの日程。')
         if nxt:
             where = nxt.get('venue') or nxt.get('prefecture') or ''
-            desc += (f"次回は{nxt.get('dateDisplay') or nxt.get('date', '')}の「{nxt.get('name', '')}」"
+            when = (sitelib.span_ja(nxt['date'], nxt.get('dateEnd')) if nxt.get('date')
+                    else nxt.get('dateDisplay') or '')
+            desc += (f"次回は{when}の「{nxt.get('name', '')}」"
                      + (f'({where})' if where else '') + '。')
         desc += f'開催予定と過去の回を会場つきで{len(evs)}件まとめています。'
         write_page(os.path.join(REPO_ROOT, 'organizer', h, 'index.html'),
-            render(f'{nm}のイベント', desc,
-                   f'{nm},アガベ,イベント', f'{DOMAIN}/organizer/{h}/',
+            render((f'{brand}の日程 {sitelib.year_label(evs, today_str)}｜{nm}' if brand
+                    else f'{nm}のイベント日程 {sitelib.year_label(evs, today_str)}'), desc,
+                   ','.join(x for x in (brand, nm, '植物イベント', '日程') if x), f'{DOMAIN}/organizer/{h}/',
                    [sitelib.CRUMB_ROOT, ('主催別', '/organizer/'), (nm, None)],
-                   nm, f'{nm}が主催するイベントの予定と実績。', upcoming_then_past(evs), '../../',
+                   f'{brand}の日程' if brand else f'{nm}のイベント',
+                   (f'主催は{nm}。' if brand else '')
+                   + (f'{plan}。' if plan else '') + f'過去の開催とあわせて{len(evs)}件を掲載しています。',
+                   upcoming_then_past(evs), '../../',
                    noindex=len(evs) < sitelib.ORGANIZER_INDEX_MIN,
                    intro_html=intro_html, rel_path=f'organizer/{h}/index.html'))
         counters['organizer'] += 1
@@ -598,22 +703,19 @@ def main():
         counters['venue_redirect'] += 1
 
     # カテゴリページ /category/*.html (旧・手作り静的ページを日次生成に置換。URL維持)
-    CATEGORY_PAGES = [
-        ('sokubai.html', '即売会', '即売会イベント一覧'),
-        ('marche.html', 'マルシェ', 'マルシェイベント一覧'),
-        ('exhibition.html', '展示会', '展示会イベント一覧'),
-        ('large.html', '大型', '大型イベント一覧'),
-    ]
-    for fname, tag_name, page_title in CATEGORY_PAGES:
+    for fname, tag_name, page_h1, title_head in CATEGORY_PAGES:
         evs = by_tag.get(tag_name, [])
         intro = TAG_INTROS.get(tag_name, '')
-        facts = dyn_facts(evs, today_str)
+        facts = next_fact(evs, today_str)
+        plan = plan_summary(evs, today_str)
         intro_html = (f'<p>{intro}</p>' if intro else '') + (f'<p>{facts}</p>' if facts else '')
         write_page(os.path.join(REPO_ROOT, 'category', fname),
-            render(page_title, f'{tag_name}形式のアガベ・多肉植物・塊根植物イベント一覧。{len(evs)}件掲載。',
-                   f'{tag_name},アガベ,多肉植物,イベント', f'{DOMAIN}/category/{fname}',
+            render(f'{title_head} {sitelib.year_label(evs, today_str)}｜{PLANTS}の全国日程',
+                   f'全国で開かれる{page_h1}の日程一覧。{PLANTS}・観葉植物。' + (f'{plan}。' if plan else '') + DESC_TAIL,
+                   f'{tag_name},植物イベント,アガベ,多肉植物', f'{DOMAIN}/category/{fname}',
                    [sitelib.CRUMB_ROOT,('カテゴリ',None),(tag_name,None)],
-                   page_title, f'{tag_name}形式のイベント一覧。開催予定から過去実績まで。', upcoming_then_past(evs), '../',
+                   page_h1, (f'{plan}。' if plan else '') + f'過去の開催とあわせて{len(evs)}件を掲載しています。',
+                   upcoming_then_past(evs), '../',
                    noindex=(len(evs) < THIN_THRESHOLD), intro_html=intro_html,
                    fallback_evs=fallback5, rel_path=f'category/{fname}'))
         counters['category'] += 1
@@ -634,9 +736,9 @@ def main():
               + load_more_wrap('loadMoreWrap', 'loadMoreEvents', len(recent) > CARDS_PER_PAGE))
     n_bc = [sitelib.CRUMB_ROOT, ('新着', None)]
     n_head = HEAD.format(
-        title='新着掲載イベント', description='アガベ・塊根植物・多肉植物イベントの新着掲載情報。当サイトに最近追加されたイベントを掲載日順に一覧できます。',
+        title='新着の植物イベント｜最近告知されたアガベ・多肉植物の即売会', description='最近掲載した植物イベント30件を、掲載日の新しい順に。アガベ・塊根植物・多肉植物・観葉植物の即売会、マルシェ、展示会。毎朝更新。',
         keywords='新着,植物イベント,アガベ,即売会', canonical=f'{DOMAIN}/new/', root='../',
-        breadcrumb_jsonld=bc_jsonld(n_bc), robots_meta='<meta name="robots" content="index,follow">',
+        breadcrumb_jsonld=bc_jsonld(n_bc), robots_meta=sitelib.robots_meta(),
         adsense_head=sitelib.adsense_head(False))
     n_style = ''   # スタイルは style.css(.event-added)。インライン<style>は持たない
     n_intro = ('<p>当サイトのデータベースに最近追加されたイベント30件を、掲載日の新しい順に並べています。'
@@ -654,22 +756,23 @@ def main():
     counters['new'] += 1
 
     # Index pages
+    yl = sitelib.year_label(events, today_str)
     index_page(os.path.join(REPO_ROOT,'tag','index.html'),
-        'タグ別イベント一覧','カテゴリ別にイベントを絞り込めます。','タグ別,アガベ,イベント',
-        f'{DOMAIN}/tag/','タグ別イベント一覧','タグで絞り込んでイベントを探せます。',
-        [(t,f'/tag/{tag_slug(t)}/',len(by_tag[t])) for t in sorted(by_tag,key=lambda t:-len(by_tag[t]))], '../')
+        '植物の種類で探すイベント一覧｜アガベ・塊根植物・ビカクシダ', 'アガベ・塊根植物・多肉植物・ビカクシダ・サボテンなど、植物の種類や催しの形から全国のイベントを探せます。',
+        'タグ別,植物イベント,アガベ', f'{DOMAIN}/tag/', '種類で探す植物イベント', '植物の種類や催しの形で絞り込めます。',
+        [(t,f'/tag/{tag_slug(t)}/',len(by_tag[t])) for t in sorted(by_tag,key=lambda t:-len(by_tag[t]))], 'タグ')
     counters['index']+=1
 
     index_page(os.path.join(REPO_ROOT,'pref','index.html'),
-        '都道府県別イベント一覧','お住まいの地域から探せます。','都道府県別,アガベ,イベント',
-        f'{DOMAIN}/pref/','都道府県別イベント一覧','お住まいの地域から探せます。',
-        [(p,f'/pref/{pref_slug(p)}/',len(by_pref[p])) for p in sorted(by_pref,key=lambda p:-len(by_pref[p]))], '../')
+        f'都道府県別の植物イベント一覧 {yl}｜{PLANTS}', f'{PLANTS}の即売会・マルシェ・展示会を都道府県から探せます。{len(by_pref)}都道府県の開催予定と過去の開催を掲載。',
+        '都道府県別,植物イベント,アガベ', f'{DOMAIN}/pref/', '都道府県別の植物イベント', 'お住まいの都道府県から探せます。',
+        [(p,f'/pref/{pref_slug(p)}/',len(by_pref[p])) for p in sorted(by_pref,key=lambda p:-len(by_pref[p]))], '都道府県')
     counters['index']+=1
 
     index_page(os.path.join(REPO_ROOT,'region','index.html'),
-        '地域別イベント一覧','8地方からイベントを探せます。','地域別,関東,関西,アガベ',
-        f'{DOMAIN}/region/','地域別イベント一覧','8地方からイベントを探せます。',
-        [(r,f'/region/{region_slug(r)}/',len(by_region[r])) for r in sorted(by_region,key=lambda r:-len(by_region[r]))], '../')
+        f'地域別の植物イベント一覧 {yl}｜{PLANTS}', f'{PLANTS}の即売会・マルシェ・展示会を全国{len(by_region)}地域から探せます。',
+        '地域別,植物イベント,関東,関西', f'{DOMAIN}/region/', '地域別の植物イベント', f'全国{len(by_region)}地域から探せます。',
+        [(sitelib.REGION_TITLE.get(r, r),f'/region/{region_slug(r)}/',len(by_region[r])) for r in sorted(by_region,key=lambda r:-len(by_region[r]))], '地域')
     counters['index']+=1
 
     # Archive index (years + months)
@@ -680,26 +783,26 @@ def main():
         y,m=ym.split('-')
         items.append((f'{y}年{int(m)}月', f'/archive/{ym}/', len(by_ym[ym])))
     index_page(os.path.join(REPO_ROOT,'archive','index.html'),
-        'イベントアーカイブ','年別・月別に過去イベントを参照できます。','アーカイブ,過去イベント',
-        f'{DOMAIN}/archive/','イベントアーカイブ','年別・月別に過去イベントを参照できます。',
-        items, '../')
+        '年別・月別の植物イベント一覧｜開催予定と過去の開催', f'植物イベント{len(events)}件を年別・月別にまとめています。開催予定の月も、過去の開催も探せます。',
+        '植物イベント,月別,年別,過去の開催', f'{DOMAIN}/archive/', '年別・月別の植物イベント', '開催予定の月と、過去の開催を探せます。',
+        items, 'イベントアーカイブ')
     counters['index']+=1
 
     # 主催の一覧
     oi = sorted([(o['name'], f'/organizer/{h}/', len(o['events'])) for h, o in orgs.items()],
                 key=lambda x: (-x[2], x[0]))
     index_page(os.path.join(REPO_ROOT, 'organizer', 'index.html'),
-        '主催別イベント一覧', '複数回の開催実績がある主催のみ。', '主催,アガベ,イベント',
-        f'{DOMAIN}/organizer/', '主催別イベント一覧', '複数回の開催実績がある主催のみ掲載。',
-        oi, '../')
+        '主催別の植物イベント一覧｜次回の日程と過去の開催', f'植物イベントを開く主催{len(oi)}組の、次回の日程と過去の開催を探せます。',
+        '主催,植物イベント,アガベ', f'{DOMAIN}/organizer/', '主催別の植物イベント', '2回以上の開催を掲載している主催です。',
+        oi, '主催イベント')
     counters['index'] += 1
 
     # Venue index
     vi = sorted([(venue_label[k],f'/venue/{venue_slug(k)}/',len(by_venue[k])) for k in by_venue if len(by_venue[k])>=2], key=lambda x:-x[2])
     index_page(os.path.join(REPO_ROOT,'venue','index.html'),
-        '会場別イベント一覧','複数開催実績のある会場のみ。','会場別,アガベ,イベント',
-        f'{DOMAIN}/venue/','会場別イベント一覧','複数回開催実績のある会場のみ掲載。',
-        vi, '../')
+        '会場別の植物イベント一覧｜次回の日程と過去の開催', f'植物イベントが2回以上開かれた会場{len(vi)}か所の、次回の日程と過去の開催を探せます。',
+        '会場別,植物イベント,アガベ', f'{DOMAIN}/venue/', '会場別の植物イベント', '2回以上の開催を掲載している会場です。',
+        vi, '会場イベント')
     counters['index']+=1
 
     # sitemap 除外用 manifest

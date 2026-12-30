@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """sitemap.xml — HTML files + landing pages + image:image extension。"""
-import os, glob, json, hashlib
+import os, re, glob, json, hashlib
 from datetime import datetime
 
 import sitelib
@@ -12,10 +12,8 @@ EVENTS_JSON = os.path.join(REPO_ROOT, 'events.json')
 
 PRIORITY_MAP = {
     "index.html":     ("1.0", "daily"),
-    "ikitai.html":    ("0.8", "daily"),
     "calendar.html":  ("0.8", "daily"),
     "map.html":       ("0.7", "weekly"),
-    "dashboard.html": ("0.7", "weekly"),
     "listing.html":   ("0.7", "monthly"),
     "about.html":     ("0.5", "monthly"),
     "contact.html":   ("0.5", "monthly"),
@@ -104,8 +102,14 @@ def load_noindex_landing():
         m = json.load(f)
     return set(m.get('noindex', [])) | set(m.get('canonicalized', []))
 
-# 内部ツール・noindexページはsitemapに載せない
-EXCLUDE_BASENAMES = {'dashboard.html'}
+_NOINDEX_RE = re.compile(r'<meta name="robots" content="noindex')
+
+
+def is_noindex_file(fp):
+    """ルート直下の手書きの頁が noindex か。名前の一覧を別に持つと、頁の側だけ変えたときに食い違う"""
+    with open(fp, encoding='utf-8') as f:
+        return bool(_NOINDEX_RE.search(f.read(6000)))
+
 
 # ランディング頁を置くディレクトリ。ここの index.html は末尾スラッシュ形の
 # URL で載せる(頁側の canonical がその形だから)。
@@ -115,7 +119,7 @@ EXCLUDE_BASENAMES = {'dashboard.html'}
 # `/guides/` なので、sitemap が自分で「正規ではないURL」を申告していた。
 # 同じ列挙を2か所に書いたことが原因なので、単一の定数にする。
 LANDING_DIRS = ('tag', 'pref', 'region', 'archive', 'venue', 'organizer',
-                'this-weekend', 'this-month', 'guides', 'new')
+                'today', 'this-weekend', 'this-month', 'guides', 'new')
 
 def generate():
     manifest = load_lastmod_manifest()
@@ -137,7 +141,7 @@ def generate():
         basename = os.path.basename(fp)
         if basename.startswith('google') or basename == '404.html':
             continue
-        if basename in EXCLUDE_BASENAMES:
+        if os.sep not in rel and is_noindex_file(fp):
             continue
         relu = rel.replace(os.sep, '/')
         if relu in noindex_landing:
@@ -159,7 +163,7 @@ def generate():
             pri, freq = '0.6', 'weekly'
         elif first in ('tag','pref','region'):
             pri, freq = '0.7', 'weekly'
-        elif first in ('this-weekend', 'this-month', 'new'):
+        elif first in ('today', 'this-weekend', 'this-month', 'new'):
             pri, freq = '0.8', 'daily'
         elif first == 'archive':
             pri, freq = '0.5', 'monthly'

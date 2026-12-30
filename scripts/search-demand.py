@@ -5,6 +5,8 @@
     python3 scripts/search-demand.py --self-test  # 判定だけを合成データで確かめる
     python3 scripts/search-demand.py --log <actions の id> --change '何をどう変えたか(元の文言も)' [--no-change] [--page /organizer/x/]
     python3 scripts/search-demand.py --revert <evaluations の id> --change '何を戻したか'
+    python3 scripts/search-demand.py --log-type events --change '題名の型をどう変えたか'
+                                                  # 頁の種類ごと(テンプレート)の手直し。種類全体の率で測る
                                                   # 手直しを search-actions.json に1行足す。タスクはこれで書く
 
 なぜ要るか: 何を作るか・どこを直すかを、検索の需要を見ずに決めていた。
@@ -18,6 +20,7 @@ actions は、週次の点検(site-health-check、プレイブック §6 の 3)�
   actions        上の4つを頁・回ごとにまとめた手直しの指示。見込みのクリック増で並べ、型ごとの成績で重みを付ける
   queues         指示を直すタスクごとの、指示が出続けている日(監査が手の止まりを数える)
   evaluations    search-actions.json の手直しの、その語句の前後28日のクリック率の比較(improved / flat / worse / waiting)
+  pageTypes      頁の種類(回・地域・県・月別など)ごとの、直近28日とその前の28日のクリック・表示・率・順位
 
 手直しの輪: このファイル(指示と測定) → タスクが直して search-actions.json に書く → 約3週後から測り、約5週後に確定
 → 効かない型は priority が下がり、頁の文言の worse は元に戻す(プレイブック §6 の 3)。
@@ -59,6 +62,11 @@ EVAL_DAYS = 28                # 前後それぞれの日数。曜日の偏りが
 EVAL_SETTLE_DAYS = 7          # 手直しから再クロールまでの猶予。これを過ぎた日から「後」に数える
 EVAL_MIN_DAYS = 14            # 「後」がこれに満たないうちは判定しない
 EVAL_Z = 1.64                 # 率の差の確からしさ(片側95%)。これに届かなければ flat
+# 頁の種類と URL の頭。題名の型のように多くの頁を一度に変えた手直しは、語句ごとの前後では測れないので、
+# 種類ごとに日別の数字を取って測る(2026-12-30)。'top' はトップの1頁だけ
+PAGE_TYPES = {'top': '/', 'events': '/events/', 'region': '/region/', 'pref': '/pref/', 'archive': '/archive/',
+              'today': '/today/', 'this': '/this-', 'category': '/category/', 'tag': '/tag/', 'venue': '/venue/',
+              'organizer': '/organizer/', 'guides': '/guides/'}
 REVERT_TYPES = {'page'}       # worse なら戻す型。頁の文言だけ。別名・主催・掲載は事実の訂正なので戻さない
 MAX_ACTIONS = 10              # 直すタスクごと
 # 指示の型ごとに直すタスクと、手が付かなければ輪が止まっているとみなす日数(週1回と毎日)
@@ -202,21 +210,21 @@ def verdict(b, a):
 
 def _measurable(it):
     """測る手直しか。変えなかった記録(告知が無かった、催しでなかった)と戻した記録は測らない"""
-    return bool(it.get('queries')) and bool(it.get('takenOn')) and not it.get('revertOf') \
-        and not it.get('noChange')
+    return (bool(it.get('queries')) or it.get('pageType') in PAGE_TYPES) and bool(it.get('takenOn')) \
+        and not it.get('revertOf') and not it.get('noChange')
 
 
-def eval_span(log, data_end, prev_evals):
-    """測り終えていない手直しのために取る日ごとの期間。無ければ None"""
+def eval_span(log, data_end, prev_evals, by_type=False):
+    """測り終えていない手直しのために取る日ごとの期間。無ければ None。by_type は種類ごとの手直しの分"""
     done = {e.get('id') for e in prev_evals or [] if e.get('final')}
     starts = [windows(it['takenOn'], data_end)[0][0] for it in log
-              if _measurable(it) and it.get('id') not in done]
+              if _measurable(it) and it.get('id') not in done and bool(it.get('pageType')) == by_type]
     return (min(starts), data_end) if starts else None
 
 
-def evaluate(log, daily, data_end, prev_evals=None):
-    """search-actions.json の手直しを、その語句の前後28日のクリック率で測る。
-    測り終えた分(final)は前回の結果を使い、戻したかだけを読み直す"""
+def evaluate(log, daily, data_end, prev_evals=None, type_daily=None):
+    """search-actions.json の手直しを、その語句の前後28日のクリック率で測る。種類ごとの手直しは
+    その種類の頁すべての率で測る。測り終えた分(final)は前回の結果を使い、戻したかだけを読み直す"""
     reverted = {it.get('revertOf') for it in log if it.get('revertOf')}
     done = {e.get('id'): e for e in prev_evals or [] if e.get('final')}
     out = []
@@ -228,7 +236,10 @@ def evaluate(log, daily, data_end, prev_evals=None):
             e = dict(e)
         else:
             bspan, aspan = windows(it['takenOn'], data_end)
-            b, a = window_stats(daily, it['queries'], bspan), window_stats(daily, it['queries'], aspan)
+            src, keys = daily, it.get('queries') or []
+            if it.get('pageType'):
+                src, keys = type_daily or {}, [it['pageType']]
+            b, a = window_stats(src, keys, bspan), window_stats(src, keys, aspan)
             e = {'id': it.get('id'), 'action': it.get('action'), 'type': it.get('type'), 'page': it.get('page') or '',
                  'takenOn': it['takenOn'], 'change': it.get('change') or '', 'verdict': verdict(b, a),
                  'final': a['days'] >= EVAL_DAYS, 'before': b, 'after': a}
@@ -429,12 +440,14 @@ def session(key_json):
     return s, site
 
 
-def _query(s, site, start, end, dims):
+def _query(s, site, start, end, dims, filters=None):
     from urllib.parse import quote
     out, start_row = [], 0
     while True:
         body = {'startDate': start, 'endDate': end, 'dimensions': dims,
                 'rowLimit': 25000, 'startRow': start_row}
+        if filters:
+            body['dimensionFilterGroups'] = [{'filters': filters}]
         r = s.post(f'{API}/sites/{quote(site, safe="")}/searchAnalytics/query', json=body, timeout=120)
         r.raise_for_status()
         got = r.json().get('rows') or []
@@ -461,6 +474,43 @@ def fetch_daily(s, site, start, end):
             v[2] = (v[2] * v[1] + x.get('position', 0) * i) / (v[1] + i)
         v[0], v[1] = v[0] + c, v[1] + i
     return out
+
+
+def fetch_types(s, site, start, end):
+    """頁の種類ごと・日ごとの [クリック, 表示, 平均順位]。表示の少ない語句も含む実数(語句で切ると落ちる)"""
+    out = {}
+    for t, prefix in PAGE_TYPES.items():
+        f = {'dimension': 'page', 'operator': 'equals' if t == 'top' else 'contains',
+             'expression': 'https://agave-navi.com' + prefix}
+        out[t] = {x['keys'][0]: [x.get('clicks', 0), x.get('impressions', 0), x.get('position', 0)]
+                  for x in _query(s, site, start.isoformat(), end.isoformat(), ['date'], [f])}
+    return out
+
+
+def page_types(type_daily, data_end):
+    """種類ごとの直近28日とその前の28日"""
+    a = (data_end - timedelta(days=EVAL_DAYS - 1), data_end)
+    b = (a[0] - timedelta(days=EVAL_DAYS), a[0] - timedelta(days=1))
+    return {t: {'last28': window_stats(type_daily, [t], a), 'prev28': window_stats(type_daily, [t], b)}
+            for t in PAGE_TYPES}
+
+
+def log_type_change(page_type, change, today, by='conversation'):
+    """頁の種類ごとの手直しを search-actions.json に1行足す"""
+    if page_type not in PAGE_TYPES:
+        raise SystemExit(f'--log-type は {", ".join(PAGE_TYPES)} のどれか')
+    if not (change or '').strip():
+        raise SystemExit('--change に何をどう変えたかを書く')
+    doc = _load(ACTIONS, {})
+    items = doc.get('items') or []
+    item = {'id': f'template:{page_type}@{today}', 'action': f'template:{page_type}', 'type': 'template',
+            'pageType': page_type, 'page': PAGE_TYPES[page_type], 'takenOn': today, 'by': by, 'change': change.strip()}
+    if any(it.get('id') == item['id'] for it in items):
+        raise SystemExit(f"{item['id']} はもう書いてある")
+    items.append(item)
+    with open(ACTIONS, 'w', encoding='utf-8') as f:
+        f.write(json.dumps({'_note': ACTIONS_NOTE, 'items': items}, ensure_ascii=False, indent=1) + '\n')
+    return item
 
 
 ACTIONS_NOTE = ('検索の需要の手直しの記録。タスクは scripts/search-demand.py --log / --revert で足す'
@@ -632,6 +682,15 @@ def _self_test():
     ev3 = {e['id']: e for e in evaluate(log3, {}, d_end, list(ev2.values()))}
     if ev3['p@1']['before']['clicks'] != 28 or not ev3['p@2']['revert'] or ev3['p@2']['reverted']:
         bad.append(('測り終えた分は前回の結果を使い、戻したかだけ読み直す', ev3['p@2']))
+    # 種類ごとの手直しは、語句ではなくその種類の頁全体の率で測る。語句の手直しの期間には混ぜない
+    t_log = [{'id': 't@1', 'action': 'template:events', 'type': 'template', 'pageType': 'events',
+              'takenOn': '2026-10-26'}]
+    t_daily = {'events': {**days('x', '2026-09-28', 28, 60, 1000), **days('x', '2026-11-02', 28, 80, 1000)}}
+    te = evaluate(t_log, {}, d_end, None, t_daily)[0]
+    if (te['verdict'], te['final'], te['revert']) != ('improved', True, False) \
+            or eval_span(t_log, d_end, None) is not None or not eval_span(t_log, d_end, None, True) \
+            or page_types(t_daily, date(2026, 11, 29))['events']['last28']['clicks'] != 80 * 28:
+        bad.append(('種類ごとの手直しは種類全体の率で測る', te))
     f = type_factors([{'type': 'page', 'verdict': 'worse'}, {'type': 'page', 'verdict': 'flat'},
                       {'type': 'event_page', 'verdict': 'improved'}])
     if not (f['page'] < 1 < f['event_page']):
@@ -686,6 +745,7 @@ def main():
     ap.add_argument('--self-test', action='store_true')
     ap.add_argument('--log', metavar='ACTION_ID', help='search-demand.json の actions の id の手直しを記録する')
     ap.add_argument('--revert', metavar='EVAL_ID', help='evaluations の id の手直しを戻したことを記録する')
+    ap.add_argument('--log-type', metavar='PAGE_TYPE', help='頁の種類ごとの手直しを記録する(' + ' / '.join(PAGE_TYPES) + ')')
     ap.add_argument('--change', help='何をどう変えたか。文言なら元の文言も。変えなかったなら理由')
     ap.add_argument('--no-change', action='store_true', help='調べたが変えなかった(測らない。8週は再び出ない)')
     ap.add_argument('--page', help='直した頁が指示の頁と違うとき(主催の頁を立てたなど)')
@@ -694,6 +754,10 @@ def main():
     if args.log or args.revert:
         it = log_action(args.log, args.change, today_jst(), by=args.by, page=args.page,
                         no_change=args.no_change, revert_of=args.revert)
+        print('search-actions.json:', json.dumps(it, ensure_ascii=False))
+        return 0
+    if args.log_type:
+        it = log_type_change(args.log_type, args.change, today_jst(), by=args.by or 'conversation')
         print('search-actions.json:', json.dumps(it, ensure_ascii=False))
         return 0
     bad = _self_test()
@@ -719,8 +783,11 @@ def main():
     prev = _load(OUT, {})
     span = eval_span(log, end, prev.get('evaluations'))
     daily = fetch_daily(s, site, *span) if span else {}
+    tspan = eval_span(log, end, prev.get('evaluations'), by_type=True)
+    tstart = min([end - timedelta(days=EVAL_DAYS * 2 - 1)] + ([tspan[0]] if tspan else []))
+    type_daily = fetch_types(s, site, tstart, end)
     body = analyze_demand(rows, events, rejected)
-    evals = evaluate(log, daily, end, prev.get('evaluations'))
+    evals = evaluate(log, daily, end, prev.get('evaluations'), type_daily)
     factors = type_factors(evals)
     actions = build_actions(body, log, events, today, factors)
     queues = carry_over(prev, actions, evals, today)
@@ -728,6 +795,7 @@ def main():
                     'メール・電話番号の形の語句は書かない。actions は by のタスクが直して search-actions.json に書く'
                     '(プレイブック §6 の 3、§3.1)',
            'generatedOn': today, 'site': site, 'range': [start.isoformat(), end.isoformat()], **body,
+           'pageTypes': page_types(type_daily, end),
            'actions': actions, 'queues': queues, 'evaluations': evals, 'typeFactors': factors}
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(json.dumps(doc, ensure_ascii=False, indent=1) + '\n')
