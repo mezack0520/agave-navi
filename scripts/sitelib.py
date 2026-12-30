@@ -4778,6 +4778,41 @@ def _attr(s):
     return html_escape(s)
 
 
+# --- 表示用に軽くした画像(2026-12-31) ---
+# 作るのは build-thumbs.py。一覧の札には長辺480px、回の頁の大きい画像には元と同じ大きさの WebP を出す。
+# og:image と構造化データは元の画像(JPEG)のまま
+EVENT_IMG_DIR = os.path.join(_REPO, 'images', 'events')
+THUMB_PATH = os.path.join(_REPO, 'thumb')
+THUMB_EDGE = 480
+
+
+_IMG_HASH = {}
+
+
+def thumb_name(path, large=False):
+    """元の画像の中身から決まる、軽くした画像の名前。読めなければ空"""
+    if path not in _IMG_HASH:
+        try:
+            with open(path, 'rb') as f:
+                _IMG_HASH[path] = hashlib.sha1(f.read()).hexdigest()[:8]
+        except OSError:
+            _IMG_HASH[path] = ''
+    h = _IMG_HASH[path]
+    return f'{os.path.splitext(os.path.basename(path))[0]}-{h}{"-l" if large else ""}.webp' if h else ''
+
+
+def thumb_url(img, large=False):
+    """軽くした画像の URL。無ければ(他所の画像、まだ作っていない回)渡された URL のまま。
+
+    large は回の頁の大きい画像。終わった回のぶんは持たない(build-thumbs.py)
+    """
+    head = DOMAIN + '/images/events/'
+    if not (img or '').startswith(head):
+        return img
+    n = thumb_name(os.path.join(EVENT_IMG_DIR, img[len(head):]), large)
+    return f'{DOMAIN}/thumb/{n}' if n and os.path.exists(os.path.join(THUMB_PATH, n)) else img
+
+
 def event_card_html(e, heading='h3', eager=False, today=None, compact=False,
                     extra_meta=''):
     """一覧カード1枚のHTML。
@@ -4803,7 +4838,7 @@ def event_card_html(e, heading='h3', eager=False, today=None, compact=False,
     if img:
         perf = ('decoding="async" fetchpriority="high"' if eager
                 else 'loading="lazy" decoding="async"')
-        thumb = (f'<div class="event-thumb"><img src="{_attr(img)}" alt="{_attr(name)}" '
+        thumb = (f'<div class="event-thumb"><img src="{_attr(thumb_url(img))}" alt="{_attr(name)}" '
                  f'width="640" height="640" {perf} referrerpolicy="no-referrer" '
                  f'onerror="this.parentElement.classList.add(\'event-no-image\');this.remove();">'
                  f'</div>')
@@ -4874,7 +4909,7 @@ def event_rail_html(evs, today=None):
         img = e.get('imageUrl') or ''
         if img and (not img.startswith('https://') or is_generic_image_url(img)):
             img = ''
-        thumb = (f'<span class="event-thumb"><img src="{_attr(img)}" alt="" width="300" height="300" loading="lazy"'
+        thumb = (f'<span class="event-thumb"><img src="{_attr(thumb_url(img))}" alt="" width="300" height="300" loading="lazy"'
                  f' decoding="async" referrerpolicy="no-referrer"'
                  f' onerror="this.parentElement.classList.add(\'event-no-image\');this.remove();"></span>'
                  if img else no_image_thumb(e).replace('<div', '<span', 1).replace('</div>', '</span>'))

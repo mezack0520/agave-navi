@@ -1729,6 +1729,17 @@ def main():
         '会期の重なりで採る(date[:7] <= 今月 <= dateEnd[:7])。'
         '開始日基準にすると先月始まりの会期物が消える')
 
+    # 10c. 一覧の札に出す小さい画像(thumb/)がそろっているか。build-thumbs.py は Pillow の無い環境では
+    #      何もせず、thumb_url は無ければ元の画像を返すので、作れなくなっても頁は崩れず誰も気づかない
+    _no_thumb = []
+    for _f in sorted(os.listdir(sitelib.EVENT_IMG_DIR)) if os.path.isdir(sitelib.EVENT_IMG_DIR) else []:
+        _n = sitelib.thumb_name(os.path.join(sitelib.EVENT_IMG_DIR, _f))
+        if _n and not os.path.exists(os.path.join(sitelib.THUMB_PATH, _n)):
+            _no_thumb.append(f'images/events/{_f}')
+    add('thumb_missing', '一覧の札に出す小さい画像が作られていない', _no_thumb,
+        'build-all.sh を回す環境に Pillow があるか見る(`pip install pillow`)。'
+        '無いあいだは元の画像(1枚120KB前後)がそのまま一覧に出る')
+
     # 11. ガイド記事リンクの死活(詳細ページから貼っているガイド)。
     # 詳細頁は guides_content の全原稿から選ぶ(2026-10-26 から。それまでは
     # build-detail-pages.py の手書きの表を正規表現で拾っていた)。頁が無いのは

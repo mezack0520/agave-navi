@@ -101,3 +101,5 @@ shop/
 season/
 # 回ごとの出店者。extract-vendors.py が organizer-posts.json から積み足す。remote の版に乗せて回し直せば同じ形で戻る
 event-vendors.json
+# 一覧の札に出す小さい画像(2026-12-31。build-thumbs.py)
+thumb/

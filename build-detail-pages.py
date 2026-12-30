@@ -299,8 +299,13 @@ def make_hero_section(ev):
         return ''
     name = ev.get('name', '')
     alt = html_escape(name) if name else ''
+    # 自サイトに置いた画像は正方形にそろえてある(eyecatchlib.save_image)。先に場所を取っておかないと、
+    # 画像が届いたときに日時と会場の表が下へ飛ぶ(スマホで測って CLS 0.23。2026-12-31)
+    box = ' style="aspect-ratio:1/1"' if img.startswith('https://agave-navi.com/images/events/') else ''
+    light = sitelib.thumb_url(img, large=True)
+    src = f'<source type="image/webp" srcset="{light}">' if light != img else ''
     return f'''    <div class="detail-hero">
-      <img src="{img}" alt="{alt}" class="detail-hero-img" referrerpolicy="no-referrer" onerror="this.parentElement.style.display='none'">
+      <picture>{src}<img src="{img}" alt="{alt}" class="detail-hero-img"{box} fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.detail-hero').style.display='none'"></picture>
     </div>
 '''
 

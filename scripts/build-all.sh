@@ -47,6 +47,9 @@ python3 scripts/sync-instagram-ids.py
 
 python3 scripts/extract-vendors.py || echo "::warning::extract-vendors.py が失敗しました"
 
+# 一覧の札に出す小さい画像。頁を書く前に作る(作れなければ元の画像のまま出る)
+python3 scripts/build-thumbs.py || echo "::warning::build-thumbs.py が失敗しました"
+
 python3 build-detail-pages.py
 python3 scripts/build-guides.py
 python3 scripts/build-static-html.py

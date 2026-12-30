@@ -29,7 +29,7 @@ from sitelib import (today_jst, is_recent_past, event_span,
                      updates_section_html, load_updates,
                      updates_scopes, area_filter_html, date_filter_html,
                      region_map_js, top_title,
-                     time_consts_js, HEART_SVG, use_heart_sprite)
+                     time_consts_js, HEART_SVG, use_heart_sprite, thumb_url)
 EVENTS_JSON = os.path.join(ROOT, 'events.json')
 INDEX_HTML = os.path.join(ROOT, 'index.html')
 
@@ -41,7 +41,7 @@ def html_attr_escape(s):
 def img_html(image_url, alt, eager=False):
     # 先頭カード(LCP候補)はeager+fetchpriority、それ以外はlazyで初期ロードを軽くする
     perf = 'decoding="async" fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
-    return (f'<div class="event-thumb"><img src="{html_attr_escape(image_url)}" '
+    return (f'<div class="event-thumb"><img src="{html_attr_escape(thumb_url(image_url))}" '
             f'alt="{html_attr_escape(alt)}" width="640" height="640" {perf} referrerpolicy="no-referrer" '
             f"onerror=\"this.parentElement.classList.add('event-no-image');this.remove();\""
             f'></div>')
