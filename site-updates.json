@@ -1,7 +1,37 @@
 {
   "_note": "events.json の差分の記録。scripts/track-updates.py が build-all.sh の先頭で積む。TOPの更新欄と feeds/updates.xml の元。来場の判断が変わることだけを採る(掲載/中止/延期/取り消し/日程変更/会場変更)。status の upcoming→past、説明文・画像・タグの変化は採らない。広く採るとノイズで埋まって読まれなくなる。保持は直近120件。",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "items": [
+    {
+      "on": "2026-12-31",
+      "kind": "listed",
+      "slug": "ichigo-shokubutsuichi-kurashiki-2027-01",
+      "name": "ICHIGOの植物市",
+      "date": "2027-01-10",
+      "dateEnd": "2027-01-10",
+      "prefecture": "岡山",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-31",
+      "kind": "listed",
+      "slug": "solxsol-popup-acht8-iruma-2027-01",
+      "name": "sol×sol POP UP（acht8）",
+      "date": "2027-01-27",
+      "dateEnd": "2027-02-07",
+      "prefecture": "埼玉",
+      "detail": ""
+    },
+    {
+      "on": "2026-12-31",
+      "kind": "listed",
+      "slug": "crossform-vol00-tokigawa-2027-01",
+      "name": "CROSSFORM VOL.00",
+      "date": "2027-01-30",
+      "dateEnd": "2027-01-30",
+      "prefecture": "埼玉",
+      "detail": ""
+    },
     {
       "on": "2026-12-30",
       "kind": "listed",
@@ -1170,36 +1200,6 @@
       "date": "2027-05-01",
       "dateEnd": "2027-05-02",
       "prefecture": "神奈川",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-22",
-      "kind": "listed",
-      "slug": "okibota-yurakucho-marui-2027-06",
-      "name": "オキボタ 有楽町マルイ（2027年6月）",
-      "date": "2027-06-25",
-      "dateEnd": "2027-06-28",
-      "prefecture": "東京",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-22",
-      "kind": "listed",
-      "slug": "domannaka-en-vol4-nagoya-2027-07",
-      "name": "ど真ん中宴 Vol.4 〜樹祭〜オキボタ〜ハチクラ祭〜",
-      "date": "2027-07-10",
-      "dateEnd": "2027-07-11",
-      "prefecture": "愛知",
-      "detail": ""
-    },
-    {
-      "on": "2026-12-22",
-      "kind": "listed",
-      "slug": "okibota-max-2027-sunshine",
-      "name": "オキボタ MAX 2027 in サンシャインシティ",
-      "date": "2027-09-03",
-      "dateEnd": "2027-09-05",
-      "prefecture": "東京",
       "detail": ""
     }
   ]

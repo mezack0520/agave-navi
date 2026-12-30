@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-31 06:45 JST",
+ "generated": "2026-12-31 06:56 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
-  "igAccounts": 519,
+  "igAccounts": 522,
   "awaitingNextEdition": 667,
-  "officialSiteCandidates": 93,
+  "officialSiteCandidates": 94,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 141,
+  "igNeedsBrowser": 144,
   "igDead": 10
  },
  "igAccounts": [
@@ -1712,6 +1712,16 @@
    "apiStatus": "personal"
   },
   {
+   "handle": "11111works",
+   "url": "https://www.instagram.com/11111works/",
+   "eventCount": 1,
+   "lastEventName": "ICHIGOの植物市",
+   "lastEventDate": "2027-01-10",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
+  },
+  {
    "handle": "lilwalilwa",
    "url": "https://www.instagram.com/lilwalilwa/",
    "eventCount": 1,
@@ -1822,6 +1832,16 @@
    "apiStatus": "api"
   },
   {
+   "handle": "solxsol_official",
+   "url": "https://www.instagram.com/solxsol_official/",
+   "eventCount": 1,
+   "lastEventName": "sol×sol POP UP（acht8）",
+   "lastEventDate": "2027-01-27",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
+  },
+  {
    "handle": "yamaharu_engei",
    "url": "https://www.instagram.com/yamaharu_engei/",
    "eventCount": 1,
@@ -1840,6 +1860,16 @@
    "hasUpcoming": true,
    "priority": 1,
    "apiStatus": "personal"
+  },
+  {
+   "handle": "togemaruengei",
+   "url": "https://www.instagram.com/togemaruengei/",
+   "eventCount": 1,
+   "lastEventName": "CROSSFORM VOL.00",
+   "lastEventDate": "2027-01-30",
+   "hasUpcoming": true,
+   "priority": 1,
+   "apiStatus": "unchecked"
   },
   {
    "handle": "makeman_official",
@@ -5697,6 +5727,12 @@
    "eventDate": "2027-01-17"
   },
   {
+   "domain": "togemaru.jp",
+   "url": "https://togemaru.jp/crossform/vol00",
+   "eventName": "CROSSFORM VOL.00",
+   "eventDate": "2027-01-30"
+  },
+  {
    "domain": "tv-osaka.co.jp",
    "url": "https://www.tv-osaka.co.jp/event/reptiles2027winter/",
    "eventName": "レプタイルズフィーバー2027 Winter×変態植物倶楽部FES Vol.1",
@@ -5845,12 +5881,6 @@
    "url": "https://www.himeji-kanko.jp/event/1620/",
    "eventName": "姫路城 奇草天外な植物市",
    "eventDate": "2026-06-07"
-  },
-  {
-   "domain": "sakuyakonohana.jp",
-   "url": "https://www.sakuyakonohana.jp/event/22013/",
-   "eventName": "サボテン・多肉植物展 ーユーフォルビア属ー",
-   "eventDate": "2026-06-11"
   }
  ],
  "unresolvedIgHandles": []
