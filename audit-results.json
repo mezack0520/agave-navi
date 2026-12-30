@@ -1,5 +1,5 @@
 {
-  "total": 1043,
+  "total": 1040,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -224,7 +224,7 @@
     },
     "upcoming_with_image": {
       "title": "開催予定でimageUrlがある",
-      "count": 116,
+      "count": 119,
       "items": [
         "284-niwashi-shinshun-hatsuuri-sanjo-2027-01",
         "agave-meeting-2027-utsunomiya",
@@ -233,6 +233,7 @@
         "akagi-engei-taniku-hanbaikai-isesaki-2027-01",
         "akagi-engei-taniku-hanbaikai-isesaki-2027-02",
         "art-plants-work-aaaa-botanical-open-naha-2027-01",
+        "azabudai-uekiichi-2027-01",
         "biku-matsuri-vol2-ozman-2027-04",
         "blueocean-shinshun-hatsuuri-tsuboikenjuen-2027-01",
         "bota-magic-2nd-wakayama-2027-04",
@@ -264,15 +265,14 @@
         "green-marche-hananoyu-fujinomiya-2027-02",
         "green-marche-hananoyu-fujinomiya-2027-04",
         "green-marche-hananoyu-fujinomiya-2027-06",
-        "greendays-shinshun-hatsuuri-ceramall-2027-01",
-        "greensnap-marche-yokohama-2027-05"
+        "greendays-shinshun-hatsuuri-ceramall-2027-01"
       ],
       "note": "開催予定の母数と一緒に暦で減る。消失の検出は event_image_lost が行う",
       "severity": "metric"
     },
     "events_with_image": {
       "title": "imageUrlがある全イベント",
-      "count": 579,
+      "count": 582,
       "items": [
         "284-niwashi-shinshun-hatsuuri-sanjo-2027-01",
         "agabase-2nd-tomisato-2026-09",
@@ -300,6 +300,7 @@
         "asamiya-tanikusai-xmas-market-2026-12",
         "atilab-magari-hanbaikai-fangit-2026-10",
         "awajishima-taniku-smile-marche-3rd-2026",
+        "azabudai-uekiichi-2027-01",
         "back-to-the-forest-vol2-uju-osaka-2026-12",
         "banryoku-popup-vol6-setagaya-2026-10",
         "bb30c-kumamoto-popup-baumkuchen-2026-12",
@@ -312,20 +313,18 @@
         "bikaku-shokubutsu-sagyoshitsu-naha-2026-12",
         "biku-matsuri-vol2-ozman-2027-04",
         "bizarre-farm-autumn-fes-9th-2026-09",
-        "bizarre-plants-fair-brew-by-mstr-2026-11-01",
-        "bizarre-plants-fair-brew-by-mstr-2026-11-08"
+        "bizarre-plants-fair-brew-by-mstr-2026-11-01"
       ],
       "note": "暦では減らない。減ったぶんは imageUrl の削除かイベントの削除",
       "severity": "metric"
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 131,
+      "count": 128,
       "items": [
         "agave-traive-matsusaka-2027-02",
         "akashi-park-fuyu-taniku-marche-2027-02",
         "asamiya-tanikusai-2027-02",
-        "azabudai-uekiichi-2027-01",
         "bizarrefarm-spring-fes-10th-2027-03",
         "bizarreplants-outlet-vol6-tsu-2027-04",
         "botanical-x-2027-03",
@@ -346,7 +345,6 @@
         "gifu-midori-marche-3rd-ono-2027-03",
         "hamimoro-kitaharima-2027-03",
         "heartplants-backplain77-toyonaka-2027-02",
-        "ichigo-shokubutsuichi-kurashiki-2027-01",
         "iimono-revolution-26winter-2nd-chikushino-2027-01",
         "iimono-revolution-26winter-3rd-chikushino-2027-01",
         "isij-big-bazaar-2027-05-23",
@@ -361,7 +359,9 @@
         "lier-taniku-festival-ehime-2027-05",
         "lier-taniku-festival-fujinomiya-2027-04",
         "lier-taniku-festival-fukuyama-2027-01",
-        "lier-taniku-festival-hachinohe-2027-04"
+        "lier-taniku-festival-hachinohe-2027-04",
+        "lier-taniku-festival-hiroshima-2027-02",
+        "lier-taniku-festival-hyogo-2027-03"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -797,7 +797,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 5 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 3 件を見た",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -1017,7 +1017,7 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 131,
+      "count": 128,
       "items": [
         "2026-12-27 yabuki-kokotto-taniku-ten-2026-12",
         "2027-01-02 yamashiro-aisenen-shinshun-2027-01",
@@ -1026,14 +1026,11 @@
         "2027-01-08 lier-taniku-festival-hyuga-2027-01",
         "2027-01-09 iimono-revolution-26winter-2nd-chikushino-2027-01",
         "2027-01-09 lier-taniku-festival-tamana-2027-01",
-        "2027-01-10 ichigo-shokubutsuichi-kurashiki-2027-01",
         "2027-01-10 lier-taniku-festival-nagasaki-2027-01",
         "2027-01-10 tanitopia-daiisshou-fukaya-2027-01",
         "2027-01-11 lier-taniku-festival-kitakyushu-2027-01",
-        "2027-01-15 azabudai-uekiichi-2027-01",
         "2027-01-16 king-plants-sunday-iwaki-izumi-2027-01",
         "2027-01-16 owl-workspace-create-plants-popup-hatsukaichi-2027-01",
-        "2027-01-16 yurutto-taniku-marche-3rd-2027-01",
         "2027-01-17 taniku-viva-marche-1st-honjo-2027-01",
         "2027-01-17 yamaokuya-tandoku-hanbaikai-nirasaki-2027-01",
         "2027-01-23 iimono-revolution-26winter-3rd-chikushino-2027-01",
@@ -1058,7 +1055,10 @@
         "2027-02-21 asamiya-tanikusai-2027-02",
         "2027-02-21 lier-taniku-festival-kurashiki-2027-02",
         "2027-02-21 tubu-messe-garden-messe-hachioji-2027-02",
-        "2027-02-22 lier-taniku-festival-hiroshima-2027-02"
+        "2027-02-22 lier-taniku-festival-hiroshima-2027-02",
+        "2027-02-23 lier-taniku-festival-munakata-2027-02",
+        "2027-02-27 akashi-park-fuyu-taniku-marche-2027-02",
+        "2027-02-27 lier-taniku-festival-yonezawa-2027-02"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
@@ -1275,12 +1275,8 @@
     },
     "eyecatch_candidates_pending": {
       "title": "アイキャッチ候補が採否待ち",
-      "count": 3,
-      "items": [
-        "2027-01-03 ozman-shinshun-hatsuuri-bikaku-kaitai-2027-01: https://www.instagram.com/reel/Df6XTcrxnbQ/（caption）",
-        "2027-01-10 lier-taniku-festival-nagasaki-2027-01: https://www.instagram.com/reel/DhaVPSHxsIj/（caption）",
-        "2027-01-15 azabudai-uekiichi-2027-01: https://www.instagram.com/p/DhXbwN9ASY9/（sourcePost）"
-      ],
+      "count": 0,
+      "items": [],
       "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
       "severity": "info"
     },
