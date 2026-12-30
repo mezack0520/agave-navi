@@ -3803,6 +3803,24 @@ def main():
         'この状態では organizer_cancel_signal が0件でも中止が無い証拠にならない',
         severity='info' if not _ow_on else 'urgent')
 
+    # 主催の投稿から出店者を読む処理(extract-vendors.py)が止まっていないか(2026-12-30)。
+    # 回の頁の出店者一覧と店の頁は、読めなくても黙って増えなくなるだけで、頁を見ても気づけない。
+    # 主催の投稿は毎日取れているのに、一覧を読めた最新の投稿がこの日数より古ければ鳴らす
+    import datetime as _dtv
+    _vq_days = 10
+    _vend = (load_json('event-vendors.json', {}) or {}).get('events') or {}
+    _vend_on = max((v.get('on') or '' for v in _vend.values()), default='')
+    _vend_bad = []
+    if not _vend:
+        _vend_bad.append('event-vendors.json が空か読めない')
+    elif _ow_on and (_dtv.date.fromisoformat(_ow_on) - _dtv.date.fromisoformat(_vend_on)).days > _vq_days:
+        _vend_bad.append(f'一覧を読めた最新の投稿が {_vend_on}(主催の投稿は {_ow_on} まで取れている)')
+    if subprocess.run([sys.executable, rp('scripts', 'extract-vendors.py'), '--self-test'],
+                 capture_output=True).returncode:
+        _vend_bad.append('自己テスト失敗(extract-vendors.py --self-test)')
+    add('vendor_extract_broken', '主催の投稿から出店者を読む処理が止まっている', _vend_bad,
+        'python3 scripts/extract-vendors.py を手で回し、出力の回数と自己テストを見る', severity='urgent')
+
     # 16z1b. time が、その回の主催の告知投稿に書かれた時刻と食い違う(2026-10-07)。
     #        生産者の巡業の回(商業施設・10/17-18)の time は 10:00〜21:00 だったが、
     #        告知は「⏰ 10:00〜18:00（2日目17:00終了）」。

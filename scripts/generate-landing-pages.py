@@ -176,7 +176,7 @@ def render(title, desc, kw, canon, bc, h1, lead, evs, root='../../',
            noindex=False, intro_html='', fallback_evs=None, rel_path=None,
            canonical_of=None, feed_href=None,
            upd_region=None, upd_prefecture=None, aff_tags='', aff_mercari=False,
-           crumb_html=None):
+           crumb_html=None, tail_html=''):
     # canonical_of: 別URLと内容が完全に重複する頁で、正規URLをそちらに寄せる。
     # noindexにはしない(利用者には見える・リンクも辿らせる)が、
     # 自分自身を指さないcanonicalとsitemap掲載は矛盾するのでsitemapからは外す。
@@ -204,7 +204,7 @@ def render(title, desc, kw, canon, bc, h1, lead, evs, root='../../',
     if evs:
         # 件数は各節の見出しに出るので「該当イベント: N件」の行は持たない。
         # h1・lead・intro・stats で同じことを4回言っていた(2026-08-20)。
-        grid = '  ' + event_sections(evs, today_str)
+        grid = '  ' + event_sections(evs, today_str) + tail_html
     else:
         fb = ''
         if fallback_evs:
@@ -251,7 +251,7 @@ def write_page(path, html):
     GENERATED_PAGES.add(os.path.abspath(path))
 
 # このスクリプトが所有するディレクトリ。ここ配下の index.html は毎回生成される前提。
-OWNED_DIRS = ['tag', 'pref', 'region', 'archive', 'venue', 'organizer', 'category',
+OWNED_DIRS = ['tag', 'pref', 'region', 'archive', 'venue', 'organizer', 'shop', 'category',
               'today', 'this-weekend', 'this-month', 'new']
 
 
@@ -316,6 +316,43 @@ def index_page(out_path, title, desc, kw, canon, h1, lead, items, crumb, root='.
     write_page(out_path, head + '\n' + body)
 
 THIN_THRESHOLD = sitelib.LANDING_INDEX_MIN  # 掲載イベントがこの件数未満のタグ/都道府県ページはnoindex
+
+def shop_index(path, shops, today_str):
+    """お店から探す。次の出店が決まっている店、続けてほかの店。どちらも出店の多い順。shops: [(店名, handle, url, 回, 同じ名前の店があるか)]"""
+    soon, rest = [], []
+    for name, h, url, evs, twin in shops:
+        up = sorted((e for e in evs if is_upcoming(e, today_str)), key=lambda e: list_sort_key(e, today_str))
+        n = f'<span class="shop-n">{len(evs)}回{" @" + h if twin else ""}</span>'
+        find = html_escape(f'{name} {h}'.lower())
+        if up:
+            e = up[0]
+            nxt = (f'<span class="shop-next">{sitelib.span_md(*event_span(e), dow=True)} '
+                   f'{html_escape(e.get("prefecture") or e.get("region") or "")} {html_escape(e.get("name") or "")}</span>')
+            soon.append((-len(evs), name.lower(), f'<li data-q="{find}"><a href="{url}"><b>{html_escape(name)}</b>{n}{nxt}</a></li>'))
+        else:
+            rest.append((-len(evs), name.lower(), f'<li data-q="{find}"><a href="{url}"><b>{html_escape(name)}</b>{n}</a></li>'))
+    soon.sort()
+    rest.sort()
+    title = 'お店から探す｜植物イベントの出店予定とこれまでの出店'
+    desc = (f'アガベ・多肉植物・塊根植物の店{len(shops)}店の、次の出店イベントとこれまでの出店を探せます。'
+            f'次の出店が決まっている店は{len(soon)}店。主催者の告知から毎朝更新しています。')
+    canon, bc = f'{DOMAIN}/shop/', [sitelib.CRUMB_ROOT, ('お店から探す', None)]
+    head = HEAD.format(title=title, description=desc, keywords='植物,ショップ,出店,イベント,アガベ,多肉植物', canonical=canon, root='../',
+                       breadcrumb_jsonld=bc_jsonld(bc), robots_meta=sitelib.robots_meta(), adsense_head=sitelib.adsense_head(False))
+    aff, aff_js = aff_block('../')
+    parts = [f'{section_heading_html("次の出店が決まっている店", f"{len(soon)}店")}\n  <ul class="shop-list shop-list--next">{"".join(x[2] for x in soon)}</ul>' if soon else '',
+             f'{section_heading_html("ほかの店", f"{len(rest)}店")}\n  <ul class="shop-list">{"".join(x[2] for x in rest)}</ul>' if rest else '']
+    write_page(path, head + '\n' + (
+        f'<body>\n{HEADER}\n{bc_html(bc)}\n  <main>\n  <section class="landing-hero"><h1>お店から探す</h1>'
+        f'<p class="lead">植物イベントに2回以上出ている{len(shops)}店の、次の出店とこれまでの出店。主催者の告知から毎朝更新しています。</p></section>\n'
+        '  <div class="shop-find"><input type="search" id="shopFind" placeholder="店の名前" aria-label="店の名前で絞り込む" autocomplete="off">'
+        '<p id="shopNone" hidden>見つかりませんでした。</p></div>\n  '
+        + '\n  '.join(p for p in parts if p) + f'{aff}\n  </main>\n{FOOTER}\n{aff_js}'
+        '  <script>(function(){var q=document.getElementById("shopFind"),li=[].slice.call(document.querySelectorAll(".shop-list li")),'
+        'none=document.getElementById("shopNone");q.addEventListener("input",function(){var k=q.value.normalize("NFKC").toLowerCase().trim(),n=0;'
+        'li.forEach(function(x){var hit=!k||x.getAttribute("data-q").indexOf(k)>=0;x.hidden=!hit;if(hit)n++;});none.hidden=n>0;});})();</script>\n'
+        '</body>\n</html>\n'))
+
 
 def dyn_facts(evs, today_str):
     """イベント群から事実ベースの動的な紹介文を作る。"""
@@ -642,8 +679,13 @@ def main():
     # 主催(2件以上。2026-11-09)。主催の名前で探す人に、予定と実績をまとめて見せる。
     # 相手は sitelib.organizer_pages が決める(回の頁からの導線と同じ集合)
     orgs = sitelib.organizer_pages(events)
+    book = sitelib.shop_book(events)
     for h, o in orgs.items():
         evs, nm = o['events'], o['name']
+        # 主催しながら、ほかの催しに店としても出る相手(2026-12-30)。店の頁は別に作らず、ここに続ける
+        away = upcoming_then_past([e for e in (book.get(h) or {}).get('events') or [] if sitelib.organizer_key(e) != h])
+        away_html = ('\n  ' + section_heading_html('ほかのイベントへの出店', f'{len(away)}件') + '\n  '
+                     + event_grid_html(away, 'shopEventsGrid', today=today_str, compact=True)) if away else ''
         # 探す人が打つのは主催の名前より催しの名前(「オキボタ 2027」「プラントフリークス」)。
         # 回の名前に共通する頭を催しの名前とみなし、題名と見出しに出す(2026-12-30)
         brand = sitelib.organizer_brand(nm, evs)
@@ -672,8 +714,38 @@ def main():
                    + (f'{plan}。' if plan else '') + f'過去の開催とあわせて{len(evs)}件を掲載しています。',
                    upcoming_then_past(evs), '../../',
                    noindex=len(evs) < sitelib.ORGANIZER_INDEX_MIN,
-                   intro_html=intro_html, rel_path=f'organizer/{h}/index.html'))
+                   intro_html=intro_html, rel_path=f'organizer/{h}/index.html', tail_html=away_html))
         counters['organizer'] += 1
+
+    # 店(2026-12-30)。主催の告知に出ている出店者のうち、2回以上出ていて店名の分かる店。
+    # 店の名前で探す人(「キングプランツ」「カトーエンゲー東京」)と、回の頁から店をたどる人に、次の出店を見せる
+    shop_rows = []
+    for h, o in book.items():
+        url = sitelib.shop_url(h, book, orgs)
+        if not url:
+            continue
+        nm, evs = o['title'] or orgs[h]['name'], o['events']
+        shop_rows.append((o['name'] or nm, h, url, evs, o['title'] != o['name']))
+        if url.startswith('/organizer/'):
+            continue
+        n_up = sum(1 for e in evs if is_upcoming(e, today_str))
+        plan = f'出店予定は{n_up}件({sitelib.month_counts(evs, today_str)})' if n_up else ''
+        ig = sitelib.ext_link('https://www.instagram.com/' + h + '/', '@' + h)
+        nm_h = html_escape(nm)
+        write_page(os.path.join(REPO_ROOT, 'shop', h, 'index.html'),
+            render(f'{nm_h}の出店イベント {sitelib.year_label(evs, today_str)}｜出店予定とこれまでの出店',
+                   f'{nm_h}(@{h})が出店する植物イベントの日程。' + (f'{plan}。' if plan else '')
+                   + f'これまでの出店とあわせて{len(evs)}件を、会場つきで掲載しています。',
+                   f'{nm_h},出店,イベント,植物イベント', f'{DOMAIN}/shop/{h}/',
+                   [sitelib.CRUMB_ROOT, ('お店から探す', '/shop/'), (nm_h, None)],
+                   f'{nm_h}の出店', (f'{plan}。' if plan else '') + f'これまでの出店とあわせて{len(evs)}件を掲載しています。',
+                   upcoming_then_past(evs), '../../', noindex=not sitelib.shop_indexable(evs),
+                   intro_html=f'<p>{next_fact(evs, today_str)}品揃えや当日の変更は店の Instagram {ig} で確かめられます。</p>',
+                   rel_path=f'shop/{h}/index.html'))
+        counters['shop'] += 1
+    if shop_rows:
+        shop_index(os.path.join(REPO_ROOT, 'shop', 'index.html'), shop_rows, today_str)
+        counters['index'] += 1
 
     # タグの旧URL(ローマ字を足す前のハッシュの slug)。宛先は sitelib.TAG_SLUG_REDIRECTS
     live_tag_slugs = {tag_slug(t) for t in by_tag}

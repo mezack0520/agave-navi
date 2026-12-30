@@ -9,6 +9,7 @@
 |---|---|---|
 | `events.json` | イベントデータの正(205件) | daily.yml / sync-events / event-monitor |
 | `new-events.json` | 新規イベントの受け渡し箱 | Claudeタスク → sync-events.ymlが取り込み |
+| `event-vendors.json` | 回ごとの出店者(主催の投稿の本文から)。回の頁の出店者一覧と `/shop/` の元。build-all.sh のたびに積み足す | extract-vendors.py |
 | `watch-sources.json` | ウォッチ対象(IG主催者/次回待ちシリーズ/公式サイト候補)。events.jsonから毎日自動導出 | generate-watchlist.py |
 | `pending-judgments.json` | 要人間判断キュー。健全性メールに集約表示 | 各Claudeタスク(id重複禁止・解消時自削除) |
 | `inquiries-processed.json` | フォーム回答の処理済み管理 | event-listing-review |

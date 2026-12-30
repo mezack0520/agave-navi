@@ -17,8 +17,8 @@ import json
 DOMAIN = 'https://agave-navi.com'
 DOMAIN_HOST = 'agave-navi.com'      # スキーム無しが要る場所(iCal の UID 等)
 JST = timezone(timedelta(hours=9))
-CSS_VERSION = '20261118a'
-JS_VERSION = '20261230a'
+CSS_VERSION = '20261230b'
+JS_VERSION = '20261230b'
 ADSENSE_CLIENT = 'ca-pub-0790348660030345'
 GA_ID = 'G-NKY8V1H8HY'
 
@@ -1307,6 +1307,77 @@ def organizer_pages(events):
     return out
 
 
+# --- 出店者 (2026-12-30) ---
+# 主催の投稿から読んだ、回ごとの出店者(scripts/extract-vendors.py が event-vendors.json に貯める)。
+# 回の頁の「出店者」と、店の頁(/shop/<handle>/)が同じ台帳を使う。
+SHOP_PAGE_MIN = 2    # 店の頁を作る出店の回数
+SHOP_INDEX_MIN = 4   # これ未満の店の頁は noindex(薄い頁にしない)
+# 店の頁を検索に出すか。AdSense の審査が「有用性の低いコンテンツ」で通っていないあいだは、一覧だけの頁を
+# まとめて増やさない。審査が通ったら True にする(サイト内の導線と店の索引は、False でも働く)
+SHOP_IN_SEARCH = False
+
+
+def shop_indexable(evs):
+    return SHOP_IN_SEARCH and len(evs) >= SHOP_INDEX_MIN
+
+
+def event_vendors(path=None):
+    """{slug: {'src': 投稿, 'on': 投稿の日, 'shops': {handle: 店名}}}。載せない約束の店は外す"""
+    try:
+        with open(path or os.path.join(_REPO, 'event-vendors.json'), encoding='utf-8') as f:
+            got = json.load(f).get('events') or {}
+    except (OSError, ValueError):
+        return {}
+    out = set((listing_policy().get('vendorOptOut') or {}).get('handles') or [])
+    out |= {(o.get('ig') or '').lower() for o in optout_organizers()}
+    return {s: {**v, 'shops': {h: n for h, n in v['shops'].items() if h not in out}} for s, v in got.items()}
+
+
+def shop_book(events, vendors=None):
+    """店の台帳。{handle: {'name': 店名, 'title': 題名に使う店名, 'events': [出店した回...]}}
+
+    店名は、主催ごとに書き方が違う(BLUE OCEAN / Blue Ocean)。記号と大文字を落として同じになる書き方を
+    1つに数え、最も多い組の最も多い書き方を採る。どの投稿にも店名が無ければ空(頁は作らない)。
+    """
+    from collections import Counter, defaultdict
+    by_slug = {e.get('slug'): e for e in events}
+    names, evs = defaultdict(lambda: defaultdict(Counter)), defaultdict(list)
+    vendors = event_vendors() if vendors is None else vendors
+    all_handles = {h for v in vendors.values() for h in v['shops']}
+    for slug, v in vendors.items():
+        e = by_slug.get(slug)
+        if not e or is_cancelled(e):
+            continue
+        for h, n in v['shops'].items():
+            evs[h].append(e)
+            # 別の店の handle が店名の位置に入っていることがある(2つの店を1行に書いた一覧)
+            if n and (n.lower() == h or n.lower() not in all_handles) and not re.fullmatch(r'[a-z0-9]*[_.0-9][a-z0-9_.]*', n):
+                names[h][name_key_text(n)][n] += 1
+    out = {}
+    for h, es in evs.items():
+        name = ''
+        if names[h]:
+            group = max(names[h].values(), key=lambda c: (sum(c.values()), max(map(len, c))))
+            name = max(group.items(), key=lambda x: (x[1], x[0]))[0]
+        out[h] = {'name': name, 'events': es}
+    seen = Counter(o['name'] for o in out.values() if len(o['events']) >= SHOP_PAGE_MIN)
+    for h, o in out.items():
+        # 同じ名前の店が2つあれば、題名が重ならないよう handle を添える
+        o['title'] = f"{o['name']}(@{h})" if o['name'] and seen[o['name']] > 1 else o['name']
+    return out
+
+
+def shop_url(handle, book, orgs):
+    """店の頁。主催の頁を持つ店はそちらに寄せる(同じ相手の頁を2つ作らない)。頁が無ければ空。
+
+    店名の分からない相手の頁は作らない。愛好会の催しには、個人の出品者が handle だけで並ぶ。
+    """
+    if handle in orgs:
+        return f'/organizer/{handle}/'
+    o = book.get(handle) or {}
+    return f'/shop/{handle}/' if o.get('name') and len(o.get('events') or ()) >= SHOP_PAGE_MIN else ''
+
+
 def _brand_head(name):
     """回の名前から、回ごとに変わる部分(回数・年月・会場・括弧書き)を落とした頭"""
     n = re.sub(r'^\s*第\s*[0-9０-９]+\s*回\s*', '', str(name or '').strip())
@@ -1752,6 +1823,7 @@ NAV_LINKS = (
     ('/', 'ホーム'),
     ('/calendar.html', 'カレンダー'),
     ('/map.html', 'マップ'),
+    ('/shop/', 'お店から探す'),
     ('/about.html', 'サイトについて'),
     ('/contact.html', 'お問い合わせ'),
     ('/listing.html', '掲載申請'),
@@ -2408,6 +2480,7 @@ def site_footer():
         <a href="/today/">今日・明日</a>
         <a href="/calendar.html">カレンダー</a>
         <a href="/map.html">マップ</a>
+        <a href="/shop/">お店から探す</a>
         <a href="/ikitai.html">行きたいリスト</a>
         <a href="/guides/">植物ガイド</a>
         <a href="/about.html">サイトについて</a>
@@ -4666,6 +4739,36 @@ def event_grid_html(evs, grid_id, extra_class='', grid_attrs='',
     cls = f'events-grid {extra_class}'.strip()
     hidden = '' if evs else ' style="display:none"'
     return f'<div class="{cls}" id="{grid_id}"{grid_attrs}{hidden}>{cards}</div>'
+
+
+def event_rail_html(evs, today=None):
+    """近い日程・近い場所のイベントの札(詳細頁)。画像・日付・名前・場所だけ(2026-12-30)。
+
+    一覧の札(event_card_html)は「行きたい」と状態の印を list-ui.js / status-auto.js が動かす。
+    詳細頁には自分の回の行きたいボタンがあり、同じ関数名で別の回を動かすことになるので使わない。
+    """
+    t = today or today_jst()
+    out = []
+    for e in evs:
+        slug, d, de = e.get('slug') or '', *event_span(e)
+        if not slug or not d:
+            continue
+        img = e.get('imageUrl') or ''
+        if img and (not img.startswith('https://') or is_generic_image_url(img)):
+            img = ''
+        thumb = (f'<span class="event-thumb"><img src="{_attr(img)}" alt="" width="300" height="300" loading="lazy"'
+                 f' decoding="async" referrerpolicy="no-referrer"'
+                 f' onerror="this.parentElement.classList.add(\'event-no-image\');this.remove();"></span>'
+                 if img else no_image_thumb(e).replace('<div', '<span', 1).replace('</div>', '</span>'))
+        venue = (e.get('location') or '').strip()
+        place = ' / '.join(x for x in (e.get('prefecture') or e.get('region') or '',
+                                       '' if is_vague_venue(venue) else venue_display(venue)) if x)
+        when = f'{int(d[:4])}年' if d[:4] != t[:4] and d[:4] != str(int(t[:4]) + 1) else ''
+        out.append(f'<a class="rail-card" href="/events/{_attr(slug)}.html">{thumb}'
+                   f'<span class="rail-date">{when}{span_md(d, de, dow=True)}</span>'
+                   f'<span class="rail-name">{html_escape(e.get("name") or slug)}</span>'
+                   f'<span class="rail-place">{html_escape(place)}</span></a>')
+    return f'<div class="event-rail">{"".join(out)}</div>' if out else ''
 
 
 def section_heading_html(text, note='', tag='h2', el_id=''):

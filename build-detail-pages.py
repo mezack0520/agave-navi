@@ -136,7 +136,7 @@ def make_plain_description(ev):
     return desc[:157] + '...' if len(desc) > 160 else desc
 
 
-def make_meta_description(ev):
+def make_meta_description(ev, shops=0):
     """検索結果と共有カードの説明文。探す人が先に知りたい会期・会場・入場料を頭に置き、説明文を続ける"""
     d = ev.get('date') or ''
     head = ''
@@ -159,6 +159,8 @@ def make_meta_description(ev):
             head += '入場無料。'
         elif admission and len(admission) <= 14:
             head += f'入場料は{admission}。'
+        if shops >= VENDOR_MIN:   # 「花友フェスタ 出店者 一覧」のように、出る店を調べる人がいる
+            head += f'出店者{shops}店の一覧つき。'
     elif d:
         head = f'{sitelib.span_ja(d, ev.get("dateEnd") or d)}の回は{sitelib.cancel_label(ev)}になりました。'
     text = head + (ev.get('description') or '')
@@ -290,33 +292,6 @@ def make_venue_map(ev):
 '''
 
 
-def make_date_hero(ev):
-    """画像が無いイベント用: 大きな日付+カテゴリ/地域チップのビジュアルブロック。"""
-    d = ev.get('date') or ''
-    cat = detect_primary_category(ev)
-    pref = ev.get('prefecture') or ev.get('region') or ''
-    if d:
-        try:
-            sdt = datetime.strptime(d, '%Y-%m-%d')
-            de = ev.get('dateEnd') or d
-            edt = datetime.strptime(de, '%Y-%m-%d')
-            big = f'{sdt.month}.{sdt.day}'
-            wd = WEEKDAYS_JA[sdt.weekday()]
-            sub = f'{sdt.year}年 {wd}曜日'
-            if de != d:
-                big += f'<span class="dh-tilde">–</span>{edt.month}.{edt.day}'
-                sub = f'{sdt.year}年 {wd}〜{WEEKDAYS_JA[edt.weekday()]}曜日'
-        except ValueError:
-            big, sub = '', ''
-    else:
-        big, sub = '', '開催日未発表'
-    chips = ''.join(f'<span class="dh-chip">{html_escape(x)}</span>' for x in [cat, pref] if x)
-    big_html = f'<div class="dh-date">{big}</div>' if big else '<div class="dh-date dh-tbd">Coming</div>'
-    return (f'    <div class="date-hero">\n'
-            f'      <div class="dh-inner">{big_html}<div class="dh-sub">{html_escape(sub)}</div>'
-            f'<div class="dh-chips">{chips}</div></div>\n'
-            f'    </div>\n')
-
 def make_hero_section(ev):
     """Hero: imageUrl があれば画像、無ければ日付タイポグラフィのヒーロー(モノクロ)。"""
     img = ev.get('imageUrl', '')
@@ -365,7 +340,7 @@ def make_share_section(ev):
     return f'''        <div class="detail-share">
           <button class="share-btn share-copy" type="button" onclick="(function(b){{const u='{page_url}';navigator.clipboard.writeText(u).then(()=>{{const o=b.querySelector('span').textContent;b.querySelector('span').textContent='コピー済';setTimeout(()=>b.querySelector('span').textContent=o,1500);}});}})(this);" aria-label="リンクをコピー">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span>リンクをコピー</span>
+            <span>コピー</span>
           </button>
         </div>
 '''
@@ -756,12 +731,12 @@ def build_page(template, ev, ctx):
         '{{date}}': date,
         '{{dateEnd}}': date_end,
         '{{dateDisplayFull}}': make_date_display_full(ev),
-        '{{region}}': region,
+        '{{regionTitle}}': html_escape(sitelib.REGION_TITLE.get(region, region)),
         '{{regionUrl}}': f'/region/{sitelib.region_slug(region)}/' if region else '/',
         '{{venue}}': make_venue_value(ev),
         '{{prefectureRow}}': make_prefecture_row(ev),
         '{{description}}': html_escape(ev.get('description', '')),
-        '{{metaDescription}}': html_escape(make_meta_description(ev)),
+        '{{metaDescription}}': html_escape(make_meta_description(ev, len((ctx['vendors'].get(slug) or {}).get('shops') or ()))),
         '{{pageTitle}}': html_escape(make_page_title(ev)),
         # gcalUrl は {{gcalButton}} に取り込んだ(2026-09-08)。
         # 中止の回はカウントダウンを出さない。「あと14日」は開催を約束する表示。
@@ -790,7 +765,10 @@ def build_page(template, ev, ctx):
         '{{venueMap}}': make_venue_map(ev),
         '{{admissionRow}}': make_admission_row(ev),
         '{{timeRow}}': make_time_row(ev),
+        '{{vendorSection}}': make_vendor_section(ev, ctx),
+        '{{nearbyEvents}}': make_nearby_events(ev, ctx),
         '{{enrichedContent}}': make_enriched_content(ev, ctx),
+        '{{relatedGuides}}': make_related_guides(ev),
         '{{siteHeader}}': sitelib.site_header(),
         '{{correctionNote}}': sitelib.correction_note('/'),
         '{{breadcrumb}}': sitelib.breadcrumb_html(breadcrumb_items(ev)),
@@ -798,7 +776,6 @@ def build_page(template, ev, ctx):
         '{{affiliateBlock}}': make_affiliate_block(ev),
         '{{cancelNotice}}': make_cancel_notice(ev) or make_reschedule_notice(ev),
         '{{heroMetaNote}}': make_hero_meta_note(ev),
-        '{{dataSummary}}': make_data_summary(ev, ctx),
         '{{primaryCategory}}': html_escape(detect_primary_category(ev)),
         '{{weatherRow}}': make_weather_row(ev, ctx),
         '{{siteFooter}}': sitelib.site_footer(),
@@ -876,14 +853,10 @@ def make_hero_meta_note(ev):
 
 
 # ---------------------------------------------------------------------------
-# Enriched content (AdSense / SEO 向け本文増強セクション)
+# 本文の下に続く節
 # ---------------------------------------------------------------------------
-# 設計方針 (2026-06 改修):
-#   ページ間で共通する定型文(boilerplate)の比率を下げ、イベント固有の
-#   実データから生成されるコンテンツを主役にする。
-#   - 固定文は カテゴリ×複数バリアント とし slug ハッシュで分散
-#   - 開催履歴 / 近隣イベント / 同会場 / FAQ / 統計サマリは
-#     events.json の実データのみから生成(憶測・創作はしない)
+# 設計方針 (2026-12-30 改修): どの頁でも同じ文を置かない。節は events.json の実データから作る
+# 近くのイベント・開催履歴・同じ会場の回と、ガイドへのリンクだけ。
 
 
 # 詳細頁から貼るガイド。題名と分類は guides_content の META から取る(2026-10-26)。
@@ -895,92 +868,8 @@ GUIDE_LINKS = [(m.META['slug'] + '.html', m.META['title'],
                 m.META.get('detail_cat') or m.META['category'])
                for m in sitelib.guide_modules()]
 
-# カテゴリ解説: 1カテゴリ複数バリアント。slugハッシュで安定的に1つ選ぶ。
-CATEGORY_INTROS = {
-    '即売会': [
-        (
-            '即売会は、複数の生産者・販売店が一堂に集まり、その場で植物を購入できる形式のイベントです。'
-            '通信販売では出会えない一点物の選抜株を実物を見て選べること、'
-            '生産者から株の育成歴や管理のコツを直接聞けることが最大の魅力で、'
-            '人気生産者のブースには開場直後から行列ができる傾向があります。'
-        ),
-        (
-            '店頭やネット通販と違い、即売会では生産者が当日持ち込む株を「流通に乗る前」の状態で選べます。'
-            '同じ品種でも株ごとに姿が大きく異なるアガベや塊根植物では、'
-            '複数ブースを見比べながら状態と価格のバランスで選べる対面形式の利点が特に大きく、'
-            '発根状態や用土の様子をその場で確認・質問できるのも即売会ならではです。'
-        ),
-        (
-            '即売会形式のイベントは、はじめての方でも気軽に参加できますが、'
-            '人気株は開場直後の数十分で動くことが多いのが実情です。'
-            '出店者リストの事前確認と予算の上限決めが当日の満足度を大きく左右します。'
-            'なお、株を手に取って確認したい場合は出店者へ一声かけるのが会場での一般的なマナーです。'
-        ),
-    ],
-    'マルシェ': [
-        (
-            '植物マルシェは、即売会よりカジュアルな雰囲気で、飲食やワークショップと併催されることが多い形式です。'
-            '出店者は園芸店・生産者・個人作家・鉢メーカーなど多彩で、'
-            '植物本体だけでなく鉢・用土・小物まで一度に揃えられます。'
-            '家族連れでも立ち寄りやすく、多肉植物・塊根植物の入り口としても向いています。'
-        ),
-        (
-            'マルシェ型のイベントは地域密着の開催が多く、植物専門の即売会に比べて敷居が低いのが特徴です。'
-            '価格帯も入門向けの小苗から愛好家向けの選抜株まで幅広く、'
-            '掘り出し物との出会いは早い時間帯ほど多い傾向があります。'
-            '雑貨・飲食ブースと合わせて、半日かけてゆっくり回るのに向いたイベントです。'
-        ),
-        (
-            '屋外開催が中心のマルシェは、天候の影響を受けやすい一方で開放的な雰囲気が魅力です。'
-            '寄せ植え体験や植え替えワークショップなど参加型の企画が組まれることも多く、'
-            '買う・見るだけでなく「体験する」楽しみ方ができます。'
-            '当日の開催可否・時間変更は主催者のSNSで直前に告知されることが多いので出発前の確認がおすすめです。'
-        ),
-    ],
-    '大型イベント': [
-        (
-            '大型イベントは、出店者数・来場者数とも最大級の植物イベントです。'
-            '広域から生産者・専門店が集まるため、通常の即売会では入手しづらい選抜株や輸入株に出会える可能性が高まります。'
-            '1日で回り切れない規模のことも多く、事前に出店者一覧と会場マップを確認して'
-            '目的のブースに優先順位を付けておくのが効率的です。'
-        ),
-        (
-            '複数日にわたって開催される大型イベントでは、初日と最終日で楽しみ方が変わります。'
-            '品揃えを重視するなら初日の開場直後、価格との折り合いを重視するなら'
-            '在庫整理が進む最終日の午後、という回り方がよく知られています。'
-            '再入場の可否やリストバンドの扱いは主催者ごとに異なるため、公式案内の確認をおすすめします。'
-        ),
-    ],
-    '展示会': [
-        (
-            '展示会は販売よりも「観賞」と「情報交換」が中心のイベントです。'
-            '長年の愛好家が育てた銘品株やコンテスト出品株の実物を見られる貴重な機会で、'
-            '写真では伝わらないサイズ感・葉の質感・株姿の作り込みを学ぶ場として活用できます。'
-        ),
-        (
-            '展示中心のイベントでは、即売コーナーが併設される場合でも販売株は限られることが多いため、'
-            '「銘品を観察して育成のヒントを得る」視点で時間を確保するのがおすすめです。'
-            '気になる株はラベルの品種名・出品者名を控えておくと、後日の調査や入手検討に役立ちます。'
-        ),
-    ],
-    '展示販売会': [
-        (
-            '展示販売会は、観賞向けの展示と即売を組み合わせた構成のイベントです。'
-            '銘品株の解説を聞きながら、近い系統の入手可能な株をその場で探せるのが大きな利点で、'
-            '初心者から中・上級者まで幅広く楽しめます。'
-        ),
-    ],
-    '講演': [
-        (
-            '講演・トークイベントは、生産者や愛好家が長年の栽培・採集経験を直接共有する場です。'
-            '書籍やネット記事には載らない現場の知見 — 失敗事例、地域別の管理差、流通の裏側 — を'
-            '聞ける機会として、栽培経験者ほど得るものが大きい形式です。'
-        ),
-    ],
-}
-
 def detect_primary_category(ev):
-    """tags から主カテゴリを判定して、CATEGORY_INTROS のキーを返す。"""
+    """tags から催しの形を1つ決める。見出しの上の札に出す"""
     tags = ev.get('tags') or []
     priority = [
         ('大型イベント', '大型イベント'), ('大型', '大型イベント'),
@@ -992,102 +881,6 @@ def detect_primary_category(ev):
             return key
     return '即売会'
 
-def make_category_intro(ev):
-    """(折りたたみ内で使用) カテゴリ解説文のみ返す。"""
-    cat = detect_primary_category(ev)
-    variants = CATEGORY_INTROS.get(cat, CATEGORY_INTROS['即売会'])
-    return variants[_slug_hash(ev.get('slug')) % len(variants)]
-
-# --- 来場前チェックリスト(カテゴリ別バリアント + 実データ差し込み) ---
-
-_TIPS_VARIANTS = {
-    '即売会': [
-        [
-            '開場前に整理券配布や入場列が発生することが多い形式です。目当ての生産者がある場合は、開場の60〜90分前到着を見込んでおくと安心です。',
-            '株を運ぶ大きめのトートバッグ・苗運搬用の緩衝材・現金(小銭/小額紙幣)の準備がおすすめです。人気株は即決が求められる場面が多いため、価格上限を事前に決めておくと迷いません。',
-        ],
-        [
-            '出店者リストが公開されている場合は事前に確認し、目当てのブースの位置と回る順番を決めておくと当日の動きに無駄がなくなります。',
-            '支払いは出店者によって現金のみの場合があります。キャッシュレス対応を過信せず、現金を多めに用意しておくのが無難です。購入株の持ち帰り用に底の安定したバッグもあると安心です。',
-        ],
-    ],
-    'マルシェ': [
-        [
-            'カジュアルな雰囲気のマルシェは滞在時間が長くなりがちです。飲食ブースが併設されることも多いので、半日ほど余裕を持ったスケジュールがおすすめです。',
-            '鉢・用土・小物などの周辺アイテムも揃うため、手持ちの鉢のサイズメモや既存株の写真があると組み合わせ買いがスムーズです。',
-        ],
-        [
-            '屋外会場の場合は天候対策(帽子・飲み物・雨具)を忘れずに。天候による開催可否は主催者SNSで当日朝に告知されることが多いので、出発前の確認をおすすめします。',
-            '混雑のピークは開場直後と昼前後になる傾向があります。ゆっくり見たい場合は午後の時間帯も選択肢です。ただし人気の植物は午前中に動くことが多い点は織り込んでおいてください。',
-        ],
-    ],
-    '大型イベント': [
-        [
-            '複数日開催・出店者多数の大型イベントは、事前に公式の出店者一覧・会場マップを確認して回るルートを決めてから来場するのが効率的です。',
-            '1日では回り切れない規模が多いため、初日午前で全体を俯瞰してから目的の株を購入する2段構えも有効です。再入場条件(半券・リストバンド)の確認をお忘れなく。',
-        ],
-    ],
-    '展示会': [
-        [
-            '展示中心のイベントは販売株が限られる場合があります。購入目的というより「銘品を観察して育成のヒントを得る」視点で時間を確保するのがおすすめです。',
-            'カメラ・メモの準備をして、気になる株のラベル(品種名・出品者)を控えておくと後日の調査・購入検討に役立ちます。',
-        ],
-    ],
-}
-
-def make_visit_tips(ev):
-    """カテゴリ別バリアント + admission/time/会場の実データでチェックリストを生成。"""
-    cat = detect_primary_category(ev)
-    region = ev.get('region') or ''
-    pref = ev.get('prefecture') or ''
-    # venue は location へフォールバックさせる(他の会場表示は 339/513/1008行で
-    # 既にフォールバック済みで、ここだけ venue 単独だった)。どちらも無い回は
-    # 「会場は東京(会場)です」という空括弧が出ていたため括弧ごと省く(2026-08-10: 123頁)。
-    venue = ev.get('venue') or ev.get('location') or ''
-    admission = (ev.get('admission') or '').strip()
-    time_str = (ev.get('time') or '').strip()
-    # 本文の「入場無料のイベントです」も admission_is_free で判定する。
-    # 2026-09-05 の修正はFAQと要約の2か所だけで、ここが残っていた(有料9件)。
-    is_free = sitelib.admission_is_free(admission)
-
-    variants = _TIPS_VARIANTS.get(cat) or [[
-        '開場時間・整理券の有無は主催者の公式情報を直前に再確認することをおすすめします。天候による会期変更にも備えて、当日朝の最新告知をチェックしてください。',
-    ]]
-    tips = list(variants[_slug_hash(ev.get('slug')) % len(variants)])
-
-    if region:
-        tips.append(
-            f'会場は{html_escape(pref or region)}'
-            + (f'({html_escape(venue)})' if venue and not _is_vague(venue) else '')
-            + 'です。'
-            '公共交通機関でのアクセスを基本に、休日の駐車場混雑・周辺道路の状況も'
-            '合わせて確認しておくと当日のスケジュールが組みやすくなります。'
-        )
-    if is_free:
-        tips.append('入場無料のイベントです。会場によっては協賛・カンパ箱が設置されることもあるため、小銭があると気持ちよく参加できます。')
-    elif admission:
-        tips.append(f'入場料は「{html_escape(admission)}」です。前売り・当日券の差や再入場のルールは公式情報でご確認ください。')
-    if time_str:
-        tips.append(f'開催時間は{html_escape(time_str)}です。人気株は開場直後に動くことが多いため、購入目的の場合は開場時刻を基準に予定を組むのがおすすめです。')
-
-    return '\n'.join(f'            <li>{t}</li>' for t in tips)
-
-
-def make_visitor_guide(ev):
-    """カテゴリ解説+来場チェックリストを1つの折りたたみに。
-    定型文が本文を占拠しない(ユーザーからの指摘対応)一方、開けば読める＆クローラにも見える。"""
-    cat = detect_primary_category(ev)
-    intro = make_category_intro(ev)
-    tips = make_visit_tips(ev)
-    return (
-        f'        <details class="visitor-guide detail-enriched">\n'
-        f'          <summary><span class="vg-icon">?</span>はじめての{html_escape(cat)}ガイド — 楽しみ方と来場前チェック</summary>\n'
-        f'          <div class="vg-body">\n'
-        f'            <p>{html_escape(intro)}</p>\n'
-        f'            <ul class="visit-tips-list">\n{tips}\n            </ul>\n'
-        f'          </div>\n'
-        f'        </details>\n'
-    )
 
 # --- シリーズ開催履歴 (同名イベントの過去回・別回) ---
 
@@ -1114,16 +907,15 @@ def make_chip_date(e, today):
         lines.append(main)
     return '<span class="mc-l">' + '</span><span class="mc-l">'.join(lines) + '</span>' 
 
-def make_mini_card(e, today, show_state=True):
-    """イベントへのカード型リンク(モノクロ)。"""
+def make_mini_card(e, today, show_place=True):
+    """開催の記録に出す、文字だけの行。show_place=False は会場の節(どの行も同じ会場)で使う"""
     dd = make_chip_date(e, today)
     place = e.get('prefecture') or e.get('region') or ''
     venue = e.get('location') or e.get('venue') or ''
-    if _is_vague(venue) or venue == place:
-        venue = ''
-    meta = ' / '.join(x for x in [place, venue] if x)
+    venue = '' if _is_vague(venue) or venue == place else sitelib.venue_display(venue)
+    meta = ' / '.join(x for x in [place, venue] if x) if show_place else ''
     d_end = e.get('dateEnd') or e.get('date') or ''
-    ended = show_state and bool(d_end) and d_end < today
+    ended = bool(d_end) and d_end < today
     state = '<span class="mc-state">終了</span>' if ended else ''
     meta_html = f'<span class="mc-meta">{html_escape(meta)}</span>' if meta else ''
     return (f'<a class="mini-card{" is-ended" if ended else ""}" href="/events/{e["slug"]}.html">'
@@ -1146,11 +938,10 @@ def make_series_history(ev, ctx):
         (e.get('dateEnd') or e.get('date') or '9999') < today for e in siblings)
     watch_note = ''
     if all_ended:
-        watch_note = ('          <p class="series-watch-note">次回開催は未発表です。'
-                      '主催者の公式発信を継続的に確認しており、告知を確認し次第掲載します。'
-                      '新しい掲載は<a href="/new/">新着ページ</a>から確認できます。</p>\n')
+        watch_note = ('          <p class="series-watch-note">次回の開催は未発表です。告知が出しだい'
+                      '<a href="/new/">新着</a>に載せます。</p>\n')
     return (
-        f'        <div class="detail-section detail-enriched">\n'
+        f'        <div class="detail-section">\n'
         f'          <h2 class="detail-section-title" data-kicker="SERIES">このイベントの開催履歴・関連回</h2>\n'
         f'          <div class="mini-grid">{cards}</div>\n'
         f'{watch_note}'
@@ -1158,50 +949,107 @@ def make_series_history(ev, ctx):
     )
 
 
-# --- 近隣・今後のイベント (静的リンク。クローラからも見える) ---
+# --- 出店者 ---
+
+VENDOR_MIN = 3     # これ未満なら節を出さない(主催が一覧を出す前の、紹介が1〜2店だけの段階)
+VENDOR_OPEN = 24   # 開いて見せる店の数。残りは折りたたむ(HTML には全部入れる)
+
+
+def make_vendor_section(ev, ctx):
+    """主催の告知に出ている店。店の頁があればそこへ、無ければ店の Instagram へ(2026-12-30)"""
+    v = ctx['vendors'].get(ev.get('slug')) or {}
+    shops = v.get('shops') or {}
+    if len(shops) < VENDOR_MIN:
+        return ''
+    rows = []
+    for i, (h, n) in enumerate(shops.items()):
+        o = ctx['shops'].get(h) or {}
+        name = html_escape(o.get('name') or n or '@' + h)
+        url, times = sitelib.shop_url(h, ctx['shops'], ctx['orgs']), len(o.get('events') or ())
+        if url:
+            li = f'<li><a href="{url}">{name}<span class="shop-n">{times}回</span></a></li>'
+        else:
+            li = (f'<li><a class="is-out" href="https://www.instagram.com/{h}/" target="_blank" rel="noopener nofollow">'
+                  f'{name}</a></li>')
+        rows.append(((not url, -times, i), li))
+    lis = [li for _k, li in sorted(rows, key=lambda x: x[0])]
+    head, rest = lis[:VENDOR_OPEN], lis[VENDOR_OPEN:]
+    more = (f'          <details class="shop-more"><summary>残り{len(rest)}店を見る</summary>'
+            f'<ul class="shop-list">{"".join(rest)}</ul></details>\n' if rest else '')
+    on = v.get('on') or ''
+    when = f'{int(on[5:7])}月{int(on[8:10])}日' if len(on) == 10 else ''
+    ended = (ev.get('dateEnd') or ev.get('date') or '') < ctx['today']
+    note = (f'主催の{sitelib.ext_link(v.get("src") or "", when + "の投稿")}から。'
+            + ('' if ended else '当日までに変わることがあります。'))
+    return ('        <div class="detail-section">\n'
+            f'          <h2 class="detail-section-title" data-kicker="SHOPS">出店者一覧({len(lis)}店)</h2>\n'
+            f'          <ul class="shop-list">{"".join(head)}</ul>\n{more}'
+            f'          <p class="shop-note">{note}<a href="/shop/">お店から探す</a></p>\n'
+            '        </div>\n')
+
+
+# --- 近い日程・近い場所のイベント (静的リンク。クローラからも見える) ---
+
+RAIL_MAX = 8          # 札の枚数。広い画面で4列2段
+RAIL_NEAR_DAYS = 10   # 「同じ時期」と呼ぶ範囲。前後の週末まで
+
+
+def _span_gap(a, b):
+    """2つの会期のあいだの日数。重なれば0"""
+    from datetime import date as _d
+    (s1, e1), (s2, e2) = a, b
+    if s1 <= e2 and s2 <= e1:
+        return 0
+    x, y = (e1, s2) if e1 < s2 else (e2, s1)
+    return (_d.fromisoformat(y) - _d.fromisoformat(x)).days
+
 
 def make_nearby_events(ev, ctx):
+    """同じ地域で、この回に日程が近いイベント。概要のすぐ下に置く(2026-12-30)。
+
+    それまでは頁の下のほう(スマホで約3,300px)に文字だけの一覧で置いていた。検索から来る人の
+    65%がこの頁に着き、読むのは14〜30秒なので、ほとんどの人の目に入っていなかった。
+    終わった回では、これから開かれるものを日付の近い順に出す。
+    """
     today = ctx['today']
-    # 開始日で切ると、いま開催中の回が「今後のイベント」から落ちる。
-    # 開催予定/終了の別は sitelib(dateEnd基準)が単一情報源。
-    pool = [e for e in ctx['events']
-            if e.get('slug') != ev.get('slug') and is_upcoming(e, today)]
+    pref, region = ev.get('prefecture') or '', ev.get('region') or ''
     skey = normalize_series_name(ev.get('name'))
-    if len(skey) >= 4:
-        pool = [e for e in pool if normalize_series_name(e.get('name')) != skey]
-    pref = ev.get('prefecture')
-    region = ev.get('region')
-    same_pref = sorted([e for e in pool if pref and e.get('prefecture') == pref],
-                       key=lambda e: list_sort_key(e, today))
-    same_region = sorted([e for e in pool if e.get('region') == region and e not in same_pref],
-                         key=lambda e: list_sort_key(e, today))
-    picks = (same_pref + same_region)[:5]
+    pool = [e for e in ctx['events']
+            if e.get('slug') != ev.get('slug') and e.get('date') and is_upcoming(e, today)
+            and not (len(skey) >= 4 and normalize_series_name(e.get('name')) == skey)]
+    me = sitelib.event_span(ev)
+    upcoming = bool(me[1]) and me[1] >= today and not sitelib.is_cancelled(ev)
+    base = me if upcoming else (today, today)
+
+    def rank(e):
+        return (_span_gap(base, sitelib.event_span(e)), e.get('prefecture') != pref, list_sort_key(e, today))
+    area = sorted((e for e in pool if e.get('region') == region), key=rank)
+    picks = area[:RAIL_MAX]
+    near = [e for e in picks if _span_gap(base, sitelib.event_span(e)) <= RAIL_NEAR_DAYS]
+    rt = sitelib.REGION_TITLE.get(region, region)
+    if upcoming and len(near) >= 4:
+        picks, title = near, f'同じ時期に{rt}で開かれるイベント'
+    elif len(picks) >= 2:
+        title = f'{rt}でこれから開かれるイベント'
+    else:
+        picks = sorted(pool, key=rank)[:RAIL_MAX]
+        title = '同じ時期に全国で開かれるイベント' if upcoming else 'これから開かれるイベント'
     if not picks:
-        picks = sorted(pool, key=lambda e: list_sort_key(e, today))[:5]
-        if not picks:
-            return ''
-        scope = '全国'
-    elif all(e.get('prefecture') == pref for e in picks):
-        # 全件が同一都道府県のときだけ県名を名乗る(見出しと中身の不一致防止)
-        scope = html_escape(pref)
-    else:
-        scope = html_escape(region or '近隣') + 'エリア'
-
-    d_end = ev.get('dateEnd') or ev.get('date') or ''
-    is_past = bool(d_end) and d_end < today
-    if is_past:
-        lead = f'このイベントは終了していますが、{scope}では今後も植物イベントの開催が予定されています。'
-    else:
-        lead = f'{scope}で今後開催が予定されている植物イベントです。あわせて予定を立てる際の参考にどうぞ。'
-
-    cards = ''.join(make_mini_card(e, today, show_state=False) for e in picks)
-    title = f'{scope}の今後の植物イベント'
+        return ''
+    n = ctx['upcoming_counts']
+    more = []
+    if pref and n.get(('pref', pref)):
+        more.append(f'<a href="/pref/{sitelib.pref_slug(pref)}/">{html_escape(pref)}の植物イベント({n[("pref", pref)]}件)</a>')
+    if region and region != pref and n.get(('region', region)):
+        more.append(f'<a href="/region/{sitelib.region_slug(region)}/">{html_escape(rt)}の植物イベント({n[("region", region)]}件)</a>')
+    if not more:
+        more.append('<a href="/">全国の植物イベント</a>')
     return (
-        f'        <div class="detail-section detail-enriched">\n'
-        f'          <h2 class="detail-section-title" data-kicker="UPCOMING">{title}</h2>\n'
-        f'          <p class="section-note">{lead}</p>\n'
-        f'          <div class="mini-grid">{cards}</div>\n'
-        f'        </div>\n'
+        '        <div class="detail-section">\n'
+        f'          <h2 class="detail-section-title" data-kicker="NEARBY">{html_escape(title)}</h2>\n'
+        f'          {sitelib.event_rail_html(picks, today)}\n'
+        f'          <p class="rail-more">{"".join(more)}</p>\n'
+        '        </div>\n'
     )
 
 
@@ -1221,7 +1069,7 @@ def make_venue_history(ev, ctx):
         return ''
     others = sorted(others, key=lambda e: e.get('date') or '', reverse=True)[:5]
     today = ctx['today']
-    cards = ''.join(make_mini_card(e, today) for e in others)
+    cards = ''.join(make_mini_card(e, today, show_place=False) for e in others)
     label = ctx['venue_labels'].get(k) or sitelib.venue_display(v)
     # 同じ会場の回が2件以上なら会場の頁がある(generate-landing-pages と同じ束ね方)。
     # 会場の頁へは回の頁からのリンクが無く、会場別の索引からしかたどれなかった(2026-11-18)
@@ -1229,139 +1077,16 @@ def make_venue_history(ev, ctx):
     more = (f'          <p class="section-more"><a href="/venue/{sitelib.venue_slug(k)}/">'
             f'{html_escape(label)}のイベントをすべて見る({n}件)</a></p>\n')
     return (
-        f'        <div class="detail-section detail-enriched">\n'
+        f'        <div class="detail-section">\n'
         f'          <h2 class="detail-section-title" data-kicker="VENUE">{html_escape(label)}で開催される他のイベント</h2>\n'
-        f'          <p class="section-note">同じ会場での開催情報です。会場の雰囲気やアクセスの参考になります。</p>\n'
         f'          <div class="mini-grid">{cards}</div>\n'
         + more
         + '        </div>\n'
     )
 
 
-# --- よくある質問 (実データのみ + FAQPage JSON-LD) ---
-
-def _faq_pairs(ev, ctx):
-    today = ctx['today']
-    name = ev.get('name', '')
-    d = ev.get('date') or ''
-    d_end = ev.get('dateEnd') or d
-    is_past = bool(d_end) and d_end < today
-    pairs = []
-
-    if d:
-        dd = make_date_display_full(ev)
-        if is_past:
-            a = f'{name}は{dd}に開催されました。'
-        else:
-            a = f'{dd}に開催予定です。直前の変更もあり得るため、最新情報は主催者の公式発信もあわせてご確認ください。'
-        pairs.append((f'{name}の開催日はいつですか？', a))
-    else:
-        pairs.append((f'{name}の開催日はいつですか？', '開催日は現時点で未発表です。公式発表があり次第、本ページを更新します。'))
-
-    admission = (ev.get('admission') or '').strip()
-    if admission:
-        if sitelib.admission_is_free(admission):
-            a = '入場は無料です。'
-        else:
-            a = f'入場料は「{admission}」です。前売り・当日の価格差がある場合は主催者の公式案内をご確認ください。'
-        pairs.append(('入場料はかかりますか？', a))
-
-    time_str = (ev.get('time') or '').strip()
-    if time_str:
-        verb = 'でした' if is_past else 'です'
-        pairs.append(('開催時間は何時から何時までですか？', f'開催時間は{time_str}{verb}。整理券配布や入場列は開場前に始まることがあります。'))
-
-    venue = (ev.get('location') or ev.get('venue') or '').strip()
-    if venue and not _is_vague(venue):
-        pref = ev.get('prefecture') or ev.get('region') or ''
-        # location に住所が入っている回は県名が本文に既にある。
-        # そのまま (県) を足すと「◯◯（静岡県富士市…）(静岡)です」と括弧が二重になる。
-        a = f'会場は{venue}({pref})です。' if pref and pref not in venue else f'会場は{venue}です。'
-        access = (ev.get('access') or '').strip()
-        if access:
-            a += f'アクセス: {access}'
-        pairs.append(('会場はどこですか？', a))
-
-    return pairs
-
-def make_event_faq(ev, ctx):
-    pairs = _faq_pairs(ev, ctx)
-    # 日付・会場を言い直すだけのFAQは出さない
-    if len(pairs) < 3:
-        return ''
-    rows = []
-    for q, a in pairs:
-        rows.append(
-            f'          <details class="faq-item">\n'
-            f'            <summary class="faq-q">{html_escape(q)}</summary>\n'
-            f'            <p class="faq-a">{html_escape(a)}</p>\n'
-            f'          </details>'
-        )
-    rows_html = '\n'.join(rows)
-    import json as _json
-    ld = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {"@type": "Question", "name": q,
-             "acceptedAnswer": {"@type": "Answer", "text": a}}
-            for q, a in pairs
-        ],
-    }
-    ld_str = _json.dumps(ld, ensure_ascii=False)
-    return (
-        f'        <div class="detail-section detail-enriched detail-faq">\n'
-        f'          <h2 class="detail-section-title" data-kicker="FAQ">よくある質問</h2>\n{rows_html}\n'
-        f'        </div>\n'
-        f'        <script type="application/ld+json">{ld_str}</script>\n'
-    )
-
-# --- 概要セクションに足す実データ・サマリ段落 ---
-
-def make_data_summary(ev, ctx):
-    sentences = []
-    d = ev.get('date') or ''
-    d_end = ev.get('dateEnd') or d
-
-    if d:
-        try:
-            sdt = datetime.strptime(d, '%Y-%m-%d')
-            edt = datetime.strptime(d_end, '%Y-%m-%d')
-            days = (edt - sdt).days + 1
-            wd_s = WEEKDAYS_JA[sdt.weekday()]
-            if days == 1:
-                sentences.append(f'開催は{sdt.year}年{sdt.month}月{sdt.day}日({wd_s})の1日です。')
-            else:
-                wd_e = WEEKDAYS_JA[edt.weekday()]
-                sentences.append(
-                    f'会期は{sdt.year}年{sdt.month}月{sdt.day}日({wd_s})から'
-                    f'{edt.month}月{edt.day}日({wd_e})までの{days}日間です。'
-                )
-        except ValueError:
-            pass
-
-    admission = (ev.get('admission') or '')
-    # 素の '無料' in で判定すると「大人250円・未就学児無料」のような
-    # 但し書きに引っかかり、有料の回が本文で無料を名乗る(2026-09-05)。
-    # 判定は sitelib.admission_is_free() が単一情報源。
-    if sitelib.admission_is_free(admission):
-        sentences.append('入場は無料です。')
-
-    if not sentences:
-        return ''
-    return '          <p class="data-summary">' + html_escape(' '.join(sentences)) + '</p>\n'
-
-def make_site_mission_section():
-    return (
-        '        <div class="detail-section detail-enriched detail-mission">\n'
-        '          <p class="mission-note">本ページの情報は、運営者(東京・練馬の愛好家/栽培歴8年)が主催者の公式発信を確認して編集しています。'
-        '誤りのご指摘は<a href="/contact.html">お問い合わせ</a>から。'
-        '<a href="/about.html">編集方針</a> / <a href="/operator.html">運営者情報</a></p>\n'
-        '        </div>\n'
-    )
-
 def make_related_guides(ev):
-    """タグ + イベント名から関連度を付けて、関連ガイド記事を 4件選定。"""
+    """この回に近いガイドを3本。タグと名前で近い2本と、全記事に順に回す1本。"""
     tags = ev.get('tags') or []
     name = ev.get('name', '')
 
@@ -1382,56 +1107,37 @@ def make_related_guides(ev):
             score += 6
         scored.append((score, path, title))
     scored.sort(reverse=True)
-    # 関連度の高い2本 + slugハッシュで分散させる2本(全記事がサイト全体に行き渡る)
-    top = [x for x in scored[:2] if x[0] > 0]
-    slug = ev.get('slug', '')
-    offset = _slug_hash(slug) % len(GUIDE_LINKS)
-    rotated = GUIDE_LINKS[offset:] + GUIDE_LINKS[:offset]
-    chosen_paths = {p for _, p, _ in top}
-    for p, t, _ in rotated:
-        if len(top) >= 4:
+    top = [(p, t) for sc, p, t in scored[:2] if sc > 0]
+    offset = _slug_hash(ev.get('slug', '')) % len(GUIDE_LINKS)
+    for p, t, _ in GUIDE_LINKS[offset:] + GUIDE_LINKS[:offset]:
+        if len(top) >= 3:
             break
-        if p not in chosen_paths:
-            top.append((0, p, t))
-            chosen_paths.add(p)
-
-    items = []
-    for _, path, title in top:
-        items.append(f'            <li><a href="/guides/{path}">{html_escape(title)}</a></li>')
-    items_html = '\n'.join(items)
-
+        if p not in {x for x, _t in top}:
+            top.append((p, t))
+    items = '\n'.join(f'            <li><a href="/guides/{p}">{html_escape(t)}</a></li>' for p, t in top)
     return (
-        f'        <div class="detail-section detail-enriched">\n'
-        f'          <h2 class="detail-section-title" data-kicker="GUIDE">あわせて読みたい栽培ガイド</h2>\n'
-        f'          <p class="section-note">このイベントで出会える植物の管理・購入判断に役立つ、本サイト独自のガイド記事です。</p>\n'
-        f'          <ul class="related-guides-list">\n{items_html}\n          </ul>\n'
-        f'          <p class="related-guides-more"><a href="/guides/">栽培ガイド一覧を見る →</a></p>\n'
+        f'        <div class="detail-section">\n'
+        f'          <h2 class="detail-section-title" data-kicker="GUIDE">栽培ガイド</h2>\n'
+        f'          <ul class="related-guides-list">\n{items}\n          </ul>\n'
+        f'          <p class="related-guides-more"><a href="/guides/">ガイドの一覧 →</a></p>\n'
         f'        </div>\n'
     )
 
 def make_enriched_content(ev, ctx):
-    return (
-        make_series_history(ev, ctx)
-        + make_nearby_events(ev, ctx)
-        + make_venue_history(ev, ctx)
-        + make_event_faq(ev, ctx)
-        + make_visitor_guide(ev)
-        + make_related_guides(ev)
-        + make_site_mission_section()
-    )
+    """この主催・この会場の開催の記録。
+
+    2026-12-30 まで「よくある質問」「はじめての◯◯ガイド」「会期の言い直し」「編集方針の断り書き」を
+    全頁に付けていた。どれも上の表の言い直しか、どの頁でも同じ文で、頁ごとに違う文は全体の約2割しか
+    無かった(AdSense は 2026-09-27 に「有用性の低いコンテンツ」で不承認)。この回にしか無いものだけを残す。
+    """
+    return make_series_history(ev, ctx) + make_venue_history(ev, ctx)
 
 def build_context(events):
-    """全イベント横断の事前計算: シリーズ・会場・統計。"""
-    from datetime import timezone as _tz, timedelta as _td
-    today = datetime.now(_tz(_td(hours=9))).strftime('%Y-%m-%d')
-
-    series = {}
-    venues = {}
-    venue_labels = {}
-    pref_counts = {}
-    cat_counts = {}
-    free_n = 0
-    admission_known = 0
+    """全イベント横断の事前計算: シリーズ・会場・地域ごとの開催予定の数。"""
+    from collections import Counter
+    today = sitelib.today_jst()
+    series, venues, venue_labels = {}, {}, {}
+    counts = Counter()
     for e in events:
         k = normalize_series_name(e.get('name'))
         if len(k) >= 4:
@@ -1444,39 +1150,12 @@ def build_context(events):
             vd = sitelib.venue_display(v)
             if vk not in venue_labels or len(vd) < len(venue_labels[vk]):
                 venue_labels[vk] = vd
-        p = e.get('prefecture')
-        if p:
-            pref_counts[p] = pref_counts.get(p, 0) + 1
-        c = detect_primary_category(e)
-        cat_counts[c] = cat_counts.get(c, 0) + 1
-        adm = (e.get('admission') or '')
-        if adm:
-            admission_known += 1
-            if sitelib.admission_is_free(adm):
-                free_n += 1
-
-    total = len(events) or 1
-    cat_pct = {c: round(100.0 * n / total) for c, n in cat_counts.items() if n >= 3}
-    ranked = sorted(pref_counts.items(), key=lambda x: -x[1])
-    pref_rank = {p: i + 1 for i, (p, _) in enumerate(ranked)}
-    free_pct = round(100.0 * free_n / admission_known) if admission_known >= 20 else None
-
-    return {
-        'events': events,
-        'today': today,
-        'series': series,
-        'venues': venues,
-        'venue_labels': venue_labels,
-        'stats': {
-            'pref_counts': pref_counts,
-            'pref_rank': pref_rank,
-            'cat_pct': cat_pct,
-            'free_pct': free_pct,
-        },
-    }
-
-
-
+        if is_upcoming(e, today):
+            counts[('pref', e.get('prefecture') or '')] += 1
+            counts[('region', e.get('region') or '')] += 1
+    return {'events': events, 'today': today, 'series': series, 'venues': venues,
+            'venue_labels': venue_labels, 'upcoming_counts': counts,
+            'vendors': sitelib.event_vendors(), 'shops': sitelib.shop_book(events), 'orgs': sitelib.organizer_pages(events)}
 
 
 # --- インラインSVGアイコン (モノクロ・16px・currentColor) ---

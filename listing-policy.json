@@ -1,6 +1,6 @@
 {
  "_note": "掲載基準の機械可読版。agave-event-update が判断に使う。about.html の掲載基準と整合させること。ここに書いていない類型に出会ったときだけ pending-judgments に積む(同じ問いを繰り返し人間に投げないため)。",
- "updated": "2026-12-27",
+ "updated": "2026-12-30",
  "primarySource": {
   "rule": "主催者の公式サイト・公式SNSに当該回の告知があることを必須とする",
   "insufficient": [
@@ -399,5 +399,12 @@
     "request": "問い合わせフォーム 2026/11/30 23:11:16 記事の削除"
    }
   ]
+ },
+ "vendorOptOut": {
+  "rule": "回の頁の出店者一覧と店の頁(/shop/)から外してほしいと店に言われたら、handle を handles に足す。以後の巡回でも載らない",
+  "handles": [],
+  "decided": "2026-12-30",
+  "how": "handles に Instagram の handle(@なし、小文字)を足して push する。次のビルドで回の頁の一覧と店の頁から消える。event-vendors.json は手で直さない",
+  "personal": "愛好会の催しに handle だけで並ぶ個人の出品者には、店の頁を作らない(sitelib.shop_url)。人の名前に見える店名は extract-vendors.py が落とす"
  }
 }

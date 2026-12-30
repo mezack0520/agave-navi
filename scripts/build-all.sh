@@ -45,6 +45,8 @@ python3 scripts/test-weekend.py
 # 写していない回は監視下にすら入らない(2026-09-20 時点で95件あった)。
 python3 scripts/sync-instagram-ids.py
 
+python3 scripts/extract-vendors.py || echo "::warning::extract-vendors.py が失敗しました"
+
 python3 build-detail-pages.py
 python3 scripts/build-guides.py
 python3 scripts/build-static-html.py

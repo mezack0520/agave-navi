@@ -13,6 +13,8 @@
   if (!AFFILIATE_ENABLED) return;
 
   var DISPLAY_COUNT = 3;
+  // 札の中の小さいボタンに出す店の名前
+  var SHORT = { amazon: 'Amazon', rakuten: '楽天', yahoo: 'Yahoo!' };
   var ICONS = {
     pot:   '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
     soil:  '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 20h18"/><path d="M5 20c1.2-4.8 3.8-8 7-8s5.8 3.2 7 8"/><path d="M9.5 16.5h.01M12 14.8h.01M14.5 16.8h.01"/></svg>',
@@ -453,76 +455,53 @@
       + '</h3><span class="aff-pr">PR</span></div>'
       + '<a class="aff-mercari-btn" href="' + mer.url + '" target="_blank" rel="noopener sponsored" data-shop="mercari">'
       + 'メルカリで「' + mer.keyword + '」の' + (sold ? '相場' : '出品') + 'を見る</a>'
-      + (sold ? '<p class="aff-mercari-note">売り切れた株の値段は、会場で値札を見るときの目安になります</p>' : '')
       + '</div>';
   }
 
+  // 資材は横に送る札で出す(2026-12-30)。縦に並べて店のボタンを1つずつ積んでいたときは、
+  // スマホの詳細頁で高さ約1,200px を占めていた。札1枚に商品1点と、他店の小さいボタン
   function render(data, el, guideSlug, heading, items, mer) {
     if (!items.length) return;
     var aspConfig = data.asp || {};
-
-    var title = heading || (guideSlug ? 'この記事で使う道具・資材' : '株を持ち帰る前に揃えるもの');
-    var desc = guideSlug
-      ? '本文で触れた資材を各ショップで探せます'
-      : '当日の運搬と、帰宅後の植え替え・発根管理で必要になるもの';
-
-    var html = (mer ? mercariRow(mer) : '')
-             + '<div class="aff-head"><h3>' + title + '</h3>'
-             + '<span class="aff-pr">PR</span></div>';
-    html += '<p class="affiliate-desc">' + desc + '</p>';
-    html += '<div class="affiliate-links">';
-
     var products = data._products || {};
+    var title = heading || (guideSlug ? 'この記事で使う道具・資材' : '株を持ち帰る前に揃えるもの');
 
     function shopButtons(links) {
-      // 先頭(Amazon)を主動線にする。実測でAmazonだけが売れている
-      // (2026-08-24: 過去30日 Amazon 14クリック/5点/¥214、楽天 16クリック/0件/¥0)。
-      return '<div class="aff-shop-btns">' + links.map(function (asp, i) {
+      // Amazon だけ塗る(CSS)。2026-12 の30日で Amazon 58クリック・10点・¥594、楽天 52クリック・2件・¥224
+      return '<div class="aff-shop-btns">' + links.map(function (asp) {
         return '<a href="' + asp.url + '" target="_blank" rel="noopener sponsored"'
-          + ' class="aff-shop-btn' + (i === 0 ? ' is-primary' : '') + '"'
-          + ' data-shop="' + asp.key + '">' + asp.label + 'で探す</a>';
+          + ' class="aff-shop-btn" data-shop="' + asp.key + '" aria-label="' + asp.label + 'で探す">'
+          + (SHORT[asp.key] || asp.label) + '</a>';
       }).join('') + '</div>';
     }
 
+    var html = (mer ? mercariRow(mer) : '')
+      + '<div class="aff-head"><h3>' + title + '</h3><span class="aff-pr">PR</span></div>'
+      + '<div class="affiliate-links">';
     items.forEach(function (item) {
-      var aspLinks = buildAspLinks(item.keyword, aspConfig);
-      if (!aspLinks.length) return;
-
-      // 実商品カード: 画像・商品名・価格。価格は取得時点である旨を添える
+      var links = buildAspLinks(item.keyword, aspConfig);
+      if (!links.length) return;
       var p = products[item.keyword];
       if (p && p.image && p.url) {
-        html += '<div class="affiliate-item">';
-        html += '<a class="rk-card" href="' + p.url + '" target="_blank" rel="noopener sponsored" data-shop="rakuten">';
-        html += '<img class="rk-card-img" src="' + p.image + '" alt="" loading="lazy"'
-             +  ' referrerpolicy="no-referrer-when-downgrade"'
-             +  ' onerror="this.style.visibility=\'hidden\'">';
-        html += '<span class="rk-card-body">';
-        html += '<span class="rk-card-why">' + item.label + '</span>';
-        html += '<span class="rk-card-name">' + p.name + '</span>';
-        html += '<span class="rk-card-meta">';
-        if (p.price) html += '<span class="rk-card-price">' + Number(p.price).toLocaleString('ja-JP') + '円</span>';
-        if (p.reviewCount) html += '<span class="rk-card-rev">レビュー' + p.reviewCount + '件</span>';
-        html += '<span class="rk-card-shop">楽天市場</span>';
-        html += '</span></span></a>';
-        // 楽天以外(Amazon / Yahoo!ショッピング)も残す。
-        // カードだけ出して他店リンクを消していたのは実装漏れ。
-        var others = aspLinks.filter(function (a) { return a.key !== 'rakuten'; });
-        if (others.length) html += shopButtons(others);
-        html += '</div>';
+        // 実商品。画像と価格は楽天のデータなので、行き先も楽天にそろえる(APIの規約)
+        html += '<div class="affiliate-item">'
+          + '<a class="rk-card" href="' + p.url + '" target="_blank" rel="noopener sponsored" data-shop="rakuten">'
+          + '<img class="rk-card-img" src="' + p.image + '" alt="" loading="lazy"'
+          + ' referrerpolicy="no-referrer-when-downgrade" onerror="this.style.visibility=\'hidden\'">'
+          + '<span class="rk-card-body"><span class="rk-card-why">' + item.label + '</span>'
+          + '<span class="rk-card-meta">'
+          + (p.price ? '<span class="rk-card-price">' + Number(p.price).toLocaleString('ja-JP') + '円</span>' : '<span></span>')
+          + '<span class="rk-card-shop">楽天市場</span></span></span></a>'
+          + shopButtons(links.filter(function (a) { return a.key !== 'rakuten'; }))
+          + '</div>';
         return;
       }
-
-      // 商品が取れなかった行。カード行と見た目を揃え、店は全部ボタンで並べる。
-      html += '<div class="affiliate-item">';
-      html += '<div class="aff-row aff-row-plain">';
-      html += '<span class="affiliate-icon">' + (ICONS[item.icon] || ICONS.plant) + '</span>';
-      html += '<span class="aff-row-body">';
-      html += '<span class="affiliate-item-label">' + item.label + '</span>';
-      html += '</span></div>';
-      html += shopButtons(aspLinks);
-      html += '</div>';
+      // 商品が取れなかった札。絵の代わりに印を置き、店は全部ボタンで並べる
+      html += '<div class="affiliate-item"><div class="rk-card">'
+        + '<span class="affiliate-icon">' + (ICONS[item.icon] || ICONS.plant) + '</span>'
+        + '<span class="rk-card-body"><span class="rk-card-why">' + item.label + '</span></span></div>'
+        + shopButtons(links) + '</div>';
     });
-
     html += '</div>';
 
     // 枠の注記。Amazon の「アソシエイトとして…」の表記はサイト共通のフッターが持つ
@@ -531,15 +510,10 @@
     if (aspConfig.rakuten) notices.push('楽天アフィリエイト');
     if (aspConfig.yahoo && aspConfig.yahoo.sid && aspConfig.yahoo.pid) notices.push('バリューコマース');
     if (mer) notices.push('メルカリアンバサダー');
-    var priceShown = items.some(function (it) {
-      var p = (data._products || {})[it.keyword];
-      return p && p.image && p.url && p.price;
-    });
-    if (priceShown) {
-      notices.unshift('価格・在庫は表示時点のものではなく取得時点のためリンク先をご確認ください');
+    if (items.some(function (it) { var p = products[it.keyword]; return p && p.image && p.url && p.price; })) {
+      notices.unshift('価格は取得時点のもの');
     }
     html += '<p class="affiliate-notice">※ ' + notices.join(' / ') + '</p>';
-
     el.innerHTML = html;
   }
 
@@ -563,7 +537,6 @@
       var placement = a.classList.contains('rk-card') ? 'product_card'
                     : a.closest('.aff-bar') ? 'sticky_bar'
                     : a.classList.contains('aff-mercari-btn') ? 'mercari_row'
-                    : a.classList.contains('is-primary') ? 'primary_button'
                     : 'shop_button';
       try {
         window.gtag('event', 'affiliate_click', {
