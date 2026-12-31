@@ -1605,6 +1605,32 @@
    },
    "reverted": false,
    "revert": false
+  },
+  {
+   "id": "template:events@2026-12-31",
+   "action": "template:events",
+   "type": "template",
+   "page": "/events/",
+   "takenOn": "2026-12-31",
+   "change": "開催予定の110回に「当日の案内」の節、97回に概要の2段落目を足し、検索結果の説明文に「整理券・駐車場の案内あり。」を添えた。シリーズの無い74頁に同じ主催のイベントの一覧。題名は変えていない",
+   "verdict": "waiting",
+   "final": false,
+   "before": {
+    "days": 28,
+    "clicks": 1998,
+    "impressions": 29711,
+    "ctr": 0.0672,
+    "position": 6.9
+   },
+   "after": {
+    "days": 0,
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": null,
+    "position": null
+   },
+   "reverted": false,
+   "revert": false
   }
  ],
  "typeFactors": {
