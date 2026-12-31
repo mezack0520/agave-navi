@@ -1954,10 +1954,12 @@
   {
    "date": "2027-01-01",
    "urgent": {
+    "venue_key_split": 1,
     "time_vs_organizer_post": 1
    },
    "info": {
-    "coverage_gaps": 1,
+    "series_organizer_ig_missing": 1,
+    "coverage_gap_stale": 1,
     "organizer_unlisted_dates": 4,
     "eyecatch_candidates_pending": 1,
     "recruit_unread": 1,
@@ -1968,13 +1970,13 @@
     "thin_archived": 49,
     "upcoming_with_image": 119,
     "events_with_image": 582,
-    "upcoming_no_image": 134,
+    "upcoming_no_image": 142,
     "ongoing_events": 6,
     "workflow_secrets": 7,
-    "eyecatch_backlog": 134
+    "eyecatch_backlog": 142
    },
-   "events": 1070,
-   "upcoming": 253
+   "events": 1078,
+   "upcoming": 261
   }
  ]
 }
