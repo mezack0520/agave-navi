@@ -58,6 +58,11 @@
     .guide-body td:first-child{overflow-wrap:anywhere}
     .guide-body th,.guide-body td{border:1px solid #e0e0e0;padding:.4rem .55rem;vertical-align:top;text-align:left;word-break:keep-all;overflow-wrap:break-word}
     .guide-body th{background:#f6f6f1;font-weight:700;white-space:nowrap}
+    .guide-body .guide-bars{margin:1rem 0;font-size:.92rem;line-height:1.5}
+    .guide-body .guide-bars th,.guide-body .guide-bars td{border:0;background:none;padding:.24rem .5rem .24rem 0;vertical-align:middle}
+    .guide-body .guide-bars th{width:1%;font-weight:600;white-space:nowrap}
+    .guide-body .guide-bars td:last-child{width:1%;padding-right:0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .guide-bars .gb span{display:block;height:12px;min-width:1px;background:#3e7d62;border-radius:0 4px 4px 0}
     .guide-photo{margin:1.3rem 0}
     .guide-photo img{display:block;width:100%;height:auto;border-radius:6px;background:#f3f3ee}
     .guide-photo figcaption{font-size:.84rem;line-height:1.7;color:#666;margin:.45rem 0 0}
@@ -114,8 +119,8 @@
       <a href="/ikitai.html" class="nav-ikitai-link"><svg class="ikitai-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> 行きたいリスト</a>
     </div>
   </nav>
-  <script src="/nav.js?v=20261230b" defer></script>
-  <script src="/outbound.js?v=20261230b" defer></script>
+  <script src="/nav.js?v=20261231a" defer></script>
+  <script src="/outbound.js?v=20261231a" defer></script>
   <div class="crumb-bar">
     <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span class="pref-sep" aria-hidden="true">&gt;</span><a href="/guides/">植物ガイド</a><span class="pref-sep" aria-hidden="true">&gt;</span><span class="crumb-current">ベアルート株の発根管理: イベントで買った抜き苗を枯らさない手順</span></nav>
     <form class="search-field" action="/" method="get" role="search"><input type="search" name="q" placeholder="イベント名・会場で検索" aria-label="イベントを検索"></form>
@@ -153,16 +158,16 @@
 <h2 id="手順2-植え込み-用土は-無機質・小粒">手順2: 植え込み — 用土は「無機質・小粒」</h2>
 <p>発根管理の用土は<strong>清潔で水はけのよい無機質用土</strong>が基本です。</p>
 <ul>
-<li>例: <a class="aff-inline" href="https://www.amazon.co.jp/s?k=%E6%97%A5%E5%90%91%E5%9C%9F%20%E5%B0%8F%E7%B2%92%20%E5%9C%92%E8%8A%B8&tag=aganavi-22" target="_blank" rel="noopener sponsored">日向土(小粒)<span class="aff-inline-pr">PR</span></a>単用、または赤玉土(小粒)+軽石やパーライトのブレンド</li>
+<li>例: <a class="aff-inline" data-shop="amazon" href="https://www.amazon.co.jp/s?k=%E6%97%A5%E5%90%91%E5%9C%9F%20%E5%B0%8F%E7%B2%92%20%E5%9C%92%E8%8A%B8&tag=aganavi-22" target="_blank" rel="noopener sponsored">日向土(小粒)<span class="aff-inline-pr">PR</span></a>単用、または赤玉土(小粒)+軽石やパーライトのブレンド</li>
 <li>腐葉土や堆肥など有機質を多く含む土は、未発根段階では雑菌リスクが上がるため避けます</li>
-<li>鉢は株のサイズに対して<strong>小さめ</strong>を選びます(過湿防止)。<a class="aff-inline" href="https://www.amazon.co.jp/s?k=%E3%83%97%E3%83%AC%E3%82%B9%E3%83%86%E3%83%A9%20%E9%89%A2%20%E3%82%B9%E3%83%AA%E3%83%83%E3%83%88&tag=aganavi-22" target="_blank" rel="noopener sponsored">プレステラなどのスリット鉢<span class="aff-inline-pr">PR</span></a>が定番です</li>
+<li>鉢は株のサイズに対して<strong>小さめ</strong>を選びます(過湿防止)。<a class="aff-inline" data-shop="amazon" href="https://www.amazon.co.jp/s?k=%E3%83%97%E3%83%AC%E3%82%B9%E3%83%86%E3%83%A9%20%E9%89%A2%20%E3%82%B9%E3%83%AA%E3%83%83%E3%83%88&tag=aganavi-22" target="_blank" rel="noopener sponsored">プレステラなどのスリット鉢<span class="aff-inline-pr">PR</span></a>が定番です</li>
 </ul>
 <p>植え込みは、株元が用土に軽く触れる程度の浅植えにし、ぐらつくようなら支柱やワイヤーで固定します。<strong>株が動くと出始めた根が切れる</strong>ため、固定は重要です。</p>
 <h2 id="手順3-置き場所と水やり-明るい日陰・やや乾き気味">手順3: 置き場所と水やり — 「明るい日陰・やや乾き気味」</h2>
 <ul>
 <li>置き場所: 直射日光の当たらない<strong>明るい日陰</strong>。風通しがよいこと(屋内ならサーキュレーター)</li>
 <li>水やり: 植え込み直後に軽く湿らせたら、その後は<strong>用土の表面が乾いたら軽く湿らす程度</strong>を維持します。常時ベチャベチャは腐敗、完全な乾燥放置は発根スイッチが入らない、の中間を狙います</li>
-<li>温度: 25〜30℃を安定維持。屋外なら初夏〜夏、室内なら<a class="aff-inline" href="https://www.amazon.co.jp/s?k=%E5%9C%92%E8%8A%B8%20%E3%83%92%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%9E%E3%83%83%E3%83%88%20%E8%82%B2%E8%8B%97&tag=aganavi-22" target="_blank" rel="noopener sponsored">ヒーターマット<span class="aff-inline-pr">PR</span></a>の併用が有効です</li>
+<li>温度: 25〜30℃を安定維持。屋外なら初夏〜夏、室内なら<a class="aff-inline" data-shop="amazon" href="https://www.amazon.co.jp/s?k=%E5%9C%92%E8%8A%B8%20%E3%83%92%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%9E%E3%83%83%E3%83%88%20%E8%82%B2%E8%8B%97&tag=aganavi-22" target="_blank" rel="noopener sponsored">ヒーターマット<span class="aff-inline-pr">PR</span></a>の併用が有効です</li>
 </ul>
 <p>発根前の株に強光は不要です。光合成を頑張らせるより、<strong>体力の消耗を抑えて根に集中させる</strong>イメージで管理します。</p>
 <h2 id="手順4-発根確認-引き抜かずに見極める">手順4: 発根確認 — 引き抜かずに見極める</h2>
@@ -177,9 +182,9 @@
 <h2 id="発根の記録-炭の粒で管理したオリザバ">発根の記録 — 炭の粒で管理したオリザバ</h2>
 <p>用土に植えずに発根させる方法もあります。五反田の<a href="/organizer/isij_taniku/">ビッグバザール</a>で買ったオリザバの子株は、次の手順で1週間足らずのうちに発根しました。2025年10月の記録です。</p>
 <ol>
-<li>根元に発根促進剤の<a class="aff-inline" href="https://www.amazon.co.jp/s?k=%E3%83%AB%E3%83%BC%E3%83%88%E3%83%B3%20%E7%99%BA%E6%A0%B9%E4%BF%83%E9%80%B2%E5%89%A4&tag=aganavi-22" target="_blank" rel="noopener sponsored">ルートン<span class="aff-inline-pr">PR</span></a>を塗る</li>
-<li>ガラスの器に、炭の粒の<a class="aff-inline" href="https://www.amazon.co.jp/s?k=%E3%83%81%E3%83%A3%E3%82%B3%E3%83%9C%E3%83%BC%E3%83%AB%20%E7%82%AD%20%E6%B0%B4%E8%80%95%E6%A0%BD%E5%9F%B9&tag=aganavi-22" target="_blank" rel="noopener sponsored">チャコボール<span class="aff-inline-pr">PR</span></a>を入れて株を置く</li>
-<li>薄めた<a class="aff-inline" href="https://www.amazon.co.jp/s?k=%E3%83%A1%E3%83%8D%E3%83%87%E3%83%BC%E3%83%AB%20%E6%A4%8D%E7%89%A9%E6%B4%BB%E5%8A%9B%E7%B4%A0&tag=aganavi-22" target="_blank" rel="noopener sponsored">メネデール<span class="aff-inline-pr">PR</span></a>で湿らせる</li>
+<li>根元に発根促進剤の<a class="aff-inline" data-shop="amazon" href="https://www.amazon.co.jp/s?k=%E3%83%AB%E3%83%BC%E3%83%88%E3%83%B3%20%E7%99%BA%E6%A0%B9%E4%BF%83%E9%80%B2%E5%89%A4&tag=aganavi-22" target="_blank" rel="noopener sponsored">ルートン<span class="aff-inline-pr">PR</span></a>を塗る</li>
+<li>ガラスの器に、炭の粒の<a class="aff-inline" data-shop="amazon" href="https://www.amazon.co.jp/s?k=%E3%83%81%E3%83%A3%E3%82%B3%E3%83%9C%E3%83%BC%E3%83%AB%20%E7%82%AD%20%E6%B0%B4%E8%80%95%E6%A0%BD%E5%9F%B9&tag=aganavi-22" target="_blank" rel="noopener sponsored">チャコボール<span class="aff-inline-pr">PR</span></a>を入れて株を置く</li>
+<li>薄めた<a class="aff-inline" data-shop="amazon" href="https://www.amazon.co.jp/s?k=%E3%83%A1%E3%83%8D%E3%83%87%E3%83%BC%E3%83%AB%20%E6%A4%8D%E7%89%A9%E6%B4%BB%E5%8A%9B%E7%B4%A0&tag=aganavi-22" target="_blank" rel="noopener sponsored">メネデール<span class="aff-inline-pr">PR</span></a>で湿らせる</li>
 </ol>
 <p>根の出具合が見えるので、株を抜いて確かめる必要がありません。</p>
 <figure class="guide-photo guide-photo--one"><picture><source type="image/webp" srcset="/images/plants/orizaba.webp"><img src="/images/plants/orizaba.jpg" alt="黒い鉢に植えた、黄色い覆輪のアガベ オリザバの子株" width="1200" height="1200" loading="lazy" style="object-position:50% 55%" decoding="async"></picture><figcaption>鉢に植えたオリザバの子株。</figcaption></figure>
@@ -243,6 +248,6 @@
     </div>
     <svg class="svg-sprite" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden"><symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol></svg>
   </footer>
-  <script src="../affiliate.js?v=20261230b"></script>
+  <script src="../affiliate.js?v=20261231a"></script>
 </body>
 </html>

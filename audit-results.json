@@ -1,5 +1,5 @@
 {
-  "total": 1040,
+  "total": 1041,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -702,6 +702,13 @@
       "note": "scripts/import-photo.py で取り込み直し、images/plants/ を一緒に push する",
       "severity": "urgent"
     },
+    "guide_heading_lost": {
+      "title": "ガイドの見出しが消えた",
+      "count": 0,
+      "items": [],
+      "note": "元の見出しに戻す。言い換えもしない(中身は変えてよい)。分かって消したなら14日で消える",
+      "severity": "urgent"
+    },
     "dead_guide_links": {
       "title": "詳細ページから貼っているガイドが存在しない",
       "count": 0,
@@ -717,7 +724,7 @@
       "severity": "urgent"
     },
     "js_version_drift": {
-      "title": "JS版数が正規値(20261230b)と違う/付いていないページ",
+      "title": "JS版数が正規値(20261231a)と違う/付いていないページ",
       "count": 0,
       "items": [],
       "note": "版数なしだとJSの変更がキャッシュを越えず届かない",
@@ -811,7 +818,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 5 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た(親が手元に無い 1 件は判定していない)",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -1782,6 +1789,15 @@
       "count": 0,
       "items": [],
       "note": "変更を元の文言に戻し、scripts/search-demand.py --revert <id> で記録する(プレイブック §6 の 3)",
+      "severity": "urgent"
+    },
+    "search_page_drop": {
+      "title": "検索から来る人が急に減った頁",
+      "count": 1,
+      "items": [
+        "/pref/ibaraki/: 1日2.0→0.3人(サイト全体は55%)"
+      ],
+      "note": "減り始めた日の前後にその頁の題名・見出し・冒頭が変わっていないか git log で見る。変わっていたら元に戻す。変わっていなければ noindex・canonical・リンク切れと、Search Console の URL 検査を見る",
       "severity": "urgent"
     },
     "page_weight_over": {
