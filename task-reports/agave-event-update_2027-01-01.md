@@ -20,7 +20,7 @@ daily(06:32〜06:41)の完了を待ってから反映した。
 - coverage-gaps: errors 0、候補 1件(掲載)。truncatedUnresolved 6件は対象外か見送り済み(TaiShoDo の初売り)
 - scan-organizer-posts: 202投稿を読んだ
 - LEAFLA 記事番号: 一覧の右端は 8524 で前日から動いていない
-- Google 検索 19本: 中止・延期 1月と2月ほか。掲載済みの回の中止は無い
+- Google 検索 23本: 中止・延期 1月と2月ほか。掲載済みの回の中止は無い
 - 千葉県柏市の多肉イベント(1/9〜11)は取り下げ名簿の主催の告知なので扱わない
 - 主催を API で読めない直前の回: @nb_garden2015、@ta2qlo、@yu_taniku_、@sekaijunosizuku の最新の告知は開催の案内。@artplantswork の投稿一覧に中止の告知は見当たらない。矢吹町の多肉植物展は主催の IG が無く確かめていない
 - search-demand: 「カワシマ種苗 イベント」1件。次の回は掲載済みなので変更なし
