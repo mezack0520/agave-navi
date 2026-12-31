@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-31 14:36 JST",
+ "generated": "2027-01-01 06:40 JST",
  "description": "events.jsonから自動導出されるウォッチ対象。このファイルは手動編集しない(毎日のビルドで再生成)。手で足したい主催は watch-seeds.json に書く(掲載実績が無い主催がウォッチに入る唯一の経路)。",
  "stats": {
   "igAccounts": 522,
   "awaitingNextEdition": 666,
   "officialSiteCandidates": 94,
   "unresolvedIgHandles": 0,
-  "igNeedsBrowser": 144,
+  "igNeedsBrowser": 164,
   "igDead": 10
  },
  "igAccounts": [
@@ -928,7 +928,7 @@
    "lastEventDate": "2027-06-19",
    "hasUpcoming": true,
    "priority": 0,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "aichinn_syokusai",
@@ -1038,7 +1038,7 @@
    "lastEventDate": "2026-12-20",
    "hasUpcoming": false,
    "priority": 1,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "sapporo.cactus.club",
@@ -1108,7 +1108,7 @@
    "lastEventDate": "2026-08-08",
    "hasUpcoming": false,
    "priority": 1,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "aobouzu_caudex",
@@ -1508,7 +1508,7 @@
    "lastEventDate": "2026-11-29",
    "hasUpcoming": false,
    "priority": 1,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "tokimeki_marche",
@@ -1559,7 +1559,7 @@
    "lastEventDate": "2026-12-11",
    "hasUpcoming": false,
    "priority": 1,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "plant.guild",
@@ -1569,7 +1569,7 @@
    "lastEventDate": "2026-12-12",
    "hasUpcoming": false,
    "priority": 1,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "menosyama_official",
@@ -1589,7 +1589,7 @@
    "lastEventDate": "2026-12-19",
    "hasUpcoming": false,
    "priority": 1,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "thegarden_kouhoku.nt",
@@ -1599,7 +1599,7 @@
    "lastEventDate": "2026-12-19",
    "hasUpcoming": false,
    "priority": 1,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "driftwood.smokeywood",
@@ -1629,7 +1629,7 @@
    "lastEventDate": "2026-12-26",
    "hasUpcoming": false,
    "priority": 1,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "homwaka_pappa",
@@ -1649,7 +1649,7 @@
    "lastEventDate": "2026-12-27",
    "hasUpcoming": false,
    "priority": 1,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "ta2qlo",
@@ -1759,7 +1759,7 @@
    "lastEventDate": "2027-01-10",
    "hasUpcoming": true,
    "priority": 1,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "lilwalilwa",
@@ -1869,7 +1869,7 @@
    "lastEventDate": "2027-01-27",
    "hasUpcoming": true,
    "priority": 1,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "yamaharu_engei",
@@ -1899,7 +1899,7 @@
    "lastEventDate": "2027-01-30",
    "hasUpcoming": true,
    "priority": 1,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "makeman_official",
@@ -2215,7 +2215,7 @@
    "priority": 1,
    "source": "seed",
    "seedWhy": "会場 @minaterrace_tochigi の側には 2026-12-20 の中止の告知が出ず、こちらにだけ出た",
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "lia_kumamoto",
@@ -2332,7 +2332,7 @@
    "lastEventDate": "2026-04-18",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "yamaguchi.plants.market",
@@ -2444,7 +2444,7 @@
    "lastEventDate": "2026-06-13",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "maebashi_park",
@@ -2464,7 +2464,7 @@
    "lastEventDate": "2026-06-13",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "kominkasaboten",
@@ -2786,7 +2786,7 @@
    "lastEventDate": "2026-08-02",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "life_circle_world",
@@ -2946,7 +2946,7 @@
    "lastEventDate": "2026-09-05",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "hawo_fes",
@@ -2986,7 +2986,7 @@
    "lastEventDate": "2026-09-06",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "greennuts_yokohama",
@@ -3016,7 +3016,7 @@
    "lastEventDate": "2026-09-16",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "kinoco__inc",
@@ -3166,7 +3166,7 @@
    "lastEventDate": "2026-09-26",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "bba_e.w",
@@ -3186,7 +3186,7 @@
    "lastEventDate": "2026-09-26",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "nakayama.engei",
@@ -3276,7 +3276,7 @@
    "lastEventDate": "2026-10-04",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "botanic_collection",
@@ -3346,7 +3346,7 @@
    "lastEventDate": "2026-10-10",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "tomitan.nouen",
@@ -3466,7 +3466,7 @@
    "lastEventDate": "2026-10-11",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "botany_wakayama",
@@ -3626,7 +3626,7 @@
    "lastEventDate": "2026-10-17",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "saikai.kawatana",
@@ -3636,7 +3636,7 @@
    "lastEventDate": "2026-10-17",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "mimosa_4161",
@@ -3686,7 +3686,7 @@
    "lastEventDate": "2026-10-18",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "jj.raider",
@@ -3716,7 +3716,7 @@
    "lastEventDate": "2026-10-18",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "plants_journey_osaka",
@@ -3856,7 +3856,7 @@
    "lastEventDate": "2026-10-24",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "gotosaboten",
@@ -3876,7 +3876,7 @@
    "lastEventDate": "2026-10-25",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "bizarreplants_days",
@@ -3926,7 +3926,7 @@
    "lastEventDate": "2026-10-25",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "ing.plants",
@@ -3946,7 +3946,7 @@
    "lastEventDate": "2026-10-25",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "gotouen5100",
@@ -3986,7 +3986,7 @@
    "lastEventDate": "2026-10-31",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "soraniwa_rakurakuen",
@@ -3996,7 +3996,7 @@
    "lastEventDate": "2026-10-31",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "qs_plant",
@@ -4006,7 +4006,7 @@
    "lastEventDate": "2026-10-31",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "odeplants",
@@ -4046,7 +4046,7 @@
    "lastEventDate": "2026-11-01",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "santaanagarden",
@@ -4056,7 +4056,7 @@
    "lastEventDate": "2026-11-01",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "succutochi",
@@ -4076,7 +4076,7 @@
    "lastEventDate": "2026-11-01",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "scene_nagaoka",
@@ -4086,7 +4086,7 @@
    "lastEventDate": "2026-11-01",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "tokiwapark.official",
@@ -4276,7 +4276,7 @@
    "lastEventDate": "2026-11-07",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "yatsushiro_to_mikuniya",
@@ -4416,7 +4416,7 @@
    "lastEventDate": "2026-11-15",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "rareplantsjapan2025",
@@ -4426,7 +4426,7 @@
    "lastEventDate": "2026-11-18",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "igashirakouen",
@@ -4446,7 +4446,7 @@
    "lastEventDate": "2026-11-20",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "succulentsnoel",
@@ -4506,7 +4506,7 @@
    "lastEventDate": "2026-11-21",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "noharaengei",
@@ -4526,7 +4526,7 @@
    "lastEventDate": "2026-11-21",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "bizmackie1115",
@@ -4606,7 +4606,7 @@
    "lastEventDate": "2026-11-22",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "medelu04",
@@ -4626,7 +4626,7 @@
    "lastEventDate": "2026-11-23",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "ryokuwakabu5525",
@@ -4826,7 +4826,7 @@
    "lastEventDate": "2026-12-05",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "botanical.tamba",
@@ -4876,7 +4876,7 @@
    "lastEventDate": "2026-12-06",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "handle": "tanitomo2022",
@@ -4906,7 +4906,7 @@
    "lastEventDate": "2026-12-12",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "arakawa_plants",
@@ -4966,7 +4966,7 @@
    "lastEventDate": "2026-12-12",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "daidara.plants",
@@ -5016,7 +5016,7 @@
    "lastEventDate": "2026-12-13",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "botanical_mafia",
@@ -5046,7 +5046,7 @@
    "lastEventDate": "2026-12-13",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "handle": "togeshika_muffin",
@@ -5256,7 +5256,7 @@
    "lastEventDate": "2026-12-27",
    "hasUpcoming": false,
    "priority": 2,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   }
  ],
  "awaitingNextEdition": [
@@ -5265,7 +5265,7 @@
    "lastSlug": "succulent-wonderland-2nd-tatebayashi-2026-12",
    "lastDate": "2026-12-06",
    "lastEnd": "2026-12-06",
-   "monthsSinceLast": 0,
+   "monthsSinceLast": 1,
    "igHandle": "succulent_wonderland__",
    "officialUrl": "https://www.instagram.com/succulent_wonderland__/",
    "recurring": true,
@@ -5276,18 +5276,18 @@
    "lastSlug": "plant-guild-popup-vol6-fukuchiyama-2026-12",
    "lastDate": "2026-12-12",
    "lastEnd": "2026-12-12",
-   "monthsSinceLast": 0,
+   "monthsSinceLast": 1,
    "igHandle": "plant.guild",
    "officialUrl": "https://www.instagram.com/p/DfZ9NYNGj1H/",
    "recurring": true,
-   "apiStatus": "unchecked"
+   "apiStatus": "api"
   },
   {
    "series": "森の多肉園販売会 in 鹿児島",
    "lastSlug": "morino-tanikuen-hanbaikai-kagoshima-2026-12",
    "lastDate": "2026-12-13",
    "lastEnd": "2026-12-13",
-   "monthsSinceLast": 0,
+   "monthsSinceLast": 1,
    "igHandle": "morinotanikuen",
    "officialUrl": "https://www.instagram.com/p/DfpDvpun4iI/",
    "recurring": true,
@@ -5298,7 +5298,7 @@
    "lastSlug": "lahaina-rahachu-christmas-2026-12",
    "lastDate": "2026-12-13",
    "lastEnd": "2026-12-13",
-   "monthsSinceLast": 0,
+   "monthsSinceLast": 1,
    "igHandle": "lahainagarden",
    "officialUrl": "https://www.instagram.com/p/DgN7zTtkgiG/",
    "recurring": true,
@@ -5309,7 +5309,7 @@
    "lastSlug": "isij-tokyo-reikai-2026-12-20",
    "lastDate": "2026-12-20",
    "lastEnd": "2026-12-20",
-   "monthsSinceLast": 0,
+   "monthsSinceLast": 1,
    "igHandle": "isij_taniku",
    "officialUrl": "http://isij.net/event",
    "recurring": true,
@@ -5320,7 +5320,7 @@
    "lastSlug": "honwaka-pappa-4th-2026-12",
    "lastDate": "2026-12-27",
    "lastEnd": "2026-12-27",
-   "monthsSinceLast": 0,
+   "monthsSinceLast": 1,
    "igHandle": "homwaka_pappa",
    "officialUrl": "https://www.instagram.com/homwaka_pappa/",
    "recurring": true,
@@ -5331,7 +5331,7 @@
    "lastSlug": "botanical-botanical-osaka-2026-10",
    "lastDate": "2026-10-31",
    "lastEnd": "2026-11-01",
-   "monthsSinceLast": 1,
+   "monthsSinceLast": 2,
    "igHandle": "botanical.botanical",
    "officialUrl": "https://www.instagram.com/p/DejXu0xJU4F/",
    "recurring": true,
@@ -5342,7 +5342,7 @@
    "lastSlug": "greensnap-marche-toyosu-2026-autumn",
    "lastDate": "2026-10-31",
    "lastEnd": "2026-11-01",
-   "monthsSinceLast": 1,
+   "monthsSinceLast": 2,
    "igHandle": "greensnap.jp",
    "officialUrl": "https://greensnap.jp/event/events/greensnap-marche-%e8%b1%8a%e6%b4%b2-2026-autumn/",
    "recurring": true,
@@ -5353,7 +5353,7 @@
    "lastSlug": "kisarazu-engei-ichi-2026-11",
    "lastDate": "2026-11-08",
    "lastEnd": "2026-11-08",
-   "monthsSinceLast": 1,
+   "monthsSinceLast": 2,
    "igHandle": "chiba_c_and_s_association",
    "officialUrl": "https://www.instagram.com/p/De3GTqxGuq2/",
    "recurring": true,
@@ -5364,7 +5364,7 @@
    "lastSlug": "bizarre-plants-fair-brew-by-mstr-2026-11-08",
    "lastDate": "2026-11-08",
    "lastEnd": "2026-11-08",
-   "monthsSinceLast": 1,
+   "monthsSinceLast": 2,
    "igHandle": "brew_by_mstr",
    "officialUrl": "https://www.instagram.com/brew_by_mstr/",
    "recurring": true,
@@ -5375,7 +5375,7 @@
    "lastSlug": "hobby-plants-freaks-vol6-2026-11",
    "lastDate": "2026-11-14",
    "lastEnd": "2026-11-15",
-   "monthsSinceLast": 1,
+   "monthsSinceLast": 2,
    "igHandle": "nagasako_farm",
    "officialUrl": "https://www.instagram.com/p/DeG8M8dJZ8p/",
    "recurring": true,
@@ -5386,7 +5386,7 @@
    "lastSlug": "taniku-moromoro-vol16-2026-11",
    "lastDate": "2026-11-15",
    "lastEnd": "2026-11-15",
-   "monthsSinceLast": 1,
+   "monthsSinceLast": 2,
    "igHandle": "taniku_moromoro_ichiba",
    "officialUrl": "https://www.instagram.com/p/Ddkt_H6E9J-/",
    "recurring": true,
@@ -5397,7 +5397,7 @@
    "lastSlug": "nagoriba-naruto-uchinoumi-2026-11",
    "lastDate": "2026-11-21",
    "lastEnd": "2026-11-21",
-   "monthsSinceLast": 1,
+   "monthsSinceLast": 2,
    "igHandle": "nagomitaniku",
    "officialUrl": "https://www.instagram.com/p/DeWazGxEy7T/",
    "recurring": true,
@@ -5408,7 +5408,7 @@
    "lastSlug": "fuji-taniku-plants-marche-2026-11",
    "lastDate": "2026-11-21",
    "lastEnd": "2026-11-21",
-   "monthsSinceLast": 1,
+   "monthsSinceLast": 2,
    "igHandle": "fuji_taniku",
    "officialUrl": "https://www.instagram.com/p/DfVl1Stk4gY/",
    "recurring": true,
@@ -5419,7 +5419,7 @@
    "lastSlug": "isij-big-bazaar-2026-11-22",
    "lastDate": "2026-11-22",
    "lastEnd": "2026-11-22",
-   "monthsSinceLast": 1,
+   "monthsSinceLast": 2,
    "igHandle": "isij_taniku",
    "officialUrl": "http://isij.net/",
    "recurring": true,
@@ -5430,7 +5430,7 @@
    "lastSlug": "tanikudayo-zeninshugo-18th-fukuyama-2026-11",
    "lastDate": "2026-11-22",
    "lastEnd": "2026-11-22",
-   "monthsSinceLast": 1,
+   "monthsSinceLast": 2,
    "igHandle": "tanikudayo.zeninsyuugou",
    "officialUrl": "https://www.instagram.com/p/DeOqmcgmt5r/",
    "recurring": true,
@@ -5441,7 +5441,7 @@
    "lastSlug": "marutto-shokubutsu-fes-2026-11",
    "lastDate": "2026-11-21",
    "lastEnd": "2026-11-22",
-   "monthsSinceLast": 1,
+   "monthsSinceLast": 2,
    "igHandle": "maruttomarche_chihika",
    "officialUrl": "https://www.instagram.com/maruttomarche_chihika/",
    "recurring": true,
@@ -5452,7 +5452,7 @@
    "lastSlug": "botanical-yokocho-senju-2026-11",
    "lastDate": "2026-11-22",
    "lastEnd": "2026-11-22",
-   "monthsSinceLast": 1,
+   "monthsSinceLast": 2,
    "igHandle": "botayoko",
    "officialUrl": null,
    "recurring": true,
@@ -5463,7 +5463,7 @@
    "lastSlug": "picnic-garden-vol27-plaza-hana-fukushima-2026-11",
    "lastDate": "2026-11-21",
    "lastEnd": "2026-11-22",
-   "monthsSinceLast": 1,
+   "monthsSinceLast": 2,
    "igHandle": "picnic.king.plants",
    "officialUrl": "https://www.instagram.com/picnic.king.plants/p/De0AmTFzhjY/",
    "recurring": true,
@@ -5474,7 +5474,7 @@
    "lastSlug": "plants-dive-vol6-tennoji-2026-11",
    "lastDate": "2026-11-22",
    "lastEnd": "2026-11-22",
-   "monthsSinceLast": 1,
+   "monthsSinceLast": 2,
    "igHandle": "plants_dive",
    "officialUrl": "https://www.instagram.com/plants_dive/",
    "recurring": true,
@@ -5485,7 +5485,7 @@
    "lastSlug": "kagoshima-volcano-market-vol4-2026-11",
    "lastDate": "2026-11-28",
    "lastEnd": "2026-11-28",
-   "monthsSinceLast": 1,
+   "monthsSinceLast": 2,
    "igHandle": "kagoshima_volcano_market",
    "officialUrl": "https://www.instagram.com/kagoshima_volcano_market/",
    "recurring": true,
@@ -5496,7 +5496,7 @@
    "lastSlug": "kanaoka-midori-marche-2026-11",
    "lastDate": "2026-11-25",
    "lastEnd": "2026-11-30",
-   "monthsSinceLast": 1,
+   "monthsSinceLast": 2,
    "igHandle": "yokoen_tk",
    "officialUrl": "https://www.instagram.com/p/De5creYzXjg/",
    "recurring": true,
@@ -5507,7 +5507,7 @@
    "lastSlug": "chinki-plants-flea-market-2026-10",
    "lastDate": "2026-10-04",
    "lastEnd": "2026-10-04",
-   "monthsSinceLast": 2,
+   "monthsSinceLast": 3,
    "igHandle": "unique_plants.community",
    "officialUrl": "https://www.instagram.com/p/DdELYx6nzjt/",
    "recurring": true,
@@ -5518,7 +5518,7 @@
    "lastSlug": "wako-jurin-unique-plants-2026-10",
    "lastDate": "2026-10-03",
    "lastEnd": "2026-10-04",
-   "monthsSinceLast": 2,
+   "monthsSinceLast": 3,
    "igHandle": null,
    "officialUrl": "https://www.seibu-green.co.jp/wako-jurin/event/2026090413142312984.html",
    "recurring": true,
@@ -5529,7 +5529,7 @@
    "lastSlug": "kadan-fes-2026-autumn",
    "lastDate": "2026-10-10",
    "lastEnd": "2026-10-10",
-   "monthsSinceLast": 2,
+   "monthsSinceLast": 3,
    "igHandle": null,
    "officialUrl": "https://fumakilla.jp/kadanlife/kadanfes/",
    "recurring": true,
@@ -5540,7 +5540,7 @@
    "lastSlug": "hanauchu-dream-garden-28th-2026-10",
    "lastDate": "2026-10-09",
    "lastEnd": "2026-10-11",
-   "monthsSinceLast": 2,
+   "monthsSinceLast": 3,
    "igHandle": "hanauchustaff",
    "officialUrl": "https://www.instagram.com/hanauchustaff/",
    "recurring": true,
@@ -5551,7 +5551,7 @@
    "lastSlug": "uomachi-botanical-night-market-2026-10",
    "lastDate": "2026-10-17",
    "lastEnd": "2026-10-18",
-   "monthsSinceLast": 2,
+   "monthsSinceLast": 3,
    "igHandle": null,
    "officialUrl": "https://uomachi-mirai.com/news/2026-10-17/",
    "recurring": true,
@@ -5562,7 +5562,7 @@
    "lastSlug": "nagasaki-bizarre-meetup-7th-2026-10",
    "lastDate": "2026-10-17",
    "lastEnd": "2026-10-18",
-   "monthsSinceLast": 2,
+   "monthsSinceLast": 3,
    "igHandle": "iwabaegarden",
    "officialUrl": "https://www.instagram.com/p/Dd75R5wAenM/",
    "recurring": true,
@@ -5573,7 +5573,7 @@
    "lastSlug": "sanpachi-taniku-hanbaikai-michinoeki-asaji-2026-10-17",
    "lastDate": "2026-10-17",
    "lastEnd": "2026-10-18",
-   "monthsSinceLast": 2,
+   "monthsSinceLast": 3,
    "igHandle": "38_ten_",
    "officialUrl": "https://www.threads.com/@38_ten_/post/Dd-Hh5mE5Iv",
    "recurring": true,
@@ -5584,7 +5584,7 @@
    "lastSlug": "plant-and-pot-vol16-2026-10",
    "lastDate": "2026-10-24",
    "lastEnd": "2026-10-25",
-   "monthsSinceLast": 2,
+   "monthsSinceLast": 3,
    "igHandle": "_and_plants",
    "officialUrl": "https://www.instagram.com/p/DdUkzhfzENs/",
    "recurring": true,
@@ -5595,7 +5595,7 @@
    "lastSlug": "dokidoki-ibaraki-taniku-sokubaikai-2026-10-25",
    "lastDate": "2026-10-25",
    "lastEnd": "2026-10-25",
-   "monthsSinceLast": 2,
+   "monthsSinceLast": 3,
    "igHandle": "dokidoki_ibaraki",
    "officialUrl": "https://www.instagram.com/p/Dd8wJMdDWl6/",
    "recurring": true,
@@ -5606,7 +5606,7 @@
    "lastSlug": "picnic-garden-vol25-2026-09",
    "lastDate": "2026-09-19",
    "lastEnd": "2026-09-19",
-   "monthsSinceLast": 3,
+   "monthsSinceLast": 4,
    "igHandle": "picnic.king.plants",
    "officialUrl": "https://www.instagram.com/picnic.king.plants/",
    "recurring": true,
@@ -5617,7 +5617,7 @@
    "lastSlug": "wi-wi-botanical-minokamo-2026-09",
    "lastDate": "2026-09-20",
    "lastEnd": "2026-09-20",
-   "monthsSinceLast": 3,
+   "monthsSinceLast": 4,
    "igHandle": "wi_wibotanical",
    "officialUrl": null,
    "recurring": true,
@@ -5628,7 +5628,7 @@
    "lastSlug": "our-plants-ver204-kyoto-2026-09",
    "lastDate": "2026-09-26",
    "lastEnd": "2026-09-26",
-   "monthsSinceLast": 3,
+   "monthsSinceLast": 4,
    "igHandle": "our_plants_commune",
    "officialUrl": "https://www.instagram.com/p/DdOntafTfau/",
    "recurring": true,
@@ -5639,7 +5639,7 @@
    "lastSlug": "myoko-taniku-market-15th-2026",
    "lastDate": "2026-09-27",
    "lastEnd": "2026-09-27",
-   "monthsSinceLast": 3,
+   "monthsSinceLast": 4,
    "igHandle": "_myoko_plants_market_",
    "officialUrl": "https://www.instagram.com/_myoko_plants_market_/",
    "recurring": true,
@@ -5650,18 +5650,18 @@
    "lastSlug": "sakura-night-marche-2026-08-08",
    "lastDate": "2026-08-08",
    "lastEnd": "2026-08-08",
-   "monthsSinceLast": 4,
+   "monthsSinceLast": 5,
    "igHandle": "sakura_shokubutsuen",
    "officialUrl": "https://www.instagram.com/sakura_shokubutsuen/",
    "recurring": true,
-   "apiStatus": "api"
+   "apiStatus": "unchecked"
   },
   {
    "series": "PLANT FREAKS vol.6",
    "lastSlug": "plant-freaks-vol6-2026-07",
    "lastDate": "2026-07-10",
    "lastEnd": "2026-07-11",
-   "monthsSinceLast": 5,
+   "monthsSinceLast": 6,
    "igHandle": "plant_fks",
    "officialUrl": "https://www.instagram.com/plant_fks/",
    "recurring": true,
@@ -5672,7 +5672,7 @@
    "lastSlug": "fuji-taniku-plants-marche-2026-06",
    "lastDate": "2026-06-27",
    "lastEnd": "2026-06-27",
-   "monthsSinceLast": 6,
+   "monthsSinceLast": 7,
    "igHandle": "fuji_taniku",
    "officialUrl": "https://www.instagram.com/fuji_taniku/",
    "recurring": true,
@@ -5683,7 +5683,7 @@
    "lastSlug": "sumi-no-engei-2026-05-09",
    "lastDate": "2026-05-09",
    "lastEnd": "2026-05-09",
-   "monthsSinceLast": 7,
+   "monthsSinceLast": 8,
    "igHandle": null,
    "officialUrl": null,
    "recurring": true,
@@ -5694,7 +5694,7 @@
    "lastSlug": "botanical-market-vol6-urasoe-2026",
    "lastDate": "2026-05-30",
    "lastEnd": "2026-05-31",
-   "monthsSinceLast": 7,
+   "monthsSinceLast": 8,
    "igHandle": null,
    "officialUrl": "https://makeman.co.jp/event/event-10904/",
    "recurring": true,
