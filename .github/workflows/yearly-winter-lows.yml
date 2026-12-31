@@ -1,0 +1,48 @@
+name: Yearly Winter Lows
+
+# 観測所ごとの最低気温を年に1度取り直す(2026-12-31)。前の年の値がそろう1月下旬に、
+# scripts/import-winter-lows.py が気象庁の「過去の気象データ検索」を1秒に1件より遅く読む(約920地点・30分ほど)。
+# 頁は翌朝の daily が新しい値で作り直す。失敗したら監査 winter_lows_stale が2月から知らせる。
+
+on:
+  schedule:
+    - cron: '30 17 25 1 *'    # 1月26日 02:30 JST
+  workflow_dispatch:
+
+concurrency:
+  group: events-write
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  lows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+
+      - name: Install deps
+        run: pip install -q pillow
+
+      - name: Collect
+        run: |
+          python3 scripts/import-winter-lows.py --self-test
+          python3 scripts/import-winter-lows.py
+          python3 scripts/wintertool.py --self-test
+          python3 scripts/wintertool.py --share
+
+      - name: Commit
+        run: |
+          if [ -n "$(git status --porcelain guides_content/winter_lows.json)" ]; then
+            git add guides_content/winter_lows.json images/agave-outdoor-map.jpg
+            bash scripts/ci-push.sh "data: 観測所の最低気温を新しい年まで取り直す"
+          else
+            echo "変更なし"
+          fi

@@ -1764,6 +1764,20 @@ def main():
         [f'{_s}: 「{_h}」({_d})' for _s, _g in sorted(_guide_book.items()) for _h, _d in (_g.get('lost') or {}).items()],
         '元の見出しに戻す。言い換えもしない(中身は変えてよい)。分かって消したなら14日で消える')
 
+    # 10g. 地植えできる地域と品種の頁。分け方と地図の座標が Python と JS の両方にあり、片方だけ直すと、
+    #      選び直した瞬間に表示が変わる。気温は年に1度、前の年の値がそろってから取り直す
+    _wt = subprocess.run([sys.executable, rp('scripts', 'wintertool.py'), '--self-test'], capture_output=True, text=True)
+    _wt_bad = [(_wt.stdout or _wt.stderr).strip()[-300:]] if _wt.returncode else []
+    if not os.path.exists(rp('images', 'agave-outdoor-map.jpg')):
+        _wt_bad.append('images/agave-outdoor-map.jpg が無い(python3 scripts/wintertool.py --share で作る)')
+    add('winter_tool_broken', '地植えできる地域と品種の頁の道具が壊れている', _wt_bad,
+        'python3 scripts/wintertool.py --self-test の出力を見て、wintertool.py と winter-tool.js を同じ規則に直す')
+    _wt_last = ((load_json(rp('guides_content', 'winter_lows.json'), {}) or {}).get('years') or [0, 0])[1]
+    add('winter_lows_stale', '観測所の最低気温が1年より古い',
+        [f'{_wt_last}年まで'] if today_s[5:] >= '02-01' and _wt_last < int(today_s[:4]) - 1 else [],
+        'yearly-winter-lows.yml(1月26日)が失敗している。Actions の記録を見て、手で回すなら python3 scripts/import-winter-lows.py と python3 scripts/wintertool.py --share',
+        severity='info')
+
     # 11. ガイド記事リンクの死活(詳細ページから貼っているガイド)。
     # 詳細頁は guides_content の全原稿から選ぶ(2026-10-26 から。それまでは
     # build-detail-pages.py の手書きの表を正規表現で拾っていた)。頁が無いのは

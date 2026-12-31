@@ -12,6 +12,7 @@
 | `event-vendors.json` | 回ごとの出店者(主催の投稿の本文から)。回の頁の出店者一覧と `/shop/` の元。build-all.sh のたびに積み足す | extract-vendors.py |
 | `scripts/venue-geo.json` | 会場の場所と最寄り駅。マップ、回と会場の頁のアクセス、構造化データの位置、「近くの回」の並びの元。新しい会場だけビルドのたびに引く。間違いは lat / lng を直して level を hand にする | venue-geo.py |
 | `scripts/stations.json` | 駅の場所(国土数値情報 N02)。年に1度ほど新しい版で作り直す(`venue-geo.py --stations`) | venue-geo.py |
+| `guides_content/winter_lows.json` | 全国908の観測所の、10年間の最低気温。「地植えできる地域と品種」の頁(`scripts/wintertool.py` と `winter-tool.js`)の元。1月26日に作り直す | yearly-winter-lows.yml |
 | `watch-sources.json` | ウォッチ対象(IG主催者/次回待ちシリーズ/公式サイト候補)。events.jsonから毎日自動導出 | generate-watchlist.py |
 | `pending-judgments.json` | 要人間判断キュー。健全性メールに集約表示 | 各Claudeタスク(id重複禁止・解消時自削除) |
 | `inquiries-processed.json` | フォーム回答の処理済み管理 | event-listing-review |

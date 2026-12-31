@@ -8,6 +8,7 @@ META = {
     'lead': 'チタノタ(Agave titanota / oteroi)は近年のアガベブームの中心です。ただ「枯れない」を超えて「美しい姿を保つ」レベルで育てるには、自生地の環境を理解した上で、光・水・温度のバランスをとる必要があります。練馬での通年管理を整理しました。',
 }
 RELATED = [
+    ('アガベを地植えできる地域と品種', '/guides/agave-outdoor-map.html'),
     ('アガベの耐寒性ガイド', '/guides/agave-winter-hardiness.html'),
     ('東京近郊での冬越し実体験', '/guides/wintering-tokyo.html'),
     ('開催中のアガベイベント', '/tag/sokubaikai/'),

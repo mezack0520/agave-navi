@@ -10,6 +10,7 @@ META = {
     'photo_note': 'ブルーグロー。最低気温が−3℃を切る夜だけ不織布をかけて冬を越す品種です。',
 }
 RELATED = [
+    ('アガベを地植えできる地域と品種', '/guides/agave-outdoor-map.html'),
     ('アガベの耐寒性ガイド', '/guides/agave-winter-hardiness.html'),
     ('多肉植物・塊根植物・サボテンの耐寒温度一覧', '/guides/succulent-hardiness.html'),
     ('アデニウムの冬越し完全ガイド', '/guides/adenium-wintering.html'),

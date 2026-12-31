@@ -80,6 +80,7 @@ META = {
     'photo_note': 'アカントカリキウム グラウカム。和名は黒鬼玉で、耐寒温度の目安は−3.9℃です。',
 }
 RELATED = [
+    ('アガベを地植えできる地域と品種', '/guides/agave-outdoor-map.html'),
     ('アガベの耐寒性ガイド', '/guides/agave-winter-hardiness.html'),
     ('塊根植物(コーデックス)入門', '/guides/caudex-intro.html'),
     ('東京近郊での冬越し実体験', '/guides/wintering-tokyo.html'),

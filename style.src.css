@@ -2333,6 +2333,11 @@ main {
 @media (min-width:769px){
     .landing-rail .event-rail{--edge:0px;grid-template-columns:repeat(5,1fr)}
 }
+/* トップの一覧の下。外側の余白はトップの器が持っているので、ここでは足さない */
+.big-rail{max-width:none;margin:.4rem 0 2.4rem;padding:0;border-top:0}
+.big-rail .section-heading{color:#111;font-size:1.15rem;margin-top:0}
+.big-rail .event-rail{--edge:12px}
+@media (min-width:769px){.big-rail .event-rail{--edge:0px}}
 
 /* 出店者(回の頁)と、お店から探す(/shop/) 2026-12-30 */
 .shop-list{list-style:none;margin:.6rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:1.1rem}

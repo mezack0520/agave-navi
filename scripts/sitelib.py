@@ -19,8 +19,8 @@ from html import unescape as _unescape
 DOMAIN = 'https://agave-navi.com'
 DOMAIN_HOST = 'agave-navi.com'      # スキーム無しが要る場所(iCal の UID 等)
 JST = timezone(timedelta(hours=9))
-CSS_VERSION = '20261231b'
-JS_VERSION = '20261231a'
+CSS_VERSION = '20261231c'
+JS_VERSION = '20261231b'
 ADSENSE_CLIENT = 'ca-pub-0790348660030345'
 GA_ID = 'G-NKY8V1H8HY'
 
@@ -4829,6 +4829,20 @@ def season_bar_html(events, today=None):
             out.append(f'<a class="season-bar" href="{x["url"]}"><span>{html_escape(x["name"])} {x["year"]}</span>'
                        f'<span class="season-bar-n">{n}件</span></a>')
     return ''.join(out)
+
+
+BIG_RAIL_FROM_DAYS, BIG_RAIL_N = 9, 10
+
+
+def big_rail_html(events, today=None):
+    """トップの一覧の下に出す、先の大型イベント。一覧は日付順に10件ずつなので、数か月先の大きい回に気づけない"""
+    t = today or today_jst()
+    from_day = (date.fromisoformat(t) + timedelta(days=BIG_RAIL_FROM_DAYS)).isoformat()
+    evs = sorted((e for e in events if '大型' in (e.get('tags') or []) and e['date'] >= from_day and not is_cancelled(e)),
+                 key=lambda e: e['date'])[:BIG_RAIL_N]
+    if len(evs) < 4:
+        return ''
+    return ('<section class="landing-rail big-rail">' + section_heading_html('これからの大型イベント') + event_rail_html(evs, t) + '</section>')
 
 
 def month_counts(evs, today=None, months=3):

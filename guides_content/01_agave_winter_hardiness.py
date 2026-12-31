@@ -43,6 +43,7 @@ META = {
     'photo_note': '石を敷いた庭のトランカータ。耐寒温度の目安は−12.2℃で、練馬の冬を屋外のまま越します。',
 }
 RELATED = [
+    ('アガベを地植えできる地域と品種', '/guides/agave-outdoor-map.html'),
     ('チタノタを長く美しく育てる', '/guides/agave-titanota-care.html'),
     ('多肉植物・塊根植物・サボテンの耐寒温度一覧', '/guides/succulent-hardiness.html'),
     ('東京近郊での冬越し実体験', '/guides/wintering-tokyo.html'),

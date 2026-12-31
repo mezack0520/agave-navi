@@ -11,6 +11,7 @@ import re
 from datetime import date, timedelta
 
 import sitelib
+import wintertool
 from sitelib import DOMAIN, html_escape
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -188,6 +189,10 @@ def render_photos(rows):
     return '<div class="guide-photos">' + ''.join(photo_figure(*m.groups(), 'pair') for m in got) + '</div>'
 
 
+# 本文に置く道具。行の全体がこの文字列のときに差し替える
+TOOLS = {'{{tool:winter}}': wintertool.picker_html, '{{tool:winter-map}}': wintertool.map_html}
+
+
 def render_markdown(md):
     """簡易Markdown→HTMLレンダラ。h2, h3, p, ul, ol, table, strong, callout, 写真, 棒グラフ 対応。"""
     lines = md.strip().split('\n')
@@ -240,6 +245,8 @@ def render_markdown(md):
                 i += 1
             out.append(render_bars(rows))
             continue
+        elif line in TOOLS:
+            out.append(TOOLS[line]())
         elif line.startswith('{{photo:'):
             rows = []
             while i < len(lines) and lines[i].startswith('{{photo:'):
@@ -346,7 +353,7 @@ def guide_dates(book, meta, md, today):
 def share_images(meta):
     """共有に出す画像(横1200)と、構造化データに書く画像の一覧"""
     if not meta.get('photo'):
-        one = f'{DOMAIN}/images/ogp-default.jpg'
+        one = DOMAIN + (meta.get('share') or '/images/ogp-default.jpg')
         return one, [one]
     photo(meta['photo'])
     stem = f"{DOMAIN}/images/plants/{meta['photo']}"
@@ -356,7 +363,7 @@ def share_images(meta):
 def render_guide(meta, md, related, dates):
     toc = extract_toc(md)
     toc_html = ''
-    if len(toc) >= 3:
+    if len(toc) >= 3 and not meta.get('plain_top'):  # plain_top: 道具の頁。題名のすぐ下に道具を出す
         toc_html = ('  <div class="guide-toc"><h2>目次</h2><ol>' +
                     ''.join(f'<li><a href="#{s}">{t}</a></li>' for t, s in toc) +
                     '</ol></div>')
@@ -377,6 +384,8 @@ def render_guide(meta, md, related, dates):
         robots_meta=sitelib.robots_meta(),
         adsense_head=sitelib.adsense_head(False),
     )
+    if '{{tool:' in md:
+        head = head.replace('</head>', f'<style>{wintertool.TOOL_CSS}</style>\n</head>')
     bc = sitelib.breadcrumb_html([sitelib.CRUMB_HOME,
                                  ('植物ガイド', '/guides/'),
                                  (meta['title'], None)])

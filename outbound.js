@@ -19,6 +19,9 @@
 //
 // **GA4 でこの4つを見るには、管理画面でカスタム ディメンションに
 // 登録する必要がある。**登録するまでイベント数は出るが内訳が出ない。
+//
+// サイトの中のリンクは、並びを足した効き目を見たい所だけ internal_click で送る(2026-12-31)。
+// role は INSIDE の名前、dest は行き先の頁。
 (function () {
   'use strict';
 
@@ -34,6 +37,7 @@
     ['.detail-instagram-embed', 'instagram_embed'],  // 埋め込み下の「Instagramで見る」
     ['.eh-meta-note', 'source_note'],   // 出典リンクと画像の出所。主催へ出る主動線
     ['.eh-actions', 'hero_action'],     // カレンダー登録など。送客ではない
+    ['.rc-post', 'recruit'],            // 出店者募集の一覧から主催の募集へ
     ['.eh-spec', 'spec'],               // 日時・会場の表(会場公式など)
     ['.detail-venue-map', 'venue_map'],
     ['.detail-section', 'detail'],      // 本文中の導線
@@ -42,15 +46,22 @@
     ['.header', 'header']
   ];
 
+  var INSIDE = [
+    ['.big-rail', 'big_rail'],          // トップの「これからの大型イベント」
+    ['.season-bar', 'season_bar'],      // トップの季節の一覧への帯
+    ['.event-rail', 'near_rail']        // 回の頁の、近い日程・近い場所の回
+  ];
+
   // affiliate.js が拾うリンク。ここでは無視する
   var AFF = 'a.aff-shop-btn, a.rk-card, a.aff-inline, .aff-bar a, .affiliate-section a';
 
-  function roleOf(a) {
-    for (var i = 0; i < ROLES.length; i++) {
-      if (a.closest(ROLES[i][0])) return ROLES[i][1];
+  function find(list, a) {
+    for (var i = 0; i < list.length; i++) {
+      if (a.closest(list[i][0])) return list[i][1];
     }
-    return 'other';
+    return '';
   }
+  function roleOf(a) { return find(ROLES, a) || 'other'; }
 
   // 詳細頁の slug は URL から取る。テンプレートに属性を足すと
   // 出し忘れた頁だけ黙って空になるので、頁の住所そのものを使う。
@@ -75,6 +86,11 @@
       if (a.closest && a.closest(AFF)) return;
 
       var href = a.getAttribute('href') || '';
+      var inside = href.charAt(0) === '/' ? find(INSIDE, a) : '';
+      if (inside && typeof window.gtag === 'function') {
+        try { window.gtag('event', 'internal_click', { role: inside, dest: href, page_path: location.pathname }); }
+        catch (e) { /* 計測の失敗で遷移を止めない */ }
+      }
       if (!/^https?:/i.test(href)) return;            // 相対・mailto・tel は対象外
       var host = hostOf(href);
       if (!host || host === location.hostname.replace(/^www\./, '')) return;
