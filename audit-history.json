@@ -1953,7 +1953,9 @@
   },
   {
    "date": "2027-01-01",
-   "urgent": {},
+   "urgent": {
+    "startup_doc_oversize": 1
+   },
    "info": {
     "coverage_gap_stale": 1,
     "organizer_unlisted_dates": 1
@@ -1962,7 +1964,7 @@
     "thin_past_with_source": 32,
     "thin_archived": 49,
     "upcoming_with_image": 125,
-    "events_with_image": 588,
+    "events_with_image": 587,
     "upcoming_no_image": 136,
     "ongoing_events": 6,
     "workflow_secrets": 7,
