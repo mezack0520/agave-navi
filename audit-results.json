@@ -26,7 +26,7 @@
       "title": "同じシリーズの回で名称の表記が割れている(小書き・ひらがな/カタカナ・長音の書き分け)",
       "count": 0,
       "items": [],
-      "note": "主催の告知の表記に揃え、使わなくなった表記は aliases に残す。割れたままだと詳細頁の開催履歴(make_series_history)・近隣イベントの同シリーズ除外・watch-sources の次回待ちシリーズがキーごとに分かれる。本当に別のイベントなら名前で区別が付くようにする",
+      "note": "主催の告知の表記に揃え、使わなくなった表記は aliases に残す。割れたままだと詳細頁の開催履歴(series_events)・近隣イベントの同シリーズ除外・watch-sources の次回待ちシリーズがキーごとに分かれる。本当に別のイベントなら名前で区別が付くようにする",
       "severity": "urgent"
     },
     "organizer_name_variant": {
@@ -731,7 +731,7 @@
       "severity": "urgent"
     },
     "css_version_drift": {
-      "title": "CSS版数が正規値(20261231e)と違うページ",
+      "title": "CSS版数が正規値(20261231f)と違うページ",
       "count": 0,
       "items": [],
       "note": "sync-footers.py が正規化する",
@@ -1670,6 +1670,20 @@
       "count": 0,
       "items": [],
       "note": "python3 scripts/scan-organizer-posts.py の最後の節のとおりに書く",
+      "severity": "info"
+    },
+    "visit_invalid": {
+      "title": "当日の案内(visit・detail)の書き方が違う",
+      "count": 0,
+      "items": [],
+      "note": "書き方は scripts/visitlib.py の冒頭",
+      "severity": "urgent"
+    },
+    "visit_unread": {
+      "title": "主催の投稿に出ている当日の案内を、4日たっても visit に書いていない",
+      "count": 0,
+      "items": [],
+      "note": "投稿を読み、入場・支払い・駐車場・雨天などを visit に書く。書くことが無ければ src と checked だけ書く(scripts/visitlib.py の冒頭)",
       "severity": "info"
     },
     "venue_geo_missing": {
