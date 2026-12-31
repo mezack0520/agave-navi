@@ -1644,6 +1644,20 @@
       "note": "scripts/build-static-html.py を再実行する。重複が出ているときは挿入前の除去が効いていない（足すだけになっている）",
       "severity": "urgent"
     },
+    "venue_geo_missing": {
+      "title": "会場が決まっているのに、場所の台帳に無い回(マップとアクセスの行に出ない)",
+      "count": 0,
+      "items": [],
+      "note": "python3 scripts/venue-geo.py を回す。msearch.gsi.go.jp と nominatim.openstreetmap.org につながらないときは相手の側を見る",
+      "severity": "urgent"
+    },
+    "geo_credit_missing": {
+      "title": "会場の位置と駅のデータの出典の表記が無い(利用の条件)",
+      "count": 0,
+      "items": [],
+      "note": "about.html の「会場の位置と最寄り駅」と、build-static-html.rewrite_map_html の注記を戻す",
+      "severity": "urgent"
+    },
     "rejected_reason_vocab": {
       "title": "見送り記録の reasonType が語彙表にない値",
       "count": 0,
