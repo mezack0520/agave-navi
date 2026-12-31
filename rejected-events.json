@@ -5200,6 +5200,43 @@
    "eventDate": "2027-01-08",
    "decided": "2026-12-31",
    "reason": "venueUnannounced.onlineOnly。@ishecolle_shop DhSVbLgxl-W の Instagram ライブだけの販売で会場が無い。店舗の新春福ガチャ(1/2〜)は掲載している"
+  },
+  {
+   "key": "lien-succulent-ws-2027-01-23",
+   "name": "lien succulent 多肉植物の寄せ植えワークショップ (2027-01-23 茨城県)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-23",
+   "decided": "2027-01-01",
+   "reason": "workshopOnly。@lien_succulent_ DhmB80FM9kB は時間別・有料のワークショップの参加者募集"
+  },
+  {
+   "key": "plants2306-shinshun-sale-2027-01",
+   "name": "PLANTS2306 新春SALE・おみくじ抽選会・スペシャルプライスセール (2027-01-04〜31 津店・松阪店・三重県)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-04",
+   "eventDateEnd": "2027-01-31",
+   "decided": "2027-01-01",
+   "reason": "storeSale.priceAndPrizeOnlyPrecedent。主催 @plants2306.fe DhZeedGz0TY は植物20%OFF、くじ、鉢の値下げで、外部の出店者も新着株の放出も無い"
+  },
+  {
+   "key": "izukogen-craft-ten-2027-03",
+   "name": "伊豆高原クラフト展 (2027-03-28 伊豆高原駅 桜並木口前の屋外広場・静岡県伊東市)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-03-28",
+   "decided": "2027-01-01",
+   "reason": "compositeEvents。@yamaokuya_ta29 DhmgC2VN_0N に出店の予定として出ている。名称どおりクラフト作家の展示会で、植物は出店の一部"
+  },
+  {
+   "key": "nakayama-engei-ws-joyful-hitachinaka-2027-01",
+   "name": "中山園芸 多肉植物寄せ植えWS (2027-01-16 ジョイフル本田ニューポートひたちなか店・茨城県)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-16",
+   "decided": "2027-01-01",
+   "reason": "workshopOnly。@nakayama.engei DhkqmEjH8UW。12月の回と同じ寄せ植えワークショップの月例で、販売は添え物"
   }
  ],
  "_reasonTypes": {
@@ -5209,6 +5246,6 @@
   "cancelled": "主催者の一次情報で中止・休会が確認できた回。アグリゲータが掲載を続けていても再提案しない",
   "optout": "主催が掲載の取り下げを求めた(listing-policy.organizerOptOut)。主催の回をすべて載せない。再提案しない"
  },
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "_note": "1件の形: {key, name, decided, reason, reasonType, revisit?, eventDate?, revisitedOn?}。eventDate は開催日(名称に書いてある回だけ。日付未確定が見送り理由の回は空でよい)。revisit=true は「一次情報が出たら再評価する」保留。再評価したら revisitedOn に実行日を書く。監査の rejected_revisit_expired が eventDate を過ぎた保留を、rejected_revisit_stale が最終評価から30日以上動いていない保留を拾う。reasonType は _reasonTypes の語彙だけを使う(監査 rejected_reason_vocab)。"
 }
