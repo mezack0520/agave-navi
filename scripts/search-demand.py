@@ -21,6 +21,8 @@ actions は、週次の点検(site-health-check、プレイブック §6 の 3)�
   queues         指示を直すタスクごとの、指示が出続けている日(監査が手の止まりを数える)
   evaluations    search-actions.json の手直しの、その語句の前後28日のクリック率の比較(improved / flat / worse / waiting)
   pageTypes      頁の種類(回・地域・県・月別など)ごとの、直近28日とその前の28日のクリック・表示・率・順位
+  protected      検索から人が来ている頁。題名・見出し・冒頭の手直しを指示に出さない
+  drops          一覧とガイドのうち、検索から来る人が急に減った頁。監査 search_page_drop が日次メールに出す
 
 手直しの輪: このファイル(指示と測定) → タスクが直して search-actions.json に書く → 約3週後から測り、約5週後に確定
 → 効かない型は priority が下がり、頁の文言の worse は元に戻す(プレイブック §6 の 3)。
@@ -67,6 +69,14 @@ EVAL_Z = 1.64                 # 率の差の確からしさ(片側95%)。これ�
 PAGE_TYPES = {'top': '/', 'events': '/events/', 'region': '/region/', 'pref': '/pref/', 'archive': '/archive/',
               'today': '/today/', 'this': '/this-', 'category': '/category/', 'tag': '/tag/', 'venue': '/venue/',
               'organizer': '/organizer/', 'shop': '/shop/', 'season': '/season/', 'guides': '/guides/'}
+# 人が来ている頁の題名・見出し・冒頭は、指示では変えない。耐寒性ガイドは1日10人来ていたのに、2026-11-23 に
+# 指示どおり題名と冒頭を変えたら翌日から1日1〜2人になり、戻すまで5週かかった。上がる見込みより失う分が大きい
+PROTECT_CLICKS = 30           # 直近28日のクリック
+# 急に減った頁。直近14日の1日あたりを、その前の28日と比べる。季節の増減はサイト全体の増減で割り引く。
+# 回・月別・季節の頁は、日が過ぎれば減るので見ない
+DROP_DAYS = 14
+DROP_RATIO = 0.5
+DROP_SKIP = ('/events/', '/archive/', '/season/', '/today/', '/this-')
 REVERT_TYPES = {'page'}       # worse なら戻す型。頁の文言だけ。別名・主催・掲載は事実の訂正なので戻さない
 MAX_ACTIONS = 10              # 直すタスクごと
 # 指示の型ごとに直すタスクと、手が付かなければ輪が止まっているとみなす日数(週1回と毎日)
@@ -270,8 +280,40 @@ def pick_event(slugs, events_by_slug, today):
     return max(slugs, key=lambda s: span(s)[0])
 
 
-def build_actions(body, log, events, today, factors):
-    """4つの一覧を、頁・回ごとの手直しの指示にまとめる。見込みのクリック増 × 型の重みで並べる"""
+def _per_day(daily, span):
+    """期間内の1日あたりのクリック。daily は {日付: クリック}"""
+    d0, d1 = span[0].isoformat(), span[1].isoformat()
+    return sum(n for d, n in daily.items() if d0 <= d <= d1) / ((span[1] - span[0]).days + 1)
+
+
+def protected_pages(pages, data_end):
+    """検索から人が来ている頁(直近28日で PROTECT_CLICKS 以上)。回の頁は文言ではなく事実を直すので含めない"""
+    span = (data_end - timedelta(days=EVAL_DAYS - 1), data_end)
+    return sorted(p for p, daily in pages.items() if not p.startswith('/events/')
+                  and round(_per_day(daily, span) * EVAL_DAYS) >= PROTECT_CLICKS)
+
+
+def page_drops(pages, data_end, log):
+    """検索から来る人が急に減った頁。changes はその間の手直し。まず疑うのはここ"""
+    a = (data_end - timedelta(days=DROP_DAYS - 1), data_end)
+    b = (a[0] - timedelta(days=EVAL_DAYS), a[0] - timedelta(days=1))
+    was, now = sum(_per_day(d, b) for d in pages.values()), sum(_per_day(d, a) for d in pages.values())
+    trend = min(1.0, now / was) if was else 1.0
+    out = []
+    for p, daily in pages.items():
+        before, after = _per_day(daily, b), _per_day(daily, a)
+        if p.startswith(DROP_SKIP) or round(before * EVAL_DAYS) < PROTECT_CLICKS \
+                or after >= before * trend * DROP_RATIO:
+            continue
+        out.append({'page': p, 'before': round(before, 1), 'after': round(after, 1), 'site': round(trend, 2),
+                    'changes': [it.get('id') for it in log if it.get('page') == p
+                                and (it.get('takenOn') or '') >= b[0].isoformat()]})
+    return sorted(out, key=lambda x: x['after'] - x['before'])
+
+
+def build_actions(body, log, events, today, factors, protected=()):
+    """4つの一覧を、頁・回ごとの手直しの指示にまとめる。見込みのクリック増 × 型の重みで並べる。
+    protected の頁の文言は指示に出さない"""
     from datetime import date
     by_slug = {e.get('slug'): e for e in events}
     last = {}
@@ -312,7 +354,8 @@ def build_actions(body, log, events, today, factors):
         p, s = _path(q['page']), _event_slug(q['page'])
         gain = q['impressions'] * max(0.0, ctr(3) - ctr(q['position']))
         if not s:
-            add('page', p, p, q, gain)
+            if p not in protected:
+                add('page', p, p, q, gain)
         elif next_one(q, s):
             add('coverage', f'next:{s}', p, q, q['impressions'] * ctr(5), events=[s])
         else:
@@ -487,6 +530,16 @@ def fetch_types(s, site, start, end):
     return out
 
 
+def fetch_pages(s, site, start, end):
+    """頁ごと・日ごとのクリック {道: {日付: クリック}}。見出しへのリンク(#)は元の頁に足す"""
+    out = {}
+    for x in _query(s, site, start.isoformat(), end.isoformat(), ['date', 'page']):
+        d, u = x['keys']
+        day = out.setdefault(_path(u), {})
+        day[d] = day.get(d, 0) + x.get('clicks', 0)
+    return out
+
+
 def page_types(type_daily, data_end):
     """種類ごとの直近28日とその前の28日"""
     a = (data_end - timedelta(days=EVAL_DAYS - 1), data_end)
@@ -616,6 +669,24 @@ def _self_test():
             'page': '/guides/y.html', 'takenOn': '2026-11-01'}]
     acts = build_actions(body, log, evs, '2026-11-17', {'page': 0.5})
     ids = [a['id'] for a in acts]
+    if any(a['id'] == 'page:/guides/x.html' for a in build_actions(body, log, evs, '2026-11-17', {}, ['/guides/x.html'])):
+        bad.append(('人が来ている頁の文言は指示に出さない',))
+    # 急に減った頁。1日10人が2人になったガイドだけを出す。サイト全体は14日で8割に減っている
+    from datetime import date
+    end = date(2026, 12, 6)
+
+    def days(before, after):
+        return {(end - timedelta(days=i)).isoformat(): (after if i < DROP_DAYS else before)
+                for i in range(DROP_DAYS + EVAL_DAYS)}
+    pages = {'/guides/x.html': days(10, 2), '/region/kanto/': days(10, 6), '/guides/small.html': days(0.5, 0),
+             '/events/hanatomo-2026.html': days(30, 0), '/': days(100, 112)}
+    chg = [{'id': 'c1', 'page': '/guides/x.html', 'takenOn': '2026-11-23'},
+           {'id': 'c0', 'page': '/guides/x.html', 'takenOn': '2026-09-01'}]
+    if [(d['page'], d['before'], d['after'], d['changes']) for d in page_drops(pages, end, chg)] \
+            != [('/guides/x.html', 10, 2, ['c1'])]:
+        bad.append(('急に減った頁', page_drops(pages, end, chg)))
+    if protected_pages(pages, end) != ['/', '/guides/x.html', '/region/kanto/']:
+        bad.append(('人が来ている頁', protected_pages(pages, end)))
     if 'page:/guides/y.html' in ids:
         bad.append(('直して8週の頁は指示に出さない', ids))
     gx = [a for a in acts if a['id'] == 'page:/guides/x.html']
@@ -789,14 +860,18 @@ def main():
     body = analyze_demand(rows, events, rejected)
     evals = evaluate(log, daily, end, prev.get('evaluations'), type_daily)
     factors = type_factors(evals)
-    actions = build_actions(body, log, events, today, factors)
+    pages = fetch_pages(s, site, end - timedelta(days=DROP_DAYS + EVAL_DAYS - 1), end)
+    protected = protected_pages(pages, end)
+    drops = page_drops(pages, end, log)
+    actions = build_actions(body, log, events, today, factors, protected)
     queues = carry_over(prev, actions, evals, today)
     doc = {'_note': 'Search Console の直近28日から作る(scripts/search-demand.py)。表示10回未満の語句と、'
                     'メール・電話番号の形の語句は書かない。actions は by のタスクが直して search-actions.json に書く'
                     '(プレイブック §6 の 3、§3.1)',
            'generatedOn': today, 'site': site, 'range': [start.isoformat(), end.isoformat()], **body,
            'pageTypes': page_types(type_daily, end),
-           'actions': actions, 'queues': queues, 'evaluations': evals, 'typeFactors': factors}
+           'actions': actions, 'queues': queues, 'evaluations': evals, 'typeFactors': factors,
+           'protected': protected, 'drops': drops}
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(json.dumps(doc, ensure_ascii=False, indent=1) + '\n')
     t = body['totals']
@@ -805,7 +880,8 @@ def main():
           f"伸びしろ{len(body['opportunities'])} 一覧に着地{len(body['hubLanded'])} シリーズ{len(body['seriesLanded'])} "
           f"未掲載の手がかり{len(body['unknownEvents'])} / 指示 {dict(Counter(a['by'] for a in actions))} / "
           f"測定 {dict(Counter(e['verdict'] for e in evals))}"
-          + (f"(日ごとの語句 {span[0]}〜{span[1]} {len(daily)}語)" if span else ''))
+          + (f"(日ごとの語句 {span[0]}〜{span[1]} {len(daily)}語)" if span else '')
+          + f" / 文言を変えない頁{len(protected)} 急に減った頁{len(drops)}")
     return 0
 
 

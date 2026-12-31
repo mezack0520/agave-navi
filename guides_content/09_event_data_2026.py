@@ -1,191 +1,191 @@
-"""データで見る植物イベント — events.json からビルド時に統計を計算する動的記事。
-ビルドのたびに最新データで本文が更新されるため、内容が古くならない。"""
-import json, os
-from datetime import datetime, timezone, timedelta
+"""データで見る植物イベント — events.json からビルド時に集計する。文中の数もすべてここで数える。
+
+見出しには数を入れない(見出しの id が変わると、検索結果に出る見出しへのリンクが切れる)。
+年が終わったら日付を書かない。毎日「今日時点」と書くと、中身が変わらないのに毎日更新になる。"""
+import json
+import os
+import re
+from collections import Counter
+from datetime import date, timedelta
+
+import sitelib
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-_JST = timezone(timedelta(hours=9))
-_NOW = datetime.now(_JST)
-
 with open(os.path.join(_ROOT, 'events.json'), encoding='utf-8') as _f:
     _EVS = json.load(_f)
 
-_Y = '2026'
-_yr = [e for e in _EVS if (e.get('date') or '').startswith(_Y)]
-_today = _NOW.strftime('%Y-%m-%d')
-_up = [e for e in _yr if (e.get('date') or '') >= _today]
+_Y = 2026
+_today = sitelib.today_jst()
+_closed = _today > f'{_Y}-12-31'
+_all = [e for e in _EVS if (e.get('date') or '').startswith(str(_Y))]
+_off = [e for e in _all if sitelib.is_cancelled(e)]
+_yr = [e for e in _all if not sitelib.is_cancelled(e)]
+_N = len(_all)
 
-# 月別
-_by_m = {}
-for _e in _yr:
-    _m = int(_e['date'][5:7])
-    _by_m[_m] = _by_m.get(_m, 0) + 1
-_peak_m = max(_by_m, key=_by_m.get) if _by_m else 0
 
-# 都道府県
-_by_p = {}
+def _span(e):
+    return date.fromisoformat(e['date']), date.fromisoformat(e.get('dateEnd') or e['date'])
+
+
+def _pct(n, of):
+    return round(100 * n / of) if of else 0
+
+
+def _bars(pairs, unit='件'):
+    return '\n'.join(f'%% {label} | {n} | {n}{unit}' for label, n in pairs)
+
+
+# 月
+_by_m = Counter(_span(e)[0].month for e in _yr)
+_peak_m = max(_by_m, key=_by_m.get)
+_early = sum(_by_m[m] for m in (1, 2, 3))
+
+# 都道府県と地方
+_by_p = Counter(e['prefecture'] for e in _yr if e.get('prefecture'))
+_by_r = Counter(e['region'] for e in _yr if e.get('region'))
+_top_r = _by_r.most_common(1)[0]
+_pref_rows = [(f'[{p}](/pref/{sitelib.pref_slug(p)}/)', n) for p, n in _by_p.most_common(10)]
+
+# 曜日と会期
+_days = Counter()
+_weekend = 0
+_we = Counter()      # 土曜の日付 → その週末に開いていた回の数
 for _e in _yr:
-    _p = _e.get('prefecture')
-    if _p: _by_p[_p] = _by_p.get(_p, 0) + 1
-_top_p = sorted(_by_p.items(), key=lambda x: -x[1])[:5]
+    _s, _t = _span(_e)
+    _n = (_t - _s).days + 1
+    _days[min(_n, 3)] += 1
+    _sats = {d - timedelta(days=d.weekday() - 5) for d in (_s + timedelta(days=i) for i in range(_n)) if d.weekday() >= 5}
+    _weekend += bool(_sats)
+    _we.update(_sats)
+# 主催者の告知を毎日読むようにした9月下旬より後の、年内の週末
+_weeks = [(d, _we[d]) for d in sorted(_we) if date(_Y, 10, 10) <= d <= date(_Y, 12, 26)]
+_avg = round(sum(n for _, n in _weeks) / len(_weeks))
+_lo, _hi = min(n for _, n in _weeks), max(n for _, n in _weeks)
+_week_rows = [(sitelib.span_ja(d.isoformat(), (d + timedelta(days=1)).isoformat(), year=False), n) for d, n in _weeks]
+_top_week = max(_weeks, key=lambda x: x[1])[0]
+
+# 開始時刻
+_hour = Counter()
+for _e in _yr:
+    _m = re.search(r'(\d{1,2}):\d{2}', _e.get('time') or '')
+    if _m:
+        _hour[int(_m.group(1))] += 1
+_h_all = sum(_hour.values())
+_h10 = sum(n for h, n in _hour.items() if h <= 10)
+_hour_rows = [('9時台まで', sum(n for h, n in _hour.items() if h <= 9)), ('10時台', _hour[10]), ('11時台', _hour[11]),
+              ('12時台', _hour[12]), ('13時以降', sum(n for h, n in _hour.items() if h >= 13))]
 
 # 入場料
-_adm = [e for e in _yr if (e.get('admission') or '').strip()]
-_free = [e for e in _adm if '無料' in e['admission']]
-_free_pct = round(100 * len(_free) / len(_adm)) if _adm else 0
+_adm = [e['admission'] for e in _yr if (e.get('admission') or '').strip()]
+_free = [a for a in _adm if '無料' in a]
 
-# 土日率
-_wk = 0
-for _e in _yr:
-    try:
-        _d0 = datetime.strptime(_e['date'], '%Y-%m-%d')
-        _d1 = datetime.strptime(_e.get('dateEnd') or _e['date'], '%Y-%m-%d')
-        _dd = _d0
-        _hit = False
-        while _d0 <= _d1:
-            if _d0.weekday() >= 5: _hit = True; break
-            _d0 += timedelta(days=1)
-        if _hit: _wk += 1
-    except ValueError:
-        pass
-_wk_pct = round(100 * _wk / len(_yr)) if _yr else 0
+# 形式
+_kinds = [(t, sum(1 for e in _yr if t in (e.get('tags') or []))) for t in ('即売会', 'マルシェ', '大型', '展示会')]
 
-# 複数日開催率
-_multi = sum(1 for e in _yr if e.get('dateEnd') and e['dateEnd'] != e['date'])
-_multi_pct = round(100 * _multi / len(_yr)) if _yr else 0
-
-# カテゴリ
-_cats = {'即売会': 0, 'マルシェ': 0, '展示会': 0, '大型': 0}
-for _e in _yr:
-    for _t in (_e.get('tags') or []):
-        if _t in _cats: _cats[_t] += 1
-
-# シリーズ(同名イベントの複数回開催) — 正規化はsitelibと共通
-try:
-    from sitelib import normalize_series_name as _norm
-except ImportError:
-    import sys as _sys
-    _sys.path.insert(0, os.path.join(_ROOT, 'scripts'))
-    from sitelib import normalize_series_name as _norm
-_series = {}
-for _e in _EVS:
-    _k = _norm(_e.get('name'))
+# 繰り返し
+_series = Counter()
+for _e in _all:
+    _k = sitelib.normalize_series_name(_e.get('name'))
     if len(_k) >= 4:
-        _series.setdefault(_k, []).append(_e)
-_series_multi = {k: v for k, v in _series.items() if len(v) >= 2}
+        _series[_k] += 1
+_n_series = sum(1 for n in _series.values() if n >= 2)
 
-# 最混雑週末: 同じ土曜に重なるイベント数の最大
-_sat_count = {}
-for _e in _yr:
-    try:
-        _d0 = datetime.strptime(_e['date'], '%Y-%m-%d')
-        _d1 = datetime.strptime(_e.get('dateEnd') or _e['date'], '%Y-%m-%d')
-        while _d0 <= _d1:
-            if _d0.weekday() == 5:
-                _key = _d0.strftime('%Y-%m-%d')
-                _sat_count[_key] = _sat_count.get(_key, 0) + 1
-            _d0 += timedelta(days=1)
-    except ValueError:
-        pass
-_busy = sorted(_sat_count.items(), key=lambda x: -x[1])[:3]
-_busy_txt = '、'.join(f"{datetime.strptime(d,'%Y-%m-%d').month}月{datetime.strptime(d,'%Y-%m-%d').day}日({n}件)" for d, n in _busy)
+# 中止と日程変更
+_moved = sum(1 for e in _yr if e.get('eventStatus') == 'rescheduled')
+_off_rows = '\n'.join(f"- {_span(e)[0].month}月{_span(e)[0].day}日 [{e['name']}](/events/{e['slug']}.html)"
+                      for e in sorted(_off, key=lambda e: e['date']))
 
-# 会期長
-_len_dist = {1: 0, 2: 0, 3: 0}
-for _e in _yr:
-    try:
-        _d0 = datetime.strptime(_e['date'], '%Y-%m-%d')
-        _d1 = datetime.strptime(_e.get('dateEnd') or _e['date'], '%Y-%m-%d')
-        _n = (_d1 - _d0).days + 1
-        _len_dist[1 if _n == 1 else (2 if _n == 2 else 3)] += 1
-    except ValueError:
-        pass
-
-_upd = _NOW.strftime('%Y年%m月%d日')
-_top_p_txt = '、'.join(f'{p}({n}件)' for p, n in _top_p)
-_m_rows = '\n'.join(f'- **{m}月**: {_by_m[m]}件' for m in sorted(_by_m))
+_when = (f'{_Y}年に開かれた回として掲載したのは' if _closed
+         else f'{_Y}年に開かれる回として掲載したのは、{int(_today[5:7])}月{int(_today[8:10])}日の時点で')
+_where = '47都道府県のすべてで' if len(_by_p) == 47 else f'{len(_by_p)}の都道府県で'
 
 META = {
     'slug': 'event-data-2026',
     'title': f'データで見る{_Y}年の植物イベント: 開催数・地域・入場料の傾向',
-    'description': f'当サイトに掲載した{_Y}年のアガベ・塊根植物・多肉植物イベント{len(_yr)}件のデータから、月別の開催数、地域分布、入場料、開催曜日の傾向を集計しました。{_upd}時点。',
+    'description': f'当サイトに掲載した{_Y}年のアガベ・塊根植物・多肉植物イベント{_N}件を集計しました。月別と週末ごとの件数、都道府県、開始時刻、入場料、会期、中止の件数が分かります。',
     'keywords': f'植物イベント,{_Y},統計,開催数,アガベ,即売会,データ',
     'category': 'イベント',
-    'read_min': 6,
-    'lead': f'本記事は、当サイトのイベントデータベースに掲載している{_Y}年開催の植物イベント{len(_yr)}件(集計: {_upd}時点)を独自に集計したものです。「いつ・どこで・どんな形式の」イベントが多いのかを、実数で把握できます。掲載ベースの集計のため日本全国の全イベントを網羅するものではありませんが、参加計画の土台として使える規模のサンプルです。',
+    'read_min': 5,
+    'basis': 'アガベイベントナビに掲載したイベントのデータを集計しました。',
+    'lead': f'当サイトに掲載した{_Y}年開催の植物イベント{_N}件を集計しました。いつ、どこで、何時から、いくらで開かれているのかを数で確かめられます。',
 }
 RELATED = [
+    (f'{_Y}年の植物イベント一覧', f'/archive/{_Y}/'),
     ('開催予定のイベント一覧', '/'),
     ('今月のイベント', '/this-month/'),
     ('植物イベントの種類と選び方', '/guides/event-types-guide.html'),
-    ('即売会の歩き方チェックリスト', '/guides/sokubaikai-tips.html'),
 ]
 CONTENT = f"""
-## {_Y}年の掲載イベントは{len(_yr)}件
+## 掲載したイベント
 
-当サイトが{_Y}年開催分として掲載しているイベントは、本記事の集計時点で**{len(_yr)}件**です。このうち今後開催予定のものは{len(_up)}件あります。クラフト系や園芸全般のフェアは原則対象外で、アガベ・塊根植物(コーデックス)・多肉植物・ビザールプランツが主役のイベントに絞って収集しています(掲載基準は[サイトについて](/about.html)を参照)。
+{_when}**{_N}件**です。{_where}開かれています。
 
-## 月別の開催数 — ピークは{_peak_m}月
+- 10月中旬から年末までは、週末ごとに平均**{_avg}件**
+- 10時台までに始まる回が**{_pct(_h10, _h_all)}%**
+- 入場料を告知していた回の**{_pct(len(_free), len(_adm))}%**が入場無料
+- 1日だけの回が**{_pct(_days[1], len(_yr))}%**
 
-{_m_rows}
+このうち{len(_off)}件は中止になりました。以下は、中止を除いた{len(_yr)}件の集計です。
 
-春(3〜5月)と秋(9〜11月)に開催が集中する傾向は園芸イベント全般と共通ですが、植物イベントでは**真夏(7・8月)にも屋内会場での開催が続く**のが特徴です。アガベや塊根植物は夏型(夏に生育する)植物が多く、植え替え・育成シーズンと重なるためと考えられます。
+対象は、アガベ・塊根植物・多肉植物・ビザールプランツが主役の即売会、マルシェ、展示会です。園芸全般のフェアやクラフト市は、原則として入れていません([掲載の基準](/about.html))。
 
-!!! tip
-    猛暑期の屋外マルシェは午前中の来場がおすすめです。植物にとっても、購入後に車内へ長時間置くことは大きなダメージになります(夏の車内は短時間で50℃超)。
+## 月別の開催数
 
-## 地域分布 — 上位は{_top_p[0][0] if _top_p else ''}
+{_bars([(f'{m}月', _by_m[m]) for m in range(1, 13)])}
 
-掲載イベントの開催地上位は **{_top_p_txt}** です。
+件数がもっとも多いのは{_peak_m}月です。ただし、月どうしの単純な比較はできません。掲載を始めたのは3月下旬で、1月から3月に開かれた回は{_early}件しか入っていません。主催者の Instagram を毎日読むようにした9月下旬より前の月も、実際より少なく出ています。
 
-大都市圏に集中する一方で、当サイトでは{len(_by_p)}都道府県のイベントを掲載しており、地方開催も着実に増えています。お住まいの地域のイベントは[都道府県別一覧](/pref/)から、近隣地域まで広げる場合は[地域別一覧](/region/)から確認できます。
+## 週末ごとの開催数
 
-## 入場料 — 約{_free_pct}%が入場無料
+{_bars(_week_rows)}
 
-入場料の情報が確認できたイベント{len(_adm)}件のうち、**約{_free_pct}%が入場無料**でした。有料の場合も数百円〜2,000円程度が中心で、先行入場(アーリーチケット)だけ有料・一般入場は無料という形式も定着しています。
+漏れが少なくなった10月中旬から年末までで見ると、土日に開いている回は週末ごとに{_lo}件から{_hi}件、平均で**{_avg}件**です。もっとも重なったのは{_top_week.month}月{_top_week.day}日の週末でした。行ける範囲の回は[今週末の一覧](/this-weekend/)と[カレンダー](/calendar.html)で探せます。
 
-!!! note
-    先行入場券は人気株の争奪戦に参加するためのもので、ゆっくり見たいだけなら一般入場で十分なことがほとんどです。
+## 地域分布
+
+{_bars(_pref_rows)}
+
+多い順に10都道府県を並べました。地方別では{_top_r[0]}が{_top_r[1]}件で、全体の{_pct(_top_r[1], len(_yr))}%です。残りの都道府県は[都道府県別の一覧](/pref/)から見られます。
 
 ## 開催曜日と会期
 
-- 土日いずれかを含むイベント: **約{_wk_pct}%**
-- 複数日開催: **約{_multi_pct}%**
+- 土日のどちらかに開いている回: **{_pct(_weekend, len(_yr))}%**
+- 1日だけの回: **{_days[1]}件({_pct(_days[1], len(_yr))}%)**
+- 2日間の回: **{_days[2]}件({_pct(_days[2], len(_yr))}%)**
+- 3日以上の回: **{_days[3]}件({_pct(_days[3], len(_yr))}%)**
 
-大半が週末開催のため、人気イベントが同じ週末に重なることも珍しくありません。[今週末のイベント](/this-weekend/)と[カレンダー](/calendar.html)を併用すると、回る順番の計画が立てやすくなります。
+3日以上の回は、商業施設や園芸店でのポップアップと、植物園の展示が中心です。
+
+## 開始時刻
+
+{_bars(_hour_rows)}
+
+開始時刻が分かる{_h_all}件の内訳です。10時台までに始まる回が{_pct(_h10, _h_all)}%を占めます。
+
+## 入場料
+
+主催者が入場料を告知していた{len(_adm)}件のうち、**{_pct(len(_free), len(_adm))}%が入場無料**でした。有料の回は、500円のところと、1,000円から2,500円のところに分かれます。植物園や動物園の中で開かれる回は、催しが無料でも入園料がかかります。
+
+一般入場が無料でも、開場前に入れる先行入場だけ有料にしている回があります。
 
 ## 形式別の内訳
 
-- 即売会: {_cats['即売会']}件
-- マルシェ: {_cats['マルシェ']}件
-- 大型イベント: {_cats['大型']}件
-- 展示会: {_cats['展示会']}件
+{_bars(_kinds)}
 
-(1つのイベントが複数形式に該当する場合があります)
+1つの回が2つの形式に当たることがあります。形式ごとの違いは[植物イベントの種類と選び方](/guides/event-types-guide.html)にまとめています。
 
-即売会が圧倒的多数を占めます。形式ごとの違いと選び方は[植物イベントの種類と選び方](/guides/event-types-guide.html)で詳しく解説しています。
+## 繰り返し開かれるイベント
 
-## 1日開催か、複数日開催か
+同じ名前の催しが2回以上載っているものは**{_n_series}シリーズ**あります。回の頁の「このイベントの開催履歴・関連回」に、前の回と次の回が並びます。
 
-- 1日開催: **{_len_dist[1]}件**
-- 2日間: **{_len_dist[2]}件**
-- 3日以上: **{_len_dist[3]}件**
+## 中止と日程変更
 
-1日開催が中心ですが、大型イベントや百貨店・商業施設でのポップアップは長めの会期を取る傾向があります。複数日イベントは「初日に品揃え・最終日に価格」という回り方の選択肢があるのも特徴です。
+掲載した{_N}件のうち、中止になったのは{len(_off)}件、日程が変わったのは{_moved}件です。中止になった回の頁は消さずに残し、中止と書いています。
 
-## 同じ週末にイベントが重なる
-
-{_Y}年で最もイベントが重なった土曜日は **{_busy_txt}** でした。
-
-愛好家にとっては嬉しい悩みですが、遠征を伴う場合は「どちらの会場に朝イチで入るか」が重要な判断になります。出店者リストを見比べて、目当ての生産者がいる方を優先するのが定石です。
-
-## リピート開催されるイベントが多い
-
-当サイトのデータベースでは、**{len(_series_multi)}シリーズ**のイベントが複数回掲載されています(vol.◯や第◯回など、同名イベントの繰り返し開催)。植物イベントは単発で終わらず、年1〜2回ペースで定着するものが多いのが特徴です。気になるイベントを逃した場合も、各イベント詳細ページの「開催履歴・関連回」から次回の動向を追えます。
+{_off_rows}
 
 ## この集計について
 
-- 集計対象: 当サイト掲載の{_Y}年開催イベント(集計: {_upd}時点)
-- 本記事はイベントデータベースから自動集計しており、データ更新のたびに数値も更新されます
-- 掲載ベースの集計であり、日本全国の全イベント数を示すものではありません
+- 数えたのは当サイトに掲載した回で、日本全国のすべてのイベントではありません
+- 数はイベントのデータから自動で数え直しています。データは [CSV](/events.csv) と [JSON](/events.json) でも公開しています
 """

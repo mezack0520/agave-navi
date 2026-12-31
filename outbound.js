@@ -43,7 +43,7 @@
   ];
 
   // affiliate.js が拾うリンク。ここでは無視する
-  var AFF = 'a.aff-shop-btn, a.rk-card, .aff-bar a, .affiliate-section a';
+  var AFF = 'a.aff-shop-btn, a.rk-card, a.aff-inline, .aff-bar a, .affiliate-section a';
 
   function roleOf(a) {
     for (var i = 0; i < ROLES.length; i++) {

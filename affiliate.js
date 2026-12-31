@@ -529,7 +529,7 @@
     _trackBound = true;
     document.addEventListener('click', function (ev) {
       var a = ev.target && ev.target.closest
-        ? ev.target.closest('a.aff-shop-btn, a.rk-card, a.aff-mercari-btn, .aff-bar a')
+        ? ev.target.closest('a.aff-shop-btn, a.rk-card, a.aff-mercari-btn, a.aff-inline, .aff-bar a')
         : null;
       if (!a) return;
       if (typeof window.gtag !== 'function') return;
@@ -537,6 +537,7 @@
       var placement = a.classList.contains('rk-card') ? 'product_card'
                     : a.closest('.aff-bar') ? 'sticky_bar'
                     : a.classList.contains('aff-mercari-btn') ? 'mercari_row'
+                    : a.classList.contains('aff-inline') ? 'guide_text'
                     : 'shop_button';
       try {
         window.gtag('event', 'affiliate_click', {

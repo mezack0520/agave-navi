@@ -1757,6 +1757,13 @@ def main():
     add('guide_photo_missing', 'ガイドに載せた写真のファイルが無い', sorted(_no_shot),
         'scripts/import-photo.py で取り込み直し、images/plants/ を一緒に push する')
 
+    # 10f. ガイドの見出し(##)が消えていないか。検索結果にはその頁の見出しへのリンクが並ぶことがあり、
+    #      耐寒性ガイドでは5本が2か月で1本あたり4,500回出ていた。見出しを変えるとリンクごと消える
+    _guide_book = (load_json(rp('scripts', 'guide-dates.json'), {}) or {}).get('guides') or {}
+    add('guide_heading_lost', 'ガイドの見出しが消えた',
+        [f'{_s}: 「{_h}」({_d})' for _s, _g in sorted(_guide_book.items()) for _h, _d in (_g.get('lost') or {}).items()],
+        '元の見出しに戻す。言い換えもしない(中身は変えてよい)。分かって消したなら14日で消える')
+
     # 11. ガイド記事リンクの死活(詳細ページから貼っているガイド)。
     # 詳細頁は guides_content の全原稿から選ぶ(2026-10-26 から。それまでは
     # build-detail-pages.py の手書きの表を正規表現で拾っていた)。頁が無いのは
@@ -6604,6 +6611,15 @@ def main():
     add('search_action_worse', '悪化と測った頁の文言を戻していない', sorted(_sa_worse),
         '変更を元の文言に戻し、scripts/search-demand.py --revert <id> で記録する(プレイブック §6 の 3)',
         severity='urgent')
+
+    # 検索から来る人が急に減った頁。手直しの判定(約5週)を待たずに、週1回の取り込みで気づく。
+    # 耐寒性ガイドは 2026-11-23 の手直しの翌日に1日10人から2人へ落ち、戻したのは 12-27 だった
+    add('search_page_drop', '検索から来る人が急に減った頁',
+        [f"{d['page']}: 1日{d['before']}→{d['after']}人(サイト全体は{round(d['site'] * 100)}%)"
+         + (f"。この間の手直し: {'、'.join(d['changes'])}" if d.get('changes') else '')
+         for d in (load_json(rp('search-demand.json'), {}) or {}).get('drops') or []],
+        '減り始めた日の前後にその頁の題名・見出し・冒頭が変わっていないか git log で見る。変わっていたら元に戻す。'
+        '変わっていなければ noindex・canonical・リンク切れと、Search Console の URL 検査を見る')
 
     # --- 頁の重さ(2026-11-09) ----------------------------------------------------
     # 一覧の頁はイベントの数に比例して重くなる。即売会タグと年のアーカイブは素の HTML で約1MB、

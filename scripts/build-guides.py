@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import re
+from datetime import date, timedelta
 
 import sitelib
 from sitelib import DOMAIN, html_escape
@@ -16,6 +17,7 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(REPO_ROOT, 'guides')
 # 記事ごとの {sha, published, modified}。中身が変わった日だけを「最終更新」にする
 DATES_FILE = os.path.join(REPO_ROOT, 'scripts', 'guide-dates.json')
+HEAD_DAYS = 14
 # 株の写真。取り込みは scripts/import-photo.py
 PHOTO_BOOK = os.path.join(REPO_ROOT, 'guides_content', 'photos.json')
 
@@ -55,6 +57,11 @@ HEAD = sitelib.head_open('article', og_image='{og_image}') + '''  <script type="
     .guide-body td:first-child{{overflow-wrap:anywhere}}
     .guide-body th,.guide-body td{{border:1px solid #e0e0e0;padding:.4rem .55rem;vertical-align:top;text-align:left;word-break:keep-all;overflow-wrap:break-word}}
     .guide-body th{{background:#f6f6f1;font-weight:700;white-space:nowrap}}
+    .guide-body .guide-bars{{margin:1rem 0;font-size:.92rem;line-height:1.5}}
+    .guide-body .guide-bars th,.guide-body .guide-bars td{{border:0;background:none;padding:.24rem .5rem .24rem 0;vertical-align:middle}}
+    .guide-body .guide-bars th{{width:1%;font-weight:600;white-space:nowrap}}
+    .guide-body .guide-bars td:last-child{{width:1%;padding-right:0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}}
+    .guide-bars .gb span{{display:block;height:12px;min-width:1px;background:#3e7d62;border-radius:0 4px 4px 0}}
     .guide-photo{{margin:1.3rem 0}}
     .guide-photo img{{display:block;width:100%;height:auto;border-radius:6px;background:#f3f3ee}}
     .guide-photo figcaption{{font-size:.84rem;line-height:1.7;color:#666;margin:.45rem 0 0}}
@@ -85,6 +92,15 @@ HEADER = sitelib.site_header()
 
 
 FOOTER = sitelib.site_footer()
+
+
+_COUNT_TAIL = re.compile(r'\([\d,]+(?:品種|種|件)\)$')
+
+
+def head_slug(text):
+    """見出しの id。検索結果に見出しへのリンクが出るので、一度公開したら変えない。
+    末尾の件数はデータを足すたびに動くので id に入れない"""
+    return re.sub(r'[^\w\u3040-\u30ff\u4e00-\u9fff]+', '-', _COUNT_TAIL.sub('', text)).strip('-')
 
 
 _TABLE_SEP = re.compile(r'^\|(\s*:?-{3,}:?\s*\|)+$')
@@ -121,6 +137,18 @@ def render_table(rows):
     body = '\n'.join(f'<tr>{cells("td", r)}</tr>' for r in rows[2:])
     return (f'<div class="guide-table"><table>\n<thead><tr>{cells("th", rows[0])}</tr></thead>\n'
             f'<tbody>\n{body}\n</tbody>\n</table></div>')
+
+
+def render_bars(rows):
+    """%% 名前 | 数 | 出す文字。数は棒の長さに使い、文字はそのまま右に出す。名前と数を持つ表なので、棒が見えなくても読める"""
+    got = [[c.strip() for c in r[2:].split('|')] for r in rows]
+    if any(len(g) != 3 for g in got):
+        raise ValueError(f'棒グラフの行は %% 名前 | 数 | 出す文字: {rows[0][:60]}')
+    top = max(float(g[1]) for g in got) or 1
+    body = '\n'.join(f'<tr><th scope="row">{inline_md(label)}</th>'
+                     f'<td class="gb"><span style="width:{100 * float(n) / top:.1f}%"></span></td><td>{shown}</td></tr>'
+                     for label, n, shown in got)
+    return f'<table class="guide-bars"><tbody>\n{body}\n</tbody></table>'
 
 
 _PHOTO_LINE = re.compile(r'^\{\{photo:([a-z0-9-]+)\|([^}]+)\}\}$')
@@ -161,7 +189,7 @@ def render_photos(rows):
 
 
 def render_markdown(md):
-    """簡易Markdown→HTMLレンダラ。h2, h3, p, ul, ol, table, strong, callout, 写真 対応。"""
+    """簡易Markdown→HTMLレンダラ。h2, h3, p, ul, ol, table, strong, callout, 写真, 棒グラフ 対応。"""
     lines = md.strip().split('\n')
     out = []
     i = 0
@@ -170,8 +198,7 @@ def render_markdown(md):
         if not line:
             i += 1; continue
         if line.startswith('## '):
-            slug = re.sub(r'[^\w぀-ヿ一-鿿]+', '-', line[3:]).strip('-')
-            out.append(f'<h2 id="{slug}">{line[3:]}</h2>')
+            out.append(f'<h2 id="{head_slug(line[3:])}">{line[3:]}</h2>')
         elif line.startswith('### '):
             out.append(f'<h3>{line[4:]}</h3>')
         elif line.startswith('!!! '):
@@ -206,6 +233,13 @@ def render_markdown(md):
                 i += 1
             out.append(render_table(rows))
             continue
+        elif line.startswith('%% '):
+            rows = []
+            while i < len(lines) and lines[i].startswith('%% '):
+                rows.append(lines[i].rstrip())
+                i += 1
+            out.append(render_bars(rows))
+            continue
         elif line.startswith('{{photo:'):
             rows = []
             while i < len(lines) and lines[i].startswith('{{photo:'):
@@ -220,7 +254,7 @@ def render_markdown(md):
 
 
 def aff_url(keyword):
-    """文中リンクの行き先。使えるASPを上から1つ選ぶ。
+    """文中リンクの (店, 行き先)。使えるASPを上から1つ選ぶ。
 
     以前は Amazon 固定だった。2026-09-23 にアソシエイトが終了し(180日以内に
     3件の販売に届かず)、固定のままだと成果の付かないリンクを本文に並べ続ける。
@@ -231,13 +265,13 @@ def aff_url(keyword):
     amz = asp.get('amazon') or {}
     if amz.get('tag'):
         url = amz.get('searchUrl') or 'https://www.amazon.co.jp/s?k={keyword}&tag={tag}'
-        return url.replace('{keyword}', quote(keyword)).replace('{tag}', amz['tag'])
+        return 'amazon', url.replace('{keyword}', quote(keyword)).replace('{tag}', amz['tag'])
     rk = asp.get('rakuten') or {}
     if rk.get('affiliateId'):
         target = f'https://search.rakuten.co.jp/search/mall/{keyword}/'
-        return (f'https://hb.afl.rakuten.co.jp/hgc/{rk["affiliateId"]}/?pc='
-                + quote(target, safe=''))
-    return ''
+        return 'rakuten', (f'https://hb.afl.rakuten.co.jp/hgc/{rk["affiliateId"]}/?pc='
+                           + quote(target, safe=''))
+    return '', ''
 
 
 def expand_aff(s):
@@ -246,10 +280,10 @@ def expand_aff(s):
 
     def repl(m):
         keyword, label = m.group(1), m.group(2)
-        url = aff_url(keyword)
+        shop, url = aff_url(keyword)
         if not url:
             return label  # 使えるASPが1つも無いときはリンクにしない
-        return (f'<a class="aff-inline" href="{url}" target="_blank" rel="noopener sponsored">'
+        return (f'<a class="aff-inline" data-shop="{shop}" href="{url}" target="_blank" rel="noopener sponsored">'
                 f'{label}<span class="aff-inline-pr">PR</span></a>')
 
     return re.sub(r'\{\{aff:([^|}]+)\|([^}]+)\}\}', repl, s)
@@ -280,8 +314,7 @@ def extract_toc(md):
     for line in md.split('\n'):
         if line.startswith('## '):
             t = line[3:].strip()
-            slug = re.sub(r'[^\w぀-ヿ一-鿿]+', '-', t).strip('-')
-            toc.append((t, slug))
+            toc.append((t, head_slug(t)))
     return toc
 
 
@@ -298,6 +331,14 @@ def guide_dates(book, meta, md, today):
         rec = {'sha': sha, 'published': today, 'modified': today}
     elif rec['sha'] != sha:
         rec = {**rec, 'sha': sha, 'modified': today}
+    # 検索結果には見出しへのリンクが並ぶ。14日より前からあった見出しが消えたら、14日のあいだ lost に残し、監査が知らせる
+    seen = rec.get('heads') or {}
+    since = (date.fromisoformat(today) - timedelta(days=HEAD_DAYS)).isoformat()
+    heads = {h: seen.get(h) or (today if seen else rec['published'])
+             for h in (head_slug(line[3:]) for line in md.split('\n') if line.startswith('## '))}
+    lost = {**{h: today for h, d in seen.items() if d <= since}, **(rec.get('lost') or {})}
+    lost = {h: d for h, d in lost.items() if h not in heads and d > since}
+    rec = {k: v for k, v in {**rec, 'heads': heads, 'lost': lost}.items() if v}
     book[meta['slug']] = rec
     return rec
 
@@ -340,7 +381,11 @@ def render_guide(meta, md, related, dates):
                                  ('植物ガイド', '/guides/'),
                                  (meta['title'], None)])
     lead_photo = (photo_figure(meta['photo'], meta['photo_note'], 'lead') + '\n') if meta.get('photo') else ''
-    shot = '写真は運営者が撮影したものです。' if meta.get('photo') or '{{photo:' in md else ''
+    # 何をもとに書いた記事か。栽培の記録ではない記事(集計、郵便)は META の basis に書く
+    basis = meta.get('basis') or ('当サイトの<a href="/operator.html">運営者</a>が実際に管理している植物の栽培記録(関東・東京)と、'
+                                  '複数の文献・公的データ(USDA耐寒帯など)を参照して作成しました。')
+    if meta.get('photo') or '{{photo:' in md:
+        basis += '写真は運営者が撮影したものです。'
     body_html = (f'<body>\n{HEADER}\n{bc}\n  <main>\n  <div class="guide-wrap">\n'
                  f'    <section class="guide-hero">\n'
                  f'      <div class="guide-meta"><span class="meta-cat">{meta["category"]}</span>'
@@ -351,7 +396,7 @@ def render_guide(meta, md, related, dates):
                  f'    <article class="guide-body">\n{body}\n    </article>\n'
                  f'    <section class="affiliate-section" data-guide="{meta["slug"]}"></section>\n'
                  f'    <section class="guide-author">'
-                 f'<strong>このガイドについて</strong> — 当サイトの<a href="/operator.html">運営者</a>が実際に管理している植物の栽培記録(関東・東京)と、複数の文献・公的データ(USDA耐寒帯など)を参照して作成しました。{shot}'
+                 f'<strong>このガイドについて</strong> — {basis}'
                  f'掲載情報に誤りや改善提案がございましたら <a href="/contact.html">お問い合わせ</a> よりご連絡ください。'
                  f'</section>\n{rel_html}\n  </div>\n  </main>\n{FOOTER}\n'
                  f'  <script src="../affiliate.js?v={sitelib.JS_VERSION}"></script>\n</body>\n</html>')
