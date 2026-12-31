@@ -59,6 +59,10 @@ POSTS_PER_USER = 12
 CANCEL_LOOKBACK = 45    # 中止の言い切りを探す投稿の古さ
 UNLISTED_LOOKBACK = 14  # 取りこぼし候補を探す投稿の古さ
 UNLISTED_AHEAD = 150    # 投稿に出た日付が今日から何日先までなら候補にするか
+# 年まで書いた先の日付は、古い投稿でも遠い日付でも候補にする(stated_dates)。上の2つの窓だけだと、
+# 半年先の回の告知は遠いうちは対象外で、150日前に入ったころには投稿が14日より古く、一度も候補にならない
+STATED_LOOKBACK = 120
+STATED_AHEAD = 450
 # 1回の実行で叩く上限。アプリの呼び出し上限(ほぼ200回/時)の内側に置く
 BUDGET = 180
 # これより古い持ち越し結果からは信号を出さない
@@ -399,6 +403,9 @@ def known_elsewhere(cap, iso, day_index, rejected_by_day, code=''):
         v = norm(e.get('venue') or '').replace(' ', '').lower()
         if (k and len(k) >= 3 and k in cn) or (v and len(v) >= 4 and v[:8] in c):
             return True
+        # 長い別名(「変態植物倶楽部FES」)は本文のどこにあっても当てる。短い略称は下で日付の近くだけを見る
+        if any(len(a) >= 6 and a in c for a in (norm(x).replace(' ', '').lower() for x in e.get('aliases') or [])):
+            return True
         # 出店者の予定表は短い名前か開催地の市だけを書く(「11/21.22 HAZE(茨城)」「11/21 岡山県津山市」)。
         # 語が短いので、その日付の前後(同じ予定の行)に出たときだけ当てる
         near = date_windows(cap, iso)
@@ -459,7 +466,9 @@ def day_indexes(events, rejected_items):
 def analyze_posts(username, posts, org_events, all_org_events, today, day_index=None, rejected_by_day=None):
     """(cancel信号, unlisted候補) を返す"""
     cancel, unlisted = [], []
-    known_md = set()
+    own_iso = own_days(all_org_events)
+    # 日程を変える前の日も既知(own_days が入れる)。変更の告知は変更前の日も書く
+    known_md = {(int(d[5:7]), int(d[8:10])) for d in own_iso}
     for e in all_org_events:
         known_md |= event_md(e)
         # 会期の途中の日も既知として扱う(長期開催の「本日も開催」で鳴らさない)
@@ -521,6 +530,16 @@ def analyze_posts(username, posts, org_events, all_org_events, today, day_index=
                                  'permalink': p.get('permalink'),
                                  'postedOn': ts[:10],
                                  'excerpt': cap[:120]})
+        if age <= STATED_LOOKBACK:
+            # 日程変更の告知は変更前の日も書く。掲載済みの回の前後3日は同じ回の話とみなす
+            moved = {(datetime.strptime(x, '%Y-%m-%d') + timedelta(days=i)).strftime('%Y-%m-%d')
+                     for x in own_iso for i in range(-3, 4)} if '変更' in cap else own_iso
+            far = [iso for iso in stated_dates(cap, today) if iso not in moved
+                   and not known_elsewhere(cap, iso, day_index or {}, rejected_by_day or {},
+                                           post_code(p.get('permalink')))]
+            if far:
+                unlisted.append({'username': username, 'dates': far, 'permalink': p.get('permalink'),
+                                 'postedOn': ts[:10], 'excerpt': cap[:120]})
     # 取りこぼし候補は主催ごとに1件へ畳む(同じ日付を何投稿も繰り返すため)
     if unlisted:
         dates = sorted({d for u in unlisted for d in u['dates']})
@@ -548,6 +567,58 @@ _OWN_EVENT = ('開催', '日時', '日程', '会場')
 # 主催が工務店や商業施設だと植物と無関係の催し(住宅展示会など)も拾うため
 _PLANT_WORDS = ('植物', 'アガベ', '塊根', '多肉', 'サボテン', '園芸', '植木', 'グリーン',
                 'ボタニカル', 'プランツ', 'plant', 'Plant', 'PLANT', '観葉', '盆栽', '苗')
+
+
+_STATED = re.compile(r'(20\d\d)\s*[年./]\s*(\d{1,2})\s*[月./]\s*(\d{1,2})(?!\d)')
+_STATED_NEAR = ('開催', '日時', '日程', '会場', '場所', '会期', 'お会い', '会える', '📅', '🗓', '📍', '📆',
+                '公園', '広場', 'ホール', 'メッセ', '会館', 'ドーム')
+# その日付が、募集の締め切り・発送・休み・教室など、催しの日ではないことを示す語
+_STATED_NOT = ('締切', '締め切', '〆切', '期限', '応募', '申込', '申し込', '受付', '予約', '発送', '休業', '休み', '休館',
+               '営業', '販売日時', '前日販売', '有効', 'ワークショップ', '講座', '教室', '体験', '抽選', '福袋', '出展期間',
+               '早割', '早期', '入荷', '更新')
+
+
+def stated_dates(cap, today):
+    """本文に年まで書いてある先の日付のうち、催しの日と読めるもの(ISO)。
+
+    2026-12-31 に、出店者募集で先に告知された回が4つ抜けていた(愛珍植祭 広島 9/25、多肉とみどりのマルシェ
+    3/20、タイガープランツハンダーズ 4/25 など)。募集の投稿は出店側の言い回し(_VENDOR_SIDE)で丸ごと落ち、
+    年末の振り返りに書かれた次の次の回(花友フェスタ 名古屋 11/6、THE BOTANICAL SHOW 8th)は遠すぎて落ちていた。
+    """
+    if not any(w in cap for w in _PLANT_WORDS):
+        return []
+    out = set()
+    for m in _STATED.finditer(cap):
+        try:
+            d = datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError:
+            continue
+        if not 0 <= (d - today).days <= STATED_AHEAD:
+            continue
+        before, after = cap[max(0, m.start() - 60):m.start()], cap[m.end():m.end() + 60]
+        if any(w in before[-22:] for w in _STATED_NOT) or re.match(r'[^\n。]{0,12}(?:まで|以降|より|から順次|スタート|締)', after):
+            continue
+        if any(w in before + after for w in _STATED_NEAR):
+            out.add(d.strftime('%Y-%m-%d'))
+    return sorted(out)
+
+
+def own_days(org_events):
+    """その主催の回の会期の全日と、日程を変える前の初日(ISO)"""
+    days = set()
+    for e in org_events:
+        try:
+            a = datetime.strptime(e['date'], '%Y-%m-%d')
+            b = datetime.strptime(e.get('dateEnd') or e['date'], '%Y-%m-%d')
+        except (KeyError, ValueError):
+            continue
+        for i in range(min((b - a).days, 62) + 1):
+            days.add((a + timedelta(days=i)).strftime('%Y-%m-%d'))
+        prev = sitelib.previous_start_date(e)
+        if prev:
+            for i in range((b - a).days + 1):
+                days.add((datetime.strptime(prev, '%Y-%m-%d') + timedelta(days=i)).strftime('%Y-%m-%d'))
+    return days
 
 
 def _looks_like_own_announcement(cap):
@@ -844,6 +915,23 @@ def self_test():
           'caption': '10月18日のテストプランツ市は台風のため開催中止となりました'}]
     c, _ = analyze_posts('org', p, [ev, other], [ev, other], today)
     chk('日付で指した中止', [x['slug'] for x in c], ['x-2026-10'])
+    # 年まで書いた先の日付は、募集の投稿・古い投稿・遠い日付でも候補になる(2026-12-31)
+    dec = datetime(2026, 12, 31)
+    chk('年つきの日付: 募集の投稿', stated_dates(
+        '多肉植物の出店者さまを募集中です! 2027.3/20(土)-3/22(月・祝) 久屋大通庭園フラリエ ※会場は屋外', dec), ['2027-03-20'])
+    chk('年つきの日付: 次の次の回', stated_dates(
+        '植物の皆さまへ 第11回は名古屋へ帰ります 2027年11月6日ポートメッセなごやでお会いしましょう', dec), ['2027-11-06'])
+    chk('年つきの日付: 締め切り・発送・休み', stated_dates(
+        '植物の会場より 募集締切:2027年1月15日(金)まで 発送は2027年1月8日から順次 年末年始の休業 2027年1月4日 '
+        '早割は2027年1月31日まで', dec), [])
+    chk('年つきの日付: 植物の話でない投稿', stated_dates('古道具市の開催日 2027年3月6日 会場は公園', dec), [])
+    p = [{'timestamp': '2026-11-14T01:00:00+0000', 'permalink': 'u9',
+          'caption': '多肉のマルシェ 出店者募集 開催日 2027年3月20日(土) 会場 テスト庭園'}]
+    _, u = analyze_posts('org', p, [], [], dec)
+    chk('年つきの日付: 47日前の募集', [x['dates'] for x in u], [['2027-03-20']])
+    own = {'slug': 'z-2027-03', 'name': '多肉のマルシェ', 'date': '2027-03-20', 'dateEnd': '2027-03-22'}
+    _, u = analyze_posts('org', p, [own], [own], dec)
+    chk('年つきの日付: 掲載済み', u, [])
     # 名前で指した中止は、ラテン文字の名前でも鳴る(鍵が v・o・l を落としていて鳴らなかった)
     ev_l = {'slug': 'pf-2026-10', 'name': 'Plant Freaks in オリナス錦糸町', 'date': '2026-10-18',
             'dateEnd': '2026-10-18'}

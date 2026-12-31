@@ -108,18 +108,23 @@ def scan(days_back, ahead):
         if not r.get('ok'):
             continue
         known = known_days(allorg.get(user.lower(), []))
+        own = w.own_days(allorg.get(user.lower(), []))
         for p in r.get('posts') or []:
             try:
                 posted = datetime.strptime((p.get('timestamp') or '')[:10], '%Y-%m-%d')
             except ValueError:
                 continue
-            if (today - posted).days > days_back:
+            age = (today - posted).days
+            if age > max(days_back, w.STATED_LOOKBACK):
                 continue
             cap = w.norm(p.get('caption'))
-            if not cap or any(v in cap for v in w._VENDOR_SIDE):
+            if not cap:
                 continue
-            future = []
-            for (mo, d) in sorted(month_days_wide(cap) - known):
+            # 年まで書いてある日付は、古い投稿・募集の投稿からも拾う(ig-organizer-watch.stated_dates)
+            future = [iso for iso in w.stated_dates(cap, today) if iso not in own
+                      and not w.known_elsewhere(cap, iso, day_index, rejected_by_day, w.post_code(p.get('permalink')))]
+            near_post = age <= days_back and not any(v in cap for v in w._VENDOR_SIDE)
+            for (mo, d) in sorted(month_days_wide(cap) - known) if near_post else ():
                 y = today.year if (mo, d) >= (today.month, today.day) else today.year + 1
                 try:
                     cand = datetime(y, mo, d)
@@ -127,10 +132,11 @@ def scan(days_back, ahead):
                     continue
                 if 0 <= (cand - today).days <= ahead:
                     iso = cand.strftime('%Y-%m-%d')
-                    if not w.known_elsewhere(cap, iso, day_index, rejected_by_day,
+                    if iso not in future and not w.known_elsewhere(cap, iso, day_index, rejected_by_day,
                                              w.post_code(p.get('permalink'))):
                         future.append(iso)
             if future:
+                future.sort()
                 code = (re.search(r'/(?:p|reel)/([A-Za-z0-9_-]+)', p.get('permalink') or '') or [None, ''])[1]
                 flat = re.sub(r'\s+', ' ', cap)
                 rows.append((future[0], future, user, code, posted.strftime('%Y-%m-%d'),
