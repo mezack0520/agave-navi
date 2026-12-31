@@ -117,7 +117,7 @@ def candidates(events, results, today=None):
     for handle, r in results.items():
         evs = by.get(handle.lower())
         for p in (r.get('posts') or []) if evs else ():
-            posted = (p.get('timestamp') or '')[:10]
+            posted = sitelib.jst_day(p.get('timestamp'))
             if posted < since:
                 continue
             got = read_post(p.get('caption'), posted)

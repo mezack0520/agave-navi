@@ -246,6 +246,17 @@ def ig_post_time(code):
     return t
 
 
+def jst_day(ts):
+    """Instagram の API の時刻(UTC。2026-12-27T22:41:03+0000)の、日本での日付。
+
+    頭の10字をそのまま使うと、朝9時までの投稿が前の日になる。出店者一覧と当日の案内の「◯月◯日の投稿」が
+    1日ずれていた(2026-12-31)"""
+    m = re.fullmatch(r'(\d{4}-\d\d-\d\d)T(\d\d):\d\d:\d\d(?:\+00:?00|Z)?', ts or '')
+    if not m or int(m.group(2)) < 15:
+        return (ts or '')[:10]
+    return (date.fromisoformat(m.group(1)) + timedelta(days=1)).isoformat()
+
+
 def ig_post_code(value):
     """投稿URLか投稿IDから投稿ID。プロフィールURLなどは None。"""
     v = (value or '').strip()
@@ -339,6 +350,10 @@ def _self_test_ig_post_time():
         t = ig_post_time(code)
         if not t or t.astimezone(JST).date().isoformat() != want:
             bad.append((code, want, t))
+    for ts, want in (('2026-12-27T22:41:03+0000', '2026-12-28'), ('2026-12-31T14:59:59+0000', '2026-12-31'),
+                     ('2026-12-31T15:00:00+0000', '2027-01-01'), ('2026-12-27', '2026-12-27'), (None, '')):
+        if jst_day(ts) != want:
+            bad.append(('日本の日付', ts, jst_day(ts)))
     for v in ('', 'x' * 30, 'Dd8rp@AS7MB', None):
         if ig_post_time(v) is not None:
             bad.append(('不正な形', v))

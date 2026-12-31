@@ -197,6 +197,10 @@ def visiting(events, results):
           '書くことが無ければ {src, checked}。企画や出店者の具体は detail に')
     for day, slug, url, on, text in rows:
         print(f'{day} {slug} {url} ({on}) | {text}')
+    miss = visitlib.gaps(events, results)
+    print(f'\n# 読んだ投稿に行があるのに visit に無い項目({len(miss)}件): 同じ投稿を見て足す')
+    for day, slug, m in miss:
+        print(f'{day} {slug} | ' + ' / '.join(f'{k}: {line}' for k, line in m.items()))
 
 
 def main():

@@ -33,8 +33,10 @@ LABELS = (('entry', '入場'), ('pay', '支払い'), ('parking', '駐車場'), (
 MAX_LEN = 120
 AHEAD_DAYS = 45       # 開催までこの日数になった回から、告知を読む
 
-_HINT = re.compile(r'整理券|入場順|入場方法|先行入場|優先入場|駐車場|現金のみ|現金・|キャッシュレス|PayPay|雨天|荒天|小雨|'
-                   r'ペット|わんちゃん|リード|土足|持参|マイ(?:カゴ|かご|バッグ)|キッチンカー', re.I)
+# 投稿の行が、どの項目のことを言っているか
+SPOT = {'entry': r'整理券|入場順|入場方法|先行入場|優先入場', 'pay': r'現金|キャッシュレス|PayPay', 'parking': r'駐車',
+        'food': r'キッチンカー(?!の?出店|の?募集|万博)', 'rain': r'雨天|荒天|小雨', 'pets': r'ペット|わんちゃん', 'bring': r'持参|マイ(?:カゴ|かご|バッ[グク])', 'note': r'土足'}
+SPOT = {k: re.compile(v, re.I) for k, v in SPOT.items()}
 # 出店者に向けた投稿の駐車場・雨天・キッチンカーは、来る人への案内ではない
 _FOR_VENDORS = re.compile(r'出[店展]料|出[店展]者?(?:様|さま|さん)?\s*(?:を)?\s*(?:大|再|追加|二次)?募集|搬入')
 
@@ -73,6 +75,35 @@ def invalid_visit(ev):
     return ''
 
 
+def spotted(cap):
+    """投稿の本文から {項目: 行}。ハッシュタグの行は見ない"""
+    out = {}
+    for line in unicodedata.normalize('NFKC', cap or '').split('\n'):
+        line = re.sub(r'\s+', ' ', line).strip()
+        for k, r in SPOT.items():
+            if not line.startswith('#') and r.search(line):
+                out.setdefault(k, line[:90])
+    return out
+
+
+def gaps(events, results, today=None):
+    """読んだ投稿に行があるのに、visit にもほかの項目にも無いもの [(開催日, slug, {項目: 行})](2026-12-31)。
+    読んで書いた134回を行と突き合わせたら、四国造園の支払いや珍奇植物フリマの駐車場など7回に漏れがあった"""
+    t = today or sitelib.today_jst()
+    caps = {(p.get('permalink') or '').split('?')[0]: p.get('caption') for r in results.values() for p in r.get('posts') or []}
+    out = []
+    for e in events:
+        v = e.get('visit') or {}
+        # 行が1つも無い visit は、読んだうえで書くことが無かった投稿
+        if (e.get('dateEnd') or e.get('date') or '') < t or not rows(e) or not caps.get(v['src']) or _FOR_VENDORS.search(caps[v['src']]):
+            continue
+        known = ' '.join(str(e.get(k) or '') for k in ('time', 'admission', 'description', 'detail'))
+        miss = {k: line for k, line in spotted(caps[v['src']]).items() if not v.get(k) and not SPOT[k].search(known)}
+        if miss:
+            out.append((e['date'], e['slug'], miss))
+    return sorted(out, key=lambda x: x[:2])
+
+
 def unread(events, results, today=None):
     """まだ読んでいない告知 [(開催日, slug, 投稿, 投稿日, 案内の行)]。開催が近い順"""
     t = today or sitelib.today_jst()
@@ -85,11 +116,11 @@ def unread(events, results, today=None):
     best = {}
     for handle, r in results.items():
         for p in (r.get('posts') or []) if handle.lower() in by else ():
-            cap, posted = unicodedata.normalize('NFKC', p.get('caption') or ''), (p.get('timestamp') or '')[:10]
+            cap, posted = unicodedata.normalize('NFKC', p.get('caption') or ''), sitelib.jst_day(p.get('timestamp'))
             if _FOR_VENDORS.search(cap):
                 continue
-            lines = [re.sub(r'\s+', ' ', s).strip() for s in cap.split('\n') if _HINT.search(s)]
-            if not lines:
+            seen = spotted(cap)
+            if not seen:
                 continue
             for e in by[handle.lower()]:
                 mo, d = int(e['date'][5:7]), int(e['date'][8:10])
@@ -97,7 +128,7 @@ def unread(events, results, today=None):
                         or not re.search(rf'(?<!\d)0?{mo}\s*[月/.]\s*0?{d}(?!\d)', cap):
                     continue
                 if posted > best.get(e['slug'], ('', '', '', ''))[3]:
-                    best[e['slug']] = (e['date'], e['slug'], p.get('permalink'), posted, ' / '.join(lines)[:240])
+                    best[e['slug']] = (e['date'], e['slug'], p.get('permalink'), posted, ' / '.join(f'{k}: {x}' for k, x in seen.items()))
     return sorted(best.values())
 
 
@@ -118,10 +149,14 @@ def _self_test_visit():
         return {'x': {'posts': [{'timestamp': d + 'T00:00:00', 'permalink': u, 'caption': c} for d, u, c in xs]}}
     got = unread([ok], posts(('2026-12-30', 'https://p/0', '1月24日 駐車場あり'), ('2027-01-05', 'https://p/1', '1/24(日)\n駐車場は8:00から\n楽しみに'),
                              ('2027-01-06', 'https://p/2', '1月24日 出店者募集 駐車場無料'), ('2027-01-07', 'https://p/3', '2月24日 駐車場あり')), '2027-01-10')
-    if got != [('2027-01-24', 'a', 'https://p/1', '2027-01-05', '駐車場は8:00から')]:
+    if got != [('2027-01-24', 'a', 'https://p/1', '2027-01-05', 'parking: 駐車場は8:00から')]:
         bad.append(('まだ読んでいない告知', got))
     if unread([ok], posts(('2027-01-05', 'https://p/1', '1/24 駐車場あり')), '2026-11-01') or unread([ok], posts(('2027-01-05', 'https://p/1', '1/24 駐車場あり')), '2027-01-25'):
         bad.append('遠い回と終わった回')
+    told = posts(('2026-12-30', 'https://a/', '1月24日\n整理券は8:30から\n駐車場は50台\n現金のみ\n#駐車場'))
+    if gaps([ok], told, '2027-01-10') != [('2027-01-24', 'a', {'parking': '駐車場は50台', 'pay': '現金のみ'})] \
+            or gaps([{**ok, 'admission': '500円（現金のみ）', 'detail': '駐車場は50台。'}], told, '2027-01-10') or gaps([ok], told, '2027-01-25'):
+        bad.append(('読んだ投稿の書き漏れ', gaps([ok], told, '2027-01-10')))
     return bad
 
 

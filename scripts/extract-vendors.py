@@ -251,7 +251,7 @@ def posts_for(e, by_handle, by_code, events_by_handle):
             picks[c] = by_code[c]
     for h in own:
         for p in by_handle.get(h, ()):
-            on = p['timestamp'][:10]
+            on = sitelib.jst_day(p['timestamp'])
             if on > b or (date.fromisoformat(a) - date.fromisoformat(on)).days > LOOKBACK_DAYS:
                 continue
             if p['days'] & mine:
@@ -261,7 +261,7 @@ def posts_for(e, by_handle, by_code, events_by_handle):
         said = p['days']
         others = {x.get('slug') for h in own for x in events_by_handle.get(h, ())
                   if x.get('slug') != e.get('slug') and not _span_md(x) & mine and _span_md(x) & said
-                  and abs((date.fromisoformat(x['date']) - date.fromisoformat(p['timestamp'][:10])).days) <= LOOKBACK_DAYS}
+                  and abs((date.fromisoformat(x['date']) - date.fromisoformat(sitelib.jst_day(p['timestamp']))).days) <= LOOKBACK_DAYS}
         out.append((p, bool(others)))
     return own, out
 
@@ -322,7 +322,7 @@ def run(events, posts, store, today, cut):
                 added += 1
             if n or h not in cur['shops']:
                 cur['shops'][h] = n
-        on = src['timestamp'][:10]
+        on = sitelib.jst_day(src['timestamp'])
         if on >= cur['on']:
             cur['on'], cur['src'] = on, src['permalink']
     store['events'] = {k: got[k] for k in sorted(got)}

@@ -5921,6 +5921,10 @@ def main():
          visitlib.unread(events, (load_json(rp('organizer-posts.json'), {}) or {}).get('results') or {}, today_s) if on <= _rc_wait],
         '投稿を読み、入場・支払い・駐車場・雨天などを visit に書く。書くことが無ければ src と checked だけ書く(scripts/visitlib.py の冒頭)',
         severity='info')
+    add('visit_gap', '読んだ告知に行があるのに、当日の案内に書いていない',
+        [f'{slug}: ' + ' / '.join(f'{k}「{line}」' for k, line in miss.items()) for _, slug, miss in
+         visitlib.gaps(events, (load_json(rp('organizer-posts.json'), {}) or {}).get('results') or {}, today_s)],
+        '投稿(visit の src)を開いて足す。来る人への案内でなければ、visitlib.SPOT の拾い方を直す', severity='info')
 
     # --- 会場の場所の台帳 (scripts/venue-geo.json。2026-12-31) -------------------
     # ビルドのたびに新しい会場だけ外の住所検索で引く。引けない日が続くと、マップに出ず、
