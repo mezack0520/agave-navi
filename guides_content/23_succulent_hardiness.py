@@ -24,6 +24,11 @@ _SECTIONS = (
 )
 
 
+# 表の前に置く株の写真
+_SHOTS = {'サボテン': '{{photo:glaucum-top|アカントカリキウム グラウカム。冬は軒下に置きます。}}\n'
+                     '{{photo:hannya-top|アストロフィツムの白条般若。こちらも冬は軒下です。}}'}
+
+
 def _deg(c):
     return ('−' if c < 0 else '') + f'{abs(c):g}℃'
 
@@ -51,7 +56,8 @@ def _tables():
             name = f'**{n}**' if single or g in n else f'{g} **{n}**'
             body.append(f"| {name}{'※' if r['estimated'] else ''} | {_deg(c)} | {place} | {r['type']} | {r['rain']} |")
         total += len(plants)
-        out.append(f"## {title}の耐寒温度({len(plants)}種)\n\n" + '\n'.join(body))
+        shot = _SHOTS[title] + '\n\n' if title in _SHOTS else ''
+        out.append(f"## {title}の耐寒温度({len(plants)}種)\n\n" + shot + '\n'.join(body))
     return '\n\n'.join(out), total
 
 
@@ -70,6 +76,8 @@ META = {
     'read_min': 6,
     'lead': f'東京・練馬で育てている多肉植物、塊根植物、サボテン、観葉植物{_N}種の耐寒温度と、冬の置き場の一覧です。'
             'アガベは別のページにまとめています。',
+    'photo': 'glaucum',
+    'photo_note': 'アカントカリキウム グラウカム。和名は黒鬼玉で、耐寒温度の目安は−3.9℃です。',
 }
 RELATED = [
     ('アガベの耐寒性ガイド', '/guides/agave-winter-hardiness.html'),

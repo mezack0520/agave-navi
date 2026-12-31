@@ -4735,9 +4735,10 @@ def top_title(events, today=None):
             'アガベ・多肉植物・塊根植物 - アガベイベントナビ')
 
 
-def head_open(og_type='website'):
+def head_open(og_type='website', og_image=DOMAIN + '/images/ogp-default.jpg'):
     """全ページ共通の <head> 冒頭を返す。**まだ format されていない雛形。**
 
+    og_image は共有に出す画像。頁ごとに変えるなら '{og_image}' を渡して format で埋める。
     プレースホルダは {title} {description} {keywords} {canonical}
     {root} {robots_meta}。呼び出し側が自分の残り(JSON-LD・ページ固有CSS・
     追加のscript)を継ぎ足して format する。
@@ -4774,7 +4775,7 @@ def head_open(og_type='website'):
         # イベント画像を持たない162頁が正方形のカードで共有されていた。
         # twitter:card は summary_large_image のままなので、
         # 「大きいカードを宣言して正方形の絵を渡す」食い違いになっていた。
-        '  <meta property="og:image" content="' + DOMAIN + '/images/ogp-default.jpg">\n'
+        '  <meta property="og:image" content="' + og_image + '">\n'
         '  <meta name="twitter:card" content="summary_large_image">\n'
         '  <link rel="icon" type="image/svg+xml" href="{root}favicon.svg?v=3">\n'
         '  <link rel="icon" type="image/x-icon" href="{root}favicon.ico?v=3">\n'

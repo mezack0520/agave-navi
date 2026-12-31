@@ -359,22 +359,6 @@ def shop_index(path, shops, today_str):
         '</body>\n</html>\n'))
 
 
-def dyn_facts(evs, today_str):
-    """イベント群から事実ベースの動的な紹介文を作る。"""
-    ongoing, rest = split_ongoing([e for e in evs if is_upcoming(e, today_str)], today_str)
-    up = ongoing + rest
-    parts = []
-    if ongoing:
-        o = ongoing[0]
-        parts.append(f"現在開催中は「{o.get('name','')}」({o.get('dateDisplay') or o.get('date','')})です。")
-    nxt = next((e for e in rest if not is_ongoing(e, today_str)), None)
-    if nxt:
-        dd = nxt.get('dateDisplay') or nxt.get('date','')
-        parts.append(f"直近の開催予定は「{nxt.get('name','')}」({dd})です。")
-    if up:
-        parts.append(f"今後の開催予定は{len(up)}件掲載しています。")
-    return ' '.join(parts)
-
 # 検索結果の説明文の結び。どの一覧でも同じ約束なので1か所に置く
 DESC_TAIL = '会場・開催時間・入場料を主催者の告知で確かめ、毎朝更新しています。'
 PLANTS = 'アガベ・多肉植物・塊根植物'
@@ -390,16 +374,35 @@ def plan_summary(evs, today_str, months=3):
 
 
 def next_fact(evs, today_str):
-    """直近に始まる回を1文で。開催中の回しか無ければその回"""
+    """きょう開かれている回と、次に始まる回を1〜2文で。
+
+    2026-12-31 まで次に始まる回だけを書いていて、開催の当日に来た人には、きょうの回が無いように読めた。
+    何週間も続く展示は、ほかに予定が無いときだけ書く。"""
     ongoing, rest = split_ongoing([e for e in evs if is_upcoming(e, today_str)], today_str)
-    nxt = next((e for e in rest if e.get('date') and not is_ongoing(e, today_str)), None)
+    rest = [e for e in rest if e.get('date')]
+    now = [e for e in rest if is_ongoing(e, today_str)]
+    nxt = next((e for e in rest if not is_ongoing(e, today_str)), None)
+
+    def called(e):
+        return f"「{html_escape(e.get('name') or '')}」"
+
+    def until(e):
+        return f"{called(e)}を{sitelib.span_ja(e.get('dateEnd') or e['date'], year=False)}まで開催中です。"
+    if len(now) == 1 and (now[0].get('dateEnd') or now[0]['date']) > today_str:
+        head = until(now[0])
+    elif now:
+        many = f'など{len(now)}件' if len(now) > 1 else ''
+        head = f'{sitelib.span_ja(today_str, year=False)}は{called(now[0])}{many}の開催日です。'
+    else:
+        head = ''
     if nxt:
-        return (f"直近は{sitelib.span_ja(nxt['date'], nxt.get('dateEnd'), year=False)}の"
-                f"「{html_escape(nxt.get('name') or '')}」です。")
-    cur = next((e for e in ongoing + rest if e.get('date')), None)
+        return (f"{head}{'次' if head else '直近'}は{sitelib.span_ja(nxt['date'], nxt.get('dateEnd'), year=False)}の"
+                f"{called(nxt)}です。")
+    if head:
+        return head
+    cur = next((e for e in ongoing if e.get('date')), None)
     if cur:
-        return (f"「{html_escape(cur.get('name') or '')}」を"
-                f"{sitelib.span_ja(cur.get('dateEnd') or cur['date'], year=False)}まで開催中です。")
+        return until(cur)
     prev = prev_fact(evs, today_str)
     return f'次の日程はまだ確認できていません。{prev}。' if prev else ''
 

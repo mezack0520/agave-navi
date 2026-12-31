@@ -4,20 +4,26 @@
 各記事は guides_content/*.py からタイトル・メタ・本文(Markdown風)を読み込み
 HTML化する。スタイルはサイト共通の style.css に揃える。
 """
-import os, re
-from datetime import datetime
+import hashlib
+import json
+import os
+import re
 
 import sitelib
-from sitelib import JST, DOMAIN
+from sitelib import DOMAIN, html_escape
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(REPO_ROOT, 'guides')
+# 記事ごとの {sha, published, modified}。中身が変わった日だけを「最終更新」にする
+DATES_FILE = os.path.join(REPO_ROOT, 'scripts', 'guide-dates.json')
+# 株の写真。取り込みは scripts/import-photo.py
+PHOTO_BOOK = os.path.join(REPO_ROOT, 'guides_content', 'photos.json')
 
 
 # <head> の冒頭は sitelib.head_open が唯一の持ち主。ここは続きだけ持つ。
 # ガイドは /guides/ 直下なので root は常に '../'。format 時に渡す
-HEAD = sitelib.head_open('article') + '''  <script type="application/ld+json">
-  {{"@context":"https://schema.org","@type":"Article","headline":"{title}","description":"{description}","datePublished":"{date_iso}","dateModified":"{date_iso}","author":{{"@type":"Organization","name":"アガベイベントナビ","url":"https://agave-navi.com/"}},"publisher":{{"@type":"Organization","name":"アガベイベントナビ","url":"https://agave-navi.com/","logo":{{"@type":"ImageObject","url":"https://agave-navi.com/android-chrome-512x512.png"}}}},"mainEntityOfPage":{{"@type":"WebPage","@id":"{canonical}"}},"image":"https://agave-navi.com/images/ogp-default.jpg"}}
+HEAD = sitelib.head_open('article', og_image='{og_image}') + '''  <script type="application/ld+json">
+  {{"@context":"https://schema.org","@type":"Article","headline":"{title}","description":"{description}","datePublished":"{published}","dateModified":"{modified}","author":{{"@type":"Organization","name":"アガベイベントナビ","url":"https://agave-navi.com/operator.html"}},"publisher":{{"@type":"Organization","name":"アガベイベントナビ","url":"https://agave-navi.com/","logo":{{"@type":"ImageObject","url":"https://agave-navi.com/android-chrome-512x512.png"}}}},"mainEntityOfPage":{{"@type":"WebPage","@id":"{canonical}"}},"image":{images}}}
   </script>
   <script type="application/ld+json">
   {{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"ホーム","item":"https://agave-navi.com/"}},{{"@type":"ListItem","position":2,"name":"植物ガイド","item":"https://agave-navi.com/guides/"}},{{"@type":"ListItem","position":3,"name":"{title}"}}]}}
@@ -49,6 +55,13 @@ HEAD = sitelib.head_open('article') + '''  <script type="application/ld+json">
     .guide-body td:first-child{{overflow-wrap:anywhere}}
     .guide-body th,.guide-body td{{border:1px solid #e0e0e0;padding:.4rem .55rem;vertical-align:top;text-align:left;word-break:keep-all;overflow-wrap:break-word}}
     .guide-body th{{background:#f6f6f1;font-weight:700;white-space:nowrap}}
+    .guide-photo{{margin:1.3rem 0}}
+    .guide-photo img{{display:block;width:100%;height:auto;border-radius:6px;background:#f3f3ee}}
+    .guide-photo figcaption{{font-size:.84rem;line-height:1.7;color:#666;margin:.45rem 0 0}}
+    .guide-photo--one img{{aspect-ratio:4/3;object-fit:cover}}
+    .guide-photo--pair img{{aspect-ratio:1/1;object-fit:cover}}
+    .guide-photos{{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.3rem 0}}
+    .guide-photos .guide-photo{{margin:0}}
     .guide-related{{margin:2.5rem 0 1.5rem;padding:1.2rem;background:#fafaf7;border-radius:6px}}
     .guide-related h2{{font-size:.95rem;color:#666;margin:0 0 .8rem;border:none;padding:0}}
     .guide-related ul{{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.5rem}}
@@ -110,8 +123,45 @@ def render_table(rows):
             f'<tbody>\n{body}\n</tbody>\n</table></div>')
 
 
+_PHOTO_LINE = re.compile(r'^\{\{photo:([a-z0-9-]+)\|([^}]+)\}\}$')
+_PHOTOS = {}
+
+
+def photo(name):
+    if not _PHOTOS:
+        with open(PHOTO_BOOK, encoding='utf-8') as f:
+            _PHOTOS.update(json.load(f)['photos'])
+    if name not in _PHOTOS:
+        raise ValueError(f'photos.json に無い写真: {name}(scripts/import-photo.py で取り込む)')
+    return _PHOTOS[name]
+
+
+def photo_figure(name, caption, kind):
+    """kind は lead(題名の下の横長)・one(本文に1枚)・pair(横に2枚)"""
+    p = photo(name)
+    if kind == 'lead':
+        stem, w, h, how = f'/images/plants/{name}-wide', 1200, 675, 'fetchpriority="high"'
+    else:
+        stem, w, h, how = f'/images/plants/{name}', p['w'], p['h'], 'loading="lazy"'
+        how += f' style="object-position:{p["focus"][0]}% {p["focus"][1]}%"'
+    return (f'<figure class="guide-photo guide-photo--{kind}"><picture>'
+            f'<source type="image/webp" srcset="{stem}.webp">'
+            f'<img src="{stem}.jpg" alt="{html_escape(p["alt"])}" width="{w}" height="{h}" {how} decoding="async">'
+            f'</picture><figcaption>{inline_md(caption)}</figcaption></figure>')
+
+
+def render_photos(rows):
+    """{{photo:名前|説明}} の行。1行なら1枚、2行続けば横に2枚"""
+    got = [_PHOTO_LINE.match(r) for r in rows]
+    if not all(got) or len(rows) > 2:
+        raise ValueError(f'写真の行は {{{{photo:名前|説明}}}} の形で、続けて2行まで: {rows[0][:60]}')
+    if len(rows) == 1:
+        return photo_figure(*got[0].groups(), 'one')
+    return '<div class="guide-photos">' + ''.join(photo_figure(*m.groups(), 'pair') for m in got) + '</div>'
+
+
 def render_markdown(md):
-    """簡易Markdown→HTMLレンダラ。h2, h3, p, ul, ol, table, strong, callout 対応。"""
+    """簡易Markdown→HTMLレンダラ。h2, h3, p, ul, ol, table, strong, callout, 写真 対応。"""
     lines = md.strip().split('\n')
     out = []
     i = 0
@@ -155,6 +205,13 @@ def render_markdown(md):
                 rows.append(lines[i].rstrip())
                 i += 1
             out.append(render_table(rows))
+            continue
+        elif line.startswith('{{photo:'):
+            rows = []
+            while i < len(lines) and lines[i].startswith('{{photo:'):
+                rows.append(lines[i].rstrip())
+                i += 1
+            out.append(render_photos(rows))
             continue
         else:
             out.append('<p>' + inline_md(line) + '</p>')
@@ -228,7 +285,34 @@ def extract_toc(md):
     return toc
 
 
-def render_guide(meta, md, related):
+def guide_dates(book, meta, md, today):
+    """記事の {published, modified}。中身(題名・説明・導入・写真・本文)が変わった日だけ modified を進める。
+
+    2026-12-31 まで、全記事が毎日「最終更新: 今日」と名乗り、公開日も毎日今日になっていた。
+    IndexNow にも全記事を毎日「変わった」と送っていた。"""
+    text = '\n'.join([meta['title'], meta['description'], meta['lead'],
+                      meta.get('photo', ''), meta.get('photo_note', ''), md.strip()])
+    sha = hashlib.sha1(text.encode('utf-8')).hexdigest()
+    rec = book.get(meta['slug'])
+    if not rec:
+        rec = {'sha': sha, 'published': today, 'modified': today}
+    elif rec['sha'] != sha:
+        rec = {**rec, 'sha': sha, 'modified': today}
+    book[meta['slug']] = rec
+    return rec
+
+
+def share_images(meta):
+    """共有に出す画像(横1200)と、構造化データに書く画像の一覧"""
+    if not meta.get('photo'):
+        one = f'{DOMAIN}/images/ogp-default.jpg'
+        return one, [one]
+    photo(meta['photo'])
+    stem = f"{DOMAIN}/images/plants/{meta['photo']}"
+    return f'{stem}-wide.jpg', [f'{stem}-wide.jpg', f'{stem}.jpg']
+
+
+def render_guide(meta, md, related, dates):
     toc = extract_toc(md)
     toc_html = ''
     if len(toc) >= 3:
@@ -243,28 +327,31 @@ def render_guide(meta, md, related):
     if related:
         items = ''.join(f'<li><a href="{u}">{n}</a></li>' for n, u in related)
         rel_html = f'  <section class="guide-related"><h2>関連ガイド・イベント</h2><ul>{items}</ul></section>'
-    date_iso = datetime.now(JST).strftime('%Y-%m-%d')
+    og_image, images = share_images(meta)
     head = HEAD.format(
         title=meta['title'], description=meta['description'],
         keywords=meta['keywords'], canonical=f"{DOMAIN}/guides/{meta['slug']}.html",
-        date_iso=date_iso, root='../',
+        published=dates['published'], modified=dates['modified'],
+        og_image=og_image, images=json.dumps(images), root='../',
         robots_meta=sitelib.robots_meta(),
         adsense_head=sitelib.adsense_head(False),
     )
     bc = sitelib.breadcrumb_html([sitelib.CRUMB_HOME,
                                  ('植物ガイド', '/guides/'),
                                  (meta['title'], None)])
+    lead_photo = (photo_figure(meta['photo'], meta['photo_note'], 'lead') + '\n') if meta.get('photo') else ''
+    shot = '写真は運営者が撮影したものです。' if meta.get('photo') or '{{photo:' in md else ''
     body_html = (f'<body>\n{HEADER}\n{bc}\n  <main>\n  <div class="guide-wrap">\n'
                  f'    <section class="guide-hero">\n'
                  f'      <div class="guide-meta"><span class="meta-cat">{meta["category"]}</span>'
-                 f'最終更新: {date_iso} / 読了目安: {meta["read_min"]}分</div>\n'
+                 f'最終更新: {dates["modified"]} / 読了目安: {meta["read_min"]}分</div>\n'
                  f'      <h1>{meta["title"]}</h1>\n'
                  f'      <p style="color:#555;line-height:1.7">{meta["lead"]}</p>\n'
-                 f'    </section>\n{disclosure}{toc_html}\n'
+                 f'    </section>\n{lead_photo}{disclosure}{toc_html}\n'
                  f'    <article class="guide-body">\n{body}\n    </article>\n'
                  f'    <section class="affiliate-section" data-guide="{meta["slug"]}"></section>\n'
                  f'    <section class="guide-author">'
-                 f'<strong>このガイドについて</strong> — 当サイト運営者が実際に管理している植物の栽培記録(関東・東京)と、複数の文献・公的データ(USDA耐寒帯など)を参照して作成しました。'
+                 f'<strong>このガイドについて</strong> — 当サイトの<a href="/operator.html">運営者</a>が実際に管理している植物の栽培記録(関東・東京)と、複数の文献・公的データ(USDA耐寒帯など)を参照して作成しました。{shot}'
                  f'掲載情報に誤りや改善提案がございましたら <a href="/contact.html">お問い合わせ</a> よりご連絡ください。'
                  f'</section>\n{rel_html}\n  </div>\n  </main>\n{FOOTER}\n'
                  f'  <script src="../affiliate.js?v={sitelib.JS_VERSION}"></script>\n</body>\n</html>')
@@ -277,16 +364,27 @@ def main():
         print('No guide content files found.'); return
     os.makedirs(OUT_DIR, exist_ok=True)
     guides_meta = []
+    today = sitelib.today_jst()
+    book = {}
+    if os.path.exists(DATES_FILE):
+        with open(DATES_FILE, encoding='utf-8') as f:
+            book = json.load(f)['guides']
     for mod in mods:
         meta = mod.META
         md = mod.CONTENT
         related = getattr(mod, 'RELATED', [])
-        html = render_guide(meta, md, related)
+        html = render_guide(meta, md, related, guide_dates(book, meta, md, today))
         out_path = os.path.join(OUT_DIR, f"{meta['slug']}.html")
         with open(out_path, 'w', encoding='utf-8') as f:
             f.write(html)
         guides_meta.append(meta)
         print(f"  → guides/{meta['slug']}.html ({len(md)} chars)")
+
+    book = {m['slug']: book[m['slug']] for m in guides_meta}
+    with open(DATES_FILE, 'w', encoding='utf-8') as f:
+        json.dump({'_note': 'build-guides.py が書く。ガイドの中身のsha1と、公開日・中身が最後に変わった日(2026-12-31)',
+                   'guides': dict(sorted(book.items()))}, f, ensure_ascii=False, indent=1)
+        f.write('\n')
 
     # /guides/index.html
     cards = ''
@@ -299,7 +397,9 @@ def main():
                   f'</a></article>')
     head = HEAD.format(title='植物ガイド一覧', description='アガベ・塊根植物・ビザールプランツの育て方や購入時のチェックポイントを解説したガイド記事一覧。',
                        keywords='植物ガイド,アガベ,塊根植物,育て方,即売会', canonical=f'{DOMAIN}/guides/',
-                       date_iso=datetime.now(JST).strftime('%Y-%m-%d'), root='../',
+                       published=min(r['published'] for r in book.values()),
+                       modified=max(r['modified'] for r in book.values()),
+                       og_image=share_images({})[0], images=json.dumps(share_images({})[1]), root='../',
                        robots_meta=sitelib.robots_meta(),
                        adsense_head=sitelib.adsense_head(False))
     index_bc = sitelib.breadcrumb_html(

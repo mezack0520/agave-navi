@@ -9,7 +9,6 @@
 終了コードは常に0(検出は失敗ではない)。件数は日次メールに載せる。
 """
 import gzip
-import hashlib
 import html as _html
 import html as _htmllib
 import json
@@ -23,6 +22,7 @@ from collections import defaultdict
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, 'scripts'))
+import generate_sitemap
 import sitelib
 from sitelib import (today_jst, ADSENSE_CLIENT, VAGUE_VENUES, is_generic_image_url,
                      is_quality_image_url,
@@ -1745,6 +1745,18 @@ def main():
         [e['slug'] for e in events if is_upcoming(e) and sitelib.og_name(e) and not sitelib.og_url(e)],
         'build-og.py の出力を見る。Pillow が無いか、scripts/fonts/ の字のファイルが読めていない')
 
+    # 10e. ガイドに載せた株の写真(images/plants/)。原稿の名前は build-guides.py が photos.json と照らして
+    #      落ちるが、画像のファイルを push し忘れても落ちない
+    _no_shot = set()
+    for _f in glob.glob(rp('guides', '*.html')):
+        with open(_f, encoding='utf-8') as _fh:
+            _page = _fh.read()
+        for _p in re.findall(r'/images/plants/[A-Za-z0-9._-]+', _page):
+            if not os.path.exists(rp(_p.lstrip('/'))):
+                _no_shot.add(f'{os.path.basename(_f)}: {_p}')
+    add('guide_photo_missing', 'ガイドに載せた写真のファイルが無い', sorted(_no_shot),
+        'scripts/import-photo.py で取り込み直し、images/plants/ を一緒に push する')
+
     # 11. ガイド記事リンクの死活(詳細ページから貼っているガイド)。
     # 詳細頁は guides_content の全原稿から選ぶ(2026-10-26 から。それまでは
     # build-detail-pages.py の手書きの表を正規表現で拾っていた)。頁が無いのは
@@ -1877,6 +1889,8 @@ def main():
         # 耐寒リスト(スプレッドシート)を直したあとに、コネクタで読んだファイルを渡して回す(2026-12-30)。
         # シートは認証が要るので CI からは読めない
         'import-hardiness.py',
+        # 株の写真を取り込む道具。写真を足すときだけ手で回す(2026-12-31)
+        'import-photo.py',
     }
     # スケジュールタスクが直接呼ぶスクリプトは build-all.sh にも workflow にも
     # 出てこない。呼び出し元はプレイブックなので、そこも参照元として数える
@@ -6244,7 +6258,8 @@ def main():
     # 内容のsha1を台帳(scripts/sitemap-lastmod.json)に持ち、変わった日だけ繰り上げる。
     # 台帳をコミットし忘れる/生成の順序が崩れると静かに元へ戻るので、
     # sitemap の lastmod・台帳・実ファイルの3つが揃っていることを毎回見る。
-    _lm_man = (load_json(rp('scripts', 'sitemap-lastmod.json'), {}) or {}).get('pages') or {}
+    _lm_book = load_json(rp('scripts', 'sitemap-lastmod.json'), {}) or {}
+    _lm_man = _lm_book.get('pages') or {}
     _sm_lm = dict(re.findall(
         r'<loc>\s*([^<\s]+)\s*</loc>\s*<lastmod>\s*([^<\s]+)\s*</lastmod>', sm))
     lm_bad = []
@@ -6266,12 +6281,7 @@ def main():
                         else os.path.join(_path, 'index.html'))
             if not os.path.exists(_local):
                 continue        # sitemap_dead_entries 側で鳴る
-            try:
-                with open(_local, 'rb') as f:
-                    _sha = hashlib.sha1(f.read()).hexdigest()
-            except OSError:
-                continue
-            if _sha != _e.get('sha'):
+            if generate_sitemap.content_sha(_local) != _e.get('sha'):
                 lm_bad.append(f'{u}: 台帳のsha が実ファイルと違う'
                               '（sitemap を作り直していない）')
         for u in sorted(set(_lm_man) - set(sm_urls)):
@@ -6280,6 +6290,20 @@ def main():
         sorted(lm_bad)[:40],
         'lastmod は「中身が最後に変わった日」。mtime は CI の clone で毎回変わるので'
         '使えない。scripts/sitemap-lastmod.json を生成物と一緒にコミットする')
+
+    # --- 変わっていない頁まで「今日更新」になっていないか ------------------------
+    # 2026-12-31 まで、回の頁の下に並ぶ「これから開かれるイベント」が入れ替わるだけで毎日500枚あまりが、
+    # 日付を今日と書いていたガイドは全部が、毎日「更新」になっていた。上の検査は台帳と頁の一致しか
+    # 見ないので鳴らなかった。毎日変わる文字が回の頁かガイドに入ったら、ここで鳴る
+    _churn = []
+    for _dir, _what in (('/events/', '回の頁'), ('/guides/', 'ガイド')):
+        _ds = [v.get('date') for u, v in _lm_man.items() if _dir in u]
+        _n_today = sum(d == today_jst() for d in _ds)
+        if _ds and _n_today * 2 > len(_ds) and (_lm_book.get('since') or '') < today_jst():
+            _churn.append(f'{_what}: {len(_ds)}枚のうち{_n_today}枚が今日更新')
+    add('sitemap_lastmod_churn', '回の頁かガイドの半分より多くが、同じ日に「更新」になっている', _churn,
+        '一度に直した日なら放っておいてよい。続くなら、毎日変わる文字が本文に入っている。'
+        'generate_sitemap.page_fingerprint で見ない所に足すか、頁から外す')
 
     # --- meta description の欠落 -----------------------------------------------
     # duplicate_indexable_title は「同じ title が2つある」ことは見るが、

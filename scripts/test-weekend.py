@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""test-weekend.py — 今週末・来週末の範囲(sitelib.weekend_blocks)、季節の一覧の期間、題名の年の検算。
+"""test-weekend.py — 今週末・来週末の範囲(sitelib.weekend_blocks)、季節の一覧の期間、題名の年、直近の回の検算。
 
 週末は土日と、それに続く祝日のひとまとまり。トップの日程チップ、/this-weekend/、
 日次メール、Instagram の週末投稿が同じ関数を読むので、ここが崩れると全部が同時にずれる。
@@ -7,6 +7,7 @@
 
     python3 scripts/test-weekend.py
 """
+import importlib.util
 import os
 import sys
 
@@ -67,6 +68,32 @@ SEASON_PICKS = [
 ]
 
 
+def _landing():
+    """generate-landing-pages.py(名前にハイフンがあるので import 文では読めない)"""
+    if 'landing' not in sys.modules:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'generate-landing-pages.py')
+        spec = importlib.util.spec_from_file_location('landing', path)
+        sys.modules['landing'] = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sys.modules['landing'])
+    return sys.modules['landing']
+
+
+# 一覧の冒頭に出す「直近の回」。開催の当日に、きょうの回を抜かさない
+_A = _ev('2027-01-01', name='A')
+_B = _ev('2027-01-01', dateEnd='2027-01-02', name='B')
+_C = _ev('2027-01-03', dateEnd='2027-01-04', name='C')
+_LONG = _ev('2026-12-01', dateEnd='2027-01-31', name='長')
+NEXT_FACTS = [
+    ('2026-12-31', [_A, _C], '直近は1月1日(金)の「A」です。'),
+    ('2027-01-01', [_A, _C], '1月1日(金)は「A」の開催日です。次は1月3日(日)・4日(月)の「C」です。'),
+    ('2027-01-01', [_B, _C], '「B」を1月2日(土)まで開催中です。次は1月3日(日)・4日(月)の「C」です。'),
+    ('2027-01-01', [_A, _B, _C], '1月1日(金)は「A」など2件の開催日です。次は1月3日(日)・4日(月)の「C」です。'),
+    ('2027-01-02', [_B], '1月2日(土)は「B」の開催日です。'),
+    ('2027-01-01', [_LONG, _C], '直近は1月3日(日)・4日(月)の「C」です。'),
+    ('2027-01-01', [_LONG], '「長」を1月31日(日)まで開催中です。'),
+]
+
+
 def main():
     bad = []
     for (slug, y), want in SEASON_SPANS.items():
@@ -81,6 +108,10 @@ def main():
         got = {x['slug']: x['year'] for x in sitelib.seasons_now(evs, today)}
         if got != want:
             bad.append(f'seasons_now {today} {len(evs)}件: {got} (期待 {want})')
+    for today, evs, want in NEXT_FACTS:
+        got = _landing().next_fact(evs, today)
+        if got != want:
+            bad.append(f'next_fact {today}: {got} (期待 {want})')
     for today, want in WEEKEND_CASES.items():
         got = tuple((s.isoformat(), e.isoformat()) for s, e in sitelib.weekend_blocks(today, 2))
         if got != want:
@@ -96,7 +127,7 @@ def main():
         for b in bad:
             print('  ' + b)
         sys.exit(1)
-    print(f'test-weekend: OK ({len(WEEKEND_CASES)}日・表記{len(WEEKEND_LABELS)}件・季節{len(SEASON_SPANS) + len(SEASON_PICKS)}件・年{len(YEAR_LABELS)}件)')
+    print(f'test-weekend: OK ({len(WEEKEND_CASES)}日・表記{len(WEEKEND_LABELS)}件・季節{len(SEASON_SPANS) + len(SEASON_PICKS)}件・年{len(YEAR_LABELS)}件・直近の回{len(NEXT_FACTS)}件)')
 
 
 if __name__ == '__main__':

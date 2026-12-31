@@ -81,6 +81,7 @@ push毎  [GitHub] pages build and deployment → 本番反映(CDNキャッシュ
 build-detail-pages.py   詳細205頁: ヒーロー/スペック表/地図(会場名フォールバック)/開催履歴/
                         近隣イベント/FAQ(JSON-LD)/折りたたみガイド/関連記事(スコア2+分散2)
 build-guides.py         ガイド(原稿は guides_content/NN_*.py。統計記事はevents.jsonから自動集計)
+                        株の写真は images/plants/(import-photo.py で取り込む)、最終更新の日は scripts/guide-dates.json
 build-static-html.py    map/calendar SSR埋め込み(冪等・除去→再挿入)
 sync-index-cards.py     indexサムネ同期+削除イベントのカード自動除去+開催予定バッジ更新
 generate-rss.py / generate-itemlist-jsonld.py
