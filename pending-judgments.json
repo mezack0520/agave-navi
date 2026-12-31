@@ -1,7 +1,22 @@
 {
-  "description": "要人間判断キュー。各スケジュールタスクが自動修正できない事項を積み、解消時に自ら削除する。健全性メール(health.yml)が毎日集約して通知する。idは source:キー 形式で重複積み上げ禁止。 1件の項目: id(source:キー)、source、addedOn(YYYY-MM-DD)、question(問い)、facts(根拠。文字列の配列)、whyHuman(人の判断が要る理由)、proposal(listing-policy への追記案などの提案)。日次メールは sitelib.judgment_fields で読む。",
-  "items": [],
-  "updated": "2026-11-29",
+  "description": "要人間判断キュー。各スケジュールタスクが自動修正できない事項を積み、解消時に自ら削除する。健全性メール(health.yml)が毎日集約して通知する。idは source:キー 形式で重複積み上げ禁止。 1件の項目: id(source:キー)、source、addedOn(YYYY-MM-DD)、question(問い)、facts(根拠。文字列の配列)、whyHuman(人の判断が要る理由)、proposal(listing-policy への追記案などの提案)。showFrom(YYYY-MM-DD)を付けると、その日から日次メールに出る。日次メールは sitelib.judgment_fields で読む。",
+  "items": [
+    {
+      "id": "conversation:adsense-review-request",
+      "source": "conversation",
+      "addedOn": "2026-12-31",
+      "showFrom": "2027-01-14",
+      "question": "AdSense の審査をもう一度リクエストしてよいか",
+      "facts": [
+        "前回は 2026-09-27 に「有用性の低いコンテンツ」で不承認",
+        "12-30〜31 に、どの頁でも同じだった文をやめ、店ごとの頁を検索から外し、開催予定の回に当日の案内を足した",
+        "直した頁を Google が読み直すまで2〜3週間待つと決めていた"
+      ],
+      "whyHuman": "審査は目崎の AdSense アカウントからのリクエストになる",
+      "proposal": "会話の Claude に「AdSense の審査を出して」と頼む。直した頁が読み直されているかを Search Console で確かめてから、審査をリクエストを押す"
+    }
+  ],
+  "updated": "2026-12-31",
   "resolved": [
     {
       "id": "agave-navi-eyecatch:flyer-with-child-photo",

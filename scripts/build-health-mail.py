@@ -73,8 +73,9 @@ data = _load('check-results.json', {})
 _added_doc = _load('new-events-added.json', {}) or {}
 added = _added_doc.get('events') or []
 _queue = _load('pending-judgments.json', {}).get('items', []) or []
-# 承認済み(approvedOn)の項目は目崎の判断待ちではない。定期実行が当てて resolved に移す
-judgments = [j for j in _queue if not j.get('approvedOn')]
+# 承認済み(approvedOn)の項目は目崎の判断待ちではない。定期実行が当てて resolved に移す。
+# showFrom(YYYY-MM-DD)のある項目は、その日になるまで出さない(2026-12-31。待ってから聞くと決めたこと用)
+judgments = [j for j in _queue if not j.get('approvedOn') and str(j.get('showFrom') or '') <= sitelib.today_jst()]
 _approved = [j for j in _queue if j.get('approvedOn')]
 audit = _load('audit-results.json', {})
 fixlog = _load('auto-fix-log.json', {'items': []})
