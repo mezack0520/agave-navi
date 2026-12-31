@@ -695,6 +695,13 @@
       "note": "build-og.py の出力を見る。Pillow が無いか、scripts/fonts/ の字のファイルが読めていない",
       "severity": "urgent"
     },
+    "guide_photo_missing": {
+      "title": "ガイドに載せた写真のファイルが無い",
+      "count": 0,
+      "items": [],
+      "note": "scripts/import-photo.py で取り込み直し、images/plants/ を一緒に push する",
+      "severity": "urgent"
+    },
     "dead_guide_links": {
       "title": "詳細ページから貼っているガイドが存在しない",
       "count": 0,
@@ -804,7 +811,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 5 件を見た",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -1712,6 +1719,13 @@
       "count": 0,
       "items": [],
       "note": "lastmod は「中身が最後に変わった日」。mtime は CI の clone で毎回変わるので使えない。scripts/sitemap-lastmod.json を生成物と一緒にコミットする",
+      "severity": "urgent"
+    },
+    "sitemap_lastmod_churn": {
+      "title": "回の頁かガイドの半分より多くが、同じ日に「更新」になっている",
+      "count": 0,
+      "items": [],
+      "note": "一度に直した日なら放っておいてよい。続くなら、毎日変わる文字が本文に入っている。generate_sitemap.page_fingerprint で見ない所に足すか、頁から外す",
       "severity": "urgent"
     },
     "meta_description_missing": {
