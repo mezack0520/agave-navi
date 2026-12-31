@@ -328,11 +328,14 @@ def make_access_row(ev):
 
 
 def make_og_image(ev):
-    """og:image: imageUrl があればそれ、無ければサイト共通OGP"""
-    img = ev.get('imageUrl') or ''
-    if img:
-        return img
-    return 'https://agave-navi.com/images/ogp-default.jpg'
+    """og:image。横長の画像(build-og.py)があればそれ、無ければ告知画像、それも無ければサイト共通"""
+    return sitelib.og_url(ev) or ev.get('imageUrl') or 'https://agave-navi.com/images/ogp-default.jpg'
+
+
+def make_og_size(ev):
+    """横長の画像の大きさ。書いておくと、初めて共有された投稿でも大きく出る"""
+    return ('  <meta property="og:image:width" content="1200">\n'
+            '  <meta property="og:image:height" content="675">\n') if sitelib.og_url(ev) else ''
 
 
 def make_share_section(ev):
@@ -552,8 +555,9 @@ def make_event_jsonld(ev):
                     if _vaddr else '')
     pref = ev.get('prefecture', '') or ev.get('region', '')
     desc = html_escape(make_plain_description(ev))
-    image_url = (ev.get('imageUrl') or '').replace('"', '&quot;')
-    image_field = f',\n    "image": "{image_url}"' if image_url else ''
+    # 横長の画像と告知画像の両方を渡す。Google は出す場所の形に合うほうを選ぶ
+    images = [u.replace('"', '&quot;') for u in (sitelib.og_url(ev), ev.get('imageUrl') or '') if u]
+    image_field = f',\n    "image": {json.dumps(images[0] if len(images) == 1 else images)}' if images else ''
     # eventStatus の対応表は sitelib が単一情報源(一覧の ItemList と同じ表)
     schema_status = sitelib.schema_event_status(ev)
     # 日程を変えた回は当初の開始日も出す。Google は EventRescheduled とだけ組ませる
@@ -770,6 +774,7 @@ def build_page(template, ev, ctx):
         '{{robotsMeta}}': robots,
         '{{officialLinksRows}}': make_official_links_rows(ev),
         '{{ogImage}}': make_og_image(ev),
+        '{{ogImageSize}}': make_og_size(ev),
         '{{shareSection}}': make_share_section(ev),
         '{{instagramSection}}': make_instagram_section(ev),
         '{{venueMap}}': make_venue_map(ev),

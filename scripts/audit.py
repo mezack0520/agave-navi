@@ -1740,6 +1740,11 @@ def main():
         'build-all.sh を回す環境に Pillow があるか見る(`pip install pillow`)。'
         '無いあいだは元の画像(1枚120KB前後)がそのまま一覧に出る')
 
+    # 10d. 共有用の横長の画像(og/)。作れなくなっても頁は告知画像に戻るだけで、見た目では気づけない
+    add('og_missing', '開催予定の回に、共有用の横長の画像が作られていない',
+        [e['slug'] for e in events if is_upcoming(e) and sitelib.og_name(e) and not sitelib.og_url(e)],
+        'build-og.py の出力を見る。Pillow が無いか、scripts/fonts/ の字のファイルが読めていない')
+
     # 11. ガイド記事リンクの死活(詳細ページから貼っているガイド)。
     # 詳細頁は guides_content の全原稿から選ぶ(2026-10-26 から。それまでは
     # build-detail-pages.py の手書きの表を正規表現で拾っていた)。頁が無いのは

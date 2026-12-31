@@ -4825,6 +4825,39 @@ def thumb_url(img, large=False):
     return f'{DOMAIN}/thumb/{n}' if n and os.path.exists(os.path.join(THUMB_PATH, n)) else img
 
 
+# --- LINE・X・Google のおすすめに出る横長の画像(2026-12-31) ---
+# 作るのは build-og.py
+OG_PATH = os.path.join(_REPO, 'og')
+OG_DESIGN = '1'     # 見た目を変えたら進める。名前に入るので全部作り直しになる
+
+
+def own_event_image(e):
+    """自サイトに置いた告知画像のファイル。無ければ空"""
+    head = DOMAIN + '/images/events/'
+    img = e.get('imageUrl') or ''
+    p = os.path.join(EVENT_IMG_DIR, img[len(head):]) if img.startswith(head) else ''
+    return p if p and os.path.exists(p) else ''
+
+
+def og_name(e):
+    """横長の画像の名前。画像・日付・名前・会場から決まるので、変わると URL も変わる。作らない回は空。
+
+    中止の回と、告知画像が他所のサイトにある回は作らない(今の画像のまま出す)
+    """
+    own = own_event_image(e)
+    if not e.get('slug') or not e.get('date') or is_cancelled(e) or (e.get('imageUrl') and not own):
+        return ''
+    key = '|'.join([OG_DESIGN, thumb_name(own) if own else '', *event_span(e), e.get('name') or '',
+                    e.get('prefecture') or '', e.get('location') or ''])
+    return f"{e['slug']}-{hashlib.sha1(key.encode('utf-8')).hexdigest()[:8]}.jpg"
+
+
+def og_url(e):
+    """横長の画像の URL。まだ無ければ空"""
+    n = og_name(e)
+    return f'{DOMAIN}/og/{n}' if n and os.path.exists(os.path.join(OG_PATH, n)) else ''
+
+
 def event_card_html(e, heading='h3', eager=False, today=None, compact=False,
                     extra_meta=''):
     """一覧カード1枚のHTML。

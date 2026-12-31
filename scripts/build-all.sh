@@ -49,6 +49,8 @@ python3 scripts/extract-vendors.py || echo "::warning::extract-vendors.py が失
 
 # 一覧の札に出す小さい画像。頁を書く前に作る(作れなければ元の画像のまま出る)
 python3 scripts/build-thumbs.py || echo "::warning::build-thumbs.py が失敗しました"
+# LINE・X・Google のおすすめに出る横長の画像。作れなければ告知画像のまま
+python3 scripts/build-og.py || echo "::warning::build-og.py が失敗しました"
 
 python3 build-detail-pages.py
 python3 scripts/build-guides.py
