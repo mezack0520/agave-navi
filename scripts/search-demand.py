@@ -21,6 +21,7 @@ actions は、週次の点検(site-health-check、プレイブック §6 の 3)�
   queues         指示を直すタスクごとの、指示が出続けている日(監査が手の止まりを数える)
   evaluations    search-actions.json の手直しの、その語句の前後28日のクリック率の比較(improved / flat / worse / waiting)
   pageTypes      頁の種類(回・地域・県・月別など)ごとの、直近28日とその前の28日のクリック・表示・率・順位
+  ai             上のうち、Google の AI の回答(AI による概要・AI モード)から来た分。種類ごとの前後と、よく出る頁(2026-12-31)
   protected      検索から人が来ている頁。題名・見出し・冒頭の手直しを指示に出さない
   drops          一覧とガイドのうち、検索から来る人が急に減った頁。監査 search_page_drop が日次メールに出す
 
@@ -44,7 +45,7 @@ from datetime import timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sitelib import (name_key_text, today_jst, TAG_ROMAJI, REGION_ROMAJI,  # noqa: E402
-                     PREF_TO_REGION, PAGE_TYPES, google_session)
+                     PREF_TO_REGION, PAGE_TYPES, google_session, page_type)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'search-demand.json')
@@ -484,7 +485,7 @@ def session(key_json):
     return s, site
 
 
-def _query(s, site, start, end, dims, filters=None):
+def _query(s, site, start, end, dims, filters=None, scope=None):
     from urllib.parse import quote
     out, start_row = [], 0
     while True:
@@ -492,6 +493,8 @@ def _query(s, site, start, end, dims, filters=None):
                 'rowLimit': 25000, 'startRow': start_row}
         if filters:
             body['dimensionFilterGroups'] = [{'filters': filters}]
+        if scope:
+            body['scope'] = scope
         r = s.post(f'{API}/sites/{quote(site, safe="")}/searchAnalytics/query', json=body, timeout=120)
         r.raise_for_status()
         got = r.json().get('rows') or []
@@ -531,10 +534,11 @@ def fetch_types(s, site, start, end):
     return out
 
 
-def fetch_pages(s, site, start, end):
-    """頁ごと・日ごとの {道: {日付: [クリック, 表示, 平均順位]}}。見出しへのリンク(#)は元の頁に足す"""
+def fetch_pages(s, site, start, end, scope=None):
+    """頁ごと・日ごとの {道: {日付: [クリック, 表示, 平均順位]}}。見出しへのリンク(#)は元の頁に足す。
+    scope='generativeAi' は Google の AI の回答に出た分だけ(2026-12-09 に API に入った。順位と語句は返らない)"""
     out = {}
-    for x in _query(s, site, start.isoformat(), end.isoformat(), ['date', 'page']):
+    for x in _query(s, site, start.isoformat(), end.isoformat(), ['date', 'page'], scope=scope):
         d, u = x['keys']
         c, i, pos = x.get('clicks', 0), x.get('impressions', 0), x.get('position', 0)
         v = out.setdefault(_path(u), {}).setdefault(d, [0, 0, 0.0])
@@ -550,6 +554,29 @@ def page_types(type_daily, data_end):
     b = (a[0] - timedelta(days=EVAL_DAYS), a[0] - timedelta(days=1))
     return {t: {'last28': window_stats(type_daily, [t], a), 'prev28': window_stats(type_daily, [t], b)}
             for t in PAGE_TYPES}
+
+
+AI_TOP = 20
+
+
+def ai_stats(ai_pages, data_end):
+    """AI の回答に自サイトのリンクが出た回数と、押された回数。どちらも pageTypes の数字に含まれる内訳"""
+    a = (data_end - timedelta(days=EVAL_DAYS - 1), data_end)
+    spans = {'last28': a, 'prev28': (a[0] - timedelta(days=EVAL_DAYS), a[0] - timedelta(days=1))}
+
+    def total(paths, span):
+        d0, d1 = span[0].isoformat(), span[1].isoformat()
+        vs = [v for p in paths for d, v in ai_pages[p].items() if d0 <= d <= d1]
+        c, i = sum(v[0] for v in vs), sum(v[1] for v in vs)
+        return {'clicks': c, 'impressions': i, 'ctr': round(c / i, 4) if i else None}
+    kinds = {}
+    for p in ai_pages:
+        kinds.setdefault(page_type(p), []).append(p)
+    pages = [{'page': p, **total([p], a)} for p in ai_pages]
+    return {'total': {k: total(ai_pages, sp) for k, sp in spans.items()},
+            'pageTypes': {t: {k: total(ps, sp) for k, sp in spans.items()} for t, ps in sorted(kinds.items())},
+            'pages': sorted((x for x in pages if x['impressions'] >= MIN_IMPRESSIONS),
+                            key=lambda x: (-x['impressions'], x['page']))[:AI_TOP]}
 
 
 def log_type_change(page_type, change, today, by='conversation'):
@@ -815,6 +842,14 @@ def _self_test():
                 bad.append(('変えなかった記録と戻した記録は測らない', ev4))
         finally:
             ACTIONS, OUT = saved
+
+    ai = ai_stats({'/events/a.html': {'2026-11-29': [2, 20, 0], '2026-11-02': [1, 10, 0], '2026-11-01': [9, 30, 0]},
+                   '/events/b.html': {'2026-11-29': [0, 9, 0]}, '/pref/tokyo/': {'2026-10-05': [1, 5, 0], '2026-10-04': [7, 7, 0]}},
+                  date(2026, 11, 29))
+    if ai['total'] != {'last28': {'clicks': 3, 'impressions': 39, 'ctr': 0.0769}, 'prev28': {'clicks': 10, 'impressions': 35, 'ctr': 0.2857}} \
+            or ai['pageTypes']['events']['prev28']['clicks'] != 9 or ai['pageTypes']['pref']['last28']['ctr'] is not None \
+            or [x['page'] for x in ai['pages']] != ['/events/a.html']:
+        bad.append(('AI の回答から来た分', ai))
     return bad
 
 
@@ -870,13 +905,17 @@ def main():
     pages = fetch_pages(s, site, end - timedelta(days=DROP_DAYS + EVAL_DAYS - 1), end)
     protected = protected_pages(pages, end)
     drops = page_drops(pages, end, log)
+    try:
+        ai = ai_stats(fetch_pages(s, site, end - timedelta(days=EVAL_DAYS * 2 - 1), end, scope='generativeAi'), end)
+    except Exception as e:   # 新しい口なので、読めない日があってもほかの数字は出す。監査 search_ai_missing が知らせる
+        ai = {'error': f'{type(e).__name__}: {str(e)[:200]}'}
     actions = build_actions(body, log, events, today, factors, protected)
     queues = carry_over(prev, actions, evals, today)
     doc = {'_note': 'Search Console の直近28日から作る(scripts/search-demand.py)。表示10回未満の語句と、'
                     'メール・電話番号の形の語句は書かない。actions は by のタスクが直して search-actions.json に書く'
                     '(プレイブック §6 の 3、§3.1)',
            'generatedOn': today, 'site': site, 'range': [start.isoformat(), end.isoformat()], **body,
-           'pageTypes': page_types(type_daily, end),
+           'pageTypes': page_types(type_daily, end), 'ai': ai,
            'actions': actions, 'queues': queues, 'evaluations': evals, 'typeFactors': factors,
            'protected': protected, 'drops': drops}
     with open(OUT, 'w', encoding='utf-8') as f:
@@ -888,7 +927,8 @@ def main():
           f"未掲載の手がかり{len(body['unknownEvents'])} / 指示 {dict(Counter(a['by'] for a in actions))} / "
           f"測定 {dict(Counter(e['verdict'] for e in evals))}"
           + (f"(日ごとの語句 {span[0]}〜{span[1]} {len(daily)}語)" if span else '')
-          + f" / 文言を変えない頁{len(protected)} 急に減った頁{len(drops)}")
+          + f" / 文言を変えない頁{len(protected)} 急に減った頁{len(drops)}"
+          + f" / AI の回答から {(ai.get('total') or {}).get('last28') or ai}")
     return 0
 
 

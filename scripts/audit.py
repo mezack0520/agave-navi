@@ -6690,6 +6690,12 @@ def main():
         'その種類の頁に sitelib.ANALYTICS_HEAD が入っているか、Chrome で開いて google-analytics.com への送信があるかを見る',
         severity='urgent')
 
+    # Google の AI の回答から来た分(2026-12-31。検索から来る人の3割)。口が変わると、ほかの数字は出たままここだけ空になる
+    _ai = (_sd or {}).get('ai') or {}
+    add('search_ai_missing', 'Google の AI の回答から来た数が取れていない',
+        [] if ((_ai.get('total') or {}).get('last28') or {}).get('impressions') else [f"search-demand.json の ai: {_ai.get('error') or '空'}"],
+        'search-demand.py の fetch_pages(scope=generativeAi)。API の説明は docs/search-console.md', severity='info')
+
     # 手直しの輪が回っているか(2026-11-17)。search-demand.json の actions は、by のタスクが直して
     # search-actions.json に書き(週次点検は §6 の 3、毎朝の agave-event-update は §3.1)、約5週後から
     # evaluations で測る。指示が出続けているのにタスクが手を付けない・戻すべき手直しを戻さない、は輪が止まっている
