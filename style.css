@@ -615,6 +615,35 @@ body.no-scroll {
     opacity: 0.75;
 }
 
+.season-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 1.25rem;
+    padding: 0.8rem 1.1rem;
+    border-radius: 12px;
+    background: #111;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.season-bar:hover {
+    background: #2a2a2a;
+}
+
+.season-bar-n {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #cfcabf;
+}
+
+.season-bar-n::after {
+    content: "›";
+    margin-left: 0.5em;
+}
+
 @media (max-width: 440px) {
     .when-chip {
         padding-left: 0.62rem;
