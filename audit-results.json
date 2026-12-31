@@ -709,6 +709,20 @@
       "note": "元の見出しに戻す。言い換えもしない(中身は変えてよい)。分かって消したなら14日で消える",
       "severity": "urgent"
     },
+    "winter_tool_broken": {
+      "title": "地植えできる地域と品種の頁の道具が壊れている",
+      "count": 0,
+      "items": [],
+      "note": "python3 scripts/wintertool.py --self-test の出力を見て、wintertool.py と winter-tool.js を同じ規則に直す",
+      "severity": "urgent"
+    },
+    "winter_lows_stale": {
+      "title": "観測所の最低気温が1年より古い",
+      "count": 0,
+      "items": [],
+      "note": "yearly-winter-lows.yml(1月26日)が失敗している。Actions の記録を見て、手で回すなら python3 scripts/import-winter-lows.py と python3 scripts/wintertool.py --share",
+      "severity": "info"
+    },
     "dead_guide_links": {
       "title": "詳細ページから貼っているガイドが存在しない",
       "count": 0,
@@ -717,14 +731,14 @@
       "severity": "urgent"
     },
     "css_version_drift": {
-      "title": "CSS版数が正規値(20261231b)と違うページ",
+      "title": "CSS版数が正規値(20261231c)と違うページ",
       "count": 0,
       "items": [],
       "note": "sync-footers.py が正規化する",
       "severity": "urgent"
     },
     "js_version_drift": {
-      "title": "JS版数が正規値(20261231a)と違う/付いていないページ",
+      "title": "JS版数が正規値(20261231b)と違う/付いていないページ",
       "count": 0,
       "items": [],
       "note": "版数なしだとJSの変更がキャッシュを越えず届かない",
