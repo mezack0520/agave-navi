@@ -135,7 +135,6 @@ push できなかった日の起動日は、パッチを当てた回が `task-ru
 
 ## 2. 書き込み手順
 
-- 名義は `mezack0520 <88774621+mezack0520@users.noreply.github.com>`。
 - push は PAT(`mzplants\agave-navi\github.pat`)で行う。PAT の値は出力、ログ、レポートに残さない。
   401 なら再発行が要る旨を `pending-judgments.json` に積んで終える。PAT は `.github/workflows/` も push できる。
 - ワークフローは push で起こす。`workflow_dispatch` と `repository_dispatch` は PAT でも 403。
@@ -152,7 +151,7 @@ push できなかった日の起動日は、パッチを当てた回が `task-ru
   rebase で衝突したら、衝突したのが生成物だけかを `git diff --name-only --diff-filter=U` で確かめてから、生成物は捨てて作り直す。
   ソースが衝突していたら中身を見て解く。
   `git pull --rebase` のあとは、コミットや push を続ける前に終了コードと `git status` で rebase が終わっているのを確かめる。`;` でつなぐと、衝突の印が入った JSON がそのまま push される。
-- repo は public で、監査結果も公開される。氏名、メールアドレス、トークンを書かない。
+- repo は public で、監査結果も公開される。氏名、メールアドレス、トークンは repo、レポート、戻り値に書かない。
 - JSON はファイルごとにインデント(1か2)と末尾改行が違う。元の書式で書き戻し、`git diff --stat` で差分が自分の変更だけかを見る。
 - 手元で `audit.py` を回したら、`audit-results.json` と `audit-history.json` を `git checkout` で戻してからコミットする。結果は CI が書く。
   その日の daily(status の更新と再生成)が入る前に回すと、暦で決まる検査(`status_date_mismatch`、`index_card_drift` など)が
@@ -482,7 +481,6 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
     行数 < `processed` は読み取りの失敗で、新着ゼロと結論しない。
   - 数えたら `sheetRows` と `sheetCheckedOn` を書く。読めなかった回は日付を進めず、レポートに「コネクタ不可」と書く。
   - 新着の中身は B〜F 列(メールアドレス、お名前、お問い合わせ種別、イベント概要、イベント名)。設問が変わったかは1行目の見出しで見る。
-- **氏名とメールアドレスは repo、レポート、戻り値に書かない。**repo は public で、監査結果も公開される。
 - フォームやシートが読めなかった回も黙って終えない。レポートに書き、`pending-judgments.json` に積む。
 - 新着ゼロが何週も続くときは、フォームの `viewform` に「回答を受け付けていません」が出ないことと、`contact.html` がそのフォームを指していることを確かめる。テスト送信はしない。
 - Apps Script のトリガー画面は定期実行では開かない。開くのは行数 > `processed` が出たときだけで、会話のセッションから目崎のブラウザで開く。
