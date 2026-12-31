@@ -406,6 +406,70 @@ def recruit_page(path, events, today_str):
     return len(evs)
 
 
+# 広告の案内に出す、1か月の表示と訪問(GA4 の 2026-12-03〜30)。検索からの来訪は search-demand.json から毎週入れ替わる
+AUDIENCE = {'month': '2026年12月', 'views': '約13,400回', 'visits': '約7,500回'}
+
+
+def sponsor_page(path, events, today_str):
+    """広告掲載のご案内(目崎の判断、2026-12-31。料金は載せない)"""
+    n_up = sum(1 for e in events if is_upcoming(e, today_str) and not sitelib.is_cancelled(e))
+    rows = [('1か月の表示', AUDIENCE['views'], AUDIENCE['month']), ('1か月の訪問', AUDIENCE['visits'], AUDIENCE['month'])]
+    try:
+        with open(os.path.join(REPO_ROOT, 'search-demand.json'), encoding='utf-8') as f:
+            d = json.load(f)
+        clicks = sum((t.get('last28') or {}).get('clicks') or 0 for t in d['pageTypes'].values())
+        a, b = d['range']
+        same = a[:7] == b[:7]
+        rows.append(('Google からの来訪', f'{clicks:,}回', f'{int(a[:4])}年{int(a[5:7])}月{int(a[8:])}日〜'
+                     + ('' if same else f'{int(b[5:7])}月') + f'{int(b[8:])}日'))
+    except (OSError, ValueError, KeyError):
+        pass
+    rows.append(('掲載している開催予定', f'{n_up}件', '全国'))
+    table = ''.join(f'<tr><th scope="row">{k}</th><td><b>{v}</b></td><td>{n}</td></tr>' for k, v, n in rows)
+    bc = [sitelib.CRUMB_HOME, ('広告掲載のご案内', None)]
+    head = head_tag(title='広告掲載のご案内',
+                    description='アガベイベントナビの広告掲載のご案内。アガベ・多肉植物・塊根植物の即売会へ行く人が見るサイトに、鉢・用土・育成ライトのメーカーや植物を扱うお店の広告を出せます。',
+                    keywords='広告掲載,植物,アガベ,多肉植物,園芸', canonical=f'{DOMAIN}/sponsor.html', root='', breadcrumb_jsonld=bc_jsonld(bc),
+                    robots_meta=sitelib.robots_meta(), adsense_head=sitelib.adsense_head(False))
+    write_page(path, head + '\n' + f'''<body>
+{HEADER}
+{bc_html(bc)}
+  <main class="container">
+    <div class="listing-content">
+      <h1>広告掲載のご案内</h1>
+      <p>鉢・用土・育成ライトなどのメーカーと、植物を扱うお店の広告をお受けしています。{PLANTS}の即売会へ行く方が、日程と会場を確かめに来るサイトです。</p>
+
+      <h2>ご覧いただいている方</h2>
+      <table class="sp-table"><tbody>{table}</tbody></table>
+      <p>検索では「アガベ イベント」「植物イベント 関東」のように、これから行くイベントを探す言葉で来ていただいています。</p>
+
+      <h2>広告を出せる場所</h2>
+      <ul>
+        <li><strong>トップと、地域・県の一覧</strong> — イベントの一覧の途中</li>
+        <li><strong>イベントのページ</strong> — 日程と会場の下</li>
+        <li><strong>植物ガイド</strong> — 耐寒性や発根管理などの記事の中</li>
+      </ul>
+      <p>画像1枚と短い文、リンク先の形で掲載します。</p>
+
+      <h2>お受けできるもの</h2>
+      <p>鉢、用土、肥料、育成ライト、温室などの園芸用品、植物を扱うお店、即売会とマルシェの広告です。植物と関係のない商品はお受けしていません。</p>
+
+      <h2>掲載の決まり</h2>
+      <ul>
+        <li>広告には「広告」と表示します</li>
+        <li>広告の有無で、イベントの掲載や並び順、ガイドの内容を変えることはありません</li>
+      </ul>
+
+      <h2>料金とお申し込み</h2>
+      <p>料金は場所と期間に合わせてお見積りします。<a href="/contact.html">お問い合わせ</a>の「ご意見・ご要望」から、商品かお店のURLと、ご希望の場所・期間をお送りください。お返事には数日いただくことがあります。</p>
+    </div>
+  </main>
+{FOOTER}
+</body>
+</html>
+''')
+
+
 # 検索結果の説明文の結び。どの一覧でも同じ約束なので1か所に置く
 DESC_TAIL = '会場・開催時間・入場料を主催者の告知で確かめ、毎朝更新しています。'
 PLANTS = 'アガベ・多肉植物・塊根植物'
@@ -887,6 +951,7 @@ def main():
         shop_index(os.path.join(REPO_ROOT, 'shop', 'index.html'), shop_rows, today_str)
         counters['index'] += 1
     counters['recruit'] = recruit_page(os.path.join(REPO_ROOT, 'recruit', 'index.html'), events, today_str)
+    sponsor_page(os.path.join(REPO_ROOT, 'sponsor.html'), events, today_str)
 
     # タグの旧URL(ローマ字を足す前のハッシュの slug)。宛先は sitelib.TAG_SLUG_REDIRECTS
     live_tag_slugs = {tag_slug(t) for t in by_tag}

@@ -19,7 +19,7 @@ from html import unescape as _unescape
 DOMAIN = 'https://agave-navi.com'
 DOMAIN_HOST = 'agave-navi.com'      # スキーム無しが要る場所(iCal の UID 等)
 JST = timezone(timedelta(hours=9))
-CSS_VERSION = '20261231d'
+CSS_VERSION = '20261231e'
 JS_VERSION = '20261231b'
 ADSENSE_CLIENT = 'ca-pub-0790348660030345'
 GA_ID = 'G-NKY8V1H8HY'
@@ -1938,6 +1938,7 @@ NAV_LINKS = (
     ('/calendar.html', 'カレンダー'),
     ('/map.html', 'マップ'),
     ('/shop/', 'お店から探す'),
+    ('/guides/', '植物ガイド'),
     ('/about.html', 'サイトについて'),
     ('/contact.html', 'お問い合わせ'),
     ('/listing.html', '掲載申請'),
@@ -2612,6 +2613,7 @@ def site_footer():
       <nav class="footer-nav footer-nav-tertiary">
         <a href="/listing.html">掲載申請</a>
         <a href="/recruit/">出店者募集</a>
+        <a href="/sponsor.html">広告掲載</a>
         <a href="/operator.html">運営者情報</a>
         <a href="/privacy.html">プライバシー</a>
         <a href="/terms.html">利用規約</a>

@@ -15,6 +15,7 @@ PRIORITY_MAP = {
     "calendar.html":  ("0.8", "daily"),
     "map.html":       ("0.7", "weekly"),
     "listing.html":   ("0.7", "monthly"),
+    "sponsor.html":   ("0.4", "monthly"),
     "about.html":     ("0.5", "monthly"),
     "contact.html":   ("0.5", "monthly"),
     "operator.html":  ("0.5", "monthly"),
