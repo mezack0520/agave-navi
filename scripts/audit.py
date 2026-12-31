@@ -2180,8 +2180,8 @@ def main():
         'auto-fix-log.json',
         # 日次メールを送った日(2026-10-06)。同じ日の2通目を止める
         'mail-state.json',
-        # 検索の需要(2026-11-09)。Search Console から週1回作る。build-all.sh では作れない
-        'search-demand.json',
+        # 検索の需要(2026-11-09)と表示の数字(2026-12-31)。Search Console と GA4 から週1回作る。build-all.sh では作れない
+        'search-demand.json', 'traffic.json',
         # 検索の需要の手直しの記録(2026-11-17)。タスクが search-demand.py --log で足す
         'search-actions.json',
     }

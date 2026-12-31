@@ -44,7 +44,7 @@ from datetime import timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sitelib import (name_key_text, today_jst, TAG_ROMAJI, REGION_ROMAJI,  # noqa: E402
-                     PREF_TO_REGION)
+                     PREF_TO_REGION, PAGE_TYPES, google_session)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'search-demand.json')
@@ -64,11 +64,6 @@ EVAL_DAYS = 28                # 前後それぞれの日数。曜日の偏りが
 EVAL_SETTLE_DAYS = 7          # 手直しから再クロールまでの猶予。これを過ぎた日から「後」に数える
 EVAL_MIN_DAYS = 14            # 「後」がこれに満たないうちは判定しない
 EVAL_Z = 1.64                 # 率の差の確からしさ(片側95%)。これに届かなければ flat
-# 頁の種類と URL の頭。題名の型のように多くの頁を一度に変えた手直しは、語句ごとの前後では測れないので、
-# 種類ごとに日別の数字を取って測る(2026-12-30)。'top' はトップの1頁だけ
-PAGE_TYPES = {'top': '/', 'events': '/events/', 'region': '/region/', 'pref': '/pref/', 'archive': '/archive/',
-              'today': '/today/', 'this': '/this-', 'category': '/category/', 'tag': '/tag/', 'venue': '/venue/',
-              'organizer': '/organizer/', 'shop': '/shop/', 'season': '/season/', 'guides': '/guides/'}
 # 人が来ている頁の題名・見出し・冒頭は、指示では変えない。耐寒性ガイドは1日10人来ていたのに、2026-11-23 に
 # 指示どおり題名と冒頭を変えたら翌日から1日1〜2人になり、戻すまで5週かかった。上がる見込みより失う分が大きい
 PROTECT_CLICKS = 30           # 直近28日のクリック
@@ -477,10 +472,7 @@ def analyze_demand(rows, events, rejected):
 
 
 def session(key_json):
-    from google.oauth2 import service_account
-    from google.auth.transport.requests import AuthorizedSession
-    creds = service_account.Credentials.from_service_account_info(json.loads(key_json), scopes=[SCOPE])
-    s = AuthorizedSession(creds)
+    s = google_session(key_json, SCOPE)
     site = os.environ.get('GSC_SITE')
     if not site:
         sites = s.get(f'{API}/sites', timeout=60).json().get('siteEntry') or []

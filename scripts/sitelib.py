@@ -5169,3 +5169,26 @@ def load_events(path=None):
     p = path or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'events.json')
     with open(p, encoding='utf-8') as f:
         return json.load(f)
+
+
+# --- 数字の取り込み(Search Console と GA4) ---
+# 頁の種類と URL の頭。検索の数字(search-demand.py)と表示の数字(traffic.py)を同じ分け方で並べる。
+# 'top' はトップの1頁だけ
+PAGE_TYPES = {'top': '/', 'events': '/events/', 'region': '/region/', 'pref': '/pref/', 'archive': '/archive/',
+              'today': '/today/', 'this': '/this-', 'category': '/category/', 'tag': '/tag/', 'venue': '/venue/',
+              'organizer': '/organizer/', 'shop': '/shop/', 'season': '/season/', 'recruit': '/recruit/',
+              'guides': '/guides/'}
+
+
+def page_type(path):
+    """頁の道の種類。どれでもない頁(お問い合わせなど)は 'other'"""
+    if path in ('/', '/index.html'):
+        return 'top'
+    return next((t for t, prefix in PAGE_TYPES.items() if t != 'top' and path.startswith(prefix)), 'other')
+
+
+def google_session(key_json, scope):
+    """サービスアカウントの鍵(Secret GSC_SA_KEY の中身)で Google の API を読むセッション"""
+    from google.oauth2 import service_account
+    from google.auth.transport.requests import AuthorizedSession
+    return AuthorizedSession(service_account.Credentials.from_service_account_info(json.loads(key_json), scopes=[scope]))
