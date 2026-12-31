@@ -1,5 +1,5 @@
 {
-  "total": 1041,
+  "total": 1040,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -818,7 +818,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た(親が手元に無い 1 件は判定していない)",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -1315,6 +1315,27 @@
       "note": "build-detail-pages.py を回す。差分が残るならテンプレート側を疑う",
       "severity": "urgent"
     },
+    "html_escaped_twice": {
+      "title": "文字の直しが二重にかかり、頁に「&amp;」や「&quot;」の字がそのまま出ている",
+      "count": 0,
+      "items": [],
+      "note": "html_escape を2回通している。パンくずと一覧の部品は受け取った側で直すので、元の文字で渡す",
+      "severity": "urgent"
+    },
+    "jsonld_html_entity": {
+      "title": "構造化データの名前や説明に、HTML 用に直した文字(&amp; など)が残っている",
+      "count": 0,
+      "items": [],
+      "note": "構造化データに入れる文字は html_escape でなく sitelib.json_text を通す",
+      "severity": "urgent"
+    },
+    "jsonld_address_missing": {
+      "title": "頁に出している住所が、検索に渡す構造化データに入っていない",
+      "count": 0,
+      "items": [],
+      "note": "build-detail-pages.make_event_jsonld の住所を split_venue と同じ値にする",
+      "severity": "urgent"
+    },
     "jsonld_blank_value": {
       "title": "JSON-LDに空文字の値(値が無いのではなく空を主張してしまう)",
       "count": 0,
@@ -1793,10 +1814,8 @@
     },
     "search_page_drop": {
       "title": "検索から来る人が急に減った頁",
-      "count": 1,
-      "items": [
-        "/pref/ibaraki/: 1日2.0→0.3人(サイト全体は55%)"
-      ],
+      "count": 0,
+      "items": [],
       "note": "減り始めた日の前後にその頁の題名・見出し・冒頭が変わっていないか git log で見る。変わっていたら元に戻す。変わっていなければ noindex・canonical・リンク切れと、Search Console の URL 検査を見る",
       "severity": "urgent"
     },
