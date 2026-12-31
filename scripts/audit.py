@@ -6662,21 +6662,33 @@ def main():
         '直すのは style.src.css。style.css に入れた変更は style.src.css に移し、'
         'python3 scripts/build-css.py を回す')
 
-    # --- 検索の需要の取り込みが止まっていないか(2026-11-09) ---------------------------
-    # search-demand.json は Search Console から週1回作る(.github/workflows/search-console.yml)。
-    # Secret を置く前はファイルが無いので鳴らさない。一度できてから古くなったら、取り込みが壊れている
-    _sd = load_json('search-demand.json', None)   # 無ければ {} が返る
+    # --- 検索の需要と表示の数字の取り込みが止まっていないか(2026-11-09、12-31) ---------
+    # search-demand.json は Search Console、traffic.json は GA4 から週1回作る(.github/workflows/search-console.yml)
+    _sd, _tr = load_json('search-demand.json', None), load_json('traffic.json', None)   # 無ければ {} が返る
     _sd_stale = []
-    if isinstance(_sd, dict) and _sd:
+    for _name, _doc in (('search-demand.json', _sd), ('traffic.json', _tr)):
         try:
-            _sd_age = (_dtm.date.fromisoformat(today_jst()) - _dtm.date.fromisoformat(_sd.get('generatedOn') or '')).days
+            _sd_age = (_dtm.date.fromisoformat(today_jst()) - _dtm.date.fromisoformat((_doc or {}).get('generatedOn') or '')).days
         except ValueError:
             _sd_age = None
         if _sd_age is None or _sd_age > 10:
-            _sd_stale.append(f"search-demand.json の generatedOn={_sd.get('generatedOn')!r}(10日を超えた)")
-    add('search_demand_stale', '検索の需要(Search Console)の取り込みが止まっている', _sd_stale,
+            _sd_stale.append(f"{_name} の generatedOn={(_doc or {}).get('generatedOn')!r}(10日を超えた)")
+    add('search_demand_stale', '検索の需要(Search Console)か表示の数字(GA4)の取り込みが止まっている', _sd_stale,
         'Actions の Search Console の実行ログを見る。401/403 ならサービスアカウントの鍵か、'
-        'Search Console のユーザー権限を確かめる(docs/search-console.md)')
+        'Search Console と GA4 のユーザー権限を確かめる(docs/search-console.md)')
+
+    # GA4 のタグが外れると、広告の案内の数字も、頁を足した効き目も分からなくなり、後から取り戻せない。
+    # 検索から来た人は必ずその頁に着くので、着いた訪問(来た道を問わない)が検索のクリックを大きく下回る種類は数えられていない
+    TAG_LOST_MIN, TAG_LOST_RATIO = 50, 0.5      # 28日のクリックがこれ未満の種類は見ない。訪問がクリックのこの割合を割ったら出す
+    _tr_types = (_tr or {}).get('pageTypes') or {}
+    _tag_lost = []
+    for _t, _v in ((_sd or {}).get('pageTypes') or {}).items():
+        _c, _n = (_v.get('last28') or {}).get('clicks') or 0, ((_tr_types.get(_t) or {}).get('visits') or [0])[0]
+        if _tr_types and _c >= TAG_LOST_MIN and _n < _c * TAG_LOST_RATIO:
+            _tag_lost.append(f'{sitelib.PAGE_TYPES.get(_t, _t)}: 検索から{_c}クリック、GA4 の訪問は{_n}')
+    add('traffic_tag_lost', '検索から来た人が GA4 に数えられていない頁の種類', _tag_lost,
+        'その種類の頁に sitelib.ANALYTICS_HEAD が入っているか、Chrome で開いて google-analytics.com への送信があるかを見る',
+        severity='urgent')
 
     # 手直しの輪が回っているか(2026-11-17)。search-demand.json の actions は、by のタスクが直して
     # search-actions.json に書き(週次点検は §6 の 3、毎朝の agave-event-update は §3.1)、約5週後から

@@ -406,24 +406,34 @@ def recruit_page(path, events, today_str):
     return len(evs)
 
 
-# 広告の案内に出す、1か月の表示と訪問(GA4 の 2026-12-03〜30)。検索からの来訪は search-demand.json から毎週入れ替わる
-AUDIENCE = {'month': '2026年12月', 'views': '約13,400回', 'visits': '約7,500回'}
+def sponsor_numbers():
+    """広告の案内に出す、見ている人の数 [(名前, 数, 期間)]。GA4(traffic.json)と Search Console(search-demand.json)から
+    毎週入れ替わる。どちらも読めなければその行を出さない"""
+    def read(name):
+        try:
+            with open(os.path.join(REPO_ROOT, name), encoding='utf-8') as f:
+                return json.load(f)
+        except (OSError, ValueError):
+            return {}
+
+    def about(n):
+        return f'約{round(n, -2):,}回' if n >= 1000 else f'{n:,}回'
+    rows, m, d = [], read('traffic.json').get('month'), read('search-demand.json')
+    if m:
+        when = f"{int(m['month'][:4])}年{int(m['month'][5:])}月"
+        rows += [('1か月の表示', about(m['views']), when), ('1か月の訪問', about(m['visits']), when)]
+    if d.get('pageTypes') and d.get('range'):
+        a, b = d['range']
+        clicks = sum((t.get('last28') or {}).get('clicks') or 0 for t in d['pageTypes'].values())
+        rows.append(('Google からの来訪', f'{clicks:,}回', f'{int(a[:4])}年{int(a[5:7])}月{int(a[8:])}日〜'
+                     + ('' if a[:7] == b[:7] else f'{int(b[5:7])}月') + f'{int(b[8:])}日'))
+    return rows
 
 
 def sponsor_page(path, events, today_str):
     """広告掲載のご案内(目崎の判断、2026-12-31。料金は載せない)"""
     n_up = sum(1 for e in events if is_upcoming(e, today_str) and not sitelib.is_cancelled(e))
-    rows = [('1か月の表示', AUDIENCE['views'], AUDIENCE['month']), ('1か月の訪問', AUDIENCE['visits'], AUDIENCE['month'])]
-    try:
-        with open(os.path.join(REPO_ROOT, 'search-demand.json'), encoding='utf-8') as f:
-            d = json.load(f)
-        clicks = sum((t.get('last28') or {}).get('clicks') or 0 for t in d['pageTypes'].values())
-        a, b = d['range']
-        same = a[:7] == b[:7]
-        rows.append(('Google からの来訪', f'{clicks:,}回', f'{int(a[:4])}年{int(a[5:7])}月{int(a[8:])}日〜'
-                     + ('' if same else f'{int(b[5:7])}月') + f'{int(b[8:])}日'))
-    except (OSError, ValueError, KeyError):
-        pass
+    rows = sponsor_numbers()
     rows.append(('掲載している開催予定', f'{n_up}件', '全国'))
     table = ''.join(f'<tr><th scope="row">{k}</th><td><b>{v}</b></td><td>{n}</td></tr>' for k, v, n in rows)
     bc = [sitelib.CRUMB_HOME, ('広告掲載のご案内', None)]
