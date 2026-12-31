@@ -1,101 +1,94 @@
 {
  "_note": "Search Console の直近28日から作る(scripts/search-demand.py)。表示10回未満の語句と、メール・電話番号の形の語句は書かない。actions は by のタスクが直して search-actions.json に書く(プレイブック §6 の 3、§3.1)",
- "generatedOn": "2026-12-31",
+ "generatedOn": "2027-01-01",
  "site": "https://agave-navi.com/",
  "range": [
-  "2026-12-01",
-  "2026-12-28"
+  "2026-12-02",
+  "2026-12-29"
  ],
  "opportunities": [
   {
    "query": "第四種郵便 日数",
    "clicks": 4,
-   "impressions": 1601,
+   "impressions": 1592,
    "position": 6.9,
    "page": "https://agave-navi.com/guides/fourth-class-mail-plants.html"
   },
   {
-   "query": "花友フェスタ 2027",
-   "clicks": 12,
-   "impressions": 1385,
-   "position": 7.2,
-   "page": "https://agave-navi.com/events/hanatomofesta-10th-makuhari-2027-04.html"
-  },
-  {
    "query": "アガベ 耐寒性",
    "clicks": 2,
-   "impressions": 1358,
-   "position": 7.3,
+   "impressions": 1441,
+   "position": 7.2,
    "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
+  },
+  {
+   "query": "花友フェスタ 2027",
+   "clicks": 12,
+   "impressions": 1420,
+   "position": 7.3,
+   "page": "https://agave-navi.com/events/hanatomofesta-10th-makuhari-2027-04.html"
   },
   {
    "query": "第四種郵便物 日数",
    "clicks": 1,
-   "impressions": 931,
-   "position": 6.7,
+   "impressions": 934,
+   "position": 6.6,
    "page": "https://agave-navi.com/guides/fourth-class-mail-plants.html"
   },
   {
    "query": "アガベ 冬越し 屋外",
    "clicks": 4,
-   "impressions": 856,
-   "position": 8.1,
+   "impressions": 782,
+   "position": 8.2,
    "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
   },
   {
    "query": "第4種郵便 日数",
    "clicks": 0,
-   "impressions": 770,
+   "impressions": 776,
    "position": 6.9,
    "page": "https://agave-navi.com/guides/fourth-class-mail-plants.html"
   },
   {
    "query": "植物イベント",
-   "clicks": 17,
-   "impressions": 597,
+   "clicks": 15,
+   "impressions": 601,
    "position": 6.7,
    "page": "https://agave-navi.com/"
   },
   {
    "query": "アガベ イベント",
-   "clicks": 114,
-   "impressions": 477,
-   "position": 5.5,
+   "clicks": 113,
+   "impressions": 478,
+   "position": 5.6,
    "page": "https://agave-navi.com/"
   },
   {
    "query": "アガベ 耐寒性 一覧",
    "clicks": 2,
-   "impressions": 423,
-   "position": 7.3,
+   "impressions": 454,
+   "position": 7.2,
    "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
-  },
-  {
-   "query": "アガベ",
-   "clicks": 9,
-   "impressions": 419,
-   "position": 20.0,
-   "page": "https://agave-navi.com/"
   },
   {
    "query": "植物 イベント",
    "clicks": 11,
-   "impressions": 340,
-   "position": 7.9,
+   "impressions": 327,
+   "position": 8.1,
    "page": "https://agave-navi.com/"
+  },
+  {
+   "query": "アガベ耐寒性",
+   "clicks": 0,
+   "impressions": 315,
+   "position": 7.0,
+   "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
   },
   {
    "query": "アガベ 耐寒温度",
    "clicks": 0,
    "impressions": 288,
    "position": 4.9,
-   "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
-  },
-  {
-   "query": "アガベ耐寒性",
-   "clicks": 0,
-   "impressions": 287,
-   "position": 7.0,
    "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
   },
   {
@@ -113,116 +106,123 @@
    "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
   },
   {
-   "query": "多肉植物 イベント",
-   "clicks": 5,
-   "impressions": 236,
-   "position": 9.0,
+   "query": "アガベイベント",
+   "clicks": 53,
+   "impressions": 247,
+   "position": 7.4,
    "page": "https://agave-navi.com/"
   },
   {
-   "query": "アガベイベント",
-   "clicks": 49,
-   "impressions": 232,
-   "position": 7.5,
+   "query": "多肉植物 イベント",
+   "clicks": 4,
+   "impressions": 241,
+   "position": 9.0,
    "page": "https://agave-navi.com/"
   },
   {
    "query": "東海オキボタ 2026",
    "clicks": 7,
-   "impressions": 230,
+   "impressions": 228,
    "position": 7.7,
    "page": "https://agave-navi.com/events/tokai-okibota-2026.html"
   },
   {
    "query": "キングプランツ",
    "clicks": 2,
-   "impressions": 223,
+   "impressions": 220,
    "position": 6.7,
    "page": "https://agave-navi.com/organizer/picnic.king.plants/"
   },
   {
    "query": "多肉植物イベント 今日",
    "clicks": 12,
-   "impressions": 210,
-   "position": 4.3,
+   "impressions": 208,
+   "position": 4.2,
    "page": "https://agave-navi.com/"
   },
   {
    "query": "多肉植物イベント 関東 2026",
    "clicks": 2,
-   "impressions": 188,
-   "position": 5.2,
+   "impressions": 186,
+   "position": 5.1,
    "page": "https://agave-navi.com/region/kanto/"
-  },
-  {
-   "query": "多肉 イベント",
-   "clicks": 1,
-   "impressions": 185,
-   "position": 10.1,
-   "page": "https://agave-navi.com/"
-  },
-  {
-   "query": "多肉植物イベント",
-   "clicks": 6,
-   "impressions": 182,
-   "position": 8.2,
-   "page": "https://agave-navi.com/"
   },
   {
    "query": "アガベ 耐寒性 最強",
    "clicks": 1,
-   "impressions": 172,
-   "position": 9.0,
+   "impressions": 186,
+   "position": 8.9,
    "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
+  },
+  {
+   "query": "多肉植物イベント",
+   "clicks": 6,
+   "impressions": 183,
+   "position": 8.2,
+   "page": "https://agave-navi.com/"
+  },
+  {
+   "query": "多肉 イベント",
+   "clicks": 1,
+   "impressions": 179,
+   "position": 10.2,
+   "page": "https://agave-navi.com/"
   },
   {
    "query": "第四種郵便 速達 日数",
    "clicks": 0,
-   "impressions": 167,
-   "position": 7.2,
+   "impressions": 173,
+   "position": 7.3,
    "page": "https://agave-navi.com/guides/fourth-class-mail-plants.html"
   },
   {
    "query": "多肉イベント",
    "clicks": 6,
-   "impressions": 165,
-   "position": 7.8,
+   "impressions": 157,
+   "position": 8.0,
    "page": "https://agave-navi.com/"
   },
   {
    "query": "茨城県 多肉植物イベント 2026",
    "clicks": 6,
    "impressions": 155,
-   "position": 6.9,
+   "position": 7.0,
    "page": "https://agave-navi.com/events/granterrace-chikusei-tanikusai-2026-11.html"
-  },
-  {
-   "query": "アガベ耐寒温度",
-   "clicks": 0,
-   "impressions": 155,
-   "position": 5.3,
-   "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
   },
   {
    "query": "アガベ 屋外 冬",
    "clicks": 0,
-   "impressions": 153,
-   "position": 8.0,
+   "impressions": 147,
+   "position": 8.1,
+   "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
+  },
+  {
+   "query": "アガベ耐寒温度",
+   "clicks": 0,
+   "impressions": 137,
+   "position": 5.1,
    "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
   },
   {
    "query": "観葉植物 イベント",
    "clicks": 0,
-   "impressions": 133,
-   "position": 15.2,
+   "impressions": 135,
+   "position": 15.0,
    "page": "https://agave-navi.com/"
+  },
+  {
+   "query": "オキボタ 2027",
+   "clicks": 2,
+   "impressions": 132,
+   "position": 5.6,
+   "page": "https://agave-navi.com/events/okibota-march-2027-sunshine.html"
   }
  ],
  "hubLanded": [
   {
    "query": "カトーエンゲー東京",
    "clicks": 0,
-   "impressions": 73,
+   "impressions": 70,
    "position": 8.5,
    "page": "https://agave-navi.com/organizer/kato_engei_tokyo/",
    "events": [
@@ -231,20 +231,10 @@
    ]
   },
   {
-   "query": "アガベミーティング 2027",
-   "clicks": 4,
-   "impressions": 48,
-   "position": 6.1,
-   "page": "https://agave-navi.com/",
-   "events": [
-    "agave-meeting-2027-utsunomiya"
-   ]
-  },
-  {
    "query": "四国造園 イベント",
    "clicks": 3,
-   "impressions": 26,
-   "position": 5.2,
+   "impressions": 27,
+   "position": 5.4,
    "page": "https://agave-navi.com/venue/shikoku-zouen/",
    "events": [
     "shikokuzouen-taniku-hatsuuri-2027-01"
@@ -283,7 +273,7 @@
   {
    "query": "天下一植物界 2027",
    "clicks": 0,
-   "impressions": 11,
+   "impressions": 10,
    "position": 8.9,
    "page": "https://agave-navi.com/category/large.html",
    "events": [
@@ -292,22 +282,6 @@
   }
  ],
  "seriesLanded": [
-  {
-   "query": "みのり花木センター",
-   "clicks": 0,
-   "impressions": 20,
-   "position": 10.2,
-   "page": "https://agave-navi.com/venue/minori-kaboku-interpark/",
-   "events": [
-    "minori-kaboku-cactus-agave-2026-06",
-    "minori-kaboku-cactus-agave-2026-08",
-    "minori-kaboku-cactus-agave-2026-10",
-    "minori-kaboku-cactus-agave-2027-01",
-    "minori-kaboku-cactus-agave-2027-03",
-    "minori-kaboku-cactus-agave-2027-06",
-    "minori-kaboku-cactus-agave-2027-08"
-   ]
-  },
   {
    "query": "yubisakino jyunin",
    "clicks": 0,
@@ -325,14 +299,14 @@
   {
    "query": "まちの駅笠間宿イベント",
    "clicks": 0,
-   "impressions": 29,
+   "impressions": 28,
    "position": 8.2,
    "page": "https://agave-navi.com/venue/machinoeki-kasamajuku/"
   },
   {
    "query": "ビバモール本庄 イベント",
    "clicks": 0,
-   "impressions": 17,
+   "impressions": 18,
    "position": 8.6,
    "page": "https://agave-navi.com/venue/viva-mall-honjo/"
   },
@@ -352,39 +326,39 @@
   }
  ],
  "totals": {
-  "clicks": 891,
-  "impressions": 31264,
-  "queries": 2259
+  "clicks": 876,
+  "impressions": 30903,
+  "queries": 2230
  },
  "pageTypes": {
   "top": {
    "last28": {
     "days": 28,
-    "clicks": 254,
-    "impressions": 5097,
-    "ctr": 0.0498,
-    "position": 10.1
+    "clicks": 258,
+    "impressions": 5037,
+    "ctr": 0.0512,
+    "position": 10.0
    },
    "prev28": {
     "days": 28,
-    "clicks": 272,
-    "impressions": 5205,
-    "ctr": 0.0523,
-    "position": 6.5
+    "clicks": 269,
+    "impressions": 5274,
+    "ctr": 0.051,
+    "position": 6.7
    }
   },
   "events": {
    "last28": {
     "days": 28,
-    "clicks": 2159,
-    "impressions": 32075,
-    "ctr": 0.0673,
+    "clicks": 2114,
+    "impressions": 31563,
+    "ctr": 0.067,
     "position": 6.9
    },
    "prev28": {
     "days": 28,
-    "clicks": 2811,
-    "impressions": 43643,
+    "clicks": 2778,
+    "impressions": 43119,
     "ctr": 0.0644,
     "position": 6.1
    }
@@ -392,49 +366,49 @@
   "region": {
    "last28": {
     "days": 28,
-    "clicks": 270,
-    "impressions": 5690,
-    "ctr": 0.0475,
+    "clicks": 268,
+    "impressions": 5605,
+    "ctr": 0.0478,
     "position": 7.1
    },
    "prev28": {
     "days": 28,
-    "clicks": 464,
-    "impressions": 8822,
-    "ctr": 0.0526,
+    "clicks": 455,
+    "impressions": 8720,
+    "ctr": 0.0522,
     "position": 5.9
    }
   },
   "pref": {
    "last28": {
     "days": 28,
-    "clicks": 402,
-    "impressions": 7522,
-    "ctr": 0.0534,
+    "clicks": 391,
+    "impressions": 7484,
+    "ctr": 0.0522,
     "position": 6.9
    },
    "prev28": {
     "days": 28,
-    "clicks": 584,
-    "impressions": 9946,
-    "ctr": 0.0587,
+    "clicks": 575,
+    "impressions": 9872,
+    "ctr": 0.0582,
     "position": 6.1
    }
   },
   "archive": {
    "last28": {
     "days": 28,
-    "clicks": 61,
-    "impressions": 1807,
-    "ctr": 0.0338,
-    "position": 12.1
+    "clicks": 62,
+    "impressions": 1804,
+    "ctr": 0.0344,
+    "position": 11.6
    },
    "prev28": {
     "days": 28,
-    "clicks": 90,
-    "impressions": 2237,
-    "ctr": 0.0402,
-    "position": 6.8
+    "clicks": 88,
+    "impressions": 2186,
+    "ctr": 0.0403,
+    "position": 7.3
    }
   },
   "today": {
@@ -457,79 +431,79 @@
    "last28": {
     "days": 28,
     "clicks": 13,
-    "impressions": 435,
-    "ctr": 0.0299,
-    "position": 16.6
+    "impressions": 434,
+    "ctr": 0.03,
+    "position": 16.5
    },
    "prev28": {
     "days": 28,
     "clicks": 5,
-    "impressions": 137,
-    "ctr": 0.0365,
+    "impressions": 146,
+    "ctr": 0.0342,
     "position": 9.4
    }
   },
   "category": {
    "last28": {
     "days": 28,
-    "clicks": 17,
-    "impressions": 1315,
-    "ctr": 0.0129,
-    "position": 17.6
+    "clicks": 21,
+    "impressions": 1337,
+    "ctr": 0.0157,
+    "position": 17.4
    },
    "prev28": {
     "days": 28,
-    "clicks": 42,
-    "impressions": 1222,
-    "ctr": 0.0344,
-    "position": 9.6
+    "clicks": 43,
+    "impressions": 1196,
+    "ctr": 0.036,
+    "position": 9.7
    }
   },
   "tag": {
    "last28": {
     "days": 28,
     "clicks": 10,
-    "impressions": 201,
-    "ctr": 0.0498,
-    "position": 8.8
+    "impressions": 216,
+    "ctr": 0.0463,
+    "position": 8.7
    },
    "prev28": {
     "days": 28,
-    "clicks": 4,
+    "clicks": 3,
     "impressions": 83,
-    "ctr": 0.0482,
-    "position": 6.6
+    "ctr": 0.0361,
+    "position": 6.7
    }
   },
   "venue": {
    "last28": {
     "days": 28,
-    "clicks": 44,
-    "impressions": 1548,
-    "ctr": 0.0284,
-    "position": 9.9
+    "clicks": 47,
+    "impressions": 1547,
+    "ctr": 0.0304,
+    "position": 10.0
    },
    "prev28": {
     "days": 28,
-    "clicks": 45,
-    "impressions": 1022,
-    "ctr": 0.044,
-    "position": 8.1
+    "clicks": 43,
+    "impressions": 1059,
+    "ctr": 0.0406,
+    "position": 8.2
    }
   },
   "organizer": {
    "last28": {
     "days": 28,
-    "clicks": 37,
-    "impressions": 1801,
-    "ctr": 0.0205,
-    "position": 8.2
+    "clicks": 35,
+    "impressions": 1754,
+    "ctr": 0.02,
+    "position": 8.1
    },
    "prev28": {
     "days": 28,
-    "clicks": 21,
-    "impressions": 1394,
-    "ctr": 0.0151,
+    "clicks": 23,
+    "impressions": 1466,
+    "ctr": 0.0157,
     "position": 8.3
    }
   },
@@ -584,16 +558,16 @@
   "guides": {
    "last28": {
     "days": 28,
-    "clicks": 105,
-    "impressions": 18227,
-    "ctr": 0.0058,
-    "position": 7.4
+    "clicks": 104,
+    "impressions": 18240,
+    "ctr": 0.0057,
+    "position": 7.3
    },
    "prev28": {
     "days": 28,
-    "clicks": 288,
-    "impressions": 23634,
-    "ctr": 0.0122,
+    "clicks": 278,
+    "impressions": 23226,
+    "ctr": 0.012,
     "position": 6.4
    }
   }
@@ -601,75 +575,75 @@
  "ai": {
   "total": {
    "last28": {
-    "clicks": 1068,
-    "impressions": 12234,
-    "ctr": 0.0873
+    "clicks": 1040,
+    "impressions": 12118,
+    "ctr": 0.0858
    },
    "prev28": {
-    "clicks": 1013,
-    "impressions": 13601,
-    "ctr": 0.0745
+    "clicks": 1023,
+    "impressions": 13645,
+    "ctr": 0.075
    }
   },
   "pageTypes": {
    "archive": {
     "last28": {
-     "clicks": 15,
-     "impressions": 272,
-     "ctr": 0.0551
+     "clicks": 16,
+     "impressions": 278,
+     "ctr": 0.0576
     },
     "prev28": {
      "clicks": 11,
-     "impressions": 263,
-     "ctr": 0.0418
+     "impressions": 261,
+     "ctr": 0.0421
     }
    },
    "category": {
     "last28": {
      "clicks": 4,
-     "impressions": 112,
-     "ctr": 0.0357
+     "impressions": 115,
+     "ctr": 0.0348
     },
     "prev28": {
      "clicks": 9,
-     "impressions": 111,
-     "ctr": 0.0811
+     "impressions": 110,
+     "ctr": 0.0818
     }
    },
    "events": {
     "last28": {
-     "clicks": 807,
-     "impressions": 7002,
-     "ctr": 0.1153
+     "clicks": 785,
+     "impressions": 6923,
+     "ctr": 0.1134
     },
     "prev28": {
-     "clicks": 666,
-     "impressions": 6276,
-     "ctr": 0.1061
+     "clicks": 682,
+     "impressions": 6339,
+     "ctr": 0.1076
     }
    },
    "guides": {
     "last28": {
-     "clicks": 31,
-     "impressions": 1287,
-     "ctr": 0.0241
+     "clicks": 30,
+     "impressions": 1296,
+     "ctr": 0.0231
     },
     "prev28": {
-     "clicks": 85,
-     "impressions": 2651,
-     "ctr": 0.0321
+     "clicks": 82,
+     "impressions": 2579,
+     "ctr": 0.0318
     }
    },
    "organizer": {
     "last28": {
      "clicks": 8,
-     "impressions": 129,
-     "ctr": 0.062
+     "impressions": 127,
+     "ctr": 0.063
     },
     "prev28": {
      "clicks": 5,
-     "impressions": 68,
-     "ctr": 0.0735
+     "impressions": 72,
+     "ctr": 0.0694
     }
    },
    "other": {
@@ -686,45 +660,45 @@
    },
    "pref": {
     "last28": {
-     "clicks": 83,
-     "impressions": 1447,
-     "ctr": 0.0574
+     "clicks": 81,
+     "impressions": 1401,
+     "ctr": 0.0578
     },
     "prev28": {
-     "clicks": 123,
-     "impressions": 1948,
-     "ctr": 0.0631
+     "clicks": 120,
+     "impressions": 1996,
+     "ctr": 0.0601
     }
    },
    "region": {
     "last28": {
-     "clicks": 77,
-     "impressions": 1108,
-     "ctr": 0.0695
+     "clicks": 74,
+     "impressions": 1087,
+     "ctr": 0.0681
     },
     "prev28": {
      "clicks": 75,
-     "impressions": 1345,
-     "ctr": 0.0558
+     "impressions": 1354,
+     "ctr": 0.0554
     }
    },
    "tag": {
     "last28": {
      "clicks": 2,
-     "impressions": 11,
-     "ctr": 0.1818
+     "impressions": 16,
+     "ctr": 0.125
     },
     "prev28": {
-     "clicks": 2,
-     "impressions": 15,
-     "ctr": 0.1333
+     "clicks": 1,
+     "impressions": 13,
+     "ctr": 0.0769
     }
    },
    "this": {
     "last28": {
      "clicks": 1,
-     "impressions": 31,
-     "ctr": 0.0323
+     "impressions": 32,
+     "ctr": 0.0312
     },
     "prev28": {
      "clicks": 1,
@@ -735,25 +709,25 @@
    "top": {
     "last28": {
      "clicks": 28,
-     "impressions": 671,
-     "ctr": 0.0417
+     "impressions": 679,
+     "ctr": 0.0412
     },
     "prev28": {
      "clicks": 29,
-     "impressions": 768,
-     "ctr": 0.0378
+     "impressions": 761,
+     "ctr": 0.0381
     }
    },
    "venue": {
     "last28": {
-     "clicks": 10,
+     "clicks": 9,
      "impressions": 119,
-     "ctr": 0.084
+     "ctr": 0.0756
     },
     "prev28": {
-     "clicks": 5,
-     "impressions": 96,
-     "ctr": 0.0521
+     "clicks": 6,
+     "impressions": 100,
+     "ctr": 0.06
     }
    }
   },
@@ -761,80 +735,80 @@
    {
     "page": "/",
     "clicks": 28,
-    "impressions": 671,
-    "ctr": 0.0417
+    "impressions": 679,
+    "ctr": 0.0412
    },
    {
     "page": "/guides/fourth-class-mail-plants.html",
     "clicks": 12,
-    "impressions": 457,
+    "impressions": 456,
     "ctr": 0.0263
    },
    {
     "page": "/guides/agave-winter-hardiness.html",
-    "clicks": 13,
-    "impressions": 438,
-    "ctr": 0.0297
+    "clicks": 12,
+    "impressions": 439,
+    "ctr": 0.0273
    },
    {
     "page": "/region/kanto/",
     "clicks": 20,
-    "impressions": 382,
-    "ctr": 0.0524
+    "impressions": 375,
+    "ctr": 0.0533
    },
    {
     "page": "/events/the-taniku-expo-osanbashi-2026-12.html",
-    "clicks": 53,
-    "impressions": 341,
-    "ctr": 0.1554
+    "clicks": 51,
+    "impressions": 334,
+    "ctr": 0.1527
    },
    {
     "page": "/region/tokai/",
     "clicks": 13,
-    "impressions": 244,
-    "ctr": 0.0533
+    "impressions": 241,
+    "ctr": 0.0539
    },
    {
     "page": "/archive/2026/",
     "clicks": 10,
-    "impressions": 240,
-    "ctr": 0.0417
+    "impressions": 237,
+    "ctr": 0.0422
    },
    {
     "page": "/events/love-green-market-vol3-ichihara-2026-12.html",
     "clicks": 24,
-    "impressions": 185,
-    "ctr": 0.1297
-   },
-   {
-    "page": "/pref/ibaraki/",
-    "clicks": 10,
-    "impressions": 178,
-    "ctr": 0.0562
+    "impressions": 183,
+    "ctr": 0.1311
    },
    {
     "page": "/region/kansai/",
-    "clicks": 13,
-    "impressions": 175,
-    "ctr": 0.0743
+    "clicks": 12,
+    "impressions": 172,
+    "ctr": 0.0698
+   },
+   {
+    "page": "/pref/ibaraki/",
+    "clicks": 9,
+    "impressions": 170,
+    "ctr": 0.0529
    },
    {
     "page": "/pref/shizuoka/",
     "clicks": 10,
-    "impressions": 164,
-    "ctr": 0.061
+    "impressions": 162,
+    "ctr": 0.0617
    },
    {
     "page": "/pref/osaka/",
     "clicks": 9,
-    "impressions": 156,
-    "ctr": 0.0577
+    "impressions": 152,
+    "ctr": 0.0592
    },
    {
-    "page": "/events/kasai-plants-market-2026-12.html",
-    "clicks": 23,
-    "impressions": 138,
-    "ctr": 0.1667
+    "page": "/guides/adenium-wintering.html",
+    "clicks": 1,
+    "impressions": 137,
+    "ctr": 0.0073
    },
    {
     "page": "/events/hatake-to-atelier-taniku-marche-utsunomiya-2026-12.html",
@@ -843,44 +817,58 @@
     "ctr": 0.1053
    },
    {
-    "page": "/guides/adenium-wintering.html",
-    "clicks": 1,
-    "impressions": 131,
-    "ctr": 0.0076
+    "page": "/events/kasai-plants-market-2026-12.html",
+    "clicks": 22,
+    "impressions": 127,
+    "ctr": 0.1732
    },
    {
     "page": "/events/lier-taniku-festival-fukuyama-2026-12.html",
     "clicks": 26,
-    "impressions": 123,
-    "ctr": 0.2114
-   },
-   {
-    "page": "/region/kyushu/",
-    "clicks": 9,
-    "impressions": 119,
-    "ctr": 0.0756
+    "impressions": 120,
+    "ctr": 0.2167
    },
    {
     "page": "/events/hanatomofesta-10th-makuhari-2027-04.html",
     "clicks": 3,
-    "impressions": 118,
-    "ctr": 0.0254
+    "impressions": 119,
+    "ctr": 0.0252
    },
    {
     "page": "/pref/hyogo/",
     "clicks": 4,
-    "impressions": 118,
-    "ctr": 0.0339
+    "impressions": 117,
+    "ctr": 0.0342
+   },
+   {
+    "page": "/region/kyushu/",
+    "clicks": 9,
+    "impressions": 117,
+    "ctr": 0.0769
    },
    {
     "page": "/pref/tokyo/",
-    "clicks": 8,
-    "impressions": 118,
-    "ctr": 0.0678
+    "clicks": 7,
+    "impressions": 110,
+    "ctr": 0.0636
    }
   ]
  },
  "actions": [
+  {
+   "id": "event_page:okibota-march-2027-sunshine",
+   "type": "event_page",
+   "page": "/events/okibota-march-2027-sunshine.html",
+   "queries": [
+    "オキボタ 2027"
+   ],
+   "impressions": 132,
+   "clicks": 2,
+   "position": 5.6,
+   "gain": 7.92,
+   "by": "site-health-check",
+   "priority": 3.96
+  },
   {
    "id": "event_page:blueocean-shinshun-hatsuuri-tsuboikenjuen-2027-01",
    "type": "event_page",
@@ -895,20 +883,6 @@
    "landed": "/organizer/jusai_japan/",
    "by": "site-health-check",
    "priority": 0.75
-  },
-  {
-   "id": "coverage:カワシマ種苗イベント",
-   "type": "coverage",
-   "page": "/venue/v-a3b65942/",
-   "queries": [
-    "カワシマ種苗 イベント"
-   ],
-   "impressions": 16,
-   "clicks": 0,
-   "position": 9.4,
-   "gain": 0.8,
-   "by": "agave-event-update",
-   "priority": 0.4
   }
  ],
  "queues": {
@@ -926,7 +900,7 @@
     "coverage"
    ],
    "idleDays": 7,
-   "since": "2026-12-31"
+   "since": null
   }
  },
  "evaluations": [
@@ -1357,9 +1331,9 @@
    "final": false,
    "before": {
     "days": 28,
-    "clicks": 2079,
-    "impressions": 30932,
-    "ctr": 0.0672,
+    "clicks": 2114,
+    "impressions": 31563,
+    "ctr": 0.067,
     "position": 6.9
    },
    "after": {
@@ -1383,9 +1357,9 @@
    "final": false,
    "before": {
     "days": 28,
-    "clicks": 260,
-    "impressions": 5504,
-    "ctr": 0.0472,
+    "clicks": 268,
+    "impressions": 5605,
+    "ctr": 0.0478,
     "position": 7.1
    },
    "after": {
@@ -1409,9 +1383,9 @@
    "final": false,
    "before": {
     "days": 28,
-    "clicks": 382,
-    "impressions": 7281,
-    "ctr": 0.0525,
+    "clicks": 391,
+    "impressions": 7484,
+    "ctr": 0.0522,
     "position": 6.9
    },
    "after": {
@@ -1435,10 +1409,10 @@
    "final": false,
    "before": {
     "days": 28,
-    "clicks": 60,
-    "impressions": 1758,
-    "ctr": 0.0341,
-    "position": 11.7
+    "clicks": 62,
+    "impressions": 1804,
+    "ctr": 0.0344,
+    "position": 11.6
    },
    "after": {
     "days": 0,
@@ -1461,10 +1435,10 @@
    "final": false,
    "before": {
     "days": 28,
-    "clicks": 247,
-    "impressions": 4937,
-    "ctr": 0.05,
-    "position": 10.1
+    "clicks": 258,
+    "impressions": 5037,
+    "ctr": 0.0512,
+    "position": 10.0
    },
    "after": {
     "days": 0,
@@ -1487,10 +1461,10 @@
    "final": false,
    "before": {
     "days": 28,
-    "clicks": 16,
-    "impressions": 1293,
-    "ctr": 0.0124,
-    "position": 17.7
+    "clicks": 21,
+    "impressions": 1337,
+    "ctr": 0.0157,
+    "position": 17.4
    },
    "after": {
     "days": 0,
@@ -1514,8 +1488,8 @@
    "before": {
     "days": 28,
     "clicks": 35,
-    "impressions": 1729,
-    "ctr": 0.0202,
+    "impressions": 1754,
+    "ctr": 0.02,
     "position": 8.1
    },
    "after": {
@@ -1539,9 +1513,9 @@
    "final": false,
    "before": {
     "days": 28,
-    "clicks": 43,
-    "impressions": 1500,
-    "ctr": 0.0287,
+    "clicks": 47,
+    "impressions": 1547,
+    "ctr": 0.0304,
     "position": 10.0
    },
    "after": {
@@ -1566,9 +1540,9 @@
    "before": {
     "days": 28,
     "clicks": 13,
-    "impressions": 426,
-    "ctr": 0.0305,
-    "position": 16.7
+    "impressions": 434,
+    "ctr": 0.03,
+    "position": 16.5
    },
    "after": {
     "days": 0,
@@ -1592,9 +1566,9 @@
    "before": {
     "days": 28,
     "clicks": 10,
-    "impressions": 633,
-    "ctr": 0.0158,
-    "position": 7.0
+    "impressions": 666,
+    "ctr": 0.015,
+    "position": 6.9
    },
    "after": {
     "days": 0,
@@ -1617,9 +1591,9 @@
    "final": false,
    "before": {
     "days": 28,
-    "clicks": 1998,
-    "impressions": 29711,
-    "ctr": 0.0672,
+    "clicks": 2033,
+    "impressions": 30342,
+    "ctr": 0.067,
     "position": 6.9
    },
    "after": {
