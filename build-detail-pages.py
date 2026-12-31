@@ -15,6 +15,7 @@ import re
 import sys
 import argparse
 import unicodedata
+from collections import Counter
 from datetime import datetime, timedelta
 from urllib.parse import quote
 
@@ -208,6 +209,29 @@ def make_instagram_section(ev):
         </div>
 '''
 
+_MAP_ADDR = re.compile(r'(?:^|\s)((?:北海道|東京都|京都府|大阪府|[^\s\d]{2,3}県)\S.*)$')
+_COMMON_VENUE = re.compile(r'(?:中央|市民|県民|町民|駅前|総合|文化|運動|本町)*(?:公園|広場|会館|体育館|公民館|ホール|センター|駐車場)')
+VENUE_ADDRESS = {}   # (県, 会場名) → 番地まである住所。main() が全部の回から作る
+
+
+def _venue_key(ev, venue):
+    return ((ev.get('prefecture') or '').strip(), sitelib.venue_key(venue))
+
+
+def venue_addresses(events):
+    """同じ会場の別の回から、番地まである住所を集める。住所の無い回に使う。
+
+    「五反田TOCビル」は10回とも会場名だけで、頁にも構造化データにも住所が無かった(2026-12-31)。
+    「中央公園」のように同じ県に2つあり得る名前は使わない。書き方が割れている会場は、回の多いほうを採る。
+    """
+    seen = {}
+    for ev in events:
+        venue, addr = split_venue(ev)
+        if venue and re.search(r'\d', addr) and not _COMMON_VENUE.fullmatch(venue):
+            seen.setdefault(_venue_key(ev, venue), Counter())[addr] += 1
+    return {k: c.most_common(1)[0][0] for k, c in seen.items()}
+
+
 def split_venue(ev):
     """会場名と住所に分ける。
 
@@ -218,17 +242,26 @@ def split_venue(ev):
 
     括弧の中が都道府県名で始まるものだけ住所とみなす。
     「（雨天中止）」のような但し書きを住所の行に落とさないため。
+    括弧に無ければ、地図に渡している「会場名 都道府県…」の後ろ半分を住所とする。
+    それも番地が無ければ、同じ会場の別の回の住所を使う(venue_addresses)。
     """
-    venue = (ev.get('location') or ev.get('venue') or '').strip()
+    venue, addr = (ev.get('location') or ev.get('venue') or '').strip(), ''
     if not venue:
         return ('', '')
     m = re.search(r'[（(]([^（()）]+)[)）]\s*$', venue)
-    if not m:
-        return (venue, '')
-    inner = m.group(1).strip()
-    if not any(inner.startswith(p) for p in sitelib.PREF_TO_REGION):
-        return (venue, '')
-    return (venue[:m.start()].strip(), inner)
+    if m and any(m.group(1).strip().startswith(p) for p in sitelib.PREF_TO_REGION):
+        venue, addr = venue[:m.start()].strip(), m.group(1).strip()
+    elif not _MAP_ADDR.search(venue):
+        on_map = _MAP_ADDR.search((ev.get('mapQuery') or '').strip())
+        addr = on_map.group(1) if on_map else ''
+    if not re.search(r'\d', addr):
+        known = VENUE_ADDRESS.get(_venue_key(ev, venue), '')
+        addr = known if addr in known else addr   # 町の名前が違えば、その回に書いてあるほうを残す
+    head, _, tail = addr.replace('\u3000', ' ').rpartition(' ')
+    while tail and tail in venue:   # 「…上座50 さくら植物園」の後ろは会場名の繰り返し
+        addr = head
+        head, _, tail = addr.rpartition(' ')
+    return (venue, addr)
 
 
 _BARE_ADDR = re.compile(r'[市区町村郡][^\s]*?\d+[-−ー]\d+|丁目|番地|字')
@@ -534,7 +567,8 @@ def make_event_jsonld(ev):
     if not ev.get('date'):
         return ''
     from datetime import datetime, timedelta
-    name = html_escape(ev.get('name', ''))
+    text = sitelib.json_text
+    name = text(ev.get('name', ''))
     date = ev.get('date', '')
     end = ev.get('dateEnd') or date
     _raw_venue = (ev.get('venue') or ev.get('location') or '').strip()
@@ -547,14 +581,17 @@ def make_event_jsonld(ev):
     # リッチリザルトの会場欄が括弧ごと出る。表示側(make_venue_value)は
     # split_venue で既に分けており、ここだけ分けていなかった(2026-09-14)。
     _vname, _vaddr = _split_place(_raw_venue)
-    venue = html_escape(_vname)
+    # venue を会場名だけにした回(2026-09 以降の形)は、住所が location にしか無い。表に出している住所を渡す。
+    # 2026-12-31 まで検索に出る368枚のうち320枚で、頁には出ている住所が抜けていた
+    _vaddr = _vaddr or split_venue(ev)[1]
+    venue = text(_vname)
     # 空文字の name を出すと、構造化データ上「名前が空の会場」を主張することになる。
     # 会場が分からない回はキーごと省く。
     venue_name_field = f'\n      "name": "{venue}",' if venue else ''
-    street_field = (f'\n        "streetAddress": "{html_escape(_vaddr)}",'
+    street_field = (f'\n        "streetAddress": "{text(_vaddr)}",'
                     if _vaddr else '')
     pref = ev.get('prefecture', '') or ev.get('region', '')
-    desc = html_escape(make_plain_description(ev))
+    desc = text(make_plain_description(ev))
     # 横長の画像と告知画像の両方を渡す。Google は出す場所の形に合うほうを選ぶ
     images = [u.replace('"', '&quot;') for u in (sitelib.og_url(ev), ev.get('imageUrl') or '') if u]
     image_field = f',\n    "image": {json.dumps(images[0] if len(images) == 1 else images)}' if images else ''
@@ -576,7 +613,7 @@ def make_event_jsonld(ev):
     if _on and not _on.startswith('@'):
         _ou = f',\n      "url": "https://www.instagram.com/{_oh}/"' if _oh else ''
         organizer_field = (f',\n    "organizer": {{\n      "@type": "Organization",\n'
-                           f'      "name": "{html_escape(_on)}"{_ou}\n    }}')
+                           f'      "name": "{text(_on)}"{_ou}\n    }}')
     # offers (admission)
     admission = (ev.get('admission') or '').strip()
     offers_field = ''
@@ -1226,6 +1263,8 @@ def main():
     # 主催の頁がある主催(2件以上)。回の頁の「主催」の行から渡す
     ORGANIZER_PAGES.clear()
     ORGANIZER_PAGES.update(sitelib.organizer_pages(events))
+    VENUE_ADDRESS.clear()
+    VENUE_ADDRESS.update(venue_addresses(events))
 
     # Filter if slug specified
     if args.slug:

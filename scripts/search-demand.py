@@ -73,9 +73,13 @@ PAGE_TYPES = {'top': '/', 'events': '/events/', 'region': '/region/', 'pref': '/
 # 指示どおり題名と冒頭を変えたら翌日から1日1〜2人になり、戻すまで5週かかった。上がる見込みより失う分が大きい
 PROTECT_CLICKS = 30           # 直近28日のクリック
 # 急に減った頁。直近14日の1日あたりを、その前の28日と比べる。季節の増減はサイト全体の増減で割り引く。
+# クリックが減っただけでは出さない。順位が下がったか、検索に出る回数そのものが落ちた頁だけ
+# (茨城の頁は12月後半に1日2.0→0.3クリックになったが、順位は4.9のまま。その時期に探す人が減っただけ)。
 # 回・月別・季節の頁は、日が過ぎれば減るので見ない
 DROP_DAYS = 14
 DROP_RATIO = 0.5
+DROP_POSITION = 1.0           # 平均順位の下がり
+DROP_SEEN = 0.35              # 表示回数の残り
 DROP_SKIP = ('/events/', '/archive/', '/season/', '/today/', '/this-')
 REVERT_TYPES = {'page'}       # worse なら戻す型。頁の文言だけ。別名・主催・掲載は事実の訂正なので戻さない
 MAX_ACTIONS = 10              # 直すタスクごと
@@ -281,31 +285,36 @@ def pick_event(slugs, events_by_slug, today):
 
 
 def _per_day(daily, span):
-    """期間内の1日あたりのクリック。daily は {日付: クリック}"""
+    """期間内の (1日あたりのクリック, 1日あたりの表示, 平均順位)。daily は {日付: [クリック, 表示, 平均順位]}"""
     d0, d1 = span[0].isoformat(), span[1].isoformat()
-    return sum(n for d, n in daily.items() if d0 <= d <= d1) / ((span[1] - span[0]).days + 1)
+    vs = [v for d, v in daily.items() if d0 <= d <= d1]
+    n, seen = (span[1] - span[0]).days + 1, sum(v[1] for v in vs)
+    return sum(v[0] for v in vs) / n, seen / n, (sum(v[1] * v[2] for v in vs) / seen if seen else 0.0)
 
 
 def protected_pages(pages, data_end):
     """検索から人が来ている頁(直近28日で PROTECT_CLICKS 以上)。回の頁は文言ではなく事実を直すので含めない"""
     span = (data_end - timedelta(days=EVAL_DAYS - 1), data_end)
     return sorted(p for p, daily in pages.items() if not p.startswith('/events/')
-                  and round(_per_day(daily, span) * EVAL_DAYS) >= PROTECT_CLICKS)
+                  and round(_per_day(daily, span)[0] * EVAL_DAYS) >= PROTECT_CLICKS)
 
 
 def page_drops(pages, data_end, log):
     """検索から来る人が急に減った頁。changes はその間の手直し。まず疑うのはここ"""
     a = (data_end - timedelta(days=DROP_DAYS - 1), data_end)
     b = (a[0] - timedelta(days=EVAL_DAYS), a[0] - timedelta(days=1))
-    was, now = sum(_per_day(d, b) for d in pages.values()), sum(_per_day(d, a) for d in pages.values())
+    was, now = sum(_per_day(d, b)[0] for d in pages.values()), sum(_per_day(d, a)[0] for d in pages.values())
     trend = min(1.0, now / was) if was else 1.0
     out = []
     for p, daily in pages.items():
-        before, after = _per_day(daily, b), _per_day(daily, a)
+        (before, seen_b, pos_b), (after, seen_a, pos_a) = _per_day(daily, b), _per_day(daily, a)
         if p.startswith(DROP_SKIP) or round(before * EVAL_DAYS) < PROTECT_CLICKS \
                 or after >= before * trend * DROP_RATIO:
             continue
+        if seen_a >= seen_b * trend * DROP_SEEN and pos_a - pos_b < DROP_POSITION:
+            continue
         out.append({'page': p, 'before': round(before, 1), 'after': round(after, 1), 'site': round(trend, 2),
+                    'position': [round(pos_b, 1), round(pos_a, 1)],
                     'changes': [it.get('id') for it in log if it.get('page') == p
                                 and (it.get('takenOn') or '') >= b[0].isoformat()]})
     return sorted(out, key=lambda x: x['after'] - x['before'])
@@ -531,12 +540,15 @@ def fetch_types(s, site, start, end):
 
 
 def fetch_pages(s, site, start, end):
-    """頁ごと・日ごとのクリック {道: {日付: クリック}}。見出しへのリンク(#)は元の頁に足す"""
+    """頁ごと・日ごとの {道: {日付: [クリック, 表示, 平均順位]}}。見出しへのリンク(#)は元の頁に足す"""
     out = {}
     for x in _query(s, site, start.isoformat(), end.isoformat(), ['date', 'page']):
         d, u = x['keys']
-        day = out.setdefault(_path(u), {})
-        day[d] = day.get(d, 0) + x.get('clicks', 0)
+        c, i, pos = x.get('clicks', 0), x.get('impressions', 0), x.get('position', 0)
+        v = out.setdefault(_path(u), {}).setdefault(d, [0, 0, 0.0])
+        if v[1] + i:
+            v[2] = (v[2] * v[1] + pos * i) / (v[1] + i)
+        v[0], v[1] = v[0] + c, v[1] + i
     return out
 
 
@@ -676,16 +688,19 @@ def _self_test():
     end = date(2026, 12, 6)
 
     def days(before, after):
-        return {(end - timedelta(days=i)).isoformat(): (after if i < DROP_DAYS else before)
+        return {(end - timedelta(days=i)).isoformat(): list(after if i < DROP_DAYS else before)
                 for i in range(DROP_DAYS + EVAL_DAYS)}
-    pages = {'/guides/x.html': days(10, 2), '/region/kanto/': days(10, 6), '/guides/small.html': days(0.5, 0),
-             '/events/hanatomo-2026.html': days(30, 0), '/': days(100, 112)}
+    pages = {'/guides/x.html': days((10, 900, 5.4), (2, 400, 7.4)), '/region/kanto/': days((10, 200, 5), (6, 150, 7)),
+             '/guides/small.html': days((0.5, 50, 5), (0, 40, 9)), '/events/hanatomo-2026.html': days((30, 300, 3), (0, 0, 0)),
+             '/': days((100, 2000, 5), (112, 2000, 5)),
+             # 探す人が減っただけの頁(順位はそのまま、表示は半分)は出さない。検索から消えた頁は出す
+             '/pref/ibaraki/': days((2, 29, 4.9), (0.3, 14, 4.9)), '/pref/osaka/': days((3, 60, 5), (0, 2, 5))}
     chg = [{'id': 'c1', 'page': '/guides/x.html', 'takenOn': '2026-11-23'},
            {'id': 'c0', 'page': '/guides/x.html', 'takenOn': '2026-09-01'}]
     if [(d['page'], d['before'], d['after'], d['changes']) for d in page_drops(pages, end, chg)] \
-            != [('/guides/x.html', 10, 2, ['c1'])]:
+            != [('/guides/x.html', 10, 2, ['c1']), ('/pref/osaka/', 3, 0, [])]:
         bad.append(('急に減った頁', page_drops(pages, end, chg)))
-    if protected_pages(pages, end) != ['/', '/guides/x.html', '/region/kanto/']:
+    if protected_pages(pages, end) != ['/', '/guides/x.html', '/pref/ibaraki/', '/pref/osaka/', '/region/kanto/']:
         bad.append(('人が来ている頁', protected_pages(pages, end)))
     if 'page:/guides/y.html' in ids:
         bad.append(('直して8週の頁は指示に出さない', ids))

@@ -84,6 +84,7 @@ def render_itemlist_jsonld(events_list, page_name, page_url):
         slug = e.get('slug', '')
         if not slug:
             continue
+        place = sitelib.place_name(e)
         item = {
             "@type": "ListItem",
             "position": i,
@@ -97,7 +98,7 @@ def render_itemlist_jsonld(events_list, page_name, page_url):
                 "eventStatus": f"https://schema.org/{sitelib.schema_event_status(e)}",
                 "location": {
                     "@type": "Place",
-                    "name": e.get('venue') or e.get('location', ''),
+                    **({"name": place} if place else {}),
                     "address": {
                         "@type": "PostalAddress",
                         "addressRegion": e.get('prefecture', ''),

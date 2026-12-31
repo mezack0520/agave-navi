@@ -12,6 +12,7 @@ import hashlib
 from datetime import datetime, date, timezone, timedelta
 import os
 import json
+from html import unescape as _unescape
 
 # --- 定数 ---
 DOMAIN = 'https://agave-navi.com'
@@ -904,6 +905,14 @@ def html_escape(text):
             .replace('>', '&gt;')
             .replace('"', '&quot;'))
 
+def json_text(text):
+    """構造化データに入れる文字列の中身。HTML 用に直した「&amp;」は元へ戻す。
+
+    HTML 用のまま入れると、会や店の名前が「Plant &amp; Pot」になる。2026-12-31 まで49枚がそうだった
+    """
+    return json.dumps(_unescape(text or ''), ensure_ascii=False)[1:-1].replace('</', '<\\/')
+
+
 def slug_hash(slug):
     """slugから安定したハッシュ値(バリアント分散用)"""
     return sum(ord(c) for c in (slug or ''))
@@ -948,6 +957,12 @@ def venue_display(v):
     """会場ページに出す表示名。住所の括弧書きだけを落とす。"""
     v = (v or '').strip()
     return _VENUE_PAREN.sub('', v).strip() or v
+
+
+def place_name(ev):
+    """一覧の構造化データに出す会場の名前。「調整中」や県名だけなど、会場として使えない値は空"""
+    v = venue_display(ev.get('venue') or ev.get('location'))
+    return '' if is_vague_venue(v) else v
 
 
 def venue_key(v):

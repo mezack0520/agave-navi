@@ -35,11 +35,16 @@ EVENTS_JSON = os.path.join(REPO_ROOT, 'events.json')
 
 # <head> の冒頭は sitelib.head_open が唯一の持ち主。ここは続きだけ持つ
 HEAD = sitelib.head_open('website') + '''  <script type="application/ld+json">
-  {{"@context":"https://schema.org","@type":"CollectionPage","name":"{title}","description":"{description}","url":"{canonical}","isPartOf":{{"@type":"WebSite","name":"アガベイベントナビ","url":"https://agave-navi.com/"}}}}
+  {{"@context":"https://schema.org","@type":"CollectionPage","name":"{title_ld}","description":"{description_ld}","url":"{canonical}","isPartOf":{{"@type":"WebSite","name":"アガベイベントナビ","url":"https://agave-navi.com/"}}}}
   </script>
 {breadcrumb_jsonld}
   <script src="{root}list-ui.js?v=''' + sitelib.JS_VERSION + '''"></script>
 </head>'''
+
+def head_tag(**kw):
+    """<head>。題名と説明は HTML 用に直した形で来るので、構造化データには元の文字で渡す"""
+    return HEAD.format(title_ld=sitelib.json_text(kw['title']), description_ld=sitelib.json_text(kw['description']), **kw)
+
 
 HEADER = sitelib.site_header()
 FOOTER = sitelib.site_footer()
@@ -190,9 +195,9 @@ def render(title, desc, kw, canon, bc, h1, lead, evs, root='../../',
     robots_meta = sitelib.robots_meta(noindex)
     if noindex and rel_path:
         NOINDEX_PATHS.append(rel_path)
-    head = HEAD.format(title=title, description=desc, keywords=kw, canonical=canon,
-                       root=root, breadcrumb_jsonld=bc_jsonld(bc), robots_meta=robots_meta,
-                       adsense_head=sitelib.adsense_head(noindex))
+    head = head_tag(title=title, description=desc, keywords=kw, canonical=canon,
+                    root=root, breadcrumb_jsonld=bc_jsonld(bc), robots_meta=robots_meta,
+                    adsense_head=sitelib.adsense_head(noindex))
     if feed_href:
         # generate-rss.py が吐くタグ別・地域別フィードへの導線。
         # 貼らないと、生成しているだけでどこからも辿れないファイルになる
@@ -311,7 +316,7 @@ def index_page(out_path, title, desc, kw, canon, h1, lead, items, crumb, root='.
     cards = ''.join(f'<article class="landing-card"><a href="{u}"><h2 class="lc-name">{n}</h2><div class="lc-meta">{c}件</div></a></article>' for n,u,c in items)  # 索引のリンクタイル(イベントカードではない)
     grid = f'  <div class="landing-grid">\n{cards}\n  </div>'
     bc = [sitelib.CRUMB_ROOT, (crumb, None)]
-    head = HEAD.format(title=title, description=desc, keywords=kw, canonical=canon, root=root, breadcrumb_jsonld=bc_jsonld(bc), robots_meta=sitelib.robots_meta(),
+    head = head_tag(title=title, description=desc, keywords=kw, canonical=canon, root=root, breadcrumb_jsonld=bc_jsonld(bc), robots_meta=sitelib.robots_meta(),
                        adsense_head=sitelib.adsense_head(False))
     bch = bc_html(bc)
     aff, aff_js = aff_block(root)
@@ -342,7 +347,7 @@ def shop_index(path, shops, today_str):
     desc = (f'アガベ・多肉植物・塊根植物の店{len(shops)}店の、次の出店イベントとこれまでの出店を探せます。'
             f'次の出店が決まっている店は{len(soon)}店。主催者の告知から毎朝更新しています。')
     canon, bc = f'{DOMAIN}/shop/', [sitelib.CRUMB_ROOT, ('お店から探す', None)]
-    head = HEAD.format(title=title, description=desc, keywords='植物,ショップ,出店,イベント,アガベ,多肉植物', canonical=canon, root='../',
+    head = head_tag(title=title, description=desc, keywords='植物,ショップ,出店,イベント,アガベ,多肉植物', canonical=canon, root='../',
                        breadcrumb_jsonld=bc_jsonld(bc), robots_meta=sitelib.robots_meta(), adsense_head=sitelib.adsense_head(False))
     aff, aff_js = aff_block('../')
     parts = [f'{section_heading_html("次の出店が決まっている店", f"{len(soon)}店")}\n  <ul class="shop-list shop-list--next">{"".join(x[2] for x in soon)}</ul>' if soon else '',
@@ -824,7 +829,7 @@ def main():
                    f'{nm_h}(@{h})が出店する植物イベントの日程。' + (f'{plan}。' if plan else f'{prev}。' if prev else '')
                    + held_tail(evs, today_str, '出店'),
                    f'{nm_h},出店,イベント,植物イベント', f'{DOMAIN}/shop/{h}/',
-                   [sitelib.CRUMB_ROOT, ('お店から探す', '/shop/'), (nm_h, None)],
+                   [sitelib.CRUMB_ROOT, ('お店から探す', '/shop/'), (nm, None)],
                    f'{nm_h}の出店', (f'{plan}。' if plan else '') + held_tail(evs, today_str, '出店'),
                    upcoming_then_past(evs), '../../', noindex=not sitelib.shop_indexable(evs),
                    intro_html=f'<p>{next_fact(evs, today_str)}品揃えや当日の変更は店の Instagram {ig} で確かめられます。</p>',
@@ -894,7 +899,7 @@ def main():
     n_grid = ('  <div class="events-grid" id="eventsGrid">' + ''.join(n_cards) + '</div>\n  '
               + load_more_wrap('loadMoreWrap', 'loadMoreEvents', len(recent) > CARDS_PER_PAGE))
     n_bc = [sitelib.CRUMB_ROOT, ('新着', None)]
-    n_head = HEAD.format(
+    n_head = head_tag(
         title='新着の植物イベント｜最近告知されたアガベ・多肉植物の即売会', description='最近掲載した植物イベント30件を、掲載日の新しい順に。アガベ・塊根植物・多肉植物・観葉植物の即売会、マルシェ、展示会。毎朝更新。',
         keywords='新着,植物イベント,アガベ,即売会', canonical=f'{DOMAIN}/new/', root='../',
         breadcrumb_jsonld=bc_jsonld(n_bc), robots_meta=sitelib.robots_meta(),

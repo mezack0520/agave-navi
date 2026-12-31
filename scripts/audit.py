@@ -4150,7 +4150,9 @@ def main():
     #     さらに Event の日付・名称が events.json と一致するかを見る。
     #     不一致は詳細ページの再生成漏れ(2026-08-11に検査化)。
     _LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
-    ld_bad, ld_drift, ld_blank, ld_place = [], [], [], []
+    ld_bad, ld_drift, ld_blank, ld_place, ld_addr, ld_ent, twice = [], [], [], [], [], [], []
+    _LD_ENT = re.compile(r'&(?:amp|quot|lt|gt|#x?[0-9a-fA-F]+);')
+    _TWICE = re.compile(r'&amp;(?:amp|quot|lt|gt|#x?[0-9a-fA-F]+);')
     _LD_PAREN = re.compile(r'[（(]([^（()）]+)[)）]\s*$')
     # 「市/区/町/村/字 + 数字-数字」または「丁目・番地・字」を含む値は
     # 施設名ではなく住所。『コロレ（横）』のような但し書きは拾わない。
@@ -4171,6 +4173,14 @@ def main():
                 blocks.append(json.loads(m.group(1)))
             except ValueError as ex:
                 ld_bad.append(f'{rel}: {ex}'[:140])
+        # HTML 用に直した文字が構造化データにそのまま入ると、名前が「Plant &amp; Pot」になる。
+        # 二度直すと、頁の文字も「&amp;」と読める形で出る(2026-12-31 に49枚と、店の頁のパンくず14枚)
+        _e = next((_LD_ENT.search(m.group(1)) for m in _LD.finditer(txt) if _LD_ENT.search(m.group(1))), None)
+        if _e:
+            ld_ent.append(f'{rel}: {_e.string[max(0, _e.start() - 20):_e.end() + 12]}')
+        _t2 = _TWICE.search(txt)
+        if _t2:
+            twice.append(f'{rel}: {txt[max(0, _t2.start() - 20):_t2.end() + 12]}')
         slug = os.path.basename(rel)[:-5]
         ev = ev_by_slug.get(slug) if rel.startswith('events/') else None
         if not ev:
@@ -4209,6 +4219,13 @@ def main():
                 ld_place.append(f'{slug}: Place.name が住所そのもので施設名がない'
                                 f' → {_pn[:40]}')
 
+        # 頁に出している住所を構造化データにも渡しているか。venue を会場名だけにした 2026-09 から、
+        # 住所が location にしか無い320枚で抜けていた(2026-12-31)
+        _shown = re.search(r'class="venue-addr">([^<]*)<', txt)
+        _street = ((node.get('location') or {}).get('address') or {}).get('streetAddress') or ''
+        if _shown and _shown.group(1).strip() != _street.strip():
+            ld_addr.append(f'{slug}: 頁={_html.unescape(_shown.group(1))!r} JSON-LD={_html.unescape(_street)!r}')
+
         want_end = ev.get('dateEnd') or ev.get('date')
         for label, got, want in (
                 ('startDate', (node.get('startDate') or '')[:10], ev.get('date')),
@@ -4224,6 +4241,12 @@ def main():
     add('jsonld_data_drift', '詳細ページのJSON-LDがevents.jsonと不一致(再生成漏れ)',
         sorted(ld_drift),
         'build-detail-pages.py を回す。差分が残るならテンプレート側を疑う')
+    add('html_escaped_twice', '文字の直しが二重にかかり、頁に「&amp;」や「&quot;」の字がそのまま出ている', sorted(twice),
+        'html_escape を2回通している。パンくずと一覧の部品は受け取った側で直すので、元の文字で渡す')
+    add('jsonld_html_entity', '構造化データの名前や説明に、HTML 用に直した文字(&amp; など)が残っている', sorted(ld_ent),
+        '構造化データに入れる文字は html_escape でなく sitelib.json_text を通す')
+    add('jsonld_address_missing', '頁に出している住所が、検索に渡す構造化データに入っていない',
+        sorted(ld_addr), 'build-detail-pages.make_event_jsonld の住所を split_venue と同じ値にする')
     add('jsonld_blank_value', 'JSON-LDに空文字の値(値が無いのではなく空を主張してしまう)',
         sorted(ld_blank),
         '会場や主催が不明な回は、空文字を入れずキーごと省く。build-detail-pages.py のテンプレート側で分岐する')
@@ -6615,9 +6638,10 @@ def main():
     # 検索から来る人が急に減った頁。手直しの判定(約5週)を待たずに、週1回の取り込みで気づく。
     # 耐寒性ガイドは 2026-11-23 の手直しの翌日に1日10人から2人へ落ち、戻したのは 12-27 だった
     add('search_page_drop', '検索から来る人が急に減った頁',
-        [f"{d['page']}: 1日{d['before']}→{d['after']}人(サイト全体は{round(d['site'] * 100)}%)"
+        [f"{d['page']}: 1日{d['before']}→{d['after']}人、平均順位{'→'.join(map(str, d['position']))}"
+         f"(サイト全体の来訪は{round(d['site'] * 100)}%)"
          + (f"。この間の手直し: {'、'.join(d['changes'])}" if d.get('changes') else '')
-         for d in (load_json(rp('search-demand.json'), {}) or {}).get('drops') or []],
+         for d in (load_json(rp('search-demand.json'), {}) or {}).get('drops') or [] if d.get('position')],
         '減り始めた日の前後にその頁の題名・見出し・冒頭が変わっていないか git log で見る。変わっていたら元に戻す。'
         '変わっていなければ noindex・canonical・リンク切れと、Search Console の URL 検査を見る')
 

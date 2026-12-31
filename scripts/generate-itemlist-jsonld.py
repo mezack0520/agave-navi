@@ -26,6 +26,7 @@ def main():
     upcoming = (ongoing + rest)[:12]
     items = []
     for i, e in enumerate(upcoming, 1):
+        place = sitelib.place_name(e)
         ev_obj = {
             "@type":"ListItem",
             "position": i,
@@ -39,7 +40,7 @@ def main():
                 "eventStatus": f"https://schema.org/{sitelib.schema_event_status(e)}",
                 "location":{
                     "@type":"Place",
-                    "name": e.get('venue',''),
+                    **({"name": place} if place else {}),
                     "address":{
                         "@type":"PostalAddress",
                         "addressRegion": e.get('prefecture','') or e.get('region',''),
