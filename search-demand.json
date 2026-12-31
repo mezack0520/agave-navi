@@ -1,102 +1,109 @@
 {
  "_note": "Search Console の直近28日から作る(scripts/search-demand.py)。表示10回未満の語句と、メール・電話番号の形の語句は書かない。actions は by のタスクが直して search-actions.json に書く(プレイブック §6 の 3、§3.1)",
- "generatedOn": "2026-12-30",
+ "generatedOn": "2026-12-31",
  "site": "https://agave-navi.com/",
  "range": [
-  "2026-11-30",
-  "2026-12-27"
+  "2026-12-01",
+  "2026-12-28"
  ],
  "opportunities": [
   {
    "query": "第四種郵便 日数",
    "clicks": 4,
-   "impressions": 1564,
+   "impressions": 1601,
    "position": 6.9,
    "page": "https://agave-navi.com/guides/fourth-class-mail-plants.html"
   },
   {
    "query": "花友フェスタ 2027",
-   "clicks": 13,
-   "impressions": 1364,
-   "position": 7.1,
+   "clicks": 12,
+   "impressions": 1385,
+   "position": 7.2,
    "page": "https://agave-navi.com/events/hanatomofesta-10th-makuhari-2027-04.html"
   },
   {
    "query": "アガベ 耐寒性",
    "clicks": 2,
-   "impressions": 1312,
-   "position": 7.4,
+   "impressions": 1358,
+   "position": 7.3,
    "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
   },
   {
    "query": "第四種郵便物 日数",
    "clicks": 1,
-   "impressions": 923,
-   "position": 6.6,
+   "impressions": 931,
+   "position": 6.7,
    "page": "https://agave-navi.com/guides/fourth-class-mail-plants.html"
   },
   {
    "query": "アガベ 冬越し 屋外",
-   "clicks": 3,
-   "impressions": 912,
-   "position": 8.0,
+   "clicks": 4,
+   "impressions": 856,
+   "position": 8.1,
    "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
   },
   {
    "query": "第4種郵便 日数",
    "clicks": 0,
-   "impressions": 738,
+   "impressions": 770,
    "position": 6.9,
    "page": "https://agave-navi.com/guides/fourth-class-mail-plants.html"
   },
   {
    "query": "植物イベント",
-   "clicks": 18,
-   "impressions": 598,
+   "clicks": 17,
+   "impressions": 597,
    "position": 6.7,
    "page": "https://agave-navi.com/"
   },
   {
    "query": "アガベ イベント",
    "clicks": 114,
-   "impressions": 466,
-   "position": 5.6,
+   "impressions": 477,
+   "position": 5.5,
    "page": "https://agave-navi.com/"
   },
   {
    "query": "アガベ 耐寒性 一覧",
-   "clicks": 1,
-   "impressions": 375,
+   "clicks": 2,
+   "impressions": 423,
    "position": 7.3,
    "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
   },
   {
+   "query": "アガベ",
+   "clicks": 9,
+   "impressions": 419,
+   "position": 20.0,
+   "page": "https://agave-navi.com/"
+  },
+  {
    "query": "植物 イベント",
    "clicks": 11,
-   "impressions": 347,
+   "impressions": 340,
    "position": 7.9,
    "page": "https://agave-navi.com/"
   },
   {
+   "query": "アガベ 耐寒温度",
+   "clicks": 0,
+   "impressions": 288,
+   "position": 4.9,
+   "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
+  },
+  {
    "query": "アガベ耐寒性",
    "clicks": 0,
-   "impressions": 273,
-   "position": 7.1,
+   "impressions": 287,
+   "position": 7.0,
    "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
   },
   {
    "query": "オキボタ 2026 12 月",
    "clicks": 2,
-   "impressions": 272,
+   "impressions": 271,
    "position": 6.8,
    "page": "https://agave-navi.com/events/okibota-december-2026-sunshine.html"
-  },
-  {
-   "query": "アガベ 耐寒温度",
-   "clicks": 0,
-   "impressions": 267,
-   "position": 5.0,
-   "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
   },
   {
    "query": "アガベ 寒さ に強い品種",
@@ -106,124 +113,117 @@
    "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
   },
   {
+   "query": "多肉植物 イベント",
+   "clicks": 5,
+   "impressions": 236,
+   "position": 9.0,
+   "page": "https://agave-navi.com/"
+  },
+  {
    "query": "アガベイベント",
-   "clicks": 53,
-   "impressions": 245,
-   "position": 7.3,
+   "clicks": 49,
+   "impressions": 232,
+   "position": 7.5,
    "page": "https://agave-navi.com/"
   },
   {
    "query": "東海オキボタ 2026",
-   "clicks": 9,
-   "impressions": 239,
-   "position": 7.4,
+   "clicks": 7,
+   "impressions": 230,
+   "position": 7.7,
    "page": "https://agave-navi.com/events/tokai-okibota-2026.html"
-  },
-  {
-   "query": "多肉植物 イベント",
-   "clicks": 5,
-   "impressions": 234,
-   "position": 9.1,
-   "page": "https://agave-navi.com/"
   },
   {
    "query": "キングプランツ",
    "clicks": 2,
-   "impressions": 224,
-   "position": 6.6,
+   "impressions": 223,
+   "position": 6.7,
    "page": "https://agave-navi.com/organizer/picnic.king.plants/"
   },
   {
    "query": "多肉植物イベント 今日",
    "clicks": 12,
-   "impressions": 211,
+   "impressions": 210,
    "position": 4.3,
    "page": "https://agave-navi.com/"
   },
   {
    "query": "多肉植物イベント 関東 2026",
    "clicks": 2,
-   "impressions": 193,
+   "impressions": 188,
    "position": 5.2,
    "page": "https://agave-navi.com/region/kanto/"
   },
   {
    "query": "多肉 イベント",
    "clicks": 1,
-   "impressions": 183,
+   "impressions": 185,
    "position": 10.1,
    "page": "https://agave-navi.com/"
   },
   {
    "query": "多肉植物イベント",
    "clicks": 6,
-   "impressions": 183,
+   "impressions": 182,
    "position": 8.2,
    "page": "https://agave-navi.com/"
   },
   {
-   "query": "アガベ耐寒温度",
-   "clicks": 0,
-   "impressions": 169,
-   "position": 5.3,
-   "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
-  },
-  {
    "query": "アガベ 耐寒性 最強",
    "clicks": 1,
-   "impressions": 168,
-   "position": 8.8,
+   "impressions": 172,
+   "position": 9.0,
    "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
-  },
-  {
-   "query": "多肉イベント",
-   "clicks": 6,
-   "impressions": 164,
-   "position": 7.7,
-   "page": "https://agave-navi.com/"
   },
   {
    "query": "第四種郵便 速達 日数",
    "clicks": 0,
-   "impressions": 161,
+   "impressions": 167,
    "position": 7.2,
    "page": "https://agave-navi.com/guides/fourth-class-mail-plants.html"
   },
   {
+   "query": "多肉イベント",
+   "clicks": 6,
+   "impressions": 165,
+   "position": 7.8,
+   "page": "https://agave-navi.com/"
+  },
+  {
    "query": "茨城県 多肉植物イベント 2026",
    "clicks": 6,
-   "impressions": 159,
+   "impressions": 155,
    "position": 6.9,
    "page": "https://agave-navi.com/events/granterrace-chikusei-tanikusai-2026-11.html"
   },
   {
+   "query": "アガベ耐寒温度",
+   "clicks": 0,
+   "impressions": 155,
+   "position": 5.3,
+   "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
+  },
+  {
    "query": "アガベ 屋外 冬",
    "clicks": 0,
-   "impressions": 146,
-   "position": 7.9,
+   "impressions": 153,
+   "position": 8.0,
    "page": "https://agave-navi.com/guides/agave-winter-hardiness.html"
   },
   {
    "query": "観葉植物 イベント",
    "clicks": 0,
-   "impressions": 131,
-   "position": 15.3,
+   "impressions": 133,
+   "position": 15.2,
    "page": "https://agave-navi.com/"
-  },
-  {
-   "query": "4種郵便 日数",
-   "clicks": 1,
-   "impressions": 126,
-   "position": 6.8,
-   "page": "https://agave-navi.com/guides/fourth-class-mail-plants.html"
   }
  ],
  "hubLanded": [
   {
    "query": "カトーエンゲー東京",
    "clicks": 0,
-   "impressions": 78,
-   "position": 8.4,
+   "impressions": 73,
+   "position": 8.5,
    "page": "https://agave-navi.com/organizer/kato_engei_tokyo/",
    "events": [
     "direct-us-style-popup-kato-engei-2026-10",
@@ -232,9 +232,9 @@
   },
   {
    "query": "アガベミーティング 2027",
-   "clicks": 3,
-   "impressions": 46,
-   "position": 6.2,
+   "clicks": 4,
+   "impressions": 48,
+   "position": 6.1,
    "page": "https://agave-navi.com/",
    "events": [
     "agave-meeting-2027-utsunomiya"
@@ -263,8 +263,8 @@
   {
    "query": "坪井健樹園 樹祭 2026",
    "clicks": 0,
-   "impressions": 14,
-   "position": 16.0,
+   "impressions": 15,
+   "position": 15.6,
    "page": "https://agave-navi.com/organizer/jusai_japan/",
    "events": [
     "blueocean-shinshun-hatsuuri-tsuboikenjuen-2027-01"
@@ -282,16 +282,6 @@
    ]
   },
   {
-   "query": "天下一植物界 2027",
-   "clicks": 0,
-   "impressions": 13,
-   "position": 9.5,
-   "page": "https://agave-navi.com/category/large.html",
-   "events": [
-    "tenkaichi-2026"
-   ]
-  },
-  {
    "query": "スカイ パレット",
    "clicks": 0,
    "impressions": 11,
@@ -299,6 +289,16 @@
    "page": "https://agave-navi.com/venue/ibaraki-sky-palette/",
    "events": [
     "ibaraki-sky-palette-2026"
+   ]
+  },
+  {
+   "query": "天下一植物界 2027",
+   "clicks": 0,
+   "impressions": 11,
+   "position": 8.9,
+   "page": "https://agave-navi.com/category/large.html",
+   "events": [
+    "tenkaichi-2026"
    ]
   }
  ],
@@ -336,8 +336,8 @@
   {
    "query": "まちの駅笠間宿イベント",
    "clicks": 0,
-   "impressions": 30,
-   "position": 8.0,
+   "impressions": 29,
+   "position": 8.2,
    "page": "https://agave-navi.com/venue/machinoeki-kasamajuku/"
   },
   {
@@ -348,6 +348,13 @@
    "page": "https://agave-navi.com/venue/viva-mall-honjo/"
   },
   {
+   "query": "カワシマ種苗 イベント",
+   "clicks": 0,
+   "impressions": 16,
+   "position": 9.4,
+   "page": "https://agave-navi.com/venue/v-a3b65942/"
+  },
+  {
    "query": "神戸植物イベント",
    "clicks": 0,
    "impressions": 13,
@@ -356,71 +363,71 @@
   }
  ],
  "totals": {
-  "clicks": 909,
-  "impressions": 31411,
-  "queries": 2275
+  "clicks": 891,
+  "impressions": 31264,
+  "queries": 2259
  },
  "pageTypes": {
   "top": {
    "last28": {
     "days": 28,
-    "clicks": 260,
-    "impressions": 5149,
-    "ctr": 0.0505,
+    "clicks": 254,
+    "impressions": 5097,
+    "ctr": 0.0498,
     "position": 10.1
    },
    "prev28": {
     "days": 28,
-    "clicks": 277,
-    "impressions": 5278,
-    "ctr": 0.0525,
+    "clicks": 272,
+    "impressions": 5205,
+    "ctr": 0.0523,
     "position": 6.5
    }
   },
   "events": {
    "last28": {
     "days": 28,
-    "clicks": 2190,
-    "impressions": 32571,
-    "ctr": 0.0672,
+    "clicks": 2159,
+    "impressions": 32075,
+    "ctr": 0.0673,
     "position": 6.9
    },
    "prev28": {
     "days": 28,
-    "clicks": 2971,
-    "impressions": 45212,
-    "ctr": 0.0657,
-    "position": 6.0
+    "clicks": 2811,
+    "impressions": 43643,
+    "ctr": 0.0644,
+    "position": 6.1
    }
   },
   "region": {
    "last28": {
     "days": 28,
-    "clicks": 268,
-    "impressions": 5787,
-    "ctr": 0.0463,
+    "clicks": 270,
+    "impressions": 5690,
+    "ctr": 0.0475,
     "position": 7.1
    },
    "prev28": {
     "days": 28,
-    "clicks": 507,
-    "impressions": 9245,
-    "ctr": 0.0548,
-    "position": 6.0
+    "clicks": 464,
+    "impressions": 8822,
+    "ctr": 0.0526,
+    "position": 5.9
    }
   },
   "pref": {
    "last28": {
     "days": 28,
-    "clicks": 399,
-    "impressions": 7596,
-    "ctr": 0.0525,
+    "clicks": 402,
+    "impressions": 7522,
+    "ctr": 0.0534,
     "position": 6.9
    },
    "prev28": {
     "days": 28,
-    "clicks": 599,
-    "impressions": 10196,
+    "clicks": 584,
+    "impressions": 9946,
     "ctr": 0.0587,
     "position": 6.1
    }
@@ -428,16 +435,16 @@
   "archive": {
    "last28": {
     "days": 28,
-    "clicks": 57,
-    "impressions": 1748,
-    "ctr": 0.0326,
-    "position": 12.3
+    "clicks": 61,
+    "impressions": 1807,
+    "ctr": 0.0338,
+    "position": 12.1
    },
    "prev28": {
     "days": 28,
-    "clicks": 94,
-    "impressions": 2327,
-    "ctr": 0.0404,
+    "clicks": 90,
+    "impressions": 2237,
+    "ctr": 0.0402,
     "position": 6.8
    }
   },
@@ -461,31 +468,31 @@
    "last28": {
     "days": 28,
     "clicks": 13,
-    "impressions": 440,
-    "ctr": 0.0295,
+    "impressions": 435,
+    "ctr": 0.0299,
     "position": 16.6
    },
    "prev28": {
     "days": 28,
     "clicks": 5,
-    "impressions": 130,
-    "ctr": 0.0385,
-    "position": 9.2
+    "impressions": 137,
+    "ctr": 0.0365,
+    "position": 9.4
    }
   },
   "category": {
    "last28": {
     "days": 28,
-    "clicks": 18,
-    "impressions": 1288,
-    "ctr": 0.014,
-    "position": 17.9
+    "clicks": 17,
+    "impressions": 1315,
+    "ctr": 0.0129,
+    "position": 17.6
    },
    "prev28": {
     "days": 28,
-    "clicks": 43,
-    "impressions": 1244,
-    "ctr": 0.0346,
+    "clicks": 42,
+    "impressions": 1222,
+    "ctr": 0.0344,
     "position": 9.6
    }
   },
@@ -493,47 +500,47 @@
    "last28": {
     "days": 28,
     "clicks": 10,
-    "impressions": 203,
-    "ctr": 0.0493,
+    "impressions": 201,
+    "ctr": 0.0498,
     "position": 8.8
    },
    "prev28": {
     "days": 28,
     "clicks": 4,
-    "impressions": 79,
-    "ctr": 0.0506,
-    "position": 6.5
+    "impressions": 83,
+    "ctr": 0.0482,
+    "position": 6.6
    }
   },
   "venue": {
    "last28": {
     "days": 28,
-    "clicks": 48,
-    "impressions": 1578,
-    "ctr": 0.0304,
+    "clicks": 44,
+    "impressions": 1548,
+    "ctr": 0.0284,
     "position": 9.9
    },
    "prev28": {
     "days": 28,
-    "clicks": 41,
-    "impressions": 989,
-    "ctr": 0.0415,
-    "position": 8.0
+    "clicks": 45,
+    "impressions": 1022,
+    "ctr": 0.044,
+    "position": 8.1
    }
   },
   "organizer": {
    "last28": {
     "days": 28,
-    "clicks": 38,
-    "impressions": 1837,
-    "ctr": 0.0207,
+    "clicks": 37,
+    "impressions": 1801,
+    "ctr": 0.0205,
     "position": 8.2
    },
    "prev28": {
     "days": 28,
-    "clicks": 20,
-    "impressions": 1318,
-    "ctr": 0.0152,
+    "clicks": 21,
+    "impressions": 1394,
+    "ctr": 0.0151,
     "position": 8.3
    }
   },
@@ -572,17 +579,17 @@
   "guides": {
    "last28": {
     "days": 28,
-    "clicks": 103,
-    "impressions": 18108,
-    "ctr": 0.0057,
+    "clicks": 105,
+    "impressions": 18227,
+    "ctr": 0.0058,
     "position": 7.4
    },
    "prev28": {
     "days": 28,
-    "clicks": 290,
-    "impressions": 24092,
-    "ctr": 0.012,
-    "position": 6.3
+    "clicks": 288,
+    "impressions": 23634,
+    "ctr": 0.0122,
+    "position": 6.4
    }
   }
  },
@@ -594,13 +601,27 @@
    "queries": [
     "坪井健樹園 樹祭 2026"
    ],
-   "impressions": 14,
+   "impressions": 15,
    "clicks": 0,
-   "position": 16.0,
-   "gain": 1.4,
+   "position": 15.6,
+   "gain": 1.5,
    "landed": "/organizer/jusai_japan/",
    "by": "site-health-check",
-   "priority": 0.7
+   "priority": 0.75
+  },
+  {
+   "id": "coverage:カワシマ種苗イベント",
+   "type": "coverage",
+   "page": "/venue/v-a3b65942/",
+   "queries": [
+    "カワシマ種苗 イベント"
+   ],
+   "impressions": 16,
+   "clicks": 0,
+   "position": 9.4,
+   "gain": 0.8,
+   "by": "agave-event-update",
+   "priority": 0.4
   }
  ],
  "queues": {
@@ -618,7 +639,7 @@
     "coverage"
    ],
    "idleDays": 7,
-   "since": null
+   "since": "2026-12-31"
   }
  },
  "evaluations": [
@@ -734,7 +755,7 @@
    "takenOn": "2026-11-24",
    "change": "次の回 緑楽宴mini in 明石(2027-05-02)を主催 @honoka.kakogawa DgEd9OCAOM0 で裏取りして掲載(midorigakuen-mini-akashi-2027-05)",
    "verdict": "flat",
-   "final": false,
+   "final": true,
    "before": {
     "days": 28,
     "clicks": 0,
@@ -743,11 +764,11 @@
     "position": 10.7
    },
    "after": {
-    "days": 21,
+    "days": 28,
     "clicks": 0,
-    "impressions": 5,
+    "impressions": 6,
     "ctr": 0.0,
-    "position": 6.4
+    "position": 6.8
    },
    "reverted": false,
    "revert": false
@@ -1049,8 +1070,8 @@
    "final": false,
    "before": {
     "days": 28,
-    "clicks": 2037,
-    "impressions": 30293,
+    "clicks": 2079,
+    "impressions": 30932,
     "ctr": 0.0672,
     "position": 6.9
    },
@@ -1075,9 +1096,9 @@
    "final": false,
    "before": {
     "days": 28,
-    "clicks": 248,
-    "impressions": 5396,
-    "ctr": 0.046,
+    "clicks": 260,
+    "impressions": 5504,
+    "ctr": 0.0472,
     "position": 7.1
    },
    "after": {
@@ -1101,9 +1122,9 @@
    "final": false,
    "before": {
     "days": 28,
-    "clicks": 369,
-    "impressions": 7087,
-    "ctr": 0.0521,
+    "clicks": 382,
+    "impressions": 7281,
+    "ctr": 0.0525,
     "position": 6.9
    },
    "after": {
@@ -1127,10 +1148,10 @@
    "final": false,
    "before": {
     "days": 28,
-    "clicks": 54,
-    "impressions": 1656,
-    "ctr": 0.0326,
-    "position": 12.0
+    "clicks": 60,
+    "impressions": 1758,
+    "ctr": 0.0341,
+    "position": 11.7
    },
    "after": {
     "days": 0,
@@ -1153,10 +1174,10 @@
    "final": false,
    "before": {
     "days": 28,
-    "clicks": 243,
-    "impressions": 4844,
-    "ctr": 0.0502,
-    "position": 10.2
+    "clicks": 247,
+    "impressions": 4937,
+    "ctr": 0.05,
+    "position": 10.1
    },
    "after": {
     "days": 0,
@@ -1180,9 +1201,9 @@
    "before": {
     "days": 28,
     "clicks": 16,
-    "impressions": 1240,
-    "ctr": 0.0129,
-    "position": 18.2
+    "impressions": 1293,
+    "ctr": 0.0124,
+    "position": 17.7
    },
    "after": {
     "days": 0,
@@ -1206,8 +1227,8 @@
    "before": {
     "days": 28,
     "clicks": 35,
-    "impressions": 1689,
-    "ctr": 0.0207,
+    "impressions": 1729,
+    "ctr": 0.0202,
     "position": 8.1
    },
    "after": {
@@ -1232,8 +1253,8 @@
    "before": {
     "days": 28,
     "clicks": 43,
-    "impressions": 1475,
-    "ctr": 0.0292,
+    "impressions": 1500,
+    "ctr": 0.0287,
     "position": 10.0
    },
    "after": {
@@ -1258,9 +1279,35 @@
    "before": {
     "days": 28,
     "clicks": 13,
-    "impressions": 424,
-    "ctr": 0.0307,
-    "position": 16.8
+    "impressions": 426,
+    "ctr": 0.0305,
+    "position": 16.7
+   },
+   "after": {
+    "days": 0,
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": null,
+    "position": null
+   },
+   "reverted": false,
+   "revert": false
+  },
+  {
+   "id": "page:/guides/agave-winter-hardiness.html@2026-12-31",
+   "action": "page:/guides/agave-winter-hardiness.html",
+   "type": "page",
+   "page": "/guides/agave-winter-hardiness.html",
+   "takenOn": "2026-12-31",
+   "change": "見出しと文章を 2026-11-22 以前の形に戻し(アガベの耐寒性は品種ごとに大きく違う・屋外で余裕で越冬できる強健種・軒下・不織布で越冬できる中間種・室内必須の繊細種・雨・暑・湿の耐性も合わせて確認する)、12-30 に足した167品種の表は後ろへ移した。温度は耐寒リストの値に直し、チタノタの節と株の写真を足した",
+   "verdict": "waiting",
+   "final": false,
+   "before": {
+    "days": 28,
+    "clicks": 10,
+    "impressions": 633,
+    "ctr": 0.0158,
+    "position": 7.0
    },
    "after": {
     "days": 0,
@@ -1277,5 +1324,26 @@
   "page": 0.6,
   "coverage": 0.5,
   "event_page": 0.5
- }
+ },
+ "protected": [
+  "/",
+  "/archive/2026/",
+  "/guides/agave-winter-hardiness.html",
+  "/pref/hyogo/",
+  "/pref/okayama/",
+  "/pref/osaka/",
+  "/pref/shizuoka/",
+  "/region/kansai/",
+  "/region/kanto/",
+  "/region/tokai/"
+ ],
+ "drops": [
+  {
+   "page": "/pref/ibaraki/",
+   "before": 2.0,
+   "after": 0.3,
+   "site": 0.55,
+   "changes": []
+  }
+ ]
 }
