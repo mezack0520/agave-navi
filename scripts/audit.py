@@ -23,6 +23,7 @@ from collections import defaultdict
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, 'scripts'))
 import generate_sitemap
+import recruitlib
 import sitelib
 from sitelib import (today_jst, ADSENSE_CLIENT, VAGUE_VENUES, is_generic_image_url,
                      is_quality_image_url,
@@ -71,6 +72,8 @@ KNOWN_EVENT_FIELDS = {
     # 読むのは sitelib.previous_start_date(詳細頁の JSON-LD previousStartDate と
     # 「日程が変わりました」の告知)と、audit の slug_date_mismatch / desc_date_mismatch
     'previousStartDate',
+    # 出店者の募集(2026-12-31)。読み方と書き方は recruitlib.py。/recruit/ と回の頁の「出店」の行に出る
+    'recruit',
 }
 
 
@@ -5895,6 +5898,20 @@ def main():
         'scripts/build-static-html.py を再実行する。'
         '重複が出ているときは挿入前の除去が効いていない（足すだけになっている）')
 
+    # --- 出店者の募集 (events.json の recruit。2026-12-31) -----------------------
+    # 書き方を間違えた回は、一覧に出ないだけで何も起きない
+    _rc_bad = [f"{e.get('slug')}: {recruitlib.invalid(e)}" for e in events if recruitlib.invalid(e)]
+    if subprocess.run([sys.executable, rp('scripts', 'recruitlib.py'), '--self-test'], capture_output=True).returncode:
+        _rc_bad.append('自己テスト失敗(recruitlib.py --self-test)')
+    add('recruit_invalid', '出店者募集(recruit)の書き方が違う', _rc_bad, '書き方は scripts/recruitlib.py の冒頭')
+    # 朝のタスクが scan-organizer-posts.py の最後の節を読まなくなると、募集が載らず、締め切った募集が残る。投稿から4日待つ
+    _rc_new, _rc_over = recruitlib.candidates(events, (load_json(rp('organizer-posts.json'), {}) or {}).get('results') or {}, today_s)
+    import datetime as _dtrc
+    _rc_wait = str(_dtrc.date.fromisoformat(today_s) - _dtrc.timedelta(days=4))
+    add('recruit_unread', '主催の投稿に出ている出店者募集を、4日たっても recruit に書いていない',
+        [f'{x[0]}: {x[1]} ({x[2]})' for x in _rc_new + _rc_over if x[2] <= _rc_wait],
+        'python3 scripts/scan-organizer-posts.py の最後の節のとおりに書く', severity='info')
+
     # --- 会場の場所の台帳 (scripts/venue-geo.json。2026-12-31) -------------------
     # ビルドのたびに新しい会場だけ外の住所検索で引く。引けない日が続くと、マップに出ず、
     # アクセスの行と構造化データの位置も無い頁が静かに増える。足した当日と翌日は待つ
@@ -6321,6 +6338,26 @@ def main():
         sorted(sm_canon),
         'sitemap は正規URLだけを載せる。末尾スラッシュの有無も別URL扱いになる。'
         'canonical を他URLへ寄せた頁は landing-meta.json の canonicalized 経由で外す')
+
+    # --- 検索に出す頁が sitemap から漏れていないか ------------------------------
+    # 上の3本はどれも「載せたURL」しか見ない。頁を書くディレクトリの列挙(generate-landing-pages の OWNED_DIRS)と、
+    # sitemap に集める列挙(LANDING_DIRS)が別なので、足した頁が漏れても誰も気づかない(2026-12-31、/recruit/)
+    _sm_have = {u.rstrip('/') for u in sm_urls}
+    _sm_lost = []
+    for _f in glob.glob(rp('**', '*.html'), recursive=True):
+        _rel = os.path.relpath(_f, REPO).replace(os.sep, '/')
+        if _rel.startswith(('templates/', 'staging/', 'node_modules/', 'docs/')):
+            continue
+        with open(_f, encoding='utf-8', errors='replace') as _fh:
+            _b = _fh.read(20000)
+        _m = _canon_re.search(_b)
+        if not _m or re.search(r'<meta name="robots" content="[^"]*noindex', _b):
+            continue
+        _own = sitelib.DOMAIN + '/' + re.sub(r'(^|/)index\.html$', r'\1', _rel)
+        if _m.group(1).rstrip('/') == _own.rstrip('/') and _own.rstrip('/') not in _sm_have:
+            _sm_lost.append(_rel)
+    add('sitemap_page_missing', '検索に出す頁が sitemap に載っていない', sorted(_sm_lost),
+        '頁を置くディレクトリを generate_sitemap.py の LANDING_DIRS に足す')
 
     # --- sitemap の lastmod が内容を追えているか -------------------------------
     # 2026-08-30 まで lastmod は os.path.getmtime だった。CI は毎回まっさらに

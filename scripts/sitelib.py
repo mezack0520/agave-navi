@@ -19,7 +19,7 @@ from html import unescape as _unescape
 DOMAIN = 'https://agave-navi.com'
 DOMAIN_HOST = 'agave-navi.com'      # スキーム無しが要る場所(iCal の UID 等)
 JST = timezone(timedelta(hours=9))
-CSS_VERSION = '20261231c'
+CSS_VERSION = '20261231d'
 JS_VERSION = '20261231b'
 ADSENSE_CLIENT = 'ca-pub-0790348660030345'
 GA_ID = 'G-NKY8V1H8HY'
@@ -1941,6 +1941,7 @@ NAV_LINKS = (
     ('/about.html', 'サイトについて'),
     ('/contact.html', 'お問い合わせ'),
     ('/listing.html', '掲載申請'),
+    ('/recruit/', '出店者募集'),
     ('/category/sokubai.html', '即売会一覧'),
     ('/category/marche.html', 'マルシェ一覧'),
     ('/category/large.html', '大型イベント一覧'),
@@ -1953,16 +1954,12 @@ IKITAI_HEART_SVG = ('<svg class="ikitai-heart" viewBox="0 0 24 24">'
                     'a5.5 5.5 0 0 0 0-7.78z"/></svg>')
 
 
-def site_nav():
-    """SPのメニュー。ヘッダーのハンバーガーで開く。
+def nav_overlay_html():
+    """SPのメニューの中身。手書きの頁(トップ・カレンダー・マップなど)には sync-footers.py が同じものを入れる。
 
-    以前は site_header() にこれが入っておらず、生成ページ全部
-    (詳細145・地域/県/タグ/カテゴリ106・ガイド)にナビが無かった。
-    SPで詳細を開くと、トップに戻る導線がロゴだけだった(2026-09-08 指摘)。
-    開閉の実装は nav.js が唯一の持ち主。
-    """
-    links = ''.join('\n      <a href="%s">%s</a>' % (u, html_escape(n))
-                    for u, n in NAV_LINKS)
+    2026-12-31 まで手書きの13頁は自前のメニューを持っていて、12-30 に足した「お店から探す」が
+    いちばん見られるトップのメニューに無かった。"""
+    links = ''.join('\n      <a href="%s">%s</a>' % (u, html_escape(n)) for u, n in NAV_LINKS)
     return (
         '  <nav class="nav-overlay" id="navOverlay">\n'
         '    <div class="nav-overlay-inner">' + links + '\n'
@@ -1975,7 +1972,19 @@ def site_nav():
         '      <a href="/ikitai.html" class="nav-ikitai-link">'
         + IKITAI_HEART_SVG + ' 行きたいリスト</a>\n'
         '    </div>\n'
-        '  </nav>\n'
+        '  </nav>')
+
+
+def site_nav():
+    """SPのメニュー。ヘッダーのハンバーガーで開く。
+
+    以前は site_header() にこれが入っておらず、生成ページ全部
+    (詳細145・地域/県/タグ/カテゴリ106・ガイド)にナビが無かった。
+    SPで詳細を開くと、トップに戻る導線がロゴだけだった(2026-09-08 指摘)。
+    開閉の実装は nav.js が唯一の持ち主。
+    """
+    return (
+        nav_overlay_html() + '\n'
         '  <script src="/nav.js?v=' + JS_VERSION + '" defer></script>\n'
         # 外部リンクの送客計測。ナビと同じ場所で読むので全頁に乗る。
         # 頁ごとに足す作りにすると、足し忘れた頁だけ黙って数が落ちる。
@@ -2602,6 +2611,7 @@ def site_footer():
       </nav>
       <nav class="footer-nav footer-nav-tertiary">
         <a href="/listing.html">掲載申請</a>
+        <a href="/recruit/">出店者募集</a>
         <a href="/operator.html">運営者情報</a>
         <a href="/privacy.html">プライバシー</a>
         <a href="/terms.html">利用規約</a>
@@ -4842,7 +4852,8 @@ def big_rail_html(events, today=None):
                  key=lambda e: e['date'])[:BIG_RAIL_N]
     if len(evs) < 4:
         return ''
-    return ('<section class="landing-rail big-rail">' + section_heading_html('これからの大型イベント') + event_rail_html(evs, t) + '</section>')
+    return ('<section class="landing-rail big-rail">' + section_heading_html('これからの大型イベント') + event_rail_html(evs, t)
+            + '<p class="section-more"><a href="/category/large.html">大型イベント一覧</a></p></section>')
 
 
 def month_counts(evs, today=None, months=3):

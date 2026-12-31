@@ -3,6 +3,7 @@
   1. フッターを sitelib.site_footer() に合わせる(フッター乖離=過去の404バグの再発防止)
   2. style.css の版数を sitelib.CSS_VERSION に合わせる
   3. AdSense のタグと robots を sitelib に合わせる
+  4. ハンバーガーのメニューを sitelib.nav_overlay_html() に合わせる
 
 版数同期の理由(2026-07-30): 手書きの静的ページは版数がジェネレータに追随せず、
 index.html だけ 20260504d のまま等の乖離が起きていた。版数が古いままだと
@@ -22,6 +23,7 @@ TARGETS = [f for f in glob.glob(os.path.join(REPO_ROOT, '*.html'))
 # 検索エンジンと広告の審査からは空の頁に見える(2026-12-30)。dashboard.html は自前の noindex を持つ
 NOINDEX_STATIC = {'404.html', 'ikitai.html'}
 
+NAV_RE = re.compile(r'[ \t]*<nav class="nav-overlay" id="navOverlay">.*?</nav>', re.S)
 FOOTER_RE = re.compile(r'[ \t]*<footer class="footer">.*?</footer>', re.S)
 CSSVER_RE = re.compile(r'(style\.css)(\?v=[0-9a-zA-Z]*)?')
 # ローカルJSも版数を付ける。付いていないと変更が閲覧者のキャッシュに届かない。
@@ -45,6 +47,12 @@ def main():
         elif m.group(0) != canonical:
             html = html[:m.start()] + canonical + html[m.end():]
             reasons.append('footer')
+
+        # メニューを正規化
+        new_html, n = NAV_RE.subn(lambda _m: sitelib.nav_overlay_html(), html)
+        if n and new_html != html:
+            html = new_html
+            reasons.append('nav')
 
         # CSS版数を正規化(版数なしの参照にも付ける)
         new_html, n = CSSVER_RE.subn(lambda mo: mo.group(1) + want_ver, html)

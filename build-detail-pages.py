@@ -19,6 +19,7 @@ from datetime import datetime, timedelta
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scripts'))
+import recruitlib
 import sitelib
 from sitelib import (
     html_escape, compact_date as make_compact_date, normalize_series_name,
@@ -671,6 +672,17 @@ def make_official_links_rows(ev):
             f'            <span class="info-label">主催</span>\n'
             f'            <span class="info-value">{html_escape(_on)}</span>\n'
             f'          </div>')
+    # 出店者を募集しているあいだだけ出す(2026-12-31)。締切を過ぎると翌朝のビルドで消える
+    _rc = recruitlib.recruit_of(ev)
+    if _rc:
+        _by = _rc.get('due')
+        rows.append(
+            '          <div class="info-row">\n'
+            '            <span class="info-label">出店</span>\n'
+            '            <span class="info-value">出店者を募集中'
+            + (f'(締切 {int(_by[5:7])}月{int(_by[8:])}日)' if _by else '')
+            + f'<br>{sitelib.ext_link(_rc["url"], "主催の募集を見る")}<br><a href="/recruit/">募集中のイベント一覧</a></span>\n'
+            '          </div>')
     for u, kind, text in official_link_items(ev):
         rows.append(
             f'          <div class="info-row">\n'

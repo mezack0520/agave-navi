@@ -250,8 +250,8 @@ python3 scripts/log-fix.py --task agave-event-update --kind coverage_gaps \
   回れなかった日は進めない(`manual_sweep_stale`)。
 - 主催の投稿は `ig-organizer-watch.py`(daily)が読み、`organizer-posts.json` に置く。
   CI の信号(`organizer_unlisted_dates`)は主催の告知と、年まで書いた先の日付(募集や振り返りの投稿も、120日前まで)だけなので、
-  **朝のタスクは `python3 scripts/scan-organizer-posts.py` の一覧(約130行)を目で読む。**
-  主催の告知と読めた行だけ開いて裏取りし、ワークショップ単独、値引きだけ、営業日の案内は見送りに記録する。見送りの reason に投稿のショートコードを書くと、その投稿の日付は翌日から一覧にも信号にも出ない(名前や会期が違っても当たる)。
+  **朝のタスクは `python3 scripts/scan-organizer-posts.py` の一覧(約130行)を目で読み、末尾の出店者募集は `recruit` に書く。**
+  主催の告知と読めた行だけ開いて裏取りし、ワークショップ単独、値引きだけ、営業日の案内は見送りに記録する。見送りの reason に投稿のショートコードを書くと、その投稿の日付は翌日から一覧にも信号にも出ない。
 - LEAFLA の新着は記事番号(`/blogs/media/topics<番号>`)で引く。番号は飛び番で、404 が10件以上続いた先に記事がある。
   leaf-laboratory.com のタブで `/blogs/media/event-list` を fetch し、本文の `topics<番号>` のうち前回の右端より大きいものだけを1件ずつ fetch する。並列にすると 429 で塞がる。
   h1、開催情報の表、参考サイト欄の IG 投稿を抜けば開かずに選別できる。見た右端をレポートに書く。

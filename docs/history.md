@@ -377,3 +377,9 @@
   監査 `winter_tool_broken` `winter_lows_stale`。
 - 2026-12-31(10回目・大型の並び): トップの一覧の下に「これからの大型イベント」を出した(目崎の判断。`sitelib.big_rail_html`)。タグ「大型」の回を、9日先から日付順に10件。
   一覧は日付順に10件ずつなので、数か月先の大きい回に気づけなかった。クリックは GA4 の `internal_click`(role: big_rail・season_bar・near_rail)で数える。
+- 2026-12-31(11回目・出店者募集): 出店者を募集している回の一覧 `/recruit/` を足した(目崎の判断)。元は events.json の `recruit`(締切・早割の期限・出店料・募集しているもの・募集の投稿)。
+  募集している回の頁には「出店」の行が出る。締切を過ぎるか、締切の無い募集は確かめてから45日で消える。書き方と拾い方は `scripts/recruitlib.py`。
+  朝のタスクは `scan-organizer-posts.py` の最後の節に出る候補を読んで書く。4日書かれないと監査 `recruit_unread` が知らせる。
+- 2026-12-31(11回目・メニュー): 手書きの13頁(トップ・カレンダー・マップなど)が自前のメニューを持っていて、「お店から探す」がトップのメニューに無かった。
+  `sitelib.nav_overlay_html` を唯一の元にし、`sync-footers.py` が入れる。
+- 2026-12-31(11回目・sitemap): 足した頁が sitemap から漏れても気づけなかったので、監査 `sitemap_page_missing` を足した。

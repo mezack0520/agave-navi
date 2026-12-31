@@ -26,6 +26,7 @@
   冒頭の抜粋に入らない日付は、その前後の文を「 … 」で続けて出す。
   1行ずつ本文の抜粋を見て、主催の告知なら一次情報として裏取りに進む。ワークショップ単独・値引きだけ・
   店の営業日案内は listing-policy の規則で見送る(多ければ rejected-events.json に記録して翌日から消す)。
+最後の2節は出店者の募集(2026-12-31)。掲載中の回の募集の投稿を events.json の recruit に書くと、/recruit/ と回の頁に出る。
 """
 import argparse
 import importlib.util
@@ -37,6 +38,7 @@ from datetime import datetime, timedelta
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, 'scripts'))
+import recruitlib  # noqa: E402
 import sitelib  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location(
@@ -173,6 +175,23 @@ def unwatched_near(back=1, ahead=2):
     return sorted(out)
 
 
+def recruiting():
+    """出店者の募集。書き方は recruitlib.py の冒頭"""
+    with open(os.path.join(REPO, 'organizer-posts.json'), encoding='utf-8') as f:
+        results = json.load(f).get('results') or {}
+    with open(os.path.join(REPO, 'events.json'), encoding='utf-8') as f:
+        events = json.load(f)
+    new, over = recruitlib.candidates(events, results)
+    print(f'\n# 出店者を募集している投稿({len(new)}件): 本文を読み、events.json のその回に '
+          'recruit {url, checked: 今日, due 締切, early 早割の期限, fee 出店料, who 募集しているもの} を書く。'
+          '終わっている・別の催しの募集なら {url, checked, closed: true}')
+    for slug, url, posted, got, text in new:
+        print(f'{slug} {url} ({posted}) {json.dumps(got, ensure_ascii=False)} | {text}')
+    print(f'\n# 募集を締め切った疑い({len(over)}件): 投稿を読み、recruit に closed: true を足して checked を今日にする')
+    for slug, url, posted, text in over:
+        print(f'{slug} {url} ({posted}) | {text}')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--days', type=int, default=14, help='投稿から何日以内を読むか')
@@ -187,6 +206,7 @@ def main():
     print(f'\n# 開催が前日〜2日後で主催を API で読めない回({len(near)}件): プロフィールで中止・時短を見る')
     for s, slug, ig in near:
         print(f'{s} @{ig} {slug}')
+    recruiting()
 
 
 if __name__ == '__main__':

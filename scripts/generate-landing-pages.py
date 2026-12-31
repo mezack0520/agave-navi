@@ -20,6 +20,7 @@ import os, re, json
 from datetime import datetime, timedelta
 from collections import Counter, defaultdict
 
+import recruitlib
 import sitelib
 from sitelib import (
     JST, DOMAIN, html_escape, pref_slug, region_slug, tag_slug, venue_slug,
@@ -261,7 +262,7 @@ def write_page(path, html):
     GENERATED_PAGES.add(os.path.abspath(path))
 
 # このスクリプトが所有するディレクトリ。ここ配下の index.html は毎回生成される前提。
-OWNED_DIRS = ['tag', 'pref', 'region', 'archive', 'venue', 'organizer', 'shop', 'category', 'season',
+OWNED_DIRS = ['tag', 'pref', 'region', 'archive', 'venue', 'organizer', 'shop', 'recruit', 'category', 'season',
               'today', 'this-weekend', 'this-month', 'new']
 
 
@@ -362,6 +363,47 @@ def shop_index(path, shops, today_str):
         'none=document.getElementById("shopNone");q.addEventListener("input",function(){var k=q.value.normalize("NFKC").toLowerCase().trim(),n=0;'
         'li.forEach(function(x){var hit=!k||x.getAttribute("data-q").indexOf(k)>=0;x.hidden=!hit;if(hit)n++;});none.hidden=n>0;});})();</script>\n'
         '</body>\n</html>\n'))
+
+
+def recruit_page(path, events, today_str):
+    """出店者を募集している回の一覧(/recruit/)。締切のある募集を先に、締切の近い順。募集の中身は events.json の recruit"""
+    evs = [e for e in events if recruitlib.recruit_of(e, today_str)]
+    dated = sorted((e for e in evs if e['recruit'].get('due')), key=lambda e: (e['recruit']['due'], e['date']))
+    rest = sorted((e for e in evs if not e['recruit'].get('due')), key=lambda e: (e['recruit'].get('early') or '9', e['date']))
+    soon = (datetime.strptime(today_str, '%Y-%m-%d') + timedelta(days=7)).strftime('%Y-%m-%d')
+
+    def item(e):
+        r = e['recruit']
+        by = r.get('due') or (r.get('early') if (r.get('early') or '') >= today_str else '')
+        mark = (f'<b>{int(by[5:7])}/{int(by[8:])}</b><small>{"締切" if r.get("due") else "早割まで"}</small>' if by else '<b>受付中</b>')
+        cond = '。'.join(x for x in (f'出店料 {r["fee"]}' if r.get('fee') else '', r.get('who') or '') if x)
+        venue = '' if sitelib.is_vague_venue(sitelib.split_venue(e)[0]) else ' ' + html_escape(sitelib.place_name(e))
+        return (f'<li{" class=is-near" if r.get("due") and r["due"] <= soon else ""}><div class="rc-due">{mark}</div><div>'
+                f'<a class="rc-name" href="/events/{e["slug"]}.html">{html_escape(e["name"])}</a>'
+                f'<p class="rc-when">{sitelib.span_md(*event_span(e), dow=True)} {html_escape(e.get("prefecture") or "")}{venue}</p>'
+                + (f'<p class="rc-cond">{html_escape(cond)}</p>' if cond else '')
+                + f'<p class="rc-post">{sitelib.ext_link(r["url"], "主催の募集を見る")}</p></div></li>')
+
+    year = sitelib.year_label(evs, today_str)
+    title = f'出店者募集中の植物イベント {year}｜{PLANTS}の即売会とマルシェ'
+    desc = (f'出店者を募集している{PLANTS}の即売会とマルシェ{len(evs)}件。締切、出店料、募集しているもの、申込先をまとめています。'
+            '主催者の告知を毎朝確かめています。')
+    canon, bc = f'{DOMAIN}/recruit/', [sitelib.CRUMB_ROOT, ('出店者募集', None)]
+    if not evs:
+        NOINDEX_PATHS.append('recruit/index.html')
+    head = head_tag(title=title, description=desc, keywords='出店者募集,植物イベント,マルシェ,即売会,アガベ,多肉植物', canonical=canon, root='../',
+                    breadcrumb_jsonld=bc_jsonld(bc), robots_meta=sitelib.robots_meta(not evs), adsense_head=sitelib.adsense_head(not evs))
+    parts = ''.join(f'  {section_heading_html(name, f"{len(xs)}件")}\n  <ul class="rc-list">{"".join(map(item, xs))}</ul>\n'
+                    for name, xs in (('締切のある募集', dated), ('受付中の募集', rest)) if xs)
+    lead = (f'{PLANTS}の即売会とマルシェのうち、出店者を募集している{len(evs)}件。申込は主催者へ。' if evs
+            else 'いま募集中のイベントはありません。')
+    write_page(path, head + '\n' + (
+        f'<body>\n{HEADER}\n{bc_html(bc)}\n  <main class="rc">\n  <section class="landing-hero"><h1>出店者募集中のイベント</h1>'
+        f'<p class="lead">{lead}</p></section>\n{parts}'
+        '  <p class="rc-note">募集の状況は主催者の投稿で確かめてください。募集を載せたい主催者の方は'
+        '<a href="/contact.html">お問い合わせ</a>からお知らせください。掲載は無料です。</p>\n'
+        f'  </main>\n{FOOTER}\n</body>\n</html>\n'))
+    return len(evs)
 
 
 # 検索結果の説明文の結び。どの一覧でも同じ約束なので1か所に置く
@@ -844,6 +886,7 @@ def main():
     if shop_rows:
         shop_index(os.path.join(REPO_ROOT, 'shop', 'index.html'), shop_rows, today_str)
         counters['index'] += 1
+    counters['recruit'] = recruit_page(os.path.join(REPO_ROOT, 'recruit', 'index.html'), events, today_str)
 
     # タグの旧URL(ローマ字を足す前のハッシュの slug)。宛先は sitelib.TAG_SLUG_REDIRECTS
     live_tag_slugs = {tag_slug(t) for t in by_tag}
