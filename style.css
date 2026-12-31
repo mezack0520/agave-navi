@@ -1883,6 +1883,22 @@ main {
 .big-rail .event-rail{--edge:12px}
 @media (min-width:769px){.big-rail .event-rail{--edge:0px}}
 
+.rc>.section-heading{max-width:1200px;margin:1.6rem auto .2rem;padding:0 1rem;border-top:0;color:#111;font-size:1.05rem}
+.rc-list{list-style:none;max-width:1200px;margin:0 auto 1.4rem;padding:0 1rem}
+.rc-list li{display:grid;grid-template-columns:4.6rem 1fr;gap:1rem;max-width:820px;padding:1.05rem 0;border-bottom:1px solid #e6e6e6}
+.rc-due{align-self:start;border-radius:8px;padding:.6rem .2rem;background:#f4f4f1;text-align:center;line-height:1.25}
+.rc-due b{display:block;font-size:1.1rem;font-weight:800;font-variant-numeric:tabular-nums}
+.rc-due small{font-size:.72rem;color:#666}
+.is-near .rc-due{background:var(--accent-pop);color:#fff}
+.is-near .rc-due small{color:#fff}
+.rc-name{display:block;font-size:1.02rem;font-weight:800;line-height:1.45;color:#111;text-decoration:none}
+.rc-name:hover{text-decoration:underline;text-underline-offset:3px}
+.rc-when{margin:.25rem 0 0;font-size:.88rem;color:#333}
+.rc-cond{margin:.25rem 0 0;font-size:.88rem;color:#666;line-height:1.6}
+.rc-post{margin:.45rem 0 0;font-size:.86rem;font-weight:700}
+.rc-post a{color:#111;text-underline-offset:3px}
+.rc-note{max-width:1200px;margin:0 auto 2rem;padding:0 1rem;font-size:.86rem;color:#555;line-height:1.8}
+
 .shop-list{list-style:none;margin:.6rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:1.1rem}
 .shop-list li{min-width:0;border-bottom:1px solid #ececec}
 .shop-list a{display:block;padding:.62rem 0;font-size:.88rem;font-weight:700;line-height:1.35;color:#111;text-decoration:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}

@@ -731,7 +731,7 @@
       "severity": "urgent"
     },
     "css_version_drift": {
-      "title": "CSS版数が正規値(20261231c)と違うページ",
+      "title": "CSS版数が正規値(20261231d)と違うページ",
       "count": 0,
       "items": [],
       "note": "sync-footers.py が正規化する",
@@ -832,7 +832,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た(親が手元に無い 1 件は判定していない)",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -1658,6 +1658,20 @@
       "note": "scripts/build-static-html.py を再実行する。重複が出ているときは挿入前の除去が効いていない（足すだけになっている）",
       "severity": "urgent"
     },
+    "recruit_invalid": {
+      "title": "出店者募集(recruit)の書き方が違う",
+      "count": 0,
+      "items": [],
+      "note": "書き方は scripts/recruitlib.py の冒頭",
+      "severity": "urgent"
+    },
+    "recruit_unread": {
+      "title": "主催の投稿に出ている出店者募集を、4日たっても recruit に書いていない",
+      "count": 0,
+      "items": [],
+      "note": "python3 scripts/scan-organizer-posts.py の最後の節のとおりに書く",
+      "severity": "info"
+    },
     "venue_geo_missing": {
       "title": "会場が決まっているのに、場所の台帳に無い回(マップとアクセスの行に出ない)",
       "count": 0,
@@ -1768,6 +1782,13 @@
       "count": 0,
       "items": [],
       "note": "sitemap は正規URLだけを載せる。末尾スラッシュの有無も別URL扱いになる。canonical を他URLへ寄せた頁は landing-meta.json の canonicalized 経由で外す",
+      "severity": "urgent"
+    },
+    "sitemap_page_missing": {
+      "title": "検索に出す頁が sitemap に載っていない",
+      "count": 0,
+      "items": [],
+      "note": "頁を置くディレクトリを generate_sitemap.py の LANDING_DIRS に足す",
       "severity": "urgent"
     },
     "sitemap_lastmod_untracked": {
