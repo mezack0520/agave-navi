@@ -1,5 +1,5 @@
 {
-  "total": 1040,
+  "total": 1052,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -320,13 +320,15 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 128,
+      "count": 134,
       "items": [
         "agave-traive-matsusaka-2027-02",
+        "aichin-shokusai-hiroshima-2027-09",
         "akashi-park-fuyu-taniku-marche-2027-02",
         "asamiya-tanikusai-2027-02",
         "bizarrefarm-spring-fes-10th-2027-03",
         "bizarreplants-outlet-vol6-tsu-2027-04",
+        "botanical-life-kasama-2027-03",
         "botanical-x-2027-03",
         "botanical-x-2027-09",
         "camp-park-garden-4-flarie-2027-04",
@@ -344,6 +346,7 @@
         "gamagori-taniku-festa-mie-yokkaichi-2027-05",
         "gifu-midori-marche-3rd-ono-2027-03",
         "hamimoro-kitaharima-2027-03",
+        "hanatomofesta-11th-nagoya-2027-11",
         "heartplants-backplain77-toyonaka-2027-02",
         "iimono-revolution-26winter-2nd-chikushino-2027-01",
         "iimono-revolution-26winter-3rd-chikushino-2027-01",
@@ -358,10 +361,7 @@
         "lier-taniku-festival-akita-2027-04",
         "lier-taniku-festival-ehime-2027-05",
         "lier-taniku-festival-fujinomiya-2027-04",
-        "lier-taniku-festival-fukuyama-2027-01",
-        "lier-taniku-festival-hachinohe-2027-04",
-        "lier-taniku-festival-hiroshima-2027-02",
-        "lier-taniku-festival-hyogo-2027-03"
+        "lier-taniku-festival-fukuyama-2027-01"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -1038,7 +1038,7 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 128,
+      "count": 134,
       "items": [
         "2026-12-27 yabuki-kokotto-taniku-ten-2026-12",
         "2027-01-02 yamashiro-aisenen-shinshun-2027-01",
