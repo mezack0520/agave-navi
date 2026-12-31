@@ -24,6 +24,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, 'scripts'))
 import generate_sitemap
 import recruitlib
+import visitlib
 import sitelib
 from sitelib import (today_jst, ADSENSE_CLIENT, VAGUE_VENUES, is_generic_image_url,
                      is_quality_image_url,
@@ -74,6 +75,8 @@ KNOWN_EVENT_FIELDS = {
     'previousStartDate',
     # 出店者の募集(2026-12-31)。読み方と書き方は recruitlib.py。/recruit/ と回の頁の「出店」の行に出る
     'recruit',
+    # 当日の案内と、概要の2段落目(2026-12-31)。書き方は visitlib.py。回の頁の「当日の案内」と概要に出る
+    'visit', 'detail',
 }
 
 
@@ -245,7 +248,7 @@ def main():
     add('series_name_variant', '同じシリーズの回で名称の表記が割れている(小書き・ひらがな/カタカナ・長音の書き分け)',
         sorted(_sv_bad),
         '主催の告知の表記に揃え、使わなくなった表記は aliases に残す。'
-        '割れたままだと詳細頁の開催履歴(make_series_history)・近隣イベントの同シリーズ除外・'
+        '割れたままだと詳細頁の開催履歴(series_events)・近隣イベントの同シリーズ除外・'
         'watch-sources の次回待ちシリーズがキーごとに分かれる。'
         '本当に別のイベントなら名前で区別が付くようにする')
 
@@ -2529,10 +2532,10 @@ def main():
     #     見出しには住所の括弧書きまで出ていた
     #     (「プロトリーフ二子玉川本店（東京都世田谷区玉川3丁目17-1 …）で開催される他のイベント」)。
     #     会場ページは venue_key で束ねるので、同じサイトの中で「同じ会場」の範囲が2通りあった。
-    #     生成物を見る(機能確認): 節に並ぶ回が venue_key の束(自分を除く新しい順5件)と一致するか、
-    #     見出しに住所の括弧書きが出ていないか。修正前の生成物で80頁+見出し46頁、修正後0を確認。
-    _vh_re = re.compile(r'data-kicker="VENUE">(.*?)で開催される他のイベント</h2>(.*?)</div>\s*</div>',
-                        re.S)
+    #     生成物を見る(機能確認): 同じ会場の回が、開催履歴の節とこの節のどちらかに出ているか(2026-12-31 から
+    #     2つの節に同じ回を並べない)、束の外の回が混ざっていないか、会場の頁へのリンクがあるか、
+    #     見出しに住所の括弧書きが出ていないか。
+    _vh_sec = re.compile(r'data-kicker="(SERIES|ORGANIZER|VENUE)">(.*?)</h2>\s*<div class="mini-grid">(.*?)</div>(.*?)</div>', re.S)
     _vh_addr = re.compile(r'[（(](?:' + '|'.join(map(re.escape, _P2R)) + ')')
     vh_bad = []
     for e in events:
@@ -2541,24 +2544,19 @@ def main():
                 _pg = f.read()
         except OSError:
             continue
-        _m = _vh_re.search(_pg)
-        _got = re.findall(r'href="/events/([^"]+)\.html"', _m.group(2)) if _m else []
+        _sec = {k: (h, set(re.findall(r'href="/events/([^"]+)\.html"', cards)), tail)
+                for k, h, cards, tail in _vh_sec.findall(_pg)}
+        _h, _got, _ = _sec.get('VENUE') or ('', set(), '')
+        _above = (_sec.get('SERIES') or _sec.get('ORGANIZER') or ('', set(), ''))[1]
         _loc = (e.get('location') or '').strip()
-        _grp = [] if is_vague_venue(_loc) else \
-            [x for x in v_groups.get(venue_key(_loc), []) if x.get('slug') != e.get('slug')]
-        _grp = sorted(_grp, key=lambda x: x.get('date') or '', reverse=True)
-        _exp = {x['slug'] for x in _grp[:5]}
-        if len(_grp) > 5:
-            # 同じ日付が5件目の前後にまたがると、どれが入るかは並び順しだい。日付だけで見る
-            _floor = _grp[4].get('date') or ''
-            _ok = (len(_got) == 5 and all(any(x['slug'] == g and (x.get('date') or '') >= _floor
-                                             for x in _grp) for g in _got))
-        else:
-            _ok = set(_got) == _exp
-        if not _ok:
-            vh_bad.append(f"{e.get('slug')}: 節に{len(_got)}件 / 会場ページの束では{len(_grp)}件")
-        elif _m and _vh_addr.search(_m.group(1)):
-            vh_bad.append(f"{e.get('slug')}: 見出しに住所「{_m.group(1)[:40]}」")
+        _grp = set() if is_vague_venue(_loc) else \
+            {x['slug'] for x in v_groups.get(venue_key(_loc), []) if x.get('slug') != e.get('slug')}
+        if len(_got) != min(5, len(_grp - _above)) or _got - _grp or _got & _above:
+            vh_bad.append(f"{e.get('slug')}: 節に{len(_got)}件(上の節と{len(_got & _above)}件重複) / 会場ページの束では{len(_grp)}件")
+        elif _grp and not any('href="/venue/' in t for _, _, t in _sec.values()):
+            vh_bad.append(f"{e.get('slug')}: 会場の頁へのリンクが無い")
+        elif _vh_addr.search(_h):
+            vh_bad.append(f"{e.get('slug')}: 見出しに住所「{_h[:40]}」")
     add('venue_history_drift', '詳細頁の「同会場の他イベント」が会場ページの束ね方と食い違う',
         sorted(vh_bad),
         'build-detail-pages.py の同会場の束ねは sitelib.venue_key、見出しは sitelib.venue_display を使う。'
@@ -5911,6 +5909,18 @@ def main():
     add('recruit_unread', '主催の投稿に出ている出店者募集を、4日たっても recruit に書いていない',
         [f'{x[0]}: {x[1]} ({x[2]})' for x in _rc_new + _rc_over if x[2] <= _rc_wait],
         'python3 scripts/scan-organizer-posts.py の最後の節のとおりに書く', severity='info')
+
+    # --- 当日の案内 (events.json の visit と detail。2026-12-31) -----------------
+    # 入場の整理券・駐車場・雨天は開催が近づいてから告知される。朝のタスクが読んで書く(scan-organizer-posts.py の最後)
+    _vs_bad = [f"{e.get('slug')}: {visitlib.invalid_visit(e)}" for e in events if visitlib.invalid_visit(e)]
+    if subprocess.run([sys.executable, rp('scripts', 'visitlib.py'), '--self-test'], capture_output=True).returncode:
+        _vs_bad.append('自己テスト失敗(visitlib.py --self-test)')
+    add('visit_invalid', '当日の案内(visit・detail)の書き方が違う', _vs_bad, '書き方は scripts/visitlib.py の冒頭')
+    add('visit_unread', '主催の投稿に出ている当日の案内を、4日たっても visit に書いていない',
+        [f'{slug}({day} 開催): {url}({on})' for day, slug, url, on, _ in
+         visitlib.unread(events, (load_json(rp('organizer-posts.json'), {}) or {}).get('results') or {}, today_s) if on <= _rc_wait],
+        '投稿を読み、入場・支払い・駐車場・雨天などを visit に書く。書くことが無ければ src と checked だけ書く(scripts/visitlib.py の冒頭)',
+        severity='info')
 
     # --- 会場の場所の台帳 (scripts/venue-geo.json。2026-12-31) -------------------
     # ビルドのたびに新しい会場だけ外の住所検索で引く。引けない日が続くと、マップに出ず、

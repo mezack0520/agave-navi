@@ -20,6 +20,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scripts'))
 import recruitlib
+import visitlib
 import sitelib
 from sitelib import (
     html_escape, compact_date as make_compact_date, normalize_series_name,
@@ -138,7 +139,7 @@ def make_page_title(ev):
 
 def make_plain_description(ev):
     """説明文だけ。構造化データの description に入れる"""
-    desc = ev.get('description') or ''
+    desc = (ev.get('description') or '') + (ev.get('detail') or '')
     return desc[:157] + '...' if len(desc) > 160 else desc
 
 
@@ -167,6 +168,9 @@ def make_meta_description(ev, shops=0):
             head += f'入場料は{admission}。'
         if shops >= VENDOR_MIN:   # 「花友フェスタ 出店者 一覧」のように、出る店を調べる人がいる
             head += f'出店者{shops}店の一覧つき。' if not _SHOP_COUNT.search(ev.get('description') or '') else '出店者の一覧つき。'
+        if end >= sitelib.today_jst():   # 整理券や駐車場を調べて来る人に、頁に書いてあると伝える(2026-12-31)
+            told = visitlib.topics(ev)
+            head += f'{"・".join(told)}の案内あり。' if told else ''
     elif d:
         head = f'{sitelib.span_ja(d, ev.get("dateEnd") or d)}の回は{sitelib.cancel_label(ev)}になりました。'
     text = head + (ev.get('description') or '')
@@ -746,6 +750,8 @@ def build_page(template, ev, ctx):
         '{{venue}}': make_venue_value(ev),
         '{{prefectureRow}}': make_prefecture_row(ev),
         '{{description}}': html_escape(ev.get('description', '')),
+        '{{detailText}}': f"          <p>{html_escape(ev['detail'])}</p>" if ev.get('detail') else '',
+        '{{visitSection}}': make_visit_section(ev, ctx),
         '{{metaDescription}}': html_escape(make_meta_description(ev, len((ctx['vendors'].get(slug) or {}).get('shops') or ()))),
         '{{pageTitle}}': html_escape(make_page_title(ev)),
         # gcalUrl は {{gcalButton}} に取り込んだ(2026-09-08)。
@@ -934,30 +940,65 @@ def make_mini_card(e, today, show_place=True):
             f'<span class="mc-body"><span class="mc-name">{html_escape(e.get("name",""))}</span>{meta_html}</span>'
             f'{state}</a>')
 
-def make_series_history(ev, ctx):
+SERIES_MAX = 6
+VENUE_MAX = 5
+
+
+def series_picks(ev, siblings, today, limit=SERIES_MAX):
+    """同じシリーズ・同じ会場の回から出す分。これからの回はこの回に日が近いものを日付順に、終わった回は新しい順に(2026-12-31)。
+
+    それまでは日付の遅い順で切っていて、全国を回る催し(多肉フェスティバルは70件超)の1月の頁に5月の回だけが並んでいた"""
+    from datetime import date as _d
+    base = _d.fromisoformat(max(ev.get('date') or today, today))
+    dated = [e for e in siblings if e.get('date')]
+    up = sorted((e for e in dated if (e.get('dateEnd') or e['date']) >= today),
+                key=lambda e: (abs((_d.fromisoformat(e['date']) - base).days), e['date']))
+    past = sorted((e for e in dated if (e.get('dateEnd') or e['date']) < today), key=lambda e: e['date'], reverse=True)
+    up = sorted(up[:limit - min(len(past), 2)], key=lambda e: e['date'])
+    return up + past[:limit - len(up)]
+
+
+def series_events(ev, ctx):
+    """(見出し, 英字, 回)。名前で束ねられなければ、同じ主催の別の回にする(2026-12-31)"""
     key = normalize_series_name(ev.get('name'))
-    if len(key) < 4:
-        return ''
-    siblings = [e for e in ctx['series'].get(key, []) if e['slug'] != ev.get('slug')]
-    if not siblings:
-        return ''
-    siblings = sorted(siblings, key=lambda e: e.get('date') or '0000', reverse=True)[:6]
-    today = ctx['today']
-    cards = ''.join(make_mini_card(e, today) for e in siblings)
-    my_end = ev.get('dateEnd') or ev.get('date') or ''
-    all_ended = bool(my_end) and my_end < today and all(
-        (e.get('dateEnd') or e.get('date') or '9999') < today for e in siblings)
-    watch_note = ''
-    if all_ended:
-        watch_note = ('          <p class="series-watch-note">次回の開催は未発表です。告知が出しだい'
-                      '<a href="/new/">新着</a>に載せます。</p>\n')
+    same = [e for e in ctx['series'].get(key, []) if e['slug'] != ev.get('slug')] if len(key) >= 4 else []
+    if same:
+        return 'このイベントの開催履歴・関連回', 'SERIES', series_picks(ev, same, ctx['today'])
+    same = [e for e in (ORGANIZER_PAGES.get(sitelib.organizer_key(ev)) or {}).get('events') or ()
+            if e['slug'] != ev.get('slug') and not sitelib.is_cancelled(e)]
+    return '同じ主催のイベント', 'ORGANIZER', series_picks(ev, same, ctx['today'])
+
+
+def mini_section(title, kicker, events, today, tail='', show_place=True):
+    cards = ''.join(make_mini_card(e, today, show_place=show_place) for e in events)
     return (
         f'        <div class="detail-section">\n'
-        f'          <h2 class="detail-section-title" data-kicker="SERIES">このイベントの開催履歴・関連回</h2>\n'
+        f'          <h2 class="detail-section-title" data-kicker="{kicker}">{html_escape(title)}</h2>\n'
         f'          <div class="mini-grid">{cards}</div>\n'
-        f'{watch_note}'
+        f'{tail}'
         f'        </div>\n'
     )
+
+
+# --- 当日の案内 ---
+
+def make_visit_section(ev, ctx):
+    """入場・支払い・駐車場・雨天など、主催の告知にある当日のこと(2026-12-31)。書き方は visitlib.py"""
+    rows = visitlib.rows(ev)
+    if not rows or sitelib.is_cancelled(ev):
+        return ''
+    v = ev['visit']
+    on = v.get('on') or ''
+    when = f'{int(on[5:7])}月{int(on[8:10])}日の投稿' if on else '告知'
+    ended = (ev.get('dateEnd') or ev.get('date') or '') < ctx['today']
+    body = ''.join(f'<div class="info-row"><span class="info-label">{k}</span><span class="info-value">{html_escape(t)}</span></div>'
+                   for k, t in rows)
+    return ('        <div class="detail-section">\n'
+            '          <h2 class="detail-section-title" data-kicker="VISIT">当日の案内</h2>\n'
+            f'          <div class="eh-spec eh-visit">{body}</div>\n'
+            f'          <p class="shop-note">主催の{sitelib.ext_link(v["src"], when)}から。'
+            + ('' if ended else '当日までに変わることがあります。') + '</p>\n'
+            '        </div>\n')
 
 
 # --- 出店者 ---
@@ -1095,33 +1136,22 @@ def make_nearby_events(ev, ctx):
 # --- 同会場の他イベント ---
 
 
-def make_venue_history(ev, ctx):
+def venue_group(ev, ctx):
+    """(会場名, 同じ会場のほかの回, 会場の頁へのリンク)。無ければ (名前, [], '')"""
     # 束ねるキーは会場ページと同じ sitelib.venue_key(2026-10-09)。
     # 生の location で束ねていたので、住所の括弧書きの有無だけで同じ会場の回が
     # この節から落ち(80頁)、見出しに住所の括弧書きまで出ていた。audit venue_history_drift
     v = (ev.get('location') or '').strip()
-    if _is_vague(v):
-        return ''
-    k = sitelib.venue_key(v)
-    others = [e for e in ctx['venues'].get(k, []) if e.get('slug') != ev.get('slug')]
+    k = '' if _is_vague(v) else sitelib.venue_key(v)
+    group = ctx['venues'].get(k, []) if k else []
+    others = [e for e in group if e.get('slug') != ev.get('slug')]
     if not others:
-        return ''
-    others = sorted(others, key=lambda e: e.get('date') or '', reverse=True)[:5]
-    today = ctx['today']
-    cards = ''.join(make_mini_card(e, today, show_place=False) for e in others)
+        return '', [], ''
     label = ctx['venue_labels'].get(k) or sitelib.venue_display(v)
     # 同じ会場の回が2件以上なら会場の頁がある(generate-landing-pages と同じ束ね方)。
     # 会場の頁へは回の頁からのリンクが無く、会場別の索引からしかたどれなかった(2026-11-18)
-    n = len(ctx['venues'].get(k, []))
-    more = (f'          <p class="section-more"><a href="/venue/{sitelib.venue_slug(k)}/">'
-            f'{html_escape(label)}のイベントをすべて見る({n}件)</a></p>\n')
-    return (
-        f'        <div class="detail-section">\n'
-        f'          <h2 class="detail-section-title" data-kicker="VENUE">{html_escape(label)}で開催される他のイベント</h2>\n'
-        f'          <div class="mini-grid">{cards}</div>\n'
-        + more
-        + '        </div>\n'
-    )
+    return label, others, (f'          <p class="section-more"><a href="/venue/{sitelib.venue_slug(k)}/">'
+                           f'{html_escape(label)}のイベントをすべて見る({len(group)}件)</a></p>\n')
 
 
 def make_related_guides(ev):
@@ -1169,7 +1199,21 @@ def make_enriched_content(ev, ctx):
     全頁に付けていた。どれも上の表の言い直しか、どの頁でも同じ文で、頁ごとに違う文は全体の約2割しか
     無かった(AdSense は 2026-09-27 に「有用性の低いコンテンツ」で不承認)。この回にしか無いものだけを残す。
     """
-    return make_series_history(ev, ctx) + make_venue_history(ev, ctx)
+    today = ctx['today']
+    title, kicker, series = series_events(ev, ctx)
+    label, others, venue_link = venue_group(ev, ctx)
+    # 会場が毎回同じ催しでは、同じ回が2つの節に並んでいた(ビッグバザールは5件とも同じ)。上の節に出した回は除く(2026-12-31)
+    shown = {e['slug'] for e in series}
+    rest = series_picks(ev, [e for e in others if e['slug'] not in shown], today, VENUE_MAX)
+    out = ''
+    if series:
+        ended = [(e.get('dateEnd') or e.get('date') or '9999') < today for e in [ev] + series]
+        watch = ('          <p class="series-watch-note">次回の開催は未発表です。告知が出しだい'
+                 '<a href="/new/">新着</a>に載せます。</p>\n') if all(ended) and ev.get('date') else ''
+        out += mini_section(title, kicker, series, today, watch + ('' if rest else venue_link))
+    if rest:
+        out += mini_section(f'{label}で開催される他のイベント', 'VENUE', rest, today, venue_link, show_place=False)
+    return out
 
 def build_context(events):
     """全イベント横断の事前計算: シリーズ・会場・地域ごとの開催予定の数。"""

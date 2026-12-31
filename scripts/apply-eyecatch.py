@@ -14,6 +14,8 @@ Business Discovery の原寸画像から作る。**採否は画像を1枚ずつ�
 照合の点数は根拠にならない(eyecatchlib の冒頭)。迷ったら捨てる。
 
 採用: 画像を images/events/<slug>.jpg に移し、imageUrl / imageSource / updatedAt を書く。
+        まだ events.json に無い項目(時間・料金・最寄り駅・整理券・駐車場・雨天)も出すので、画像に書いてあれば入れる。
+        本文に無く画像だけにある事実がある(2026-12-31 に119枚を読んで22回を直した。料金と閉場時刻の誤りもあった)。
 --add: ブラウザ経路で取った画像を、目で見たあとで採用する。縮小と余白は save_image が行う。
 不採用: scripts/eyecatch-rejected.json に投稿URLと理由を残す。
         同じ投稿は二度と候補に出ない。同じ主催の別の投稿は出る。
@@ -36,8 +38,17 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sitelib  # noqa: E402
 import eyecatchlib as ec  # noqa: E402
+import visitlib  # noqa: E402
 
 EVENTS_JSON = os.path.join(ec.REPO, 'events.json')
+
+
+def to_read(ev):
+    """画像に書いてあれば入れる項目。まだ events.json に無いもの"""
+    v = ev.get('visit') or {}
+    miss = [w for k, w in (('time', '時間 time'), ('admission', '料金 admission'), ('access', '最寄り駅 access')) if not ev.get(k)]
+    miss += [f'{w} visit.{k}' for k, w in visitlib.LABELS if k in ('entry', 'parking', 'rain') and not v.get(k)]
+    return f'  画像に書いてあれば events.json に入れる: {"、".join(miss)}' if miss else ''
 
 
 def main():
@@ -82,7 +93,7 @@ def main():
         e['updatedAt'] = today
         items.pop(sl)
         changed = True
-        print(f'✓ {sl}: 採用 ← {it["post"]}')
+        print(f'✓ {sl}: 採用 ← {it["post"]}\n{to_read(e)}')
 
     for arg in a.add:
         sl, _, rest = arg.partition('=')
@@ -96,7 +107,7 @@ def main():
         by_slug[sl].update(imageUrl=f'{sitelib.DOMAIN}/images/events/{sl}.jpg',
                            imageSource=post, updatedAt=today)
         changed = True
-        print(f'✓ {sl}: 採用 ← {post}')
+        print(f'✓ {sl}: 採用 ← {post}\n{to_read(by_slug[sl])}')
 
     rej = ec.load_json(ec.REJECTED_JSON, {})
     rej.setdefault('_note', 'アイキャッチ候補として見て、採らなかった投稿。'

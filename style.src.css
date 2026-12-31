@@ -2374,7 +2374,7 @@ main {
 .shop-more[open] summary{display:none}
 .shop-more .shop-list{margin-top:0}
 .shop-note{margin:.9rem 0 0;font-size:.78rem;color:#6e6e6e}
-.shop-note>a:last-child{margin-left:.9em;color:#111;font-weight:600}
+.shop-note>a:not(.ext){margin-left:.9em;color:#111;font-weight:600}
 .shop-find{max-width:1200px;margin:0 auto 1.2rem;padding:0 1rem}
 .shop-find input{width:100%;max-width:420px;height:44px;border:1px solid #cfcfcf;border-radius:10px;padding:0 .9rem;font:inherit;font-size:16px;background:#fff}
 main>.shop-list{max-width:1200px;margin:0 auto 2rem;padding:0 1rem}
@@ -2418,6 +2418,7 @@ main>.shop-list{max-width:1200px;margin:0 auto 2rem;padding:0 1rem}
 .eh-title{font-size:clamp(1.75rem,5.2vw,2.7rem);font-weight:900;letter-spacing:-.022em;line-height:1.16;margin:.45em 0 .55em;color:#111}
 .eh-spec{border-top:2px solid #111;margin-top:.2rem}
 .detail-hero+.eh-spec{margin-top:0}
+.eh-visit{border-top:0;margin-top:-.55rem}
 .eh-spec .info-row{display:grid;grid-template-columns:7.2em 1fr;gap:0 1rem;align-items:baseline;padding:.72em .1em;border-bottom:1px solid #eaeaea;margin:0}
 .eh-spec .info-label{font-size:.78rem;font-weight:700;color:#707070;letter-spacing:.05em}
 .eh-spec .info-label .i{vertical-align:-2px;margin-right:.4em;color:#c2c2c2}

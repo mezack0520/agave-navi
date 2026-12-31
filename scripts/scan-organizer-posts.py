@@ -40,6 +40,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, 'scripts'))
 import recruitlib  # noqa: E402
 import sitelib  # noqa: E402
+import visitlib  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location(
     'igwatch', os.path.join(REPO, 'scripts', 'ig-organizer-watch.py'))
@@ -175,12 +176,8 @@ def unwatched_near(back=1, ahead=2):
     return sorted(out)
 
 
-def recruiting():
+def recruiting(events, results):
     """出店者の募集。書き方は recruitlib.py の冒頭"""
-    with open(os.path.join(REPO, 'organizer-posts.json'), encoding='utf-8') as f:
-        results = json.load(f).get('results') or {}
-    with open(os.path.join(REPO, 'events.json'), encoding='utf-8') as f:
-        events = json.load(f)
     new, over = recruitlib.candidates(events, results)
     print(f'\n# 出店者を募集している投稿({len(new)}件): 本文を読み、events.json のその回に '
           'recruit {url, checked: 今日, due 締切, early 早割の期限, fee 出店料, who 募集しているもの} を書く。'
@@ -190,6 +187,16 @@ def recruiting():
     print(f'\n# 募集を締め切った疑い({len(over)}件): 投稿を読み、recruit に closed: true を足して checked を今日にする')
     for slug, url, posted, text in over:
         print(f'{slug} {url} ({posted}) | {text}')
+
+
+def visiting(events, results):
+    """当日の案内。書き方は visitlib.py の冒頭"""
+    rows = visitlib.unread(events, results)
+    print(f'\n# 当日の案内をまだ読んでいない投稿({len(rows)}件): 本文を読み、events.json のその回に '
+          'visit {entry 入場, pay 支払い, parking 駐車場, food, workshop, rain, pets, bring, note, src 投稿, on 投稿の日, checked: 今日} を書く。'
+          '書くことが無ければ {src, checked}。企画や出店者の具体は detail に')
+    for day, slug, url, on, text in rows:
+        print(f'{day} {slug} {url} ({on}) | {text}')
 
 
 def main():
@@ -206,7 +213,11 @@ def main():
     print(f'\n# 開催が前日〜2日後で主催を API で読めない回({len(near)}件): プロフィールで中止・時短を見る')
     for s, slug, ig in near:
         print(f'{s} @{ig} {slug}')
-    recruiting()
+    with open(os.path.join(REPO, 'organizer-posts.json'), encoding='utf-8') as f:
+        results = json.load(f).get('results') or {}
+    events = sitelib.load_events()
+    recruiting(events, results)
+    visiting(events, results)
 
 
 if __name__ == '__main__':

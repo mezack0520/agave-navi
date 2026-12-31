@@ -19,7 +19,7 @@ from html import unescape as _unescape
 DOMAIN = 'https://agave-navi.com'
 DOMAIN_HOST = 'agave-navi.com'      # スキーム無しが要る場所(iCal の UID 等)
 JST = timezone(timedelta(hours=9))
-CSS_VERSION = '20261231e'
+CSS_VERSION = '20261231f'
 JS_VERSION = '20261231b'
 ADSENSE_CLIENT = 'ca-pub-0790348660030345'
 GA_ID = 'G-NKY8V1H8HY'
@@ -1810,7 +1810,7 @@ def normalize_series_name(name):
 # --- シリーズ名の表記の割れ (2026-10-13) ---
 # 多肉だョ！全員集合 は 10-10〜12 の3日間、とっとり花回廊・第15回 金沢が「だヨ」、第17回 津山・第18回 福山が「だョ」で
 # 載っていた。NFKC は小書きの仮名を畳まないので normalize_series_name のキーが2つに割れ、詳細頁の
-# 「このイベントの開催履歴・関連回」(build-detail-pages.make_series_history)は とっとり花回廊 に 金沢 しか出さず、
+# 「このイベントの開催履歴・関連回」(build-detail-pages.series_events)は とっとり花回廊 に 金沢 しか出さず、
 # 開催予定の 津山・福山 が消えていた(10-12 の版の頁で確認)。同じキーで束ねる make_nearby_events の同シリーズ除外と
 # generate-watchlist の「次回開催待ちシリーズ」も割れる。どの検査も名前の書き分けを見ていなかった。
 # 仮名の書き分けだけを畳んだキーで束ね、元のキーが2つ以上あれば割れとみなす。
@@ -1833,7 +1833,7 @@ def series_name_variants(events, min_len=4):
     """同じシリーズなのに normalize_series_name が別のキーを返す名前の組。
 
     返り値: [(畳んだキー, {元のキー: [(slug, name), ...]}), ...]
-    min_len は make_series_history・generate-watchlist が束ねる下限(4字)に合わせる(それより短いキーは束ねられない)。
+    min_len は series_events・generate-watchlist が束ねる下限(4字)に合わせる(それより短いキーは束ねられない)。
     organizerIg が両方にあって違う組は数えない(別の主催がたまたま似た一般語の名前を使う場合)。
     片方に organizerIg が無い組は数える(第15回 金沢は organizerIg が無かった)。
     """
