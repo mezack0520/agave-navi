@@ -1854,6 +1854,13 @@
       "note": "その種類の頁に sitelib.ANALYTICS_HEAD が入っているか、Chrome で開いて google-analytics.com への送信があるかを見る",
       "severity": "urgent"
     },
+    "search_ai_missing": {
+      "title": "Google の AI の回答から来た数が取れていない",
+      "count": 0,
+      "items": [],
+      "note": "search-demand.py の fetch_pages(scope=generativeAi)。API の説明は docs/search-console.md",
+      "severity": "info"
+    },
     "search_actions_idle": {
       "title": "検索の需要の手直しが止まっている",
       "count": 0,
