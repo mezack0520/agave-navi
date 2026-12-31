@@ -439,6 +439,7 @@ def held_tail(evs, today_str, what='開催'):
 def main():
     with open(EVENTS_JSON, encoding='utf-8') as f:
         events = json.load(f)
+    sitelib.load_venue_addresses(events)
     today = datetime.now(JST)
     today_str = today.strftime('%Y-%m-%d')
     _up_ongoing, _up_rest = split_ongoing([e for e in events if is_upcoming(e, today_str)], today_str)
@@ -750,10 +751,15 @@ def main():
         n_up = sum(1 for e in evs if is_upcoming(e, today_str))
         plan = plan_summary(evs, today_str)
         prev = prev_fact(evs, today_str)
+        # 住所と最寄り駅(2026-12-31)。番地まである回のものを採る
+        addr = max((sitelib.split_venue(e)[1] for e in evs), key=lambda a: (any(c.isdigit() for c in a), len(a)))
+        here = f'住所は{html_escape(addr)}。' if addr else ''
+        near = next((t for t in map(sitelib.station_text, evs) if t), '')
+        facts += here + (f'{near}。' if near else '')
         write_page(os.path.join(REPO_ROOT, 'venue', sl, 'index.html'),
             render(f'{v}の植物イベント {sitelib.year_label(evs, today_str)}｜日程と過去の開催',
                    f'{v}({pref_v})で開かれる植物イベントの日程。' + (f'{plan}。' if plan else f'{prev}。' if prev else '')
-                   + held_tail(evs, today_str),
+                   + held_tail(evs, today_str) + here,
                    f'{v},植物イベント,アガベ,多肉植物', f'{DOMAIN}/venue/{sl}/',
                    [sitelib.CRUMB_ROOT,('会場別','/venue/'),(v,None)],
                    v, f'{v}({pref_v})で開かれる植物イベント。' + held_tail(evs, today_str),

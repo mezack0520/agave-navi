@@ -5831,9 +5831,13 @@ def main():
     # 「冪等に書くこと」という注意書きだけで、数える側が無かった。
     # 3つの表現(インラインJSON / SSRの一覧 / ItemListのJSON-LD)が同じ集合を
     # 指しているかも見る。1つだけ古いと、見る経路によって件数が違う頁になる。
+    # マップは会場の場所が分かる回だけを、会場ごとにまとめて持つ(2026-12-31)
     embed_drift = []
     _want_up = {e.get('slug') for e in events
                 if e.get('status') != 'past' and is_upcoming(e, today_s)}
+    sitelib.load_venue_addresses(events)
+    _on_map = {e.get('slug') for e in events if e.get('slug') in _want_up
+               and not sitelib.is_cancelled(e) and sitelib.geo_of(e, exact=False)}
     for _f in ('calendar.html', 'map.html'):
         try:
             with open(rp(_f), encoding='utf-8') as fh:
@@ -5853,13 +5857,15 @@ def main():
                 embed_drift.append(f'{_f}: インラインJSONが壊れている')
                 continue
             _arr = _d if isinstance(_d, list) else (_d.get('events') or [])
-            _got = [x.get('slug') for x in _arr if isinstance(x, dict)]
+            _want_in = _on_map if _f == 'map.html' else _want_up
+            _got = ([x.get('s') for p in _arr for x in p.get('e') or []] if _f == 'map.html'
+                    else [x.get('slug') for x in _arr if isinstance(x, dict)])
             _dupe = sorted({sl for sl in _got if _got.count(sl) > 1})
             if _dupe:
                 embed_drift.append(f'{_f}: インラインJSONに重複 {_dupe[:3]}')
-            for sl in sorted(_want_up - set(_got)):
+            for sl in sorted(_want_in - set(_got)):
                 embed_drift.append(f'{_f}: インラインJSONに無い {sl}')
-            for sl in sorted(set(_got) - _want_up):
+            for sl in sorted(set(_got) - _want_in):
                 embed_drift.append(f'{_f}: インラインJSONに余分 {sl}')
         _href = re.findall(r'href="/?events/([a-z0-9\-]+)\.html"', _h)
         _hdupe = sorted({sl for sl in _href if _href.count(sl) > 1})
@@ -5874,6 +5880,29 @@ def main():
         embed_drift,
         'scripts/build-static-html.py を再実行する。'
         '重複が出ているときは挿入前の除去が効いていない（足すだけになっている）')
+
+    # --- 会場の場所の台帳 (scripts/venue-geo.json。2026-12-31) -------------------
+    # ビルドのたびに新しい会場だけ外の住所検索で引く。引けない日が続くと、マップに出ず、
+    # アクセスの行と構造化データの位置も無い頁が静かに増える。足した当日と翌日は待つ
+    _geo = sitelib.venue_geo()
+    import datetime as _dtg
+    _geo_wait = (_dtg.date.fromisoformat(today_s) - _dtg.timedelta(days=2)).isoformat()
+    add('venue_geo_missing', '会場が決まっているのに、場所の台帳に無い回(マップとアクセスの行に出ない)',
+        sorted(f"{e['slug']}: {sitelib.split_venue(e)[0]}" for e in events
+               if e.get('slug') in _want_up and not sitelib.is_cancelled(e)
+               and not sitelib.is_vague_venue(sitelib.split_venue(e)[0])
+               and sitelib.venue_id(e) not in _geo and (e.get('addedDate') or '') <= _geo_wait),
+        'python3 scripts/venue-geo.py を回す。msearch.gsi.go.jp と nominatim.openstreetmap.org につながらないときは相手の側を見る')
+    _credit = []
+    for _f, _w in (('about.html', '国土数値情報'), ('about.html', 'OpenStreetMap'), ('map.html', '国土地理院')):
+        try:
+            with open(rp(_f), encoding='utf-8') as fh:
+                if _w not in fh.read():
+                    _credit.append(f'{_f}: 「{_w}」の表記が無い')
+        except OSError:
+            _credit.append(f'{_f}: 読めない')
+    add('geo_credit_missing', '会場の位置と駅のデータの出典の表記が無い(利用の条件)', _credit,
+        'about.html の「会場の位置と最寄り駅」と、build-static-html.rewrite_map_html の注記を戻す')
 
     # --- 見送り記録の語彙 -----------------------------------------------------
     # rejected-events.json は自分の中に _reasonTypes という語彙表を持っているが、

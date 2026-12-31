@@ -6,6 +6,7 @@ generate_sitemap / guides_content の動的記事)がここを import する。
 ヘッダー・フッター・スラッグ・日付整形・エスケープを一元化し、
 ページ間の不一致(過去に404フッター乖離で発生)を構造的に防ぐ。
 """
+import math
 import re
 import unicodedata
 import hashlib
@@ -957,6 +958,100 @@ def venue_display(v):
     """会場ページに出す表示名。住所の括弧書きだけを落とす。"""
     v = (v or '').strip()
     return _VENUE_PAREN.sub('', v).strip() or v
+
+
+_ADDRESS = re.compile(r'(?:^|\s)((?:北海道|東京都|京都府|大阪府|[^\s\d]{2,3}県)\S.*)$')
+_COMMON_VENUE = re.compile(r'(?:中央|市民|県民|町民|駅前|総合|文化|運動|本町)*(?:公園|広場|会館|体育館|公民館|ホール|センター|駐車場)')
+VENUE_ADDRESS = {}   # 会場(venue_id) → 番地まである住所。load_venue_addresses が全部の回から作る
+
+
+def venue_id(ev, venue=None):
+    """会場の台帳(venue-geo.json)と VENUE_ADDRESS の鍵。同じ名前の会場が別の県にもあるので県を付ける"""
+    v = split_venue(ev)[0] if venue is None else venue
+    return f'{(ev.get("prefecture") or "").strip()}|{venue_key(v)}'
+
+
+def load_venue_addresses(events):
+    """同じ会場の別の回から、番地まである住所を集める。住所の無い回に使う。
+
+    「五反田TOCビル」は10回とも会場名だけで、頁にも構造化データにも住所が無かった(2026-12-31)。
+    「中央公園」のように同じ県に2つあり得る名前は使わない。書き方が割れている会場は、回の多いほうを採る。
+    """
+    seen = {}
+    VENUE_ADDRESS.clear()
+    for ev in events:
+        venue, addr = split_venue(ev)
+        if venue and re.search(r'\d', addr) and not _COMMON_VENUE.fullmatch(venue):
+            c = seen.setdefault(venue_id(ev, venue), {})
+            c[addr] = c.get(addr, 0) + 1
+    VENUE_ADDRESS.update({k: max(c, key=c.get) for k, c in seen.items()})
+
+
+_VENUE_GEO = {}
+
+
+def venue_geo():
+    """会場の場所と最寄り駅 {会場: {lat, lng, level, st}}。scripts/venue-geo.py が作る。無ければ空"""
+    if not _VENUE_GEO:
+        try:
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'venue-geo.json'), encoding='utf-8') as f:
+                _VENUE_GEO.update(json.load(f)['venues'])
+        except (OSError, ValueError, KeyError):
+            pass
+    return _VENUE_GEO
+
+
+def geo_of(ev, exact=True):
+    """回の会場の場所。exact なら、会場そのものの位置が分かっているものだけ(町や市の代表点は返さない)"""
+    g = venue_geo().get(venue_id(ev)) or {}
+    return g if g.get('lat') and (not exact or g['level'] in ('hand', 'block', 'place')) else {}
+
+
+def km_between(a, b):
+    """2つの場所 {lat, lng} の直線距離(km)"""
+    p = math.pi / 180
+    h = (math.sin((b['lat'] - a['lat']) * p / 2) ** 2
+         + math.cos(a['lat'] * p) * math.cos(b['lat'] * p) * math.sin((b['lng'] - a['lng']) * p / 2) ** 2)
+    return 12742 * math.asin(math.sqrt(h))
+
+
+def km_text(d):
+    """直線距離の書き方。1km までは100m きざみ"""
+    return f'約{max(1, round(d * 10)) * 100}m' if d < 0.95 else f'約{d:.1f}km' if d < 9.95 else f'約{round(d)}km'
+
+
+def station_text(ev):
+    """「大崎広小路駅から約300m、不動前駅から約500m（直線距離）」。場所が分からない回・駅が遠すぎる回は空"""
+    st = geo_of(ev).get('st') or []
+    parts = [f'{n if n.endswith("駅") else n + ("停留場" if tram else "駅")}から{km_text(d)}' for n, d, tram in st]
+    return '、'.join(parts) + '（直線距離）' if parts else ''
+
+
+def split_venue(ev):
+    """会場名と住所に分ける。頁の会場欄、題名、構造化データ、地図が使う。
+
+    events.json の location は「有楽町阪急メンズ東京 1階 メインベース（東京都千代田区有楽町2-5-1）」のように
+    住所を括弧に入れて1つの文字列で持っている。括弧書きは読みにくいので、表示のときに分ける
+    (2026-09-08 指摘)。データ側は触らない。括弧の中が都道府県名で始まるものだけ住所とみなす。
+    「（雨天中止）」のような但し書きを住所の行に落とさないため。
+    番地が無ければ、地図に渡している「会場名 都道府県…」の後ろ半分、同じ会場の別の回の住所の順に補う。
+    町の名前が食い違うときは、その回に書いてあるほうを残す。
+    """
+    venue, addr = (ev.get('location') or ev.get('venue') or '').strip(), ''
+    if not venue:
+        return ('', '')
+    m = re.search(r'[（(]([^（()）]+)[)）]\s*$', venue)
+    if m and any(m.group(1).strip().startswith(p) for p in PREF_TO_REGION):
+        venue, addr = venue[:m.start()].strip(), m.group(1).strip()
+    on_map = None if _ADDRESS.search(venue) else _ADDRESS.search((ev.get('mapQuery') or '').strip())
+    for more in (on_map.group(1) if on_map else '', VENUE_ADDRESS.get(venue_id(ev, venue), '')):
+        if not re.search(r'\d', addr) and addr in more:
+            addr = more
+    head, _, tail = addr.replace('\u3000', ' ').rpartition(' ')
+    while tail and tail in venue:   # 「…上座50 さくら植物園」の後ろは会場名の繰り返し
+        addr = head
+        head, _, tail = addr.rpartition(' ')
+    return (venue, addr)
 
 
 def place_name(ev):

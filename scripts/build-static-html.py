@@ -124,8 +124,10 @@ def render_itemlist_jsonld(events_list, page_name, page_url):
 
 
 def render_inline_events_json(events_list):
-    """Embed events as inline JSON so JS doesn't need an AJAX round trip."""
-    payload = json.dumps(events_list, ensure_ascii=False, separators=(',', ':'))
+    """カレンダーが使う項目だけを頁に埋める。2026-12-31 まで events.json の全項目を入れていて、頁の半分(211KB)を占めた"""
+    rows = [{k: e.get(k) for k in ('slug', 'name', 'date', 'dateEnd', 'status')} | {'tags': (e.get('tags') or [])[:1]}
+            for e in events_list]
+    payload = json.dumps(rows, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     return f'<script type="application/json" id="ssr-events-data">{payload}</script>'
 
 
@@ -133,104 +135,62 @@ def render_inline_events_json(events_list):
 
 MAP_JS_FIXED = '''<!-- PAGE-JS:START この下は build-static-html.py の生成物。手で書かない -->
     <script>
-        // ハンバーガーの開閉は nav.js が単一実装。読み込みは </head> 側
-        // (sync-footers.py が入れる)。ここに写しを持っていたため、
-        // 手書き側を直してもビルドで元に戻っていた(2026-09-08)。
+        // 会場ごとに印を1つ。位置は scripts/venue-geo.json(会場の台帳)。
+        // 2026-12-31 までは会場の場所を持たず、県庁所在地のまわりに乱数で散らしていた
+        (function () {
+            const places = JSON.parse(document.getElementById('map-places').textContent);
+            const COLORS = { '即売会': '#e63946', 'マルシェ': '#f4a261', '大型': '#264653', '展示会': '#2a9d8f' };
+            const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+            const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-        // Event data with coordinates
-        const PREF_COORDS = {
-            '北海道':[43.0642,141.3469],'青森':[40.8244,140.7400],'岩手':[39.7036,141.1527],
-            '宮城':[38.2688,140.8721],'秋田':[39.7186,140.1024],'山形':[38.2404,140.3633],
-            '福島':[37.7503,140.4677],'茨城':[36.3417,140.4467],'栃木':[36.5658,139.8836],
-            '群馬':[36.3911,139.0608],'埼玉':[35.8569,139.6489],'千葉':[35.6051,140.1233],
-            '東京':[35.6895,139.6917],'神奈川':[35.4478,139.6425],'新潟':[37.9026,139.0235],
-            '富山':[36.6953,137.2113],'石川':[36.5947,136.6256],'福井':[36.0652,136.2216],
-            '山梨':[35.6642,138.5683],'長野':[36.6513,138.1810],'岐阜':[35.3911,136.7223],
-            '静岡':[34.9769,138.3831],'愛知':[35.1802,136.9066],'三重':[34.7303,136.5086],
-            '滋賀':[35.0045,135.8686],'京都':[35.0211,135.7556],'大阪':[34.6863,135.5198],
-            '兵庫':[34.6913,135.1830],'奈良':[34.6851,135.8329],'和歌山':[34.2261,135.1675],
-            '鳥取':[35.5039,134.2381],'島根':[35.4723,133.0505],'岡山':[34.6618,133.9344],
-            '広島':[34.3963,132.4596],'山口':[34.1859,131.4706],'徳島':[34.0658,134.5593],
-            '香川':[34.3401,134.0434],'愛媛':[33.8416,132.7656],'高知':[33.5597,133.5311],
-            '福岡':[33.6064,130.4181],'佐賀':[33.2494,130.2989],'長崎':[32.7448,129.8737],
-            '熊本':[32.7898,130.7417],'大分':[33.2382,131.6126],'宮崎':[31.9111,131.4239],
-            '鹿児島':[31.5602,130.5581],'沖縄':[26.2125,127.6809]
-        };
-
-        function jitter() { return (Math.random() - 0.5) * 0.06; }
-
-        function loadEvents() {
-            const inlineEl = document.getElementById('ssr-events-data');
-            if (inlineEl && inlineEl.textContent.trim()) {
-                try {
-                    return Promise.resolve(JSON.parse(inlineEl.textContent));
-                } catch (e) {
-                    console.warn('inline events JSON parse failed, falling back to AJAX', e);
-                }
-            }
-            return fetch('events.json?t=' + Date.now()).then(r => r.json());
-        }
-
-        loadEvents().then(data => {
-            const today = new Date().toISOString().slice(0,10);
-            const events = data
-                .filter(e => e.slug && (e.dateEnd || e.date) >= today)
-                .map(e => {
-                    const c = PREF_COORDS[e.prefecture] || PREF_COORDS[e.region] || [35.6895,139.6917];
-                    return {
-                        slug: e.slug,
-                        name: e.name || '',
-                        date: e.dateDisplay || e.date,
-                        lat: c[0] + jitter(),
-                        lng: c[1] + jitter(),
-                        tag: (e.tags && e.tags[0]) || ''
-                    };
-                });
-            initMap(events);
-        }).catch(err => {
-            console.warn('events load failed', err);
-            initMap([]);
-        });
-
-        function initMap(events) {
-            const map = L.map('map').setView([36.5, 137.0], 6);
+            const map = L.map('map').setView([36.5, 137.0], window.innerWidth < 600 ? 5 : 6);
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '© OpenStreetMap contributors',
-                maxZoom: 19
+                attribution: '© OpenStreetMap contributors', maxZoom: 19
             }).addTo(map);
 
-            const colorMap = {
-                "即売会": "#e63946",
-                "マルシェ": "#f4a261",
-                "大型": "#264653",
-                "展示会": "#2a9d8f"
-            };
-
-            events.forEach(event => {
-                const color = colorMap[event.tag] || "#e63946";
-                const marker = L.circleMarker([event.lat, event.lng], {
-                    radius: 8,
-                    fillColor: color,
-                    color: color,
-                    weight: 2,
-                    opacity: 0.9,
-                    fillOpacity: 0.75
-                }).addTo(map);
-
-                const popupContent = `
-                    <div class="popup-event-name">${event.name}</div>
-                    <div class="popup-event-date">${event.date}</div>
-                    <a href="events/${event.slug}.html" class="popup-event-link">詳しく見る</a>
-                `;
-
-                marker.bindPopup(popupContent);
+            // 日の近い回の会場を上に重ねる
+            places.slice().reverse().forEach(p => {
+                const evs = p.e.filter(e => e.u >= today);
+                if (!evs.length) return;
+                const color = COLORS[evs[0].t] || '#e63946';
+                L.circleMarker([p.la, p.lo], {
+                    radius: 8, weight: 2, color: color, fillColor: color, opacity: 0.9,
+                    fillOpacity: p.x ? 0.75 : 0.25, dashArray: p.x ? null : '3 3'
+                }).addTo(map).bindPopup(() => {
+                    const rows = evs.slice(0, 6).map(e =>
+                        `<a href="events/${e.s}.html" class="popup-event"><span class="popup-event-date">${esc(e.d)}</span>` +
+                        `<span class="popup-event-name">${esc(e.n)}</span></a>`).join('');
+                    const more = evs.length > 6 ? `<div class="popup-more">ほか${evs.length - 6}件</div>` : '';
+                    const rough = p.x ? '' : '<div class="popup-more">位置は市区町村までのおよその場所です</div>';
+                    return `<div class="popup-venue">${esc(p.n)}</div>${rows}${more}${rough}`;
+                }, { minWidth: 220, maxWidth: 280, maxHeight: 260 });
             });
-        }
+        })();
     </script>
     <!-- 行きたいの件数バッジは nav.js が単一実装。
          ここに写しを持っていたため、手書き側から消してもビルドで
          戻っていた(2026-09-09) -->'''
 
+
+def map_places(events_list):
+    """マップに出す会場 [{n 名前, la, lo, x 位置が会場そのものか, e [{s, n, d 日付, u 終わる日, t 種類}]}] と、出せなかった回の数。
+
+    同じ点に重なる会場(市の代表点しか分からないもの)は1つの印にまとめる"""
+    out, off = {}, 0
+    for e in events_list:
+        g = sitelib.geo_of(e, exact=False)
+        venue = sitelib.split_venue(e)[0]
+        if not g or sitelib.is_cancelled(e):
+            off += 1
+            continue
+        exact = bool(sitelib.geo_of(e))
+        key = (g['lat'], g['lng'])
+        p = out.setdefault(key, {'n': sitelib.venue_display(venue), 'la': g['lat'], 'lo': g['lng'], 'x': int(exact), 'e': []})
+        if not exact and p['n'] != sitelib.venue_display(venue):
+            p['n'] = f"{e.get('prefecture') or ''}の会場"
+        p['e'].append({'s': e['slug'], 'n': e.get('name') or '', 'd': e.get('dateDisplay') or e.get('date') or '',
+                       'u': e.get('dateEnd') or e.get('date') or '', 't': (e.get('tags') or [''])[0]})
+    return list(out.values()), off
 
 CAL_JS_FIXED = '''<!-- PAGE-JS:START この下は build-static-html.py の生成物。手で書かない -->
     <script>
@@ -442,7 +402,7 @@ def strip_previous_insertions(html_src):
         '', html_src, flags=_re_cleanup.S)
     # インラインイベントJSON
     html_src = _re_cleanup.sub(
-        r'<script type="application/json" id="ssr-events-data">.*?</script>\n*',
+        r'<script type="application/json" id="(?:ssr-events-data|map-places)">.*?</script>\n*',
         '', html_src, flags=_re_cleanup.S)
     # SSRフォールバック一覧
     html_src = _re_cleanup.sub(
@@ -450,9 +410,31 @@ def strip_previous_insertions(html_src):
         '', html_src, flags=_re_cleanup.S)
     return html_src
 
-def rewrite_map_html(html_src, events_list, inline_data_block):
+MAP_CSS = '''<style id="map-popup">
+        .popup-venue{font-weight:700;font-size:.9rem;padding:.7rem 2rem .4rem .9rem;border-bottom:1px solid #eee}
+        .leaflet-container a.popup-event{display:block;padding:.5rem .9rem;border-bottom:1px solid #f2f2f2;text-decoration:none;color:#1a1a1a}
+        .popup-event:last-of-type{border-bottom:none}
+        .popup-event-date{display:block;font-size:.75rem;color:#666}
+        .popup-event-name{display:block;font-size:.85rem;font-weight:600;line-height:1.4}
+        .popup-more{padding:.4rem .9rem .6rem;font-size:.75rem;color:#666}
+        .map-note{max-width:1200px;margin:.6rem auto 0;padding:0 1.5rem;font-size:.78rem;line-height:1.7;color:#666}
+        .map-note a{color:inherit}
+    </style>'''
+
+
+def rewrite_map_html(html_src, events_list):
     html_src = strip_previous_insertions(html_src)
-    fallback = render_fallback_list(events_list, '開催予定イベント一覧（地図に表示中）')
+    places, off = map_places(events_list)
+    data = json.dumps(places, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    inline_data_block = f'<script type="application/json" id="map-places">{data}</script>'
+    note = ('印を押すと、その会場で開かれる回が出ます。点線の印は市区町村までのおよその位置です。'
+            + (f'会場が決まっていない回など{off}件は地図に出していません。' if off else '')
+            + '位置は国土地理院の住所検索と <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> をもとにしています。')
+    html_src = _re_cleanup.sub(r'\s*<style id="map-popup">.*?</style>', '', html_src, flags=_re_cleanup.S)
+    html_src = html_src.replace('</head>', MAP_CSS + '\n</head>', 1)
+    html_src = _re_cleanup.sub(r'\s*<p class="map-note">.*?</p>', '', html_src, flags=_re_cleanup.S)
+    html_src = html_src.replace('<!-- 広告・アフィリエイトエリア -->', f'<p class="map-note">{note}</p>\n    <!-- 広告・アフィリエイトエリア -->', 1)
+    fallback = render_fallback_list(events_list, '開催予定イベント一覧')
     jsonld = render_itemlist_jsonld(events_list, 'アガベ・植物イベントマップ', f'{sitelib.DOMAIN}/map.html')
 
     # 1) JS全体を置き換え: <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script> 以降を全部置換
@@ -515,6 +497,7 @@ def set_head(html_src, title, desc):
 def main():
     with open(EVENTS_JSON, encoding='utf-8') as f:
         events = json.load(f)
+    sitelib.load_venue_addresses(events)
     upcoming = upcoming_events(events)
     yl = sitelib.year_label(events)
     print(f'upcoming events: {len(upcoming)}')
@@ -523,7 +506,7 @@ def main():
     # map.html
     with open(MAP_HTML, encoding='utf-8') as f:
         map_src = f.read()
-    new_map = set_head(rewrite_map_html(map_src, upcoming, inline_data_block),
+    new_map = set_head(rewrite_map_html(map_src, upcoming),
                        f'植物イベントマップ {yl}｜全国の即売会・マルシェを地図で探す',
                        f'開催予定の植物イベント{len(upcoming)}件を地図で。アガベ・多肉植物・塊根植物・観葉植物の'
                        '即売会、マルシェ、展示会を、行ける範囲から探せます。毎朝更新。')

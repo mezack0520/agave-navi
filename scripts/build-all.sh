@@ -52,6 +52,9 @@ python3 scripts/build-thumbs.py || echo "::warning::build-thumbs.py が失敗し
 # LINE・X・Google のおすすめに出る横長の画像。作れなければ告知画像のまま
 python3 scripts/build-og.py || echo "::warning::build-og.py が失敗しました"
 
+# 会場の場所と最寄り駅の台帳。新しい会場だけ外の住所検索で引く。引けなくても頁は作れる
+python3 scripts/venue-geo.py || echo "::warning::venue-geo.py が失敗しました"
+
 python3 build-detail-pages.py
 python3 scripts/build-guides.py
 python3 scripts/build-static-html.py

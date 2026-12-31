@@ -15,7 +15,6 @@ import re
 import sys
 import argparse
 import unicodedata
-from collections import Counter
 from datetime import datetime, timedelta
 from urllib.parse import quote
 
@@ -125,7 +124,7 @@ def make_page_title(ev):
         return name
     nk = _name_key(name)
     when = sitelib.span_ja(d, ev.get('dateEnd') or d, year=d[:4] not in nk)
-    venue, _addr = split_venue(ev)
+    venue, _addr = sitelib.split_venue(ev)
     pref = (ev.get('prefecture') or '').strip()
     if (not venue or _is_vague(venue) or len(venue) > 18 or _name_key(venue) in nk
             or venue.rstrip('都道府県') in sitelib.PREF_TO_REGION):
@@ -152,7 +151,7 @@ def make_meta_description(ev, shops=0):
         time_str = (ev.get('time') or '').strip()
         if _ONE_SPAN.match(time_str):
             when += f' {time_str}'
-        venue, _addr = split_venue(ev)
+        venue, _addr = sitelib.split_venue(ev)
         pref = (ev.get('prefecture') or '').strip()
         if not venue or _is_vague(venue):
             place = pref
@@ -209,61 +208,6 @@ def make_instagram_section(ev):
         </div>
 '''
 
-_MAP_ADDR = re.compile(r'(?:^|\s)((?:北海道|東京都|京都府|大阪府|[^\s\d]{2,3}県)\S.*)$')
-_COMMON_VENUE = re.compile(r'(?:中央|市民|県民|町民|駅前|総合|文化|運動|本町)*(?:公園|広場|会館|体育館|公民館|ホール|センター|駐車場)')
-VENUE_ADDRESS = {}   # (県, 会場名) → 番地まである住所。main() が全部の回から作る
-
-
-def _venue_key(ev, venue):
-    return ((ev.get('prefecture') or '').strip(), sitelib.venue_key(venue))
-
-
-def venue_addresses(events):
-    """同じ会場の別の回から、番地まである住所を集める。住所の無い回に使う。
-
-    「五反田TOCビル」は10回とも会場名だけで、頁にも構造化データにも住所が無かった(2026-12-31)。
-    「中央公園」のように同じ県に2つあり得る名前は使わない。書き方が割れている会場は、回の多いほうを採る。
-    """
-    seen = {}
-    for ev in events:
-        venue, addr = split_venue(ev)
-        if venue and re.search(r'\d', addr) and not _COMMON_VENUE.fullmatch(venue):
-            seen.setdefault(_venue_key(ev, venue), Counter())[addr] += 1
-    return {k: c.most_common(1)[0][0] for k, c in seen.items()}
-
-
-def split_venue(ev):
-    """会場名と住所に分ける。
-
-    events.json の location は「有楽町阪急メンズ東京 1階 メインベース
-    （東京都千代田区有楽町2-5-1）」のように住所を括弧に入れて1つの
-    文字列で持っている。括弧書きは読みにくいので、表示のときに分ける
-    (2026-09-08 指摘)。データ側は触らない。
-
-    括弧の中が都道府県名で始まるものだけ住所とみなす。
-    「（雨天中止）」のような但し書きを住所の行に落とさないため。
-    括弧に無ければ、地図に渡している「会場名 都道府県…」の後ろ半分を住所とする。
-    それも番地が無ければ、同じ会場の別の回の住所を使う(venue_addresses)。
-    """
-    venue, addr = (ev.get('location') or ev.get('venue') or '').strip(), ''
-    if not venue:
-        return ('', '')
-    m = re.search(r'[（(]([^（()）]+)[)）]\s*$', venue)
-    if m and any(m.group(1).strip().startswith(p) for p in sitelib.PREF_TO_REGION):
-        venue, addr = venue[:m.start()].strip(), m.group(1).strip()
-    elif not _MAP_ADDR.search(venue):
-        on_map = _MAP_ADDR.search((ev.get('mapQuery') or '').strip())
-        addr = on_map.group(1) if on_map else ''
-    if not re.search(r'\d', addr):
-        known = VENUE_ADDRESS.get(_venue_key(ev, venue), '')
-        addr = known if addr in known else addr   # 町の名前が違えば、その回に書いてあるほうを残す
-    head, _, tail = addr.replace('\u3000', ' ').rpartition(' ')
-    while tail and tail in venue:   # 「…上座50 さくら植物園」の後ろは会場名の繰り返し
-        addr = head
-        head, _, tail = addr.rpartition(' ')
-    return (venue, addr)
-
-
 _BARE_ADDR = re.compile(r'[市区町村郡][^\s]*?\d+[-−ー]\d+|丁目|番地|字')
 
 
@@ -291,7 +235,7 @@ def _split_place(raw):
 
 def make_venue_value(ev):
     """スペック表の会場欄。会場名と住所を2行に分ける。"""
-    name, addr = split_venue(ev)
+    name, addr = sitelib.split_venue(ev)
     if not name or _is_vague(name):
         return _venue_placeholder(ev)
     out = html_escape(name)
@@ -350,8 +294,8 @@ def make_hero_section(ev):
 
 
 def make_access_row(ev):
-    """Access info row in sidebar (only if access exists)"""
-    access = ev.get('access', '')
+    """アクセスの行。主催の案内があればそれ、無ければ会場の台帳から最寄り駅までの直線距離(2026-12-31)"""
+    access = (ev.get('access') or '').strip() or sitelib.station_text(ev)
     if not access:
         return ''
     return f'''          <div class="info-row">
@@ -583,13 +527,16 @@ def make_event_jsonld(ev):
     _vname, _vaddr = _split_place(_raw_venue)
     # venue を会場名だけにした回(2026-09 以降の形)は、住所が location にしか無い。表に出している住所を渡す。
     # 2026-12-31 まで検索に出る368枚のうち320枚で、頁には出ている住所が抜けていた
-    _vaddr = _vaddr or split_venue(ev)[1]
+    _vaddr = sitelib.split_venue(ev)[1] or _vaddr
     venue = text(_vname)
     # 空文字の name を出すと、構造化データ上「名前が空の会場」を主張することになる。
     # 会場が分からない回はキーごと省く。
     venue_name_field = f'\n      "name": "{venue}",' if venue else ''
     street_field = (f'\n        "streetAddress": "{text(_vaddr)}",'
                     if _vaddr else '')
+    _g = sitelib.geo_of(ev)
+    geo_field = (f',\n      "geo": {{\n        "@type": "GeoCoordinates",\n        "latitude": {_g["lat"]},\n'
+                 f'        "longitude": {_g["lng"]}\n      }}' if _g else '')
     pref = ev.get('prefecture', '') or ev.get('region', '')
     desc = text(make_plain_description(ev))
     # 横長の画像と告知画像の両方を渡す。Google は出す場所の形に合うほうを選ぶ
@@ -652,7 +599,7 @@ def make_event_jsonld(ev):
         "@type": "PostalAddress",{street_field}
         "addressRegion": "{pref}",
         "addressCountry": "JP"
-      }}
+      }}{geo_field}
     }}{offers_field},
     "description": "{desc}"{organizer_field}
   }}
@@ -1045,6 +992,8 @@ def make_vendor_section(ev, ctx):
 
 RAIL_MAX = 8          # 札の枚数。広い画面で4列2段
 RAIL_NEAR_DAYS = 10   # 「同じ時期」と呼ぶ範囲。前後の週末まで
+NEAR_KM = 60          # 地方をまたいで拾う会場の間の直線距離
+CLOSE_KM = 130        # 地方をまたいだ並びに「近く」と書くときの、いちばん遠い会場
 
 
 def _span_gap(a, b):
@@ -1058,7 +1007,10 @@ def _span_gap(a, b):
 
 
 def make_nearby_events(ev, ctx):
-    """同じ地域で、この回に日程が近いイベント。概要のすぐ下に置く(2026-12-30)。
+    """近くで、この回に日程が近いイベント。概要のすぐ下に置く(2026-12-30)。
+
+    同じ地方の回と、地方をまたいでも会場が NEAR_KM 以内の回(下関と北九州、熱海と小田原)から選ぶ。
+    並びは日程の近さと会場の近さで決め、20km の差を1日の差とみなす(2026-12-31)。
 
     それまでは頁の下のほう(スマホで約3,300px)に文字だけの一覧で置いていた。検索から来る人の
     65%がこの頁に着き、読むのは14〜30秒なので、ほとんどの人の目に入っていなかった。
@@ -1074,16 +1026,31 @@ def make_nearby_events(ev, ctx):
     upcoming = bool(me[1]) and me[1] >= today and not sitelib.is_cancelled(ev)
     base = me if upcoming else (today, today)
 
+    here = sitelib.geo_of(ev)
+
+    def far(e):
+        there = sitelib.geo_of(e) if here else {}
+        if there:
+            return sitelib.km_between(here, there)
+        return 40 if e.get('prefecture') == pref else 120 if e.get('region') == region else 400
+
     def rank(e):
-        return (_span_gap(base, sitelib.event_span(e)), e.get('prefecture') != pref, list_sort_key(e, today))
-    area = sorted((e for e in pool if e.get('region') == region), key=rank)
+        return (_span_gap(base, sitelib.event_span(e)) + far(e) / 20, list_sort_key(e, today))
+    area = sorted((e for e in pool if e.get('region') == region or far(e) <= NEAR_KM), key=rank)
+    if any(e.get('region') != region for e in area[:RAIL_MAX]):
+        # 「近く」と書くなら、同じ地方でも遠い回(甲府から新潟)は並べない
+        close = [e for e in area if far(e) <= CLOSE_KM]
+        area = close if len(close) >= 3 else [e for e in area if e.get('region') == region]
     picks = area[:RAIL_MAX]
     near = [e for e in picks if _span_gap(base, sitelib.event_span(e)) <= RAIL_NEAR_DAYS]
     rt = sitelib.REGION_TITLE.get(region, region)
     if upcoming and len(near) >= 4:
-        picks, title = near, f'同じ時期に{rt}で開かれるイベント'
+        picks = near
+        title = '同じ時期に%sで開かれるイベント'
     elif len(picks) >= 2:
-        title = f'{rt}でこれから開かれるイベント'
+        title = '%sでこれから開かれるイベント'
+    if len(picks) >= 2:
+        title %= rt if all(e.get('region') == region for e in picks) else '近く'
     else:
         picks = sorted(pool, key=rank)[:RAIL_MAX]
         title = '同じ時期に全国で開かれるイベント' if upcoming else 'これから開かれるイベント'
@@ -1263,8 +1230,7 @@ def main():
     # 主催の頁がある主催(2件以上)。回の頁の「主催」の行から渡す
     ORGANIZER_PAGES.clear()
     ORGANIZER_PAGES.update(sitelib.organizer_pages(events))
-    VENUE_ADDRESS.clear()
-    VENUE_ADDRESS.update(venue_addresses(events))
+    sitelib.load_venue_addresses(events)
 
     # Filter if slug specified
     if args.slug:
