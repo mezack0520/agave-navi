@@ -1,5 +1,5 @@
 {
-  "total": 1118,
+  "total": 1115,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -101,10 +101,8 @@
     },
     "series_organizer_ig_missing": {
       "title": "同じシリーズの他の回に主催のIGがあるのに、この回だけ organizerIg が無い(主催の頁から漏れる)",
-      "count": 1,
-      "items": [
-        "bingo-botanical-base-vol1-fukuyama-2026-07 (2026-07-12): 同じシリーズの回は @bingo_botanical_base_official"
-      ],
+      "count": 0,
+      "items": [],
       "note": "organizerIg にシリーズの handle を入れ、updatedAt を今日にする",
       "severity": "info"
     },
@@ -226,7 +224,7 @@
     },
     "upcoming_with_image": {
       "title": "開催予定でimageUrlがある",
-      "count": 124,
+      "count": 129,
       "items": [
         "284-niwashi-shinshun-hatsuuri-sanjo-2027-01",
         "agave-meeting-2027-utsunomiya",
@@ -274,7 +272,7 @@
     },
     "events_with_image": {
       "title": "imageUrlがある全イベント",
-      "count": 587,
+      "count": 592,
       "items": [
         "284-niwashi-shinshun-hatsuuri-sanjo-2027-01",
         "agabase-2nd-tomisato-2026-09",
@@ -322,7 +320,7 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 148,
+      "count": 143,
       "items": [
         "agave-traive-matsusaka-2027-02",
         "aichin-shokusai-hiroshima-2027-09",
@@ -360,10 +358,10 @@
         "jusai-utsunomiya-spring-2027-05",
         "king-plants-sunday-iwaki-izumi-2027-01",
         "kkt-taniku-fes-vol7-2027-03",
-        "konan-green-labo-hotei-2027-05",
         "last-bba-graphzero-kurashiki-2027-04",
         "lier-taniku-festival-aichi-2027-03",
-        "lier-taniku-festival-akita-2027-04"
+        "lier-taniku-festival-akita-2027-04",
+        "lier-taniku-festival-ehime-2027-05"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -405,10 +403,8 @@
     },
     "desc_span_mismatch": {
       "title": "説明文が書く会期の長さ・日と date〜dateEnd が食い違う(日付欄だけが書き換えられた疑い)",
-      "count": 1,
-      "items": [
-        "tochitani-taniku-hanbaikai-fkd-utsunomiya-2027-01: 説明文「…5日間の催事 PREM…」は5日 / 会期 2027-01-11〜2027-01-11 は1日"
-      ],
+      "count": 0,
+      "items": [],
       "note": "出典の告知で会期を確かめ、日付欄(date / dateEnd / dateDisplay)か説明文を直す。daily の date verification が書いた日付なら、git log -G で書き換えたコミットを引いて元の値と比べる。会場ごとに分けた回は同じ organizerIg を入れれば合わせて数える",
       "severity": "urgent"
     },
@@ -843,7 +839,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 5 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 3 件を見た",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -916,10 +912,8 @@
     },
     "venue_slug_romaji_candidates": {
       "title": "掲載3件以上でURLがハッシュのままの会場",
-      "count": 1,
-      "items": [
-        "ジョイフル本田千葉ニュータウン店(3件) → /venue/v-8408efbd/"
-      ],
+      "count": 0,
+      "items": [],
       "note": "sitelib._VENUE_ROMAJI_RAW にローマ字を足す。旧slugは必ず _VENUE_REDIRECTS_RAW に残す(URLが変わるため)",
       "severity": "urgent"
     },
@@ -1096,20 +1090,18 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 148,
+      "count": 143,
       "items": [
         "2026-12-27 yabuki-kokotto-taniku-ten-2026-12",
         "2027-01-02 yamashiro-aisenen-shinshun-2027-01",
         "2027-01-03 district-a-jingumae-hatsuuri-2027-01",
         "2027-01-03 ozman-shinshun-hatsuuri-bikaku-kaitai-2027-01",
-        "2027-01-03 rainbow-plants-pre-open-hatsuuri-sendai-2027-01",
         "2027-01-08 lier-taniku-festival-hyuga-2027-01",
         "2027-01-09 iimono-revolution-26winter-2nd-chikushino-2027-01",
         "2027-01-09 lier-taniku-festival-tamana-2027-01",
         "2027-01-10 lier-taniku-festival-nagasaki-2027-01",
         "2027-01-10 tanitopia-daiisshou-fukaya-2027-01",
         "2027-01-11 lier-taniku-festival-kitakyushu-2027-01",
-        "2027-01-11 tochitani-taniku-hanbaikai-fkd-utsunomiya-2027-01",
         "2027-01-16 king-plants-sunday-iwaki-izumi-2027-01",
         "2027-01-16 owl-workspace-create-plants-popup-hatsukaichi-2027-01",
         "2027-01-17 taniku-viva-marche-1st-honjo-2027-01",
@@ -1137,7 +1129,9 @@
         "2027-02-21 asamiya-tanikusai-2027-02",
         "2027-02-21 lier-taniku-festival-kurashiki-2027-02",
         "2027-02-21 tubu-messe-garden-messe-hachioji-2027-02",
-        "2027-02-22 lier-taniku-festival-hiroshima-2027-02"
+        "2027-02-22 lier-taniku-festival-hiroshima-2027-02",
+        "2027-02-23 lier-taniku-festival-munakata-2027-02",
+        "2027-02-27 akashi-park-fuyu-taniku-marche-2027-02"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
