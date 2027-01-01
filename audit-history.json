@@ -2,30 +2,6 @@
  "_note": "監査結果の推移。scripts/audit.py が追記する。直近90件のみ保持。改善/悪化の判断に使う。",
  "runs": [
   {
-   "date": "2026-10-04",
-   "urgent": {
-    "cancel_watch_undecodable": 1
-   },
-   "info": {
-    "short_descriptions": 1,
-    "coverage_gaps": 1,
-    "cancel_suspects": 4,
-    "cross_script_duplicate": 3
-   },
-   "metric": {
-    "thin_past_with_source": 33,
-    "thin_archived": 48,
-    "upcoming_with_image": 120,
-    "events_with_image": 228,
-    "upcoming_no_image": 73,
-    "ongoing_events": 18,
-    "workflow_secrets": 6,
-    "eyecatch_backlog": 73
-   },
-   "events": 536,
-   "upcoming": 193
-  },
-  {
    "date": "2026-10-05",
    "urgent": {},
    "info": {
@@ -1970,7 +1946,32 @@
    },
    "events": 1078,
    "upcoming": 261
+  },
+  {
+   "date": "2027-01-02",
+   "urgent": {
+    "rejected_revisit_due": 1
+   },
+   "info": {
+    "coverage_gaps": 5,
+    "organizer_unlisted_dates": 12
+   },
+   "metric": {
+    "thin_past_with_source": 32,
+    "thin_archived": 49,
+    "upcoming_with_image": 124,
+    "events_with_image": 587,
+    "upcoming_no_image": 136,
+    "ongoing_events": 11,
+    "workflow_secrets": 7,
+    "coverage_hidden_by_match": 8,
+    "eyecatch_backlog": 136
+   },
+   "events": 1078,
+   "upcoming": 260
   }
  ],
- "since": {}
+ "since": {
+  "rejected_revisit_due": "2027-01-02T06:39:59+09:00"
+ }
 }

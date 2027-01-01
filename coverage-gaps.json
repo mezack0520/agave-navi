@@ -1,10 +1,10 @@
 {
   "_note": "他所のアグリゲータに出ていて当サイトに無いイベントの候補。scripts/coverage-sweep.py が毎日書き出す。一次情報で裏取りして、掲載するか rejected-events.json に落とす。errors が空でないときは巡回そのものが失敗しているので、gaps が0件でも「取りこぼしなし」とは言えない。",
-  "sweptOn": "2027-01-01",
+  "sweptOn": "2027-01-02",
   "sweptSources": {
     "leafla": {
       "ok": true,
-      "fetched": 45,
+      "fetched": 44,
       "unit": "day"
     },
     "nextmeet": {
@@ -30,35 +30,101 @@
   },
   "daysAhead": 45,
   "stats": {
-    "fetched": 45,
-    "candidates": 926,
-    "in_scope": 310,
-    "covered": 177,
-    "known_rejected": 133,
+    "fetched": 44,
+    "candidates": 879,
+    "in_scope": 315,
+    "covered": 173,
+    "known_rejected": 131,
     "truncated_resolved": 0,
-    "truncated_unresolved": 8,
-    "leafla_described": 413,
+    "truncated_unresolved": 7,
+    "day_page_missing": 1,
+    "leafla_described": 406,
     "fetched_nextmeet": 6,
     "fetched_matome": 1,
     "fetched_organizer_index": 5,
     "fetched_pukubook": 13,
-    "in_scope_leafla": 190,
-    "truncated_unresolved_hits": 360,
+    "in_scope_leafla": 195,
+    "truncated_unresolved_hits": 308,
     "in_scope_nextmeet": 108,
     "in_scope_organizer-index": 1,
     "in_scope_pukubook": 11,
-    "gaps_raw": 0
+    "gaps_raw": 11
   },
   "errors": [],
   "truncatedUnresolved": [
-    "追加 フィンガーライム試食会を開催！プチプチ食感の果...",
     "追加 tsumuguがHOUSEPLANTSUMME...",
-    "追加 ダリアガーデンマーケット2026が川西ダリヤ園...",
-    "追加 近江庭園サロンで山野草寄せ植えワークショップを...",
+    "追加 フィンガーライム試食会を開催！プチプチ食感の果...",
     "追加 青山フラワーマーケット大井町トラックス店で盆栽...",
-    "01/01 追加 名古屋サボテンクラブ2027年新年総会をカネヨ...",
-    "NEW 01月01日追加 名古屋サボテンクラブ2027年新年総会をカネヨシプレイスで開催、新春大品評会や初競りも実施予定 名古屋サボテンクラブは2027年1月17日（日）、愛知県みよし市三好町大慈山1-1のカネヨシプレイス（みよし市勤労...",
-    "NEW 01月01日追加 G・LABO 新春イベント2027が甲府で開催予定、レアプランツくじや初売りセールと冬休みこども塾を実施 G・LABOは2027年1月3日より、山梨県のペット家族甲府店2階にあるG・LABO Shopで「G・LABO 新..."
+    "追加 近江庭園サロンで山野草寄せ植えワークショップを...",
+    "追加 ダリアガーデンマーケット2026が川西ダリヤ園...",
+    "01/01 追加 ファニープランツ 新年初売りセール開催 202...",
+    "NEW 01月02日追加 ファニープランツ 新年初売りセール開催 2027年1月3日から店内商品全品27％オフ 栃木県小山市のファニープランツで「ファニープランツ 新年初売りセール」が2027年1月3日（日）から1月12日（火..."
   ],
-  "gaps": []
+  "gaps": [
+    {
+      "date": "2027-01-02",
+      "lastSeen": "2027-01-04",
+      "days": 3,
+      "title": "新春限定 おみくじガチャ",
+      "source": "leafla",
+      "pref": "神奈川",
+      "place": "プロトリーフ ゆめが丘ソラトス店 / 神奈川県横浜市泉区ゆめが丘31番地ゆめが丘ソラトス11F",
+      "span": [
+        "2027-01-02",
+        "2027-01-03",
+        "2027-01-04"
+      ],
+      "org": "protoleaf.shop_yumegaoka"
+    },
+    {
+      "date": "2027-01-03",
+      "lastSeen": "2027-01-11",
+      "days": 5,
+      "title": "Ducks (plants.) 初売り 2027",
+      "source": "leafla",
+      "pref": "東京",
+      "place": "Ducks / 東京都世田谷区梅丘1-16-5 1F",
+      "span": [
+        "2027-01-03",
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-01-07",
+        "2027-01-08",
+        "2027-01-09",
+        "2027-01-10",
+        "2027-01-11"
+      ],
+      "org": "ducks_plants"
+    },
+    {
+      "date": "2027-01-03",
+      "title": "花屋の射的",
+      "source": "leafla",
+      "pref": "静岡",
+      "place": "APPLE SEED FLOWERS 店頭 / 静岡県沼津市大岡1109-3",
+      "span": [
+        "2027-01-03"
+      ],
+      "org": "apple_seed_flowers"
+    },
+    {
+      "date": "2027-01-10",
+      "title": "土佐室戸サボテンクラブ 総会＆第一回例会（2027年1月）",
+      "source": "nextmeet",
+      "pref": "高知",
+      "place": "南国市地域交流センター MIARE!(みあーれ) / 高知県南国市大そね甲2117番地"
+    },
+    {
+      "date": "2027-01-17",
+      "title": "名古屋サボテンクラブ2027年新年総会",
+      "source": "leafla",
+      "pref": "愛知",
+      "place": "カネヨシプレイス / 愛知県みよし市三好町大慈山1-1",
+      "span": [
+        "2027-01-17"
+      ],
+      "org": "nagoya_saboten"
+    }
+  ]
 }
