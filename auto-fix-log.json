@@ -2,69 +2,6 @@
  "_note": "日次メールの項目を朝のタスクが直した記録。scripts/log-fix.py が書き、build-health-mail.py が未送信分を「今日直したもの」に出して mailedOn を付ける",
  "items": [
   {
-   "on": "2026-12-02",
-   "task": "agave-event-update",
-   "kind": "time_vs_organizer_post",
-   "target": "the-taniku-expo-osanbashi-2026-12",
-   "action": "fixed",
-   "detail": "主催 @lier_succulent DgJYbbpAeaY の予定表の 12:00〜16:00 を time に入れ、sourceUrl を同投稿に替えた",
-   "mailedOn": "2026-12-02"
-  },
-  {
-   "on": "2026-12-02",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "COMINICAL (2026-12-05)",
-   "action": "listed",
-   "detail": "主催 @fatday_218 DfgVIoTAYCn で裏取り",
-   "mailedOn": "2026-12-02"
-  },
-  {
-   "on": "2026-12-02",
-   "task": "agave-event-update",
-   "kind": "rejected_revisit_due",
-   "target": "agave-coffee-junkmen-goudou-2026-12",
-   "action": "listed",
-   "detail": "所在地(群馬県藤岡市)が判明済み、名称がアガベを掲げ主催 @tante_tano_ DgZ4xOtE2L2 も中身はアガベ中心 → undisclosedBreakdown.include で掲載",
-   "mailedOn": "2026-12-02"
-  },
-  {
-   "on": "2026-12-02",
-   "task": "agave-event-update",
-   "kind": "organizer_unlisted_dates",
-   "target": "BOTANICAL in ガーデンプラザ華 (2026-12-12)",
-   "action": "listed",
-   "detail": "@king.plants.slugger DgUhOtFyrI0 の次回告知から主催 @botanical.king.plants DgXLrt_k4tv で裏取り",
-   "mailedOn": "2026-12-02"
-  },
-  {
-   "on": "2026-12-02",
-   "task": "agave-event-update",
-   "kind": "organizer_unlisted_dates",
-   "target": "HACHIAWASE FES (2027-01-17)",
-   "action": "listed",
-   "detail": "主催 @temo2929 DgYsRctTRoS。グリーン5/11組で compositeEvents の3割を満たす",
-   "mailedOn": "2026-12-02"
-  },
-  {
-   "on": "2026-12-02",
-   "task": "agave-event-update",
-   "kind": "coverage_gaps",
-   "target": "Plant Freaks in オリナス錦糸町 (2026-12-19)",
-   "action": "listed",
-   "detail": "Google 検索で発見、主催 @plant_fks DgYsYUTSW3A で裏取り",
-   "mailedOn": "2026-12-02"
-  },
-  {
-   "on": "2026-12-02",
-   "task": "event-monitor",
-   "kind": "venue_key_split",
-   "target": "plant-freaks-olinas-2026-12",
-   "action": "fixed",
-   "detail": "location の区画(2F/3F連絡通路)を外し、既存4回と同じ「オリナス錦糸町」に揃えた。取り込み(merge-new-events.py)で同じ形を自動で揃えるようにした",
-   "mailedOn": "2026-12-02"
-  },
-  {
    "on": "2026-12-03",
    "task": "agave-event-update",
    "kind": "rejected_revisit_due",
@@ -1971,6 +1908,54 @@
    "action": "fixed",
    "detail": "主催 @lilwalilwa DhmJAgtGbxK で 10:00〜16:00 に直し、駐車場の案内も足した",
    "mailedOn": "2027-01-01"
+  },
+  {
+   "on": "2027-01-02",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "新春限定 おみくじガチャ (2027-01-02)",
+   "action": "rejected",
+   "detail": "値引きと景品だけの店頭企画"
+  },
+  {
+   "on": "2027-01-02",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "Ducks (plants.) 初売り 2027 (2027-01-03)",
+   "action": "rejected",
+   "detail": "お年玉くじだけの初売り"
+  },
+  {
+   "on": "2027-01-02",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "花屋の射的 (2027-01-03)",
+   "action": "rejected",
+   "detail": "生花店の店頭企画"
+  },
+  {
+   "on": "2027-01-02",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "土佐室戸サボテンクラブ 総会＆第一回例会 (2027-01-10)",
+   "action": "rejected",
+   "detail": "会員の総会"
+  },
+  {
+   "on": "2027-01-02",
+   "task": "agave-event-update",
+   "kind": "coverage_gaps",
+   "target": "名古屋サボテンクラブ2027年新年総会 (2027-01-17)",
+   "action": "rejected",
+   "detail": "会員の総会"
+  },
+  {
+   "on": "2027-01-02",
+   "task": "agave-event-update",
+   "kind": "rejected_revisit_due",
+   "target": "浦部陽向園 西宮阪急イベント (2027-01-12)",
+   "action": "reviewed",
+   "detail": "@yokoen_tk DhonWf2zJhr を読んだ。催しの名前と主催が出ていないので保留を続ける"
   }
  ]
 }

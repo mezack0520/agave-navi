@@ -3630,16 +3630,6 @@
    "revisitedOn": "2026-12-27"
   },
   {
-   "key": "tokimeki-marche-2027-03",
-   "name": "多肉と雑貨のときめきマルシェ (2027-03-14 会場・県未発表)",
-   "reasonType": "undisclosed",
-   "revisit": true,
-   "eventDate": "2027-03-14",
-   "decided": "2026-11-29",
-   "reason": "主催 @tokimeki_marche(魔女のココロ)が古代蓮の里の回の御礼 DgPaqGah100 に『次回→2027.3.14』とだけ書いた。会場も県も出ていない。シリーズは埼玉(古代蓮の里)と群馬(県庁前)の2会場で、県を推測で決められないので tbd でも載せられない。会場か県が出たら掲載する(pending-judgments に規則案) / 2026-12-27 再評価: @tokimeki_marche の最新は 11/27 の御礼(DgPaqGah100)のままで、会場も県も出ていない。継続",
-   "revisitedOn": "2026-12-27"
-  },
-  {
    "key": "agave-suki-no-tsudoi-kasugai",
    "name": "アガベ好きの集い (アメリカン ザッカ ウェルカム・愛知県春日井市)",
    "aliases": [
@@ -5177,8 +5167,8 @@
    "eventDate": "2027-01-12",
    "eventDateEnd": "2027-01-19",
    "decided": "2026-12-29",
-   "revisitedOn": "2026-12-29",
-   "reason": "@yokoen_tk DhM7DDwk_It の出店情報だけで、催しの名前と主催が分からない。告知の「1/12(水)」は暦では火曜で会期も確定しない。浦部陽向園は盆栽とサボテン・多肉を扱う店で、1店だけの区画か上位の催事かも読めない(vendorBoothInHostEvent)。西宮阪急か同園の告知が出たら判断する"
+   "revisitedOn": "2027-01-02",
+   "reason": "@yokoen_tk DhM7DDwk_It の出店情報だけで、催しの名前と主催が分からない。告知の「1/12(水)」は暦では火曜で会期も確定しない。浦部陽向園は盆栽とサボテン・多肉を扱う店で、1店だけの区画か上位の催事かも読めない(vendorBoothInHostEvent)。西宮阪急か同園の告知が出たら判断する / 2027-01-02 再評価: @yokoen_tk DhonWf2zJhr でも『西宮阪急イベント』『1/12(水)〜19(火)』のまま。催しの名前と主催、会期の初日の曜日が合わない点は変わらない。継続"
   },
   {
    "key": "natur-hatsuuri-hirokawa-2027-01",
@@ -5461,6 +5451,244 @@
    "eventDate": "2027-04-11",
    "decided": "2027-01-01",
    "reason": "clubShowNoSale / closedGatherings。NextMeet の要約で、信州サボテンクラブの競りの交換会。だれでも参加できるが参加費1,500円(弁当付き)が要る。日本サボテン狂人会や群馬第4交換会と同じ切り方"
+  },
+  {
+   "key": "protoleaf-yumegaoka-omikuji-gacha-2027-01",
+   "name": "プロトリーフ ゆめが丘ソラトス店 新春限定 おみくじガチャ (2027-01-02〜04 神奈川県横浜市泉区)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-02",
+   "eventDateEnd": "2027-01-04",
+   "aliases": [
+    "新春限定 おみくじガチャ"
+   ],
+   "decided": "2027-01-02",
+   "reason": "storeSale.priceAndPrizeOnly。主催 @protoleaf.shop_yumegaoka DhnHg0LObLp。税込3,000円以上の会計で引くガチャだけで、外部の出店者も新着株の放出も無い"
+  },
+  {
+   "key": "ducks-plants-hatsuuri-2027-01",
+   "name": "Ducks (plants.) 初売り 2027 (2027-01-03〜11 東京都世田谷区)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-03",
+   "eventDateEnd": "2027-01-11",
+   "aliases": [
+    "Ducks (plants.) 初売り 2027"
+   ],
+   "decided": "2027-01-02",
+   "reason": "storeSale.priceAndPrizeOnly。主催 @ducks_plants Dhou5GswGlo の中身は5,000円以上の会計で引くお年玉くじだけ"
+  },
+  {
+   "key": "apple-seed-flowers-shateki-2027-01",
+   "name": "花屋の射的 (2027-01-03 APPLE SEED FLOWERS 店頭・静岡県沼津市)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-03",
+   "decided": "2027-01-02",
+   "reason": "outOfScopeGenres(生花店)と storeSale.priceAndPrizeOnly。LEAFLA topics8571(主催 @apple_seed_flowers)。射的の景品に植物が並ぶだけの店頭企画"
+  },
+  {
+   "key": "tosa-muroto-cactus-club-soukai-2027-01",
+   "name": "土佐室戸サボテンクラブ 総会＆第一回例会 (2027-01-10 南国市地域交流センター・高知県南国市)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-10",
+   "aliases": [
+    "土佐室戸サボテンクラブ 総会＆第一回例会（2027年1月）"
+   ],
+   "decided": "2027-01-02",
+   "reason": "closedGatherings。NextMeet に出た会員の総会と例会。一般向けの展示会(2026-04 の第八回展示会)は掲載している。ほかの愛好会の総会と同じ切り方"
+  },
+  {
+   "key": "nagoya-saboten-soukai-2027-01",
+   "name": "名古屋サボテンクラブ 2027年新年総会 (2027-01-17 カネヨシプレイス・愛知県みよし市)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-17",
+   "aliases": [
+    "名古屋サボテンクラブ2027年新年総会"
+   ],
+   "decided": "2027-01-02",
+   "reason": "closedGatherings。主催 @nagoya_saboten DhoyLfxSgmq は『会員のみなさまへご案内』で、総会・品評会・競りの会。参加には年会費3,000円が要る"
+  },
+  {
+   "key": "funny-plants-hatsuuri-2027-01",
+   "name": "ファニープランツ 新年初売りセール (2027-01-03〜12 栃木県小山市)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-03",
+   "eventDateEnd": "2027-01-12",
+   "decided": "2027-01-02",
+   "reason": "storeSale.exclude。LEAFLA の一覧に出た、店内商品27%オフの値引きだけの初売り"
+  },
+  {
+   "key": "rolypoly-hatsuuri-2027-01",
+   "name": "RolyPoly 新年初売り販売会 (2027-01-04 会場の記載なし)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-04",
+   "decided": "2027-01-02",
+   "reason": "主催 @rolypoly_o0 DheQPKlkcUQ。1/2 の予定を 1/4 に変えた告知(Dhji23dBFLu)まで読んだが会場も県も書いていない。venueUnannounced.prefectureUnknown / onlineOnly と同じく載せない"
+  },
+  {
+   "key": "aim-craft-garden-hatsuuri-2027-01",
+   "name": "AIM CRAFT GARDEN 新春初売り (2027-01 〜11)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-02",
+   "eventDateEnd": "2027-01-11",
+   "decided": "2027-01-02",
+   "reason": "storeSale.priceAndPrizeOnly。主催 @aim.craftgarden DhpgB_lSSLY の中身は全品20%OFF・福袋・お年玉くじの3つ"
+  },
+  {
+   "key": "the-garden-kohoku-hachibana-seri-2027-01",
+   "name": "ザ・ガーデン港北ニュータウン店 新春お買い得鉢花競り市 (2027-01-10 神奈川県横浜市都筑区)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-10",
+   "decided": "2027-01-02",
+   "reason": "outOfScopeGenres(鉢花)と storeSale.exclude。主催 @thegarden_kouhoku.nt DhnTClfmeWf。鉢花を競りで安く売る店の企画"
+  },
+  {
+   "key": "shokufes-joyfulhonda-moriya-2027-02",
+   "name": "植フェス（ジョイフル本田 守谷店） (2027-02-27〜28 茨城県守谷市)",
+   "reasonType": "policy",
+   "revisit": true,
+   "eventDate": "2027-02-27",
+   "eventDateEnd": "2027-02-28",
+   "revisitedOn": "2027-01-02",
+   "decided": "2027-01-02",
+   "reason": "outOfScopeGenres。主催 @gardencenter_joyfulhonda DhhmRR0Mnvp のテーマは『香りと実り』。出店者の一覧に対象の植物の店が並べば見直す"
+  },
+  {
+   "key": "shokufes-joyfulhonda-mizuho-2027-04",
+   "name": "植フェス（ジョイフル本田 瑞穂店） (2027-04-03〜04 東京都西多摩郡瑞穂町)",
+   "reasonType": "undisclosed",
+   "revisit": true,
+   "eventDate": "2027-04-03",
+   "eventDateEnd": "2027-04-04",
+   "revisitedOn": "2027-01-02",
+   "decided": "2027-01-02",
+   "reason": "主催 @gardencenter_joyfulhonda DhhmRR0Mnvp のテーマは『インドアプランツ大集合！』で、出店者は未発表。観葉植物の店が中心なら rareAroids の見送り側。2026-09 の回は Jolie Nursery などアロイドとビカクシダの専門店が出て掲載した。出店者が出たら判断する"
+  },
+  {
+   "key": "shokufes-joyfulhonda-chiba-tomato-2027-04",
+   "name": "植フェス トマト苗の食べ比べ（ジョイフル本田 千葉ニュータウン店） (2027-04-17〜18 千葉県印西市)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-04-17",
+   "eventDateEnd": "2027-04-18",
+   "decided": "2027-01-02",
+   "reason": "outOfScopeGenres。主催 @gardencenter_joyfulhonda DhhmRR0Mnvp のテーマがトマト苗。4月中下旬の新田店のテーマはバラで、同じく対象外"
+  },
+  {
+   "key": "nagoriba-yamaguchi-2027-04",
+   "name": "ナゴリバ (2027-04-03 山口県・会場未発表)",
+   "reasonType": "unverified",
+   "revisit": true,
+   "eventDate": "2027-04-03",
+   "revisitedOn": "2027-01-02",
+   "decided": "2027-01-02",
+   "reason": "vendorAnnouncementsOnly。出店者 @koron_shop DhZNosEzz_h と @tani.labo の出店予定だけに出る。主催 @nagomitaniku の最新の投稿と1月の予定(DhoZhEXkwD0)に 4/3 の回は無い"
+  },
+  {
+   "key": "no-marche-okayama-2027-04",
+   "name": "多肉と雑貨 農マルシェ 第9回 (2027-04-11 岡山県)",
+   "reasonType": "unverified",
+   "revisit": true,
+   "eventDate": "2027-04-11",
+   "revisitedOn": "2027-01-02",
+   "decided": "2027-01-02",
+   "reason": "vendorAnnouncementsOnly。出店者 @tani.labo の2027年の出店予定に『4/11 農マルシェ(岡山)』とだけ出る。主催 @nagomitaniku の告知は無い"
+  },
+  {
+   "key": "setagaya-boroichi-2027-01",
+   "name": "世田谷のボロ市 (2027-01-15〜16 東京都世田谷区)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-15",
+   "eventDateEnd": "2027-01-16",
+   "aliases": [
+    "世田谷のボロ市"
+   ],
+   "decided": "2027-01-02",
+   "reason": "compositeEvents。LEAFLA topics8599。植物が主題ではない露店の市で、多肉植物は出店者の REONA Succulents として出る(vendorBoothInHostEvent)"
+  },
+  {
+   "key": "setouchi-link-park-4th-2027-01",
+   "name": "第4回 SETOUCHI LINK PARK (2027-01-09〜11 福山ビッグローズ・広島県福山市)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-09",
+   "eventDateEnd": "2027-01-11",
+   "decided": "2027-01-02",
+   "reason": "compositeEvents。主催 @setouchi_link_park DggXicAEv_d。暮らしの店を集めた総合の催しで、多肉植物は多肉堂(@holiyumi)の1店"
+  },
+  {
+   "key": "g-labo-shinshun-kofu-2027-01",
+   "name": "G・LABO 新春イベント2027 (2027-01-03〜 山梨県甲府市)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-03",
+   "decided": "2027-01-02",
+   "reason": "storeSale.priceAndPrizeOnly。LEAFLA topics8566。見出しの中身はレアプランツくじと初売りセール、冬休みの子どもの教室"
+  },
+  {
+   "key": "botalife-hatsuuri-2027-01",
+   "name": "ボタらいふ 初売りSALE (2027-01-02〜11 静岡県焼津市)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-02",
+   "eventDateEnd": "2027-01-11",
+   "decided": "2027-01-02",
+   "reason": "storeSale.priceAndPrizeOnly。主催 @botalife_pachy DhkNE_Xozgm の中身は20%OFF の継続・福袋・アガベくじ"
+  },
+  {
+   "key": "mode-meets-outdoor-hankyu-2027-01",
+   "name": "MODE MEETS OUTDOOR by MOZAMBIQUE (2027-01-06〜12 阪急うめだ本店・大阪府大阪市)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-06",
+   "eventDateEnd": "2027-01-12",
+   "decided": "2027-01-02",
+   "reason": "plantCentric。@hankyu_greenage DhjlTO8oyjM。服とアウトドア用品のポップアップ"
+  },
+  {
+   "key": "robin-garden-free-lesson-2027-01",
+   "name": "ロビンガーデン ギャザリング&寄せ植えのフリーレッスン (2027-01-27 京都府長岡京市)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-27",
+   "decided": "2027-01-02",
+   "reason": "workshopOnly。主催 @robingarden02 DhmIp5hmL0j。予約制の寄せ植え教室"
+  },
+  {
+   "key": "sprout-wagon-sale-2027-01",
+   "name": "SPROUT 新春ワゴンSALE (2027-01-02)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-02",
+   "decided": "2027-01-02",
+   "reason": "storeSale.exclude。主催 @sprout_2010817 DhebiN8AcaV。ガーデン雑貨の値引き"
+  },
+  {
+   "key": "supervivahome-saikoro-2027-01",
+   "name": "スーパービバホーム サイコロチャレンジ (2027-01-02〜04)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-02",
+   "eventDateEnd": "2027-01-04",
+   "decided": "2027-01-02",
+   "reason": "storeSale.priceAndPrizeOnly。主催 @supervivahome_garden Dhh8FNzz67D。サイコロの目で園芸用品などが当たる店頭企画"
+  },
+  {
+   "key": "tokue-green-plants-hatsuuri-2027-01",
+   "name": "TOKUE GREEN PLANTS 初売り (2027-01-03)",
+   "reasonType": "policy",
+   "revisit": false,
+   "eventDate": "2027-01-03",
+   "decided": "2027-01-02",
+   "reason": "storeSale.priceAndPrizeOnly。主催 @tokue_green_plants DhnE6ZzHwSj。自分で選べる福袋チケットの販売"
   }
  ],
  "_reasonTypes": {
@@ -5470,6 +5698,6 @@
   "cancelled": "主催者の一次情報で中止・休会が確認できた回。アグリゲータが掲載を続けていても再提案しない",
   "optout": "主催が掲載の取り下げを求めた(listing-policy.organizerOptOut)。主催の回をすべて載せない。再提案しない"
  },
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "_note": "1件の形: {key, name, decided, reason, reasonType, revisit?, eventDate?, revisitedOn?}。eventDate は開催日(名称に書いてある回だけ。日付未確定が見送り理由の回は空でよい)。revisit=true は「一次情報が出たら再評価する」保留。再評価したら revisitedOn に実行日を書く。監査の rejected_revisit_expired が eventDate を過ぎた保留を、rejected_revisit_stale が最終評価から30日以上動いていない保留を拾う。reasonType は _reasonTypes の語彙だけを使う(監査 rejected_reason_vocab)。seriesWide=true は、同じ型で回を重ねるシリーズを1件で見送る印。日付で絞らず、名前(末尾の括弧は除く)か aliases がそのまま出た告知に当たる。名前だけでは広いときは aliases に「店の名 + 型」と書く(両方が出るときだけ当たる。sitelib.series_rejected)。"
 }
