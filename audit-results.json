@@ -1,5 +1,5 @@
 {
-  "total": 1073,
+  "total": 1082,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -33,7 +33,7 @@
       "title": "同じ主催の回で主催名の表記が割れている(記号・空白・括弧の併記)",
       "count": 0,
       "items": [],
-      "note": "主催の告知の表記に揃える。主催の頁(/organizer/<handle>/)の題名は最多の表記を採るため、割れていると題名が回の追加で入れ替わり、回の頁の主催欄も揃わない",
+      "note": "主催の告知か最新の回の表記に揃え、直した回の updatedAt を今日にする。主催の頁(/organizer/<handle>/)の題名は最多の表記を採るため、割れていると題名が回の追加で入れ替わり、回の頁の主催欄も揃わない",
       "severity": "urgent"
     },
     "orphan_detail_pages": {
@@ -510,7 +510,7 @@
       "title": "詳細未定(tbd)のまま開催10日前を切り、7日以上見ていない",
       "count": 0,
       "items": [],
-      "note": "主催の最新の告知で会場と時刻を確かめて埋め、eventStatus を外す。出ていなければ log-fix.py --kind tbd_start_near --target <slug> --action reviewed で見たことを残す",
+      "note": "主催の最新の告知で会場と時刻を確かめて埋め、eventStatus を外して updatedAt を今日にする。出ていなければ log-fix.py --kind tbd_start_near --target <slug> --action reviewed で見たことを残す",
       "severity": "urgent"
     },
     "tbd_newer_notice": {
@@ -531,7 +531,7 @@
       "title": "終わった回に「未定」などの仮置きの値が残っている(頁に「これから決まる」と出る)",
       "count": 0,
       "items": [],
-      "note": "未定は「これから決まる」の意味で、終わった回には当てはまらない。主催の告知(出典)に実際の値があれば入れ、無ければキーごと消す(値の無い項目と同じ扱い)",
+      "note": "未定は「これから決まる」の意味で、終わった回には当てはまらない。主催の告知(出典)に実際の値があれば入れ、無ければキーごと消す(値の無い項目と同じ扱い)。会場は表示側が「記録なし」に落とすので、ここでは見ない",
       "severity": "urgent"
     },
     "desc_scraped_junk": {
@@ -766,10 +766,17 @@
       "severity": "urgent"
     },
     "startup_doc_oversize": {
-      "title": "タスクが起動時に読む文書が上限を超えている",
+      "title": "タスクが読む文書が上限を超えている",
       "count": 0,
       "items": [],
-      "note": "プレイブック §4 の書き方に戻して縮める。コードや listing-policy に移した規則と古くなった行を消し、同じ話題の行は1つにまとめる。経緯は docs/history.md とコミットメッセージへ移す。listing-policy は判断の規則だけを残し、経緯の注記を縮める",
+      "note": "上限の80% まで縮めるか、話題で分けて docs/playbook/ に移す(プレイブック §4)。コードや listing-policy に移した規則と古くなった行を消し、同じ話題の行は1つにまとめ、経緯はコミットメッセージへ移す",
+      "severity": "urgent"
+    },
+    "playbook_index_broken": {
+      "title": "手順書の目次・ファイル・§ の参照が食い違っている",
+      "count": 0,
+      "items": [],
+      "note": "工程は docs/task-playbook.md §3 の表のファイルしか読まない。分けたり移したりしたら表と § の参照を直す",
       "severity": "urgent"
     },
     "orphan_outputs": {
@@ -832,7 +839,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 5 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た(親が手元に無い 1 件は判定していない)",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -1020,10 +1027,8 @@
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 1,
-      "items": [
-        "2027-06-06 まちの駅笠間宿 多肉祭（2027年6月）(掲載済み)"
-      ],
+      "count": 0,
+      "items": [],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
@@ -1031,7 +1036,7 @@
       "title": "他所に出ていて当サイトに無いイベント候補",
       "count": 0,
       "items": [],
-      "note": "一次情報で裏取りして、掲載するか rejected-events.json に落とす。見送ったものは rejected に入れれば翌日から候補に出なくなる",
+      "note": "主催の一次情報で裏取りする。載せる回は new-events.json、載せない回は rejected-events.json(listing-policy の規則どおり)。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
     "coverage_sweep_broken": {
@@ -1142,7 +1147,7 @@
       "title": "載せた回に中止・延期の兆候がある",
       "count": 0,
       "items": [],
-      "note": "一次情報を確認する。中止なら events.json の eventStatus を cancelled にして cancelledOn / cancelReason を入れる。**削除しない。**URLを消すと共有リンクを踏んだ人に何も伝わらないまま当日を迎える。兆候が空振りだったときは何もしなくてよい(翌日の署名が基準になる)",
+      "note": "投稿と公式頁を開いて確認する(プレイブック §3.8)。中止なら events.json の eventStatus を cancelled にして cancelledOn / cancelReason を入れる。**削除しない。**URLを消すと共有リンクを踏んだ人に何も伝わらないまま当日を迎える。空振りなら scripts/cancel-reviewed.json に判断を書く",
       "severity": "info"
     },
     "cancel_review_repeated": {
@@ -1233,7 +1238,7 @@
       "title": "主催者のInstagramに中止・延期の告知が出ている",
       "count": 0,
       "items": [],
-      "note": "投稿を開いて確認する。中止なら events.json の eventStatus を cancelled にして cancelledOn / cancelReason を入れる(削除しない)。空振りなら scripts/cancel-reviewed.json に判断を書けば黙る",
+      "note": "投稿と公式頁を開いて確認する(プレイブック §3.8)。中止なら events.json の eventStatus を cancelled にして cancelledOn / cancelReason を入れる(削除しない)。空振りなら scripts/cancel-reviewed.json に判断を書けば黙る",
       "severity": "urgent"
     },
     "organizer_cancel_tentative": {
@@ -1245,12 +1250,29 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 1,
+      "count": 11,
       "items": [
-        "@en_joy_unite_69 2027-03-13: あけましておめでとうございます🎍⛩️🌅🗻🦅🍆 en’joyです🤘🤠🎙️ 新年ですよ♪ 明けましたよ✨ ウキウキワクワク気 https://www.instagram.com/p/Dhnf-NYo6mB/"
+        "@bba_e.w 2027-04-24: あけましておめでとうございます🎍 昨年は沢山の方々にお世話になりました。 ありがとうございました🥰🙏 今年もよろしくお願 https://www.instagram.com/p/Dhorukqol3O/",
+        "@bears_palm 2027-01-11,2027-03-06: H&M GARDEN⁡さんで出店決定! ⁡⁡ ⁡🗓2027/3/6(土)⁡⁡🗓 🫐H&M GARDEN⁡🫐⁡ h.m_g https://www.instagram.com/reel/Dhjzd6UMpaA/",
+        "@bingo_botanical_base_official 2027-06-06: 【BINGO BOTANICAL BASE vol.2 開催決定】 \"2027.06.06 SUN\" 再び、備後に植物が https://www.instagram.com/reel/DhmTQrJCNHv/",
+        "@botalife_pachy 2027-01-02,2027-01-11: 【初売りSALEのお知らせ】 皆様、今年も一年大変お世話になりました🙇‍♂️ また初の試みでした年末イベント「植物忘年会 https://www.instagram.com/p/DhkNE_Xozgm/",
+        "@gardencenter_joyfulhonda 2027-02-27,2027-04-03,2027-04-17: ジョイフル本田ガーデンセンター 今年は、様々なテーマで、 9回の植フェスを開催することができました! ご参加いただいたお https://www.instagram.com/reel/DhhmRR0Mnvp/",
+        "@hankyu_greenage 2027-01-12: 【イベント予告】 MODE MEETS OUTDOOR by MOZAMBIQUE ◎1月6日(水)〜1月12日(火)  https://www.instagram.com/p/DhjlTO8oyjM/",
+        "@robingarden02 2027-01-27: 2027年 1月27日(水) ギャザリング&寄せ植えのフリーレッスンを開催します! 寒い冬もお家を華やかに彩る為に! 楽 https://www.instagram.com/p/DhmIp5hmL0j/",
+        "@sprout_2010817 2027-01-02: .⁡ ⁡🎍✨ 新春ワゴンSALE開催! ✨🎍 \\ ガーデン雑貨をお得にGET! / ガーデン雑貨を とってもお得な特別価 https://www.instagram.com/p/DhebiN8AcaV/",
+        "@supervivahome_garden 2027-01-02,2027-01-04: 🎍2027年、最初の運試し!🎲 「サイコロチャレンジ」開催のお知らせ✨ サイコロを1回振って、出た目に応じて素敵な園芸用 https://www.instagram.com/reel/Dhh8FNzz67D/",
+        "@thegarden_kouhoku.nt 2027-01-01,2027-01-02,2027-01-10: 〜❁初売り福袋&SALE&新春競り市のご案内✾〜 【the Garden ザ・ガーデン港北NT店】 2026年... 今 https://www.instagram.com/p/DhnTClfmeWf/",
+        "@tokue_green_plants 2027-01-03: 🎍祝️2027 TOKUE GREEN PLANTS初売り 祝️🎍 新年最初の植欲祭🎊🌵 🔥復活🔥 お得な「選べる福袋」 https://www.instagram.com/p/DhnE6ZzHwSj/"
       ],
-      "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら掲載し、出店告知なら何もしない",
+      "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら裏取りして掲載し、ワークショップ単独などは workshopOnly で見送る。主催の日程変更なら既存の回を直す(プレイブック §3.8)。出店告知なら何もしない",
       "severity": "info"
+    },
+    "series_rejection_broad": {
+      "title": "シリーズ全体の見送り(seriesWide)の名前が広すぎて、別の回まで落としている",
+      "count": 0,
+      "items": [],
+      "note": "別名を「店の名 + 型」の形にして狭める(rejected-events.json の _note)。掲載したシリーズなら見送りの記録を消す",
+      "severity": "urgent"
     },
     "organizer_unlisted_rejected_post": {
       "title": "見送り済みの投稿の日付が、主催の見張りの取りこぼし候補に残っている",
@@ -1298,7 +1320,7 @@
       "title": "主催が告知した日程変更が掲載に入っていない",
       "count": 0,
       "items": [],
-      "note": "投稿を開き、該当の回の date / dateEnd / dateDisplay / 説明文 / 出典を直して rescheduled にする(プレイブック §3.8)。載せていない催しの日程変更なら、投稿のショートコードを見送りの理由に書く",
+      "note": "投稿を開き、該当の回の date / dateEnd / dateDisplay / 説明文 / 出典を直して rescheduled にする(プレイブック §3.8)。旧日程のフライヤーは外す。載せていない催しの日程変更なら、投稿のショートコードを見送りの理由に書く",
       "severity": "urgent"
     },
     "time_vs_description": {
@@ -1319,7 +1341,7 @@
       "title": "アイキャッチ候補が採否待ち",
       "count": 0,
       "items": [],
-      "note": "staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
+      "note": "staging/eyecatch/<slug>.jpg を1枚ずつ Read で見て(プレイブック §3.7)、来場者向けの告知なら python3 scripts/apply-eyecatch.py --approve <slug>、違えば --reject \"<slug>=理由\"。迷ったら捨てる",
       "severity": "info"
     },
     "jsonld_invalid": {
@@ -1452,14 +1474,14 @@
       "title": "台帳に登録したが一度も自分で書いていないタスク",
       "count": 0,
       "items": [],
-      "note": "そのタスクのプロンプトに「起動直後に python3 scripts/record-run.py <taskId> を実行して push する」と「レポートを task-reports/<taskId>_<日付>.md に保存する」を入れる(プレイブック §1 の 5)。**docs/task-prompts.md を直して push し、PC 4750GE につながった会話から update_trigger で当てる**(プレイブック §1 の 7)。定期実行はプロンプトを書き換えない。**動いている処理には触らない。**この検査が言っているのは「記録していない」だけで、「動いていない」ではない。2026-09-15〜16 に agave-navi-eyecatch をそう誤診して2日使った。実際は毎日走って画像を取って push までしていて、記録の2手順だけが抜けていた。**動いているかどうかは成果物のコミットで見る**(例: git log --since=... -- images/events/)。**空の結果を「無い」と読まないこと。**そのとき使ったコマンドが壊れていただけ、ということがある(実際そうだった)。既知の真なケースで問い合わせ自体を検証してから結論にする",
+      "note": "そのタスクのプロンプトに「起動直後に python3 scripts/record-run.py <taskId> を実行して push する」と「レポートを task-reports/<taskId>_<日付>.md に保存する」を入れる(プレイブック §1 の 5)。**docs/task-prompts.md を直して push し、PC 4750GE につながった会話から update_trigger で当てる**(docs/playbook/chat-session.md)。定期実行はプロンプトを書き換えない。**動いている処理には触らない。**この検査が言っているのは「記録していない」だけで、「動いていない」ではない。2026-09-15〜16 に agave-navi-eyecatch をそう誤診して2日使った。実際は毎日走って画像を取って push までしていて、記録の2手順だけが抜けていた。**動いているかどうかは成果物のコミットで見る**(例: git log --since=... -- images/events/)。**空の結果を「無い」と読まないこと。**そのとき使ったコマンドが壊れていただけ、ということがある(実際そうだった)。既知の真なケースで問い合わせ自体を検証してから結論にする",
       "severity": "info"
     },
     "task_run_unrecorded_but_working": {
       "title": "台帳に書いていないが成果物から動いているタスク",
       "count": 0,
       "items": [],
-      "note": "**死んでいない。記録だけが落ちている。**この形を task_run_never_recorded として出していたので、2026-09-10〜18 に同じ指摘が9日出続け、そのうち5回が目崎に転送され、5回とも「SKILL.md に2行入れて」と返した。直せない指摘を出し続けるのは検出していないのと同じ。記録を入れたいなら、record-run.py とレポート保存の2行をdocs/task-prompts.md に足して push し、PC 4750GE につながった会話からupdate_trigger で当てる(プレイブック §1 の 7)。定期実行からは直せない。入れなくても稼働は成果物で追える",
+      "note": "**死んでいない。記録だけが落ちている。**この形を task_run_never_recorded として出していたので、2026-09-10〜18 に同じ指摘が9日出続け、そのうち5回が目崎に転送され、5回とも「SKILL.md に2行入れて」と返した。直せない指摘を出し続けるのは検出していないのと同じ。記録を入れたいなら、record-run.py とレポート保存の2行をdocs/task-prompts.md に足して push し、PC 4750GE につながった会話からupdate_trigger で当てる(docs/playbook/chat-session.md)。定期実行からは直せない。入れなくても稼働は成果物で追える",
       "severity": "info"
     },
     "pc_tasks_all_stopped": {
@@ -1480,7 +1502,7 @@
       "title": "手でやる巡回が止まっている",
       "count": 0,
       "items": [],
-      "note": "manual-sweeps.json は agave-event-update が毎回書く台帳。自動巡回が読めなかった日の代わり(listing-policy.json coverageSources の manualSweepId)を残せるのはこのファイルだけ。coverage-gaps.json が0件でも、ここに残る情報源は見ていない。回った日に lastSweptOn / lastScope / history を更新する。回れなかった回は進めない。進めると回った回と区別が付かなくなる",
+      "note": "その巡回をやる(プレイブック §3.1)。manual-sweeps.json は agave-event-update が毎回書く台帳。自動巡回が読めなかった日の代わり(listing-policy.json coverageSources の manualSweepId)を残せるのはこのファイルだけ。coverage-gaps.json が0件でも、ここに残る情報源は見ていない。回った日に lastSweptOn / lastScope / history を更新する。回れなかった回は進めない。進めると回った回と区別が付かなくなる",
       "severity": "urgent"
     },
     "watch_seed_dropped": {
@@ -1725,21 +1747,21 @@
       "title": "再評価待ちの見送りが開催日を過ぎている",
       "count": 0,
       "items": [],
-      "note": "開催日を過ぎた回はもう掲載できない。revisit を外してreasonType を確定させる（一次情報が出ないまま終わったなら unverified のまま revisit=false）。同じシリーズの次回が告知されていれば新規エントリとして扱う",
+      "note": "開催日を過ぎた回はもう掲載できない。revisit を外してreasonType を確定させ、理由に一文足す（一次情報が出ないまま終わったなら unverified のまま revisit=false）。同じシリーズの次回が告知されていれば新規エントリとして扱う",
       "severity": "urgent"
     },
     "rejected_revisit_due": {
       "title": "再評価待ちの見送りが開催10日前を切ったのに見ていない",
       "count": 0,
       "items": [],
-      "note": "出店者の一覧・施設の告知など、保留の理由に書いた一次情報が出ていないかを見て、掲載するか見送りを確定する。決められなければ revisitedOn に実行日を書き、理由の末尾に見たことを一文足す(その回は開催日まで出ない)。開催日を過ぎると rejected_revisit_expired に移り、もう掲載できない",
+      "note": "出店者の一覧・施設の告知など、保留の理由に書いた一次情報が出ていないかを見て、掲載するか見送りを確定する。出店者の一覧が出ていれば数える(listing-policy の breakdownPublished)。決められなければ revisitedOn に実行日を書き、理由の末尾に見たことを一文足す(その回は開催日まで出ない)。開催日を過ぎると rejected_revisit_expired に移り、もう掲載できない",
       "severity": "urgent"
     },
     "rejected_revisit_stale": {
       "title": "再評価待ちの見送りが30日以上動いていない",
       "count": 0,
       "items": [],
-      "note": "一次情報を探し直して、掲載するか revisit を外すかを決める。今回も判断できなければ revisitedOn に実行日を書いて窓を開き直す（見たことの記録が無いと、見ていないのと区別が付かない）。日付が未確定の回はここでしか表に出ない（eventDate が無く期限を持てないため）",
+      "note": "agave-event-update が1日3件まで見る。一次情報を探し直して、掲載するか revisit を外すかを決める。今回も判断できなければ revisitedOn に実行日を書いて窓を開き直す（見たことの記録が無いと、見ていないのと区別が付かない）。日付が未確定の回はここでしか表に出ない（eventDate が無く期限を持てないため）",
       "severity": "info"
     },
     "rejected_touch_undated": {
@@ -1854,6 +1876,13 @@
       "note": "リポジトリは public で、同じ内容が https://agave-navi.com/ にも出る。規則は listing-policy.json の inquiryPii。GASは連絡先を書かなくなったので、キーで出るのは古いデータか手作業の混入。自由記述で出たら、その行を落としてから記録し直す。処理したら items を空にして push する。値そのものはここに書かない（監査結果も公開ファイル）",
       "severity": "urgent"
     },
+    "mail_leftover_rule": {
+      "title": "日次メールに「残っている」と載せるかの判定の自己テストが失敗している",
+      "count": 0,
+      "items": [],
+      "note": "sitelib.seen_before_mail を直す",
+      "severity": "urgent"
+    },
     "pending_judgment_policy": {
       "title": "要人間判断キューが掲載基準の規則に反している",
       "count": 0,
@@ -1956,7 +1985,7 @@
       "title": "参考値が急に動いた(異常の可能性)",
       "count": 0,
       "items": [],
-      "note": "値そのものは対応不要だが、この動き方は異常の手がかりになる。該当項目の items を見て、想定できる増減かを確かめる",
+      "note": "値そのものは対応不要だが、この動き方は異常の手がかりになる。項目に出た内訳を見て、想定できる増減かを確かめる(プレイブック §3.12)。upcoming_no_image は新規掲載と外した画像を引いた残りで鳴るので、addedDate が前回より前で画像の無い開催予定を git diff で探す。画像の消失なら event_image_lost も鳴り、鳴らなければ日付の更新で戻った回",
       "severity": "urgent"
     },
     "metric_weekly_cycle_unmodeled": {
