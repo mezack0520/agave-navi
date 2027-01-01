@@ -2803,7 +2803,7 @@ def main():
     # 次のタスクが裏取りをやり直す(agaveJAM 3rd・福山deマルシェ第8回で発生)。
     # 現在の events.json と coverage-sweep.matches で引き直し、載っていれば
     # 候補から外して coverage_gap_stale に分ける。
-    _cov_stale_items = []
+    _cov_stale_items, _cov_hidden, _cov_rejudge_err = [], [], ''
     try:
         import importlib.util as _ilu
         _sp = _ilu.spec_from_file_location(
@@ -2829,8 +2829,22 @@ def main():
             else:
                 _keep.append(g)
         _cov_gaps = _keep
-    except Exception as _ex:
+        # 照合が緩すぎると、候補が減るだけで静かな日と区別が付かない。載せている回を1件ずつ外し、よその一覧に
+        # 出た形で当てて、別の回や見送りに当たる(=載せていなければ気づけない)回を数える
+        _hide_from = (_csm.date.fromisoformat(today_s) - _csm.timedelta(days=30)).isoformat()
+        for _e in events:
+            _ed = str(_e.get('date') or '')
+            if _ed < _hide_from or not _e.get('name'):
+                continue
+            _others = {_ed: [_x for _x in _cov_by_day.get(_ed, []) if _x.get('slug') != _e.get('slug')]}
+            _v, _w = _csm.judge(_e['name'], _ed, 'leafla', _others, _cov_rej, _cov_days, {
+                'span': [_ed], 'pref': _e.get('prefecture') or '', 'org': _e.get('organizerIg') or '',
+                'place': f"{_e.get('venue') or ''} / {_e.get('location') or ''}"})
+            if _v != '取りこぼし':
+                _cov_hidden.append(f"{_ed} {_e['name'][:40]} ← {_v} {str(_w)[:60]}")
+    except Exception as _ex:                       # noqa: BLE001
         _cov_stale_items = []
+        _cov_rejudge_err = f'{type(_ex).__name__}: {_ex}'
     # 2026-10-22: 裏取り済み(auto-fix-log に「掲載済み」と記録)なのに、アグリゲータ側の呼び名が
     # events.json の name/aliases と合わず候補に残り続ける型。10-20 に「監査の照合漏れ」と記録したまま
     # events.json の aliases を直さなかったため、POPUP-STORE(STAN)・COLLABORATION(PLUMP) が
@@ -2887,6 +2901,9 @@ def main():
         '記録を書くだけでは翌日も候補に出る',
         severity='urgent')
     _cov_items = [f"{g.get('date')} {str(g.get('title'))[:90]}" for g in _cov_gaps]
+    add('coverage_hidden_by_match', '載せていなければ、別の回や見送りの名前に当たって取りこぼしに出ない回', sorted(_cov_hidden),
+        '照合の緩さの観測値。同じ日・同じ市の似た名前は分けられないので0にはならない。'
+        '急に増えたら coverage-sweep.matches / judge か、広い別名を書いた見送りを直す', severity='metric')
     add('coverage_gap_stale', '取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)',
         sorted(_cov_stale_items),
         '対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す',
@@ -2903,6 +2920,8 @@ def main():
     if not _cov:
         _cov_stale.append('coverage-gaps.json が無い。coverage-sweep.py が動いていない')
     else:
+        if _cov_rejudge_err:
+            _cov_stale.append(f'候補の引き直し(audit)が落ちた: {_cov_rejudge_err}')
         if _cov_err:
             _cov_stale.extend(f'巡回失敗: {e}' for e in _cov_err[:10])
         if not (_cov.get('stats') or {}).get('fetched'):
