@@ -441,6 +441,49 @@ def extract_titles(html):
     return titles
 
 
+def _ld_events(node):
+    if isinstance(node, dict):
+        if node.get('@type') == 'Event':
+            yield node
+        for v in node.values():
+            yield from _ld_events(v)
+    elif isinstance(node, list):
+        for v in node:
+            yield from _ld_events(v)
+
+
+def extract_leafla_events(html):
+    """日付頁の構造化データから {催しの名前: 手がかり(span・pref・place・org・desc)} を取る。
+
+    リンクの文字列は名前だけで、どこの誰の催しかが分からない。名前だけで当てると、同じ日の別の回の名前に当たって
+    取りこぼしが消え、名前に植物の語が無い催しは見もしない。頁の先頭から20件までしか入っていないので、
+    無い見出しは従来どおり名前だけで見る。開始日の欄には頁の日付が入っているので、span は頁の日から最終日まで"""
+    out = {}
+    for m in re.finditer(r'<script[^>]*ld\+json[^>]*>(.*?)</script>', html, re.S | re.I):
+        try:
+            doc = json.loads(m.group(1))
+        except ValueError:
+            continue
+        for x in _ld_events(doc):
+            name = re.sub(r'\s+', ' ', str(x.get('name') or '')).strip()
+            loc = x.get('location') if isinstance(x.get('location'), dict) else {}
+            adr = loc.get('address') if isinstance(loc.get('address'), dict) else {}
+            street = str(adr.get('streetAddress') or '')
+            ig = re.search(r'instagram\.com/([\w.]+)', str((x.get('organizer') or {}).get('url') or ''))
+            days = []
+            try:
+                a = date.fromisoformat(str(x.get('startDate'))[:10])
+                b = date.fromisoformat(str(x.get('endDate') or x.get('startDate'))[:10])
+                days = [(a + timedelta(days=i)).isoformat() for i in range(min((b - a).days, 400) + 1)]
+            except ValueError:
+                pass
+            if name:
+                out[name] = {k: v for k, v in (
+                    ('span', days), ('pref', pref_in_text(street)), ('place', f"{loc.get('name') or ''} / {street}"),
+                    ('org', ig.group(1).lower() if ig else ''), ('desc', str(x.get('description') or ''))) if v}
+    return out
+
+
 def extract_nextmeet(html):
     """月別ページから (開催日, イベント名, 県, 場所) を取る。
 
@@ -893,13 +936,16 @@ def build_index():
     # 別の日の見送りに当たって取りこぼしが消える(rejected_date_ok)
     rejected = []
     for i in (rej.get('items') or []):
+        # (名前, 開始, 終了, 場所の書いてある記録の名前)。
+        # seriesWide: 毎月の交換会のように、同じ型で回を重ねるシリーズを1件で見送る記録。日付で絞らないので、
+        # 語の一致(matches)ではなく sitelib.series_rejected で当てる
+        if i.get('seriesWide') is True:
+            rejected.append((i, None, None, i.get('name') or ''))
+            continue
         d0 = str(i.get('eventDate') or '')[:10] or None
         d1 = str(i.get('eventDateEnd') or '')[:10] or None
-        # seriesWide: 毎月の交換会のように、同じ型で回を重ねるシリーズを1件で見送る記録。日付で絞らない
-        if i.get('seriesWide') is True:
-            d0 = d1 = None
         for n in [i.get('name') or ''] + [a for a in (i.get('aliases') or []) if a]:
-            rejected.append((n, d0, d1))
+            rejected.append((n, d0, d1, i.get('name') or ''))
     return by_day, rejected
 
 
@@ -969,6 +1015,26 @@ def dates_in_title(title, page_day, horizon=400):
 
 
 PAREN_SUFFIX_RE = re.compile(r'\s*[（(][^（）()]*[）)]\s*$')
+
+
+# この数以上の主催が催しの名前に使う語は、それだけでは同じ回の証拠にならない(「初売り」「ビカクシダ」「多肉植物展」)
+COMMON_WORD_ORGS = 4
+_common = None
+
+
+def common_words():
+    """events.json の名前と別名から数える。手で並べた GENERIC は、載せる催しが増えるほど足りなくなる"""
+    global _common
+    if _common is None:
+        d = load_json('events.json', [])
+        orgs = {}
+        for e in (d['events'] if isinstance(d, dict) else d):
+            who = (e.get('organizerIg') or e.get('organizer') or e.get('slug') or '').lower()
+            for n in [e.get('name') or ''] + list(e.get('aliases') or []):
+                for t in tokens(n):
+                    orgs.setdefault(t, set()).add(who)
+        _common = {t for t, v in orgs.items() if len(v) >= COMMON_WORD_ORGS}
+    return _common
 
 
 def matches(title, name, bare=False):
@@ -1044,7 +1110,12 @@ def matches(title, name, bare=False):
         # その日の取りこぼし候補13件のうち当たったのは On the Plants の1件だけ。
         return generic_only_match(n, name)
     hit = [t for t in ts if norm(t) and norm(t) in n and not _inside_generic_word(t, title)]
-    if len(hit) >= 2:
+    # tokens は同じ語を長短で2つ返す(「初売」と「初売り」)。2語と数えると、名前の違う初売りがどれも当たる
+    _keys = {norm(t) for t in hit}
+    hit = [t for t in hit if not any(norm(t) != k and norm(t) in k for k in _keys)]
+    if not any(t not in common_words() for t in hit):
+        return False
+    if len({norm(t) for t in hit}) >= 2:
         return True
     return any(len(t) >= 5 for t in hit)
 
@@ -1155,17 +1226,18 @@ def resolve_truncated(title, full_titles, min_stem=8):
 # 名前そのものが来る情報源。見出しにジャンル語を要求せず(in_scope の prescoped)、名前どうしで照合する
 NAMED_SOURCES = ('nextmeet', 'matome-blog', 'organizer-index', 'pukubook')
 # 取りこぼし候補に残す照合の手がかり。監査が judge で引き直すときに同じものを渡す
-GAP_HINTS = ('pref', 'alts', 'place')
+GAP_HINTS = ('pref', 'alts', 'place', 'span', 'org')
 
 
 def venue_of_place(place):
-    """「県 / 会場」の会場名(NFKC)。4字未満と、住所(数字か県市区町村の語を含む)は返さない"""
+    """場所の文(「県 / 会場」か「会場 / 住所」)の会場名(NFKC)。4字未満と、住所(数字か県市区町村の語を含む)は返さない"""
     if '/' not in (place or ''):
         return ''
-    v = unicodedata.normalize('NFKC', place.split('/', 1)[1]).strip()
-    if len(v) < 4 or re.search(r'[0-9〒]|[都道府県]|[市区町村]$', v):
-        return ''
-    return v
+    for part in place.split('/'):
+        v = unicodedata.normalize('NFKC', part).strip()
+        if len(v) >= 4 and not re.search(r'[0-9〒]|[都道府県]|[市区町村]$', v):
+            return v
+    return ''
 
 
 def judge(t, key, source, by_day, rejected, days, ex=None):
@@ -1220,7 +1292,10 @@ def judge(t, key, source, by_day, rejected, days, ex=None):
 
     # aliases は他所での呼び名。主催の表記(PLNTS RIDE)とアグリゲータの
     # 表記(Plants Ride)が違う回がある(2026-09-24)
-    hit = next((e for e in cand if any(
+    org = (ex.get('org') or '').lower()
+    hit = next((e for e in cand if org and (e.get('organizerIg') or '').lower() == org
+                and place_ok(e.get('location'), e.get('mapQuery'), e.get('venue'))), None)
+    hit = hit or next((e for e in cand if any(
         matches(x, e.get('name', ''), bare=bare) or
         matches(x, e.get('venue') or e.get('location') or '', bare=bare) or
         any(matches(x, a, bare=bare) for a in (e.get('aliases') or []))
@@ -1231,11 +1306,25 @@ def judge(t, key, source, by_day, rejected, days, ex=None):
     # 所在地の語「東京都江東区」が、主催公式の一覧の見出しの所在地に当たり、
     # 豊洲の「JUNGLE TO YOU」が夢の島公園の植物交換会の見送りに落ちていた。
     # 注記は場所の裏付けにだけ使う
-    stated = sorted(dates_in_title(t, key, horizon=days))
-    rhit = next((n for n, d0, d1 in rejected
-                 if (rejected_date_ok(d0, d1, stated, stated=True) if stated else rejected_date_ok(d0, d1, look))
-                 and any(matches(x, PAREN_SUFFIX_RE.sub('', n).strip() or n, bare=bare) for x in names)
-                 and place_ok(n)), None)
+    series_hit = next((r for r, *_ in rejected if isinstance(r, dict)
+                 and any(sitelib.series_rejected(x, r) for x in names)), None)
+    if series_hit is not None:
+        return '見送り', series_hit.get('name') or series_hit.get('key') or ''
+    # 見出しが書いた開催日、構造化データの会期、名前で並ぶ一覧の日付は、その回の開催日と分かっている
+    stated = sorted(set(dates_in_title(t, key, horizon=days)) | set(ex.get('span') or ())) or ([key] if bare else [])
+
+    def rejected_place_ok(where):
+        # 向こうの住所が誤っていても(主催の会社の住所など)、会場名が記録にそのまま出れば同じ場所
+        vn = venue_of_place(ex.get('place') or '')
+        if vn and vn in unicodedata.normalize('NFKC', where):
+            return True
+        rp = pref_in_text(where)
+        return place_ok(where) and (not tp or not rp or tp == rp)
+
+    rhit = next((r[0] for r in rejected if not isinstance(r[0], dict)
+                 and (rejected_date_ok(r[1], r[2], stated, stated=True) if stated else rejected_date_ok(r[1], r[2], look))
+                 and any(matches(x, PAREN_SUFFIX_RE.sub('', r[0]).strip() or r[0], bare=bare) for x in names)
+                 and rejected_place_ok(r[3] if len(r) > 3 else r[0])), None)
     if rhit is not None:
         return '見送り', rhit
     return '取りこぼし', ''
@@ -1252,7 +1341,7 @@ def sweep(days, sleep=0.7, explain=None):
                                    'truncated_resolved': 0,
                                    'truncated_unresolved': 0}
     today = date.fromisoformat(today_jst())
-    pages = []
+    pages, lf_extra = [], {}
     for i in range(days):
         d = today + timedelta(days=i)
         key = d.isoformat()
@@ -1278,6 +1367,7 @@ def sweep(days, sleep=0.7, explain=None):
             continue
         stats['candidates'] += len(titles)
         pages.append((key, titles, 'leafla'))
+        lf_extra.update({(key, n): x for n, x in extract_leafla_events(html).items()})
         time.sleep(sleep)
 
     sources = {'leafla': {'ok': stats['fetched'] > 0,
@@ -1291,6 +1381,10 @@ def sweep(days, sleep=0.7, explain=None):
     def add_extra(source, ex):
         extra.update({(source,) + k: v for k, v in ex.items()})
 
+    add_extra('leafla', lf_extra)
+    stats['leafla_described'] = len(lf_extra)
+    if stats['fetched'] and not lf_extra:
+        errors.append('LEAFLA の構造化データを1件も読めない(頁の作りが変わった可能性)。場所と主催で当てられず、同じ日の別の回の名前に当たって取りこぼしが消える')
     nm_pages, nm_extra, nm_fetched, nm_notes = sweep_nextmeet(days, sleep)
     add_extra('nextmeet', nm_extra)
     stats['fetched_nextmeet'] = nm_fetched
@@ -1366,11 +1460,12 @@ def sweep(days, sleep=0.7, explain=None):
             # 名前そのものが来る情報源(NAMED_SOURCES)は、見出しにジャンル語を
             # 要求しない。主催公式の一覧のうち植物以外も並ぶ頁は sweep_organizer_index が先に絞っている
             named = source in NAMED_SOURCES
-            if not in_scope(t, prescoped=named):
+            ex = extra.get((source, key, t)) or {}
+            # 名前に植物の語が無い催し(SUNDAY FARMSTAND など)は、1行の説明で対象かを見る
+            if not in_scope(t, prescoped=named) and not (ex.get('desc') and in_scope(f"{t} {ex['desc']}")):
                 continue
             stats['in_scope'] += 1
             stats['in_scope_' + source] = stats.get('in_scope_' + source, 0) + 1
-            ex = extra.get((source, key, t)) or {}
             verdict, target = judge(t, key, source, by_day, rejected, days, ex)
             if explain is not None and named:
                 explain.append((source, key, t, verdict, target))
@@ -1440,6 +1535,18 @@ def self_test(verbose=True):
     main() から毎回呼ぶ。壊れたまま巡回すると coverage-gaps.json に
     もっともらしい0件が入り、読む側からは区別が付かない。
     """
+    # 多くの主催が使う語(common_words)は載せている催しで変わるので、確かめる間は固定する
+    global _common
+    _saved, _common = _common, set()
+    try:
+        return _self_test_cases(verbose)
+    finally:
+        _common = _saved
+
+
+def _self_test_cases(verbose):
+    global _common
+
     def _p(*a):
         if verbose:
             print(*a)
@@ -1890,6 +1997,55 @@ def self_test(verbose=True):
     if got != want:
         ok = False
     _p(f"  {'OK ' if got == want else '★NG'} 県での照合(主催公式の一覧) {got}")
+
+    _p('\n--- 同じ語の長短と、シリーズ全体の見送り ---')
+    _common = {'ビカクシダ', '多肉植物展'}
+    got = [matches('ビカクシダ販売会を1月10日に開催', 'ビカクシダ展 in 京都'),
+           matches('BORDER BREAKの多肉植物展', 'BORDER BREAK 多肉植物展')]
+    want = [False, True]
+    if got != want:
+        ok = False
+    _p(f"  {'OK ' if got == want else '★NG'} 多くの主催が使う語だけでは当てない {got}")
+    _common = set()
+    got = [matches('グランカクタス 2027年 初売り', '3店舗合同の初売り'),
+           matches('niwanosoの初売り・植物と鉢の福袋', 'ピクニックガーデン 初売り in せんだい農業園芸センター'),
+           matches('ピクニックガーデンの初売りが1月10日に開催', 'ピクニックガーデン 初売り in せんだい農業園芸センター')]
+    want = [False, False, True]
+    if got != want:
+        ok = False
+    _p(f"  {'OK ' if got == want else '★NG'} 同じ語を2語と数えない {got}")
+    mon = ({'key': 'mon', 'name': 'はっぺの多肉 多肉植物の販売日 (毎月第1日曜)', 'aliases': ['はっぺの多肉 + 販売日']}, None, None)
+    got = [judge('第44回 サボテン・多肉植物交換会 信濃路交流会', '2027-04-11', 'nextmeet', {}, [mon], 45)[0],
+           judge('はっぺの多肉 2月の販売日', '2027-02-07', 'nextmeet', {}, [mon], 45)[0]]
+    want = ['取りこぼし', '見送り']
+    if got != want:
+        ok = False
+    _p(f"  {'OK ' if got == want else '★NG'} シリーズ全体の見送りは語の一部で当てない {got}")
+
+    _p('\n--- LEAFLA の構造化データ ---')
+    page = ('<script type="application/ld+json">' + json.dumps({'@type': 'CollectionPage', 'mainEntity': {
+        '@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'item': {
+            '@type': 'Event', 'name': 'SUNDAY FARMSTAND vol.10', 'startDate': '2027-01-10', 'endDate': '2027-01-11',
+            'organizer': {'url': 'https://www.instagram.com/Farm_Stand/'},
+            'location': {'name': '農園', 'address': {'streetAddress': '愛知県豊橋市曙町1'}},
+            'description': '多肉植物と塊根植物の即売会'}}]}}) + '</script><script type="application/ld+json">{壊れた</script>')
+    got = extract_leafla_events(page)
+    want = {'SUNDAY FARMSTAND vol.10': {'span': ['2027-01-10', '2027-01-11'], 'pref': '愛知', 'place': '農園 / 愛知県豊橋市曙町1',
+                                        'org': 'farm_stand', 'desc': '多肉植物と塊根植物の即売会'}}
+    if got != want:
+        ok = False
+    _p(f"  {'OK ' if got == want else '★NG'} 名前・会期・場所・主催 {got}")
+    ex = want['SUNDAY FARMSTAND vol.10']
+    fs = {'slug': 'farmstand', 'name': '日曜の農園市', 'organizerIg': 'farm_stand', 'prefecture': '愛知', 'location': '農園(愛知県豊橋市曙町1)'}
+    oth = dict(fs, slug='other-city', location='別の会場(愛知県岡崎市1)')
+    rj = [('SUNDAY FARMSTAND', '2026-12-20', None, 'SUNDAY FARMSTAND (2026-12-20 農園・愛知県豊橋市)')]
+    rk = [('SUNDAY FARMSTAND', '2027-01-10', None, 'SUNDAY FARMSTAND (2027-01-10 広場・大阪府堺市)')]
+    got = [judge('SUNDAY FARMSTAND vol.10', '2027-01-10', 'leafla', {'2027-01-10': [e]}, r, 45, ex)[0]
+           for e, r in ((fs, []), (oth, []), ({'slug': 'x'}, rj), ({'slug': 'x'}, rk))]
+    want = ['掲載済み', '取りこぼし', '取りこぼし', '取りこぼし']
+    if got != want:
+        ok = False
+    _p(f"  {'OK ' if got == want else '★NG'} 主催と場所で当て、前の回や別の県の見送りには当てない {got}")
 
     _p('\n--- 場所の裏付け(2026-11-06) ---')
     got = [muni_of(x) for x in ('AKOMEYA TOKYO in la kagū / 東京都新宿区矢来町67番地',

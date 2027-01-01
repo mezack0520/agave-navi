@@ -431,8 +431,10 @@ def known_elsewhere(cap, iso, day_index, rejected_by_day, code=''):
         for rs in rejected_by_day.values():
             if any(code in json.dumps(r, ensure_ascii=False) for r in rs):
                 return True
-    # seriesWide の見送り(毎月の交換会など)は日付で絞らない(day_indexes の '*')
-    for r in rejected_by_day.get(iso, []) + rejected_by_day.get('*', []):
+    # seriesWide の見送り(毎月の交換会など)は日付で絞らない(day_indexes の '*')。名前の先頭だけでは当てない
+    if any(sitelib.series_rejected(cap, r) for r in rejected_by_day.get('*', [])):
+        return True
+    for r in rejected_by_day.get(iso, []):
         for nm in [r.get('name') or ''] + list(r.get('aliases') or []):
             k = norm(re.sub(r'\s*\(.*$', '', nm)).replace(' ', '').lower()[:6]
             if k and len(k) >= 3 and k in c:
