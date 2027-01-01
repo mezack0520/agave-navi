@@ -15,7 +15,8 @@
   3. タスクが直せずに残っていること。監査の urgent と、健全性チェック
      (データ整合性・外部リンク切れ・SSL)の検出。監査は health.yml が送る直前に
      作り直して回し直したもの(2026-10-20)。本来は朝のタスクが直すので、
-     残っているのはタスクが止まっているか直し方が決まっていない兆候
+     残っているのはタスクが止まっているか直し方が決まっていない兆候。
+     合図の後に初めて出た項目は、まだ誰も見ていないので載せない(sitelib.seen_before_mail)
 どれも無い日は送らない(GITHUB_OUTPUT の send=false)。
 詳細未定・今後の一覧・見送り・直せなかった理由などは、直す担当(朝のタスク)が
 監査・check-results.json・auto-fix-log.json から直接読む。人に送る理由が無い。
@@ -93,8 +94,13 @@ unsent = [i for i in fixlog.get('items') or [] if not i.get('mailedOn')]
 site_fixes = [i for i in unsent
               if i.get('action') == 'fixed' and i.get('kind') not in _ENGINEERING_KINDS]
 
+# 手元で回すときは、タスクが直す項目の一覧として使うので絞らない
+_requested_at = (_load('mail-request.json', {}).get('requestedAt') or '') if os.environ.get('GITHUB_OUTPUT') else ''
+_since = _load('audit-history.json', {}).get('since') or {}
+
 # タスクが直せずに残っていること
 residual = []
+_unseen = []
 # 送る前の作り直し(health.yml の 3)が落ちた回(2026-10-20)。下の監査は作り直す前の頁を
 # 見ており、daily が作り直せば消える不一致も混じる。だから先頭に置く
 if os.environ.get('BUILD_RESULT') == 'failure':
@@ -102,12 +108,19 @@ if os.environ.get('BUILD_RESULT') == 'failure':
                      _tail('/tmp/build.log')))
 for k, v in (audit.get('findings') or {}).items():
     if v.get('severity', 'urgent') == 'urgent' and v.get('count'):
-        residual.append((f"{v.get('title', k)}: {v.get('count')}件", (v.get('items') or [])[:3]))
+        if sitelib.seen_before_mail(_since.get(k), _requested_at, today_iso):
+            residual.append((f"{v.get('title', k)}: {v.get('count')}件", (v.get('items') or [])[:3]))
+        else:
+            _unseen.append(f"{v.get('title', k)}: {v.get('count')}件")
 _ie, _ssl = _env_int('INTEGRITY_ERR'), _env_int('SSL_DAYS', 999)
 # リンク切れは check_events.py の dead_links(終わっていない回の url / sourceUrl)。
 # 2026-10-06 まで check-links.sh が終わった回まで叩き、主催が消した過去の告知頁を
 # 「要確認」として出していた(その日の4件は全部終了済み)。check-links.sh は廃止
 _dead = data.get('dead_links') or []
+# 死活を見るのはメールを送るこの回なので、今日から切れたものはタスクが見ていない
+if not sitelib.seen_before_mail(now.isoformat(), _requested_at, today_iso):
+    _unseen += [f"リンク切れ {d.get('name')}" for d in _dead if (d.get('failingSince') or today_iso) >= today_iso]
+    _dead = [d for d in _dead if (d.get('failingSince') or today_iso) < today_iso]
 if _ie:
     residual.append((f'データ整合性エラー: {_ie}件', _hits('/tmp/integrity.log', ('ERROR', 'FAIL'))))
 if _dead:
@@ -144,7 +157,7 @@ if judgments:
     lines.append('Cowork で Claude に指示してください（例:「キューの◯◯を承認」）。')
     lines.append('')
 
-# 承認済みのプロンプト変更(プレイブック §1 の 7)。定期実行は update_scheduled_task を
+# 承認済みのプロンプト変更(docs/playbook/chat-session.md)。定期実行は update_scheduled_task を
 # 承認者不在で自動拒否され、拒否まで約2時間止まった(2026-10-16)。定期タスクは 10-18 からクラウドの trigger。
 # PC が要るタスクなので、update_trigger は PC 4750GE がリンクされた会話からだけ通る。
 # リンクされていない呼び出しは needs_device_approval で何も変わらない。2026-11-11 はリンク後に5本とも通った
@@ -152,7 +165,7 @@ if _approved:
     lines.append(f'━━━ 🖥 承認済みのプロンプト変更（{len(_approved)}件）━━━')
     lines.append('4750GE のデスクトップアプリで会話を開き、「承認済みのプロンプト変更を当てて」と頼んでください。'
                  'Claude が書き換え、確かめて片づけます'
-                 '(docs/task-playbook.md §1 の 7)。')
+                 '(docs/playbook/chat-session.md)。')
     for j in _approved:
         lines.append(f"・[{j.get('id')}] {' '.join(sitelib.str_list(j.get('proposal')))}")
     lines.append('')
@@ -244,4 +257,6 @@ if _out:
         f.write(f"send={'true' if send else 'false'}\n")
 else:
     print(f'(subject={subject} / send={send})')
+if _unseen:
+    print('合図の後に出たので載せない項目(翌朝のタスクが見る): ' + ' / '.join(_unseen))
 print(body)

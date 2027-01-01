@@ -23,6 +23,7 @@ from collections import defaultdict
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, 'scripts'))
 import generate_sitemap
+import playbook
 import recruitlib
 import visitlib
 import sitelib
@@ -259,7 +260,7 @@ def main():
              for _b in sitelib._self_test_organizer_name_variants()]
     add('organizer_name_variant', '同じ主催の回で主催名の表記が割れている(記号・空白・括弧の併記)',
         _onv,
-        '主催の告知の表記に揃える。主催の頁(/organizer/<handle>/)の題名は最多の表記を採るため、'
+        '主催の告知か最新の回の表記に揃え、直した回の updatedAt を今日にする。主催の頁(/organizer/<handle>/)の題名は最多の表記を採るため、'
         '割れていると題名が回の追加で入れ替わり、回の頁の主催欄も揃わない')
 
     # 3. 詳細ページの孤児と欠落
@@ -1149,7 +1150,7 @@ def main():
         tbd_near.append(f"{e['date']} {e['slug']}: あと{_left}日、最後に見たのは {_last or '記録なし'}")
     add('tbd_start_near', '詳細未定(tbd)のまま開催10日前を切り、7日以上見ていない',
         sorted(tbd_near),
-        '主催の最新の告知で会場と時刻を確かめて埋め、eventStatus を外す。出ていなければ '
+        '主催の最新の告知で会場と時刻を確かめて埋め、eventStatus を外して updatedAt を今日にする。出ていなければ '
         'log-fix.py --kind tbd_start_near --target <slug> --action reviewed で見たことを残す',
         severity='urgent')
 
@@ -1192,7 +1193,7 @@ def main():
     add('past_placeholder_value', '終わった回に「未定」などの仮置きの値が残っている(頁に「これから決まる」と出る)',
         sorted(_past_ph),
         '未定は「これから決まる」の意味で、終わった回には当てはまらない。主催の告知(出典)に実際の値があれば入れ、'
-        '無ければキーごと消す(値の無い項目と同じ扱い)',
+        '無ければキーごと消す(値の無い項目と同じ扱い)。会場は表示側が「記録なし」に落とすので、ここでは見ない',
         severity='urgent')
 
     # 9d. スクレイプ結果の貼り付け残り(ページタイトル+URL、出典表記の前置き)。
@@ -1922,10 +1923,7 @@ def main():
     # スケジュールタスクが直接呼ぶスクリプトは build-all.sh にも workflow にも
     # 出てこない。呼び出し元はプレイブックなので、そこも参照元として数える
     # (2026-09-02 に record-run.py を足して判明)。
-    try:
-        pb = open(rp('docs', 'task-playbook.md'), encoding='utf-8').read()
-    except OSError:
-        pb = ''
+    pb = '\n'.join(playbook.doc_text(f) for f, _, _ in playbook.doc_sizes() if f.endswith('.md'))
     _scripts = {os.path.basename(f): f for f in glob.glob(rp('scripts', '*.py'))}
     _scripts['build-detail-pages.py'] = rp('build-detail-pages.py')
     _used = {bn for bn in _scripts
@@ -1958,30 +1956,17 @@ def main():
         unused, '使われていないか、呼び出しが失われている。'
         '手動実行が正しいものは audit.py の MANUAL_ONLY に理由つきで足す')
 
-    # プレイブックの大きさ(2026-11-08)。気づいたことを日付つきの節で足し続け、
-    # 474KB・5,128行になった。毎朝のタスクが全文を読むうえ、訂正が元の記述の後ろに
-    # 重なって古い規則と新しい規則が並んでいた(子どもの写真の扱いは listing-policy で
-    # 決着した後も「採らない」のまま残っていた)。話題別に書き直して 57KB にした。
-    # 書き方の規則(§4)を文章で書いただけでは戻るので、上限を検査にする。
-    # architecture-2026-07.md も同じ形で、59KB のうち 50KB が §8 の履歴だった(2026-11-09 に
-    # docs/history.md へ移した)。タスクが起動時に読む文書をまとめて見る
-    STARTUP_DOC_MAX = {
-        'docs/task-playbook.md': 72_000,
-        'docs/architecture-2026-07.md': 16_000,
-        'listing-policy.json': 80_000,
-    }
-    _doc_over = []
-    for _doc, _max in STARTUP_DOC_MAX.items():
-        try:
-            _n = os.path.getsize(rp(_doc))
-        except OSError:
-            continue
-        if _n > _max:
-            _doc_over.append(f'{_doc}: {_n:,} バイト / 上限 {_max:,} バイト')
-    add('startup_doc_oversize', 'タスクが起動時に読む文書が上限を超えている', _doc_over,
-        'プレイブック §4 の書き方に戻して縮める。コードや listing-policy に移した規則と'
-        '古くなった行を消し、同じ話題の行は1つにまとめる。経緯は docs/history.md と'
-        'コミットメッセージへ移す。listing-policy は判断の規則だけを残し、経緯の注記を縮める')
+    # タスクが読む文書の大きさと目次。上限と、足すコミットを止める関門は scripts/playbook.py。
+    # ここに出るのは、関門の入っていない clone から押した回だけ
+    add('startup_doc_oversize', 'タスクが読む文書が上限を超えている',
+        [f'{f}: 無い' if n is None else f'{f}: {n:,} バイト / 上限 {lim:,} バイト'
+         for f, n, lim in playbook.doc_sizes() if n is None or n > lim],
+        f'上限の{int(playbook.DOC_ROOM * 100)}% まで縮めるか、話題で分けて {playbook.STAGE_DOCS}/ に移す(プレイブック §4)。'
+        'コードや listing-policy に移した規則と古くなった行を消し、同じ話題の行は1つにまとめ、経緯はコミットメッセージへ移す')
+    add('playbook_index_broken', '手順書の目次・ファイル・§ の参照が食い違っている',
+        [f'自己テスト失敗(playbook.playbook_self_test): {b}' for b in playbook.playbook_self_test()]
+        + playbook.index_problems({*(load_json('task-runs.json', {}).get('tasks') or {}), 'event-listing-review'}),
+        '工程は docs/task-playbook.md §3 の表のファイルしか読まない。分けたり移したりしたら表と § の参照を直す')
 
     # 13b. 書いているのに誰も読まない出力(昔の設計の名残)。
     # 2026-09-25 に棚卸しして、次が全部「参照はされているが出力が誰にも届かない」
@@ -2908,7 +2893,7 @@ def main():
         severity='info')
     add('coverage_gaps', '他所に出ていて当サイトに無いイベント候補',
         sorted(_cov_items),
-        '一次情報で裏取りして、掲載するか rejected-events.json に落とす。'
+        '主催の一次情報で裏取りする。載せる回は new-events.json、載せない回は rejected-events.json(listing-policy の規則どおり)。'
         '見送ったものは rejected に入れれば翌日から候補に出なくなる',
         severity='info')
 
@@ -3323,10 +3308,10 @@ def main():
 
     add('cancel_suspects', '載せた回に中止・延期の兆候がある',
         sorted(_cw_suspects),
-        '一次情報を確認する。中止なら events.json の eventStatus を cancelled に'
+        '投稿と公式頁を開いて確認する(プレイブック §3.8)。中止なら events.json の eventStatus を cancelled に'
         'して cancelledOn / cancelReason を入れる。**削除しない。**'
         'URLを消すと共有リンクを踏んだ人に何も伝わらないまま当日を迎える。'
-        '兆候が空振りだったときは何もしなくてよい(翌日の署名が基準になる)',
+        '空振りなら scripts/cancel-reviewed.json に判断を書く',
         severity='info')
 
     # 16a2. 同じ回の空振りを、見張りの規則を直さずに記録し続けている(2026-10-05)。
@@ -3728,7 +3713,7 @@ def main():
             f"{_c.get('permalink','')}")
     add('organizer_cancel_signal', '主催者のInstagramに中止・延期の告知が出ている',
         sorted(set(_ow_cancel)),
-        '投稿を開いて確認する。中止なら events.json の eventStatus を cancelled に'
+        '投稿と公式頁を開いて確認する(プレイブック §3.8)。中止なら events.json の eventStatus を cancelled に'
         'して cancelledOn / cancelReason を入れる(削除しない)。空振りなら '
         'scripts/cancel-reviewed.json に判断を書けば黙る')
     # 「中止の可能性が高い。決行は当日朝に判断」の予告は言い切りでないので signals.cancel に入らない。
@@ -3792,7 +3777,8 @@ def main():
     add('organizer_unlisted_dates', '主催者の最近の投稿に、当サイトに無い先の日付が出ている',
         _ow_unl,
         '次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。'
-        '主催の新しい回なら掲載し、出店告知なら何もしない',
+        '主催の新しい回なら裏取りして掲載し、ワークショップ単独などは workshopOnly で見送る。'
+        '主催の日程変更なら既存の回を直す(プレイブック §3.8)。出店告知なら何もしない',
         severity='info')
     # 見送りの記録が出典に挙げた投稿が、その日付のまま取りこぼし候補に残っている。
     # 見張りが見送りと投稿を突き合わせられていない(ig-organizer-watch.known_elsewhere)。
@@ -3813,14 +3799,18 @@ def main():
     # seriesWide の見送り(毎月の交換会)は日付を問わず名前で当たる。当たる投稿が候補に残っていれば同じ穴
     _sw = [_r for _r in _rej_items if _r.get('seriesWide') is True]
     for _u in ((_ow.get('signals') or {}).get('unlisted') or []):
-        _ex = re.sub(r'\s+', '', str(_u.get('excerpt') or '')).lower()
-        for _r in _sw:
-            for _nm in [_r.get('name') or ''] + list(_r.get('aliases') or []):
-                _k = re.sub(r'\s+', '', re.sub(r'\s*\(.*$', '', _nm)).lower()[:6]
-                if len(_k) >= 3 and _k in _ex:
-                    _ow_rej_left.append(f"@{_u.get('username','')} {','.join(_u.get('dates') or [])}: "
-                                        f"seriesWide の見送り {_r.get('key','')} の名前が投稿に出ている")
-                    break
+        _ow_rej_left += [f"@{_u.get('username','')} {','.join(_u.get('dates') or [])}: "
+                         f"seriesWide の見送り {_r.get('key','')} の名前が投稿に出ている"
+                         for _r in _sw if sitelib.series_rejected(str(_u.get('excerpt') or ''), _r)]
+    # seriesWide は日付で絞らないので、広い別名を1つ書くと、無関係の告知が候補に出ないまま落ちる。
+    # 掲載中の回に当たる別名は広すぎる(「寄せ植えワークショップ」「SHOP OPEN DAY」)
+    _sw_broad = [f'自己テスト失敗(sitelib._self_test_series_rejected): {_b}' for _b in sitelib._self_test_series_rejected()]
+    for _e in events:
+        _t = ' '.join([f"{_e.get('venue') or ''}で「{_e.get('name') or ''}」を開催", *map(str, _e.get('aliases') or [])])
+        _sw_broad += [f"{_r.get('key','')} が掲載中の回に当たる: {_e.get('slug')}" for _r in _sw if sitelib.series_rejected(_t, _r)]
+    add('series_rejection_broad', 'シリーズ全体の見送り(seriesWide)の名前が広すぎて、別の回まで落としている',
+        sorted(_sw_broad),
+        '別名を「店の名 + 型」の形にして狭める(rejected-events.json の _note)。掲載したシリーズなら見送りの記録を消す')
     add('organizer_unlisted_rejected_post', '見送り済みの投稿の日付が、主催の見張りの取りこぼし候補に残っている',
         sorted(set(_ow_rej_left)),
         'ig-organizer-watch.known_elsewhere が見送りと投稿を突き合わせていない。写しより前に決めた見送りだけを数える',
@@ -4077,7 +4067,7 @@ def main():
             _resched.append(f"@{_acc}: 変更後 {', '.join(_new)} の回が無い ({_code})")
     add('organizer_reschedule_unapplied', '主催が告知した日程変更が掲載に入っていない', sorted(set(_resched)),
         '投稿を開き、該当の回の date / dateEnd / dateDisplay / 説明文 / 出典を直して rescheduled にする'
-        '(プレイブック §3.8)。載せていない催しの日程変更なら、投稿のショートコードを見送りの理由に書く')
+        '(プレイブック §3.8)。旧日程のフライヤーは外す。載せていない催しの日程変更なら、投稿のショートコードを見送りの理由に書く')
 
     # 16z1c. time が、説明文に書いた開催時間と食い違う・欠けている(2026-10-08)。
     #        説明文は告知を読んで書いているので、そこに出た開催時間は time にもあるはず。
@@ -4155,7 +4145,7 @@ def main():
         _ec_items.insert(0, f"候補作りが失敗している: {_ow['eyecatchError']}")
     add('eyecatch_candidates_pending', 'アイキャッチ候補が採否待ち',
         _ec_items,
-        'staging/eyecatch/<slug>.jpg を1枚ずつ見て、来場者向けの告知なら '
+        'staging/eyecatch/<slug>.jpg を1枚ずつ Read で見て(プレイブック §3.7)、来場者向けの告知なら '
         'python3 scripts/apply-eyecatch.py --approve <slug>、違えば '
         '--reject "<slug>=理由"。迷ったら捨てる',
         severity='info')
@@ -4690,7 +4680,7 @@ def main():
     # 取って push している。そのぶん task_run_never_recorded が毎日出て、
     # 5日連続で目崎に転送され、5回とも同じ「SKILL.md に2行入れて」を返した。
     # **直せない指摘を出し続けるのは、検出していないのと同じ。**
-    # プレイブック §1 の 7 が 09-16 に「動いているかどうかは成果物の
+    # プレイブック §3.12 が 09-16 に「動いているかどうかは成果物の
     # コミットで見る」と結論しているので、それを機械側に入れる。
     #
     # 条件は2つ揃ったときだけ。指定パスへの**追加**があり、かつ
@@ -4844,7 +4834,7 @@ def main():
              '「レポートを task-reports/<taskId>_<日付>.md に保存する」を入れる'
              '(プレイブック §1 の 5)。**docs/task-prompts.md を直して push し、'
              'PC 4750GE につながった会話から update_trigger で当てる**'
-             '(プレイブック §1 の 7)。定期実行はプロンプトを書き換えない。'
+             '(docs/playbook/chat-session.md)。定期実行はプロンプトを書き換えない。'
              '**動いている処理には触らない。**この検査が言っているのは'
              '「記録していない」だけで、「動いていない」ではない。'
              '2026-09-15〜16 に agave-navi-eyecatch をそう誤診して2日使った。'
@@ -4867,7 +4857,7 @@ def main():
              '直せない指摘を出し続けるのは検出していないのと同じ。'
              '記録を入れたいなら、record-run.py とレポート保存の2行を'
              'docs/task-prompts.md に足して push し、PC 4750GE につながった会話から'
-             'update_trigger で当てる(プレイブック §1 の 7)。定期実行からは直せない。'
+             'update_trigger で当てる(docs/playbook/chat-session.md)。定期実行からは直せない。'
              '入れなくても稼働は成果物で追える',
         severity='info')
 
@@ -4965,7 +4955,7 @@ def main():
                 f'{_sid}({_sc.get("label") or ""}): 最後に回ったのは {_last}'
                 f'（{_age}日前 / 上限{_stale}日）')
     add('manual_sweep_stale', '手でやる巡回が止まっている', sweep_stale,
-        note='manual-sweeps.json は agave-event-update が毎回書く台帳。'
+        note='その巡回をやる(プレイブック §3.1)。manual-sweeps.json は agave-event-update が毎回書く台帳。'
              '自動巡回が読めなかった日の代わり(listing-policy.json coverageSources の manualSweepId)を'
              '残せるのはこのファイルだけ。'
              'coverage-gaps.json が0件でも、ここに残る情報源は見ていない。'
@@ -6024,16 +6014,17 @@ def main():
     add('rejected_revisit_expired', '再評価待ちの見送りが開催日を過ぎている',
         sorted(rej_expired),
         '開催日を過ぎた回はもう掲載できない。revisit を外して'
-        'reasonType を確定させる（一次情報が出ないまま終わったなら unverified のまま revisit=false）。'
+        'reasonType を確定させ、理由に一文足す（一次情報が出ないまま終わったなら unverified のまま revisit=false）。'
         '同じシリーズの次回が告知されていれば新規エントリとして扱う')
     add('rejected_revisit_due', f'再評価待ちの見送りが開催{REVISIT_DUE_DAYS}日前を切ったのに見ていない',
         sorted(rej_due),
         '出店者の一覧・施設の告知など、保留の理由に書いた一次情報が出ていないかを見て、掲載するか見送りを確定する。'
+        '出店者の一覧が出ていれば数える(listing-policy の breakdownPublished)。'
         '決められなければ revisitedOn に実行日を書き、理由の末尾に見たことを一文足す(その回は開催日まで出ない)。'
         '開催日を過ぎると rejected_revisit_expired に移り、もう掲載できない')
     add('rejected_revisit_stale', '再評価待ちの見送りが30日以上動いていない',
         sorted(rej_stale),
-        '一次情報を探し直して、掲載するか revisit を外すかを決める。'
+        'agave-event-update が1日3件まで見る。一次情報を探し直して、掲載するか revisit を外すかを決める。'
         '今回も判断できなければ revisitedOn に実行日を書いて窓を開き直す'
         '（見たことの記録が無いと、見ていないのと区別が付かない）。'
         '日付が未確定の回はここでしか表に出ない（eventDate が無く期限を持てないため）',
@@ -6653,6 +6644,8 @@ def main():
         '処理したら items を空にして push する。'
         '値そのものはここに書かない（監査結果も公開ファイル）')
 
+    add('mail_leftover_rule', '日次メールに「残っている」と載せるかの判定の自己テストが失敗している',
+        sitelib._self_test_seen_before_mail(), 'sitelib.seen_before_mail を直す')
     for _bad in sitelib._self_test_judgment_fields():
         pj_bad.append(f'自己テスト失敗(sitelib._self_test_judgment_fields): {_bad}')
     add('pending_judgment_policy', '要人間判断キューが掲載基準の規則に反している',
@@ -7120,7 +7113,9 @@ def main():
 
     add('metric_moved', '参考値が急に動いた(異常の可能性)', sorted(metric_moves),
         '値そのものは対応不要だが、この動き方は異常の手がかりになる。'
-        '該当項目の items を見て、想定できる増減かを確かめる', severity='urgent')
+        '項目に出た内訳を見て、想定できる増減かを確かめる(プレイブック §3.12)。upcoming_no_image は新規掲載と外した画像を引いた残りで鳴るので、'
+        'addedDate が前回より前で画像の無い開催予定を git diff で探す。画像の消失なら event_image_lost も鳴り、'
+        '鳴らなければ日付の更新で戻った回', severity='urgent')
 
     # 週の曜日で上下する指標が、曜日を無視した基準で比べられていないか。
     # 直近7回の中央値は平日5・土日2で必ず平日に寄るので、週の周期を持つ指標を
@@ -7213,6 +7208,11 @@ def main():
     runs = list(_prev_runs)
     runs.append(entry)
     hist['runs'] = runs[-90:]
+    # urgent がいつの監査から続けて出ているか。日次メールは、朝のタスクが見る前に出た項目を
+    # 「直せずに残っている」と書かないためにこれを見る(build-health-mail.py)
+    _since = hist.get('since') or {}
+    _seen_at = sitelib.now_jst().isoformat(timespec='seconds')
+    hist['since'] = {k: _since.get(k) or _seen_at for k in entry['urgent']}
     with open(hist_path, 'w', encoding='utf-8') as f:
         json.dump(hist, f, ensure_ascii=False, indent=1)
         f.write('\n')
@@ -7229,15 +7229,20 @@ def main():
         if fixed:
             print('  ✔ 解消: ' + ', '.join(fixed))
 
+    # ⚠ は直す項目。[ ] は log-fix.py の --kind。直し方は出た項目の分だけ、ここで読めるようにする
+    # (手順書に全項目の表を置くと、毎朝全部を読むことになる)。metric は観測値なので ⚠ を付けない
     print(f'=== 監査結果: 検出 {total}件 ===')
     for k, v in findings.items():
-        mark = '  ' if v['count'] == 0 else '⚠ '
-        print(f"{mark}{v['title']}: {v['count']}")
+        metric = v.get('severity') == 'metric'
+        mark = '  ' if v['count'] == 0 else '・ ' if metric else '⚠ '
+        print(f"{mark}{v['title']}: {v['count']}" + (f' [{k}]' if v['count'] and not metric else ''))
         if v['count'] and k != 'workflow_secrets':
             for it in v['items'][:6]:
                 print(f'      - {it}')
             if v['count'] > 6:
                 print(f'      … 他{v["count"] - 6}件')
+            if v.get('note') and not metric:
+                print(f"      直し方: {v['note']}")
         elif k == 'workflow_secrets':
             print('      ' + ', '.join(v['items']))
     return 0

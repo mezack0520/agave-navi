@@ -17,10 +17,11 @@
 | `pending-judgments.json` | 要人間判断キュー。健全性メールに集約表示 | 各Claudeタスク(id重複禁止・解消時自削除) |
 | `inquiries-processed.json` | フォーム回答の処理済み管理 | event-listing-review |
 | `new-inquiries.json` | 問い合わせ新着の受け渡し箱。連絡先は入れない。通知メールはGASが送る(2026-09-07に1通へ統合) | event-listing-review |
-| `rejected-events.json` | 掲載見送り決定の記録。event-updateは掲載中のイベントを再提案しない | ユーザー決定をClaudeが記録 |
-| `docs/task-playbook.md` | タスク共通の運用手順。**タスク自身が更新してよい**唯一の恒久化先 | 各Claudeタスク |
-| `audit-history.json` | 監査結果の推移(直近90件)。改善/悪化の判断に使う | scripts/audit.py |
-| `listing-policy.json` | 掲載基準の機械可読版。event-updateが判断に使い、書いていない類型だけキューに積む | 人間の決定をClaudeが記録 |
+| `rejected-events.json` | 掲載見送り決定の記録。event-updateは掲載中のイベントを再提案しない。`seriesWide: true` は、同じ型で回を重ねるシリーズを1件で見送る印 | ユーザー決定をClaudeが記録 |
+| `docs/task-playbook.md` | 運用手順のうち、どの工程でも要ること。作業ごとの規則は `docs/playbook/` に話題で分けてあり、§3 の表の工程だけが読む。**タスク自身が更新してよい** | 各Claudeタスク |
+| `scripts/playbook.py` | 工程ごとに読むファイルと、タスクが読む文書の上限。上限に張り付かせるコミットは `scripts/githooks/pre-commit` が止める(record-run.py が clone に入れる) | 手動 |
+| `audit-history.json` | 監査結果の推移(直近90件)と、urgent が初めて出た時刻(`since`)。日次メールは `since` で、タスクが見る前に出た項目を外す | scripts/audit.py |
+| `listing-policy.json` | 掲載基準の機械可読版。規則だけを置き、前例は `rejected-events.json` と `events.json` の記録で引く。event-updateが判断に使い、書いていない類型だけキューに積む | 人間の決定をClaudeが記録 |
 | `crawl-sources.json` | 既知の情報源の一覧。generate-watchlist.py が公式候補の重複除けに使う(週次クローラは 2026-09-30 に廃止) | 手動 |
 | `check-results.json` | 日次チェック結果(メール本文の素) | health.yml |
 | `audit-results.json` | 整合監査の結果。除外・欠落・孤児を毎ビルドで記録 | scripts/audit.py |
@@ -46,7 +47,7 @@ schedule はどちらも合図が来なかった日の保険で、合図で済�
        ig-organizer-watch.py(主催IG・アイキャッチ候補) → build-all.sh → push
        工程2 agave-event-update (約10〜20分。daily の後)
        直近14日カバレッジスイープ → watch-sources巡回 → 裏取り → new-events.json → sync-events
-       → 日次メールに出る項目を報告前に直す(プレイブック「日次メールの項目は、報告する前に直す」)
+       → 日次メールに出る項目を報告前に直す(docs/playbook/mail-items.md)
        工程3 agave-navi-eyecatch (約5分)
        CIの候補(staging/eyecatch/)を目で見て採否 → 候補が無い回だけ組み込みブラウザで取る
        工程4 site-health-check (月曜と、前回から7日以上たった日だけ。§3)
@@ -57,6 +58,7 @@ schedule はどちらも合図が来なかった日の保険で、合図で済�
        build-all.sh で作り直して監査し直す(メールの「残っていること」はこの監査)
        check_events.py: 本日開催/URL死活(終わっていない回のみ)/TBD(開催前のみ)/内容妥当性
        → 判断が必要なこと・サイトに反映したこと・直せず残ったことだけを送る。無い日は送らない
+         合図の後に初めて出た項目は載せない(誰も見ていないので、翌朝のタスクが直す)
        最後に indexnow.py が、昨日から載せた回・直した回の頁を Bing などに知らせる
 保険    daily.yml schedule 21:00 UTC(実際 9〜11時)/ health.yml schedule 00:00 UTC(実際 11時台)
 随時    [GitHub] sync-events.yml (dispatch: sync-events)
@@ -113,7 +115,7 @@ generate_sitemap.py     noindex頁/内部ツール/終了30日超イベントを
 新規主催者の発見はStep0カバレッジスイープが担う(ウォッチは既知主催者の再来専用)。
 
 ## 7. 制約・注意(ハマりどころ)
-運用上の規則と注意は `docs/task-playbook.md` に1か所でまとめている(2026-11-08 にここから移した)。ここには設計の前提だけを置く。
+運用上の規則と注意は `docs/task-playbook.md` と `docs/playbook/` にまとめている(2026-11-08 にここから移した)。ここには設計の前提だけを置く。
 - デザインはモノクロ基調・スマホ軸・装飾控えめ(詳細はメモリ/過去コミット参照)
 
 ## 8. 履歴

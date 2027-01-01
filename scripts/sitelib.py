@@ -4308,6 +4308,69 @@ def str_list(value):
     return [str(value)]
 
 
+def _series_text(s):
+    return re.sub(r'[^0-9a-z\u3040-\u30ff\u3400-\u9fff]', '', unicodedata.normalize('NFKC', s or '').lower())
+
+
+def series_rejected(text, rec):
+    """seriesWide の見送り(同じ型で回を重ねるシリーズを1件で見送る記録)が、この文に当たるか。
+
+    日付で絞らない記録なので、語の一部では当てない。名前(末尾の括弧は注記なので除く)か別名が、そのまま出るときだけ当てる。
+    語で当てると「多肉植物の販売日」の記録が、多肉植物と書いた見出しを全部落とす。
+    名前だけでは広いときは、別名を「店の名 + 型」と書く。+ の両側が出るときだけ当たる"""
+    t = _series_text(text)
+    for nm in [re.sub(r'\s*[（(][^（）()]*[）)]\s*$', '', str(rec.get('name') or ''))] + str_list(rec.get('aliases')):
+        parts = [_series_text(x) for x in re.split(r'\s+[+＋]\s+', nm)]
+        if sum(map(len, parts)) >= 4 and all(x and x in t for x in parts):
+            return True
+    return False
+
+
+def _self_test_series_rejected():
+    """audit.series_rejection_broad が毎回呼ぶ。返り値は失敗の一覧"""
+    mon = {'name': 'はっぺの多肉 多肉植物の販売日 (毎月第1日曜・自宅の販売場)'}
+    swap = {'name': '群馬第4交換会 2026年9月場所 (2026-09-27 JA前橋市荒砥支所・群馬県前橋市)', 'aliases': ['群馬第4交換会']}
+    shop = {'name': 'vandaka plants KYOTO 不定期営業日 (京都店)', 'aliases': ['vandaka + 営業日']}
+    cases = (
+        ('サボテン・多肉植物ビッグバザール', mon, False),
+        ('はっぺの多肉「多肉植物の販売日」2月', mon, True),
+        ('群馬第4交換会（2027年1月）', swap, True),
+        ('JA前橋市荒砥支所で多肉植物の販売会', swap, False),
+        ('vandaka plants KYOTO 12月の営業日', shop, True),
+        ('ばんだか植物動物園 vandaka plants KYOTO', shop, False),
+        ('KYOTO MIDORI NO MARCHE', shop, False),
+    )
+    return [f'{t}: 当たる={not want}(期待 {want})' for t, r, want in cases if series_rejected(t, r) != want]
+
+
+def seen_before_mail(since, requested_at, today):
+    """日次メールの項目を、朝のタスクが見る機会があったか。since は初めて監査に出た時刻、requested_at は合図の時刻。
+
+    合図は最後のタスクが直し終えてから押す。その後に初めて出た項目(最後の push で増えたものなど)は誰も見ておらず、
+    「直せずに残っている」ではない。翌朝のタスクが直し、残れば次のメールに出る。
+    今日の合図が無い日(PC が止まり、保険の schedule が送る)は、全部載せる"""
+    try:
+        req = datetime.fromisoformat(requested_at)
+        return req.strftime('%Y-%m-%d') != today or not since or datetime.fromisoformat(since) < req
+    except (TypeError, ValueError):
+        return True
+
+
+def _self_test_seen_before_mail():
+    """audit.mail_leftover_rule が毎回呼ぶ。返り値は失敗の一覧"""
+    sig, day = '2027-01-01T06:53:58+09:00', '2027-01-01'
+    cases = (
+        ('合図の2分後に初めて出た', '2027-01-01T06:56:10+09:00', sig, day, False),
+        ('朝の巡回の監査に出ていて残った', '2027-01-01T06:42:00+09:00', sig, day, True),
+        ('前日から出ている', '2026-12-31T06:56:00+09:00', sig, day, True),
+        ('今日の合図が無い', '2027-01-02T11:20:00+09:00', sig, '2027-01-02', True),
+        ('合図のファイルが読めない', '2027-01-01T06:56:10+09:00', '', day, True),
+        ('出た時刻の記録が無い', None, sig, day, True),
+    )
+    return [f'{label}: 載せる={not want}(期待 {want})' for label, since, req, today, want in cases
+            if seen_before_mail(since, req, today) != want]
+
+
 def judgment_fields(item):
     """pending-judgments.json の1項目から、日次メールに出す (見出し, 日付, 本文の行, 判断が要る理由) を返す。
 

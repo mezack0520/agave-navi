@@ -1,8 +1,8 @@
 # 定期タスクのプロンプト
 
 agave の定期タスク「agave-navi 朝」のプロンプトの正本。
-プロンプトを変えるときは、まずこのファイルを直して push し、PC 4750GE につながった会話のセッションが `update_trigger` でこの全文に置き換える(プレイブック §1 の 7)。
-プロンプトに置くのは起動の手順と、工程ごとのやることだけ。手順の細部と規則は `docs/task-playbook.md` に書く。
+プロンプトを変えるときは、まずこのファイルを直して push し、PC 4750GE につながった会話のセッションが `update_trigger` でこの全文に置き換える(`docs/playbook/chat-session.md`)。
+プロンプトに置くのは起動の手順と、工程ごとのやることだけ。手順の細部と規則は `docs/task-playbook.md` と `docs/playbook/` に書く。
 
 2026-12-07 に5本(event-listing-review 06:30・agave-event-update 07:00・agave-navi-eyecatch 07:45・agave-navi-event-monitor 08:15・agave-navi-site-health-check 月曜 09:04)を1本にした(目崎の指示)。
 PC が 10:41 までつながらなかった日に5本が一斉に起動し、同じ repo への push が4回衝突し、同じ event-monitor が2本並走したため。

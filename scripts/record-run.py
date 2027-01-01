@@ -50,6 +50,7 @@ from datetime import datetime, timedelta, timezone
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, 'scripts'))
+from playbook import stage_docs_line
 from sitelib import now_jst, today_jst, json_indent   # 「今日」の定義は sitelib が単一情報源
 
 KEEP = 14
@@ -184,17 +185,21 @@ GIT_NAME = 'mezack0520'
 GIT_EMAIL = '88774621+mezack0520@users.noreply.github.com'
 
 
-def ensure_git_identity():
-    """repo ローカルの user.name / user.email を規定の名義に揃える。git が無ければ何もしない"""
+# 手順書を上限に張り付かせない関門(scripts/githooks/pre-commit → playbook.py)も、同じ理由でここで入れる
+GIT_HOOKS = 'scripts/githooks'
+
+
+def ensure_git_setup():
+    """repo ローカルの名義とフックを揃える。git が無ければ何もしない"""
     try:
-        for key, want in (('user.name', GIT_NAME), ('user.email', GIT_EMAIL)):
+        for key, want in (('user.name', GIT_NAME), ('user.email', GIT_EMAIL), ('core.hooksPath', GIT_HOOKS)):
             cur = subprocess.run(['git', '-C', REPO, 'config', key],
                                  capture_output=True, text=True).stdout.strip()
             if cur != want:
                 subprocess.run(['git', '-C', REPO, 'config', key, want], check=True)
                 print(f'record-run: git {key} を {cur or "(未設定)"} → {want} に直した')
     except (OSError, subprocess.CalledProcessError) as err:
-        print(f'record-run: git の名義を設定できなかった: {err}', file=sys.stderr)
+        print(f'record-run: git の設定ができなかった: {err}', file=sys.stderr)
 
 
 def request_crawl_once(task_id, day):
@@ -350,7 +355,7 @@ def self_test():
 
 
 def main():
-    ensure_git_identity()
+    ensure_git_setup()
     args = sys.argv[1:]
     if args == ['--self-test']:
         bad = self_test()
@@ -385,6 +390,10 @@ def main():
     # 朝9時前は前日になる。10-26 08:15 の event-monitor が UTC の日付で名前を付け、
     # 前日のレポートを上書きした
     print(f'  実行レポート: task-reports/{task_id}_{day}.md(この名前のまま使う。日付は JST)')
+    # 作業ごとの規則は工程を始めるときに読む。どのファイルかは docs/task-playbook.md §3 の表
+    _docs = stage_docs_line(task_id)
+    if _docs:
+        print(f'  {_docs}(始める前に。この回で一度読んだファイルは読み直さない)')
     return 0
 
 

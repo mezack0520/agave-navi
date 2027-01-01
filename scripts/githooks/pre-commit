@@ -1,0 +1,4 @@
+#!/bin/sh
+# タスクが読む文書を、上限に張り付かせない(scripts/playbook.py の冒頭)。
+# record-run.py が定期タスクの clone に core.hooksPath で入れる。会話のセッションは docs/playbook/chat-session.md
+exec python3 scripts/playbook.py --staged
