@@ -1,5 +1,5 @@
 {
-  "total": 1101,
+  "total": 1118,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -101,8 +101,10 @@
     },
     "series_organizer_ig_missing": {
       "title": "同じシリーズの他の回に主催のIGがあるのに、この回だけ organizerIg が無い(主催の頁から漏れる)",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "bingo-botanical-base-vol1-fukuyama-2026-07 (2026-07-12): 同じシリーズの回は @bingo_botanical_base_official"
+      ],
       "note": "organizerIg にシリーズの handle を入れ、updatedAt を今日にする",
       "severity": "info"
     },
@@ -320,12 +322,13 @@
     },
     "upcoming_no_image": {
       "title": "開催予定でimageUrlが無い",
-      "count": 136,
+      "count": 148,
       "items": [
         "agave-traive-matsusaka-2027-02",
         "aichin-shokusai-hiroshima-2027-09",
         "akashi-park-fuyu-taniku-marche-2027-02",
         "asamiya-tanikusai-2027-02",
+        "bingo-botanical-base-vol2-fukuyama-2027-06",
         "bizarrefarm-spring-fes-10th-2027-03",
         "bizarreplants-outlet-vol6-tsu-2027-04",
         "botanical-life-kasama-2027-03",
@@ -357,11 +360,10 @@
         "jusai-utsunomiya-spring-2027-05",
         "king-plants-sunday-iwaki-izumi-2027-01",
         "kkt-taniku-fes-vol7-2027-03",
+        "konan-green-labo-hotei-2027-05",
+        "last-bba-graphzero-kurashiki-2027-04",
         "lier-taniku-festival-aichi-2027-03",
-        "lier-taniku-festival-akita-2027-04",
-        "lier-taniku-festival-ehime-2027-05",
-        "lier-taniku-festival-fujinomiya-2027-04",
-        "lier-taniku-festival-fukuyama-2027-01"
+        "lier-taniku-festival-akita-2027-04"
       ],
       "note": "新規イベントは必ず画像なしで入るので、この件数はゼロにならない。カード側は県名と開催日を出す枠になっており(2026-08-24)、画像が無いこと自体は表示の不具合ではない。出典が og:image を出しているのに拾えていないなら backfill-images.py 側の問題",
       "severity": "metric"
@@ -403,8 +405,10 @@
     },
     "desc_span_mismatch": {
       "title": "説明文が書く会期の長さ・日と date〜dateEnd が食い違う(日付欄だけが書き換えられた疑い)",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "tochitani-taniku-hanbaikai-fkd-utsunomiya-2027-01: 説明文「…5日間の催事 PREM…」は5日 / 会期 2027-01-11〜2027-01-11 は1日"
+      ],
       "note": "出典の告知で会期を確かめ、日付欄(date / dateEnd / dateDisplay)か説明文を直す。daily の date verification が書いた日付なら、git log -G で書き換えたコミットを引いて元の値と比べる。会場ごとに分けた回は同じ organizerIg を入れれば合わせて数える",
       "severity": "urgent"
     },
@@ -839,7 +843,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 5 件を見た",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -912,8 +916,10 @@
     },
     "venue_slug_romaji_candidates": {
       "title": "掲載3件以上でURLがハッシュのままの会場",
-      "count": 0,
-      "items": [],
+      "count": 1,
+      "items": [
+        "ジョイフル本田千葉ニュータウン店(3件) → /venue/v-8408efbd/"
+      ],
       "note": "sitelib._VENUE_ROMAJI_RAW にローマ字を足す。旧slugは必ず _VENUE_REDIRECTS_RAW に残す(URLが変わるため)",
       "severity": "urgent"
     },
@@ -1032,11 +1038,12 @@
     },
     "coverage_hidden_by_match": {
       "title": "載せていなければ、別の回や見送りの名前に当たって取りこぼしに出ない回",
-      "count": 8,
+      "count": 9,
       "items": [
         "2026-12-11 vandaka plants CHRISTMAS POP-UP（恵比寿ガーデンプ ← 見送り 2nd BASE A SPECIAL CHRISTMAS DAY (2026-12)",
         "2026-12-20 cham_plants 植物販売会（プロトリーフ ゆめが丘ソラトス店） ← 見送り プロトリーフ ゆめが丘ソラトス店 年末感謝祭 (2026-12-19〜31 神奈川県横浜市)",
         "2026-12-27 SEEDLING LABORATORY 歳末セール × hm plan2 コラボ ← 見送り TaiShoDo 歳末セール (2026-12-12〜27 TaiShoDo 店舗)",
+        "2027-01-09 CROSS — CRAFT & BOTANICAL ← 見送り AIM CRAFT GARDEN 新春初売り (2027-01 〜11)",
         "2027-03-20 Lier.多肉フェスティバル in 米原 ← 見送り Lier.多肉フェスティバル 関西方面 (2027-03-21 府県未発表)",
         "2027-03-22 Lier.多肉フェスティバル in 松本 信毎メディアガーデン ← 見送り Lier.多肉フェスティバル 関西方面 (2027-03-21 府県未発表)",
         "2027-04-02 Lier.多肉フェスティバル in いわき ← 見送り Lier.多肉フェスティバル 宮城または岩手 (2027-04-03 県未発表)",
@@ -1048,21 +1055,21 @@
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
-      "count": 0,
-      "items": [],
+      "count": 5,
+      "items": [
+        "2027-01-02 新春限定 おみくじガチャ(見送り)",
+        "2027-01-03 Ducks (plants.) 初売り 2027(見送り)",
+        "2027-01-03 花屋の射的(見送り)",
+        "2027-01-10 土佐室戸サボテンクラブ 総会＆第一回例会（2027年1月）(見送り)",
+        "2027-01-17 名古屋サボテンクラブ2027年新年総会(見送り)"
+      ],
       "note": "対応不要。候補から外してある。常時出るなら coverage-sweep.matches の照合を見直す",
       "severity": "info"
     },
     "coverage_gaps": {
       "title": "他所に出ていて当サイトに無いイベント候補",
-      "count": 5,
-      "items": [
-        "2027-01-02 新春限定 おみくじガチャ",
-        "2027-01-03 Ducks (plants.) 初売り 2027",
-        "2027-01-03 花屋の射的",
-        "2027-01-10 土佐室戸サボテンクラブ 総会＆第一回例会（2027年1月）",
-        "2027-01-17 名古屋サボテンクラブ2027年新年総会"
-      ],
+      "count": 0,
+      "items": [],
       "note": "主催の一次情報で裏取りする。載せる回は new-events.json、載せない回は rejected-events.json(listing-policy の規則どおり)。見送ったものは rejected に入れれば翌日から候補に出なくなる",
       "severity": "info"
     },
@@ -1089,18 +1096,20 @@
     },
     "eyecatch_backlog": {
       "title": "開催予定でアイキャッチが無い回",
-      "count": 136,
+      "count": 148,
       "items": [
         "2026-12-27 yabuki-kokotto-taniku-ten-2026-12",
         "2027-01-02 yamashiro-aisenen-shinshun-2027-01",
         "2027-01-03 district-a-jingumae-hatsuuri-2027-01",
         "2027-01-03 ozman-shinshun-hatsuuri-bikaku-kaitai-2027-01",
+        "2027-01-03 rainbow-plants-pre-open-hatsuuri-sendai-2027-01",
         "2027-01-08 lier-taniku-festival-hyuga-2027-01",
         "2027-01-09 iimono-revolution-26winter-2nd-chikushino-2027-01",
         "2027-01-09 lier-taniku-festival-tamana-2027-01",
         "2027-01-10 lier-taniku-festival-nagasaki-2027-01",
         "2027-01-10 tanitopia-daiisshou-fukaya-2027-01",
         "2027-01-11 lier-taniku-festival-kitakyushu-2027-01",
+        "2027-01-11 tochitani-taniku-hanbaikai-fkd-utsunomiya-2027-01",
         "2027-01-16 king-plants-sunday-iwaki-izumi-2027-01",
         "2027-01-16 owl-workspace-create-plants-popup-hatsukaichi-2027-01",
         "2027-01-17 taniku-viva-marche-1st-honjo-2027-01",
@@ -1128,9 +1137,7 @@
         "2027-02-21 asamiya-tanikusai-2027-02",
         "2027-02-21 lier-taniku-festival-kurashiki-2027-02",
         "2027-02-21 tubu-messe-garden-messe-hachioji-2027-02",
-        "2027-02-22 lier-taniku-festival-hiroshima-2027-02",
-        "2027-02-23 lier-taniku-festival-munakata-2027-02",
-        "2027-02-27 akashi-park-fuyu-taniku-marche-2027-02"
+        "2027-02-22 lier-taniku-festival-hiroshima-2027-02"
       ],
       "note": "scripts/list-missing-eyecatch.py で経路ごとに分かれる。igProfile は定期タスク agave-navi-eyecatch が少しずつ埋める。web は backfill-images.py が既に失敗した回なので、出典そのものを見直さないと埋まらない",
       "severity": "metric"
@@ -1277,20 +1284,10 @@
     },
     "organizer_unlisted_dates": {
       "title": "主催者の最近の投稿に、当サイトに無い先の日付が出ている",
-      "count": 12,
+      "count": 2,
       "items": [
-        "@bba_e.w 2027-04-24: あけましておめでとうございます🎍 昨年は沢山の方々にお世話になりました。 ありがとうございました🥰🙏 今年もよろしくお願 https://www.instagram.com/p/Dhorukqol3O/",
         "@bears_palm 2027-01-11,2027-03-06: H&M GARDEN⁡さんで出店決定! ⁡⁡ ⁡🗓2027/3/6(土)⁡⁡🗓 🫐H&M GARDEN⁡🫐⁡ h.m_g https://www.instagram.com/reel/Dhjzd6UMpaA/",
-        "@bingo_botanical_base_official 2027-06-06: 【BINGO BOTANICAL BASE vol.2 開催決定】 \"2027.06.06 SUN\" 再び、備後に植物が https://www.instagram.com/reel/DhmTQrJCNHv/",
-        "@botalife_pachy 2027-01-02,2027-01-11: 【初売りSALEのお知らせ】 皆様、今年も一年大変お世話になりました🙇‍♂️ また初の試みでした年末イベント「植物忘年会 https://www.instagram.com/p/DhkNE_Xozgm/",
-        "@district_a_jingumae 2027-01-02: 🎍新年最初の運試し!!🎍 【2027.1/3 11:00 START】 district A Jingumaeでは、新年 https://www.instagram.com/reel/DhonAp3BHe2/",
-        "@gardencenter_joyfulhonda 2027-02-27,2027-04-03,2027-04-17: ジョイフル本田ガーデンセンター 今年は、様々なテーマで、 9回の植フェスを開催することができました! ご参加いただいたお https://www.instagram.com/reel/DhhmRR0Mnvp/",
-        "@hankyu_greenage 2027-01-12: 【イベント予告】 MODE MEETS OUTDOOR by MOZAMBIQUE ◎1月6日(水)〜1月12日(火)  https://www.instagram.com/p/DhjlTO8oyjM/",
-        "@robingarden02 2027-01-27: 2027年 1月27日(水) ギャザリング&寄せ植えのフリーレッスンを開催します! 寒い冬もお家を華やかに彩る為に! 楽 https://www.instagram.com/p/DhmIp5hmL0j/",
-        "@sprout_2010817 2027-01-02: .⁡ ⁡🎍✨ 新春ワゴンSALE開催! ✨🎍 \\ ガーデン雑貨をお得にGET! / ガーデン雑貨を とってもお得な特別価 https://www.instagram.com/p/DhebiN8AcaV/",
-        "@supervivahome_garden 2027-01-02,2027-01-04: 🎍2027年、最初の運試し!🎲 「サイコロチャレンジ」開催のお知らせ✨ サイコロを1回振って、出た目に応じて素敵な園芸用 https://www.instagram.com/reel/Dhh8FNzz67D/",
-        "@thegarden_kouhoku.nt 2027-01-02,2027-01-10: 〜❁初売り福袋&SALE&新春競り市のご案内✾〜 【the Garden ザ・ガーデン港北NT店】 2026年... 今 https://www.instagram.com/p/DhnTClfmeWf/",
-        "@tokue_green_plants 2027-01-03: 🎍祝️2027 TOKUE GREEN PLANTS初売り 祝️🎍 新年最初の植欲祭🎊🌵 🔥復活🔥 お得な「選べる福袋」 https://www.instagram.com/p/DhnE6ZzHwSj/"
+        "@district_a_jingumae 2027-01-02: 🎍新年最初の運試し!!🎍 【2027.1/3 11:00 START】 district A Jingumaeでは、新年 https://www.instagram.com/reel/DhonAp3BHe2/"
       ],
       "note": "次回の告知か、別イベントへの出店告知か、過去の回の振り返りか。主催の新しい回なら裏取りして掲載し、ワークショップ単独などは workshopOnly で見送る。主催の日程変更なら既存の回を直す(プレイブック §3.8)。出店告知なら何もしない",
       "severity": "info"
@@ -1780,10 +1777,8 @@
     },
     "rejected_revisit_due": {
       "title": "再評価待ちの見送りが開催10日前を切ったのに見ていない",
-      "count": 1,
-      "items": [
-        "urabe-yokoen-nishinomiya-hankyu-2027-01: 開催 2027-01-12・最終評価 2026-12-29"
-      ],
+      "count": 0,
+      "items": [],
       "note": "出店者の一覧・施設の告知など、保留の理由に書いた一次情報が出ていないかを見て、掲載するか見送りを確定する。出店者の一覧が出ていれば数える(listing-policy の breakdownPublished)。決められなければ revisitedOn に実行日を書き、理由の末尾に見たことを一文足す(その回は開催日まで出ない)。開催日を過ぎると rejected_revisit_expired に移り、もう掲載できない",
       "severity": "urgent"
     },

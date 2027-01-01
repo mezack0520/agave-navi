@@ -1950,28 +1950,31 @@
   {
    "date": "2027-01-02",
    "urgent": {
-    "rejected_revisit_due": 1
+    "desc_span_mismatch": 1,
+    "venue_slug_romaji_candidates": 1
    },
    "info": {
-    "coverage_gaps": 5,
-    "organizer_unlisted_dates": 12
+    "series_organizer_ig_missing": 1,
+    "coverage_gap_stale": 5,
+    "organizer_unlisted_dates": 2
    },
    "metric": {
     "thin_past_with_source": 32,
     "thin_archived": 49,
     "upcoming_with_image": 124,
     "events_with_image": 587,
-    "upcoming_no_image": 136,
+    "upcoming_no_image": 148,
     "ongoing_events": 11,
     "workflow_secrets": 7,
-    "coverage_hidden_by_match": 8,
-    "eyecatch_backlog": 136
+    "coverage_hidden_by_match": 9,
+    "eyecatch_backlog": 148
    },
-   "events": 1078,
-   "upcoming": 260
+   "events": 1090,
+   "upcoming": 272
   }
  ],
  "since": {
-  "rejected_revisit_due": "2027-01-02T06:39:59+09:00"
+  "desc_span_mismatch": "2027-01-02T06:50:58+09:00",
+  "venue_slug_romaji_candidates": "2027-01-02T06:50:58+09:00"
  }
 }
