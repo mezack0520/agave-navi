@@ -1963,7 +1963,7 @@
    "kind": "series_organizer_ig_missing",
    "target": "BINGO BOTANICAL BASE vol.1 (2026-07-12)",
    "action": "fixed",
-   "detail": "vol.2 の掲載で鳴った。主催の IG と会場の住所を入れた"
+   "detail": "主催の Instagram と会場の住所を入れた"
   },
   {
    "on": "2027-01-02",
@@ -1971,7 +1971,15 @@
    "kind": "venue_slug_romaji_candidates",
    "target": "ジョイフル本田 千葉ニュータウン店",
    "action": "fixed",
-   "detail": "掲載3件目になったので会場の頁の URL を joyfulhonda-chiba-newtown にし、旧 URL から中継する"
+   "detail": "会場の頁の URL をローマ字にし、旧 URL から移動するようにした"
+  },
+  {
+   "on": "2027-01-02",
+   "task": "agave-event-update",
+   "kind": "other",
+   "target": "BOTANICAL MONSTERS 2027 (2027-01-17)",
+   "action": "fixed",
+   "detail": "出店者数を28店にし、雨天の扱いを当日の案内に足した"
   }
  ]
 }
