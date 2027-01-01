@@ -1,5 +1,5 @@
 {
-  "total": 1082,
+  "total": 1090,
   "findings": {
     "duplicate_slugs": {
       "title": "events.json内のslug重複",
@@ -839,7 +839,7 @@
       "title": "CIのコミットが触るのに、生成物にもデータにも分類されていないパス",
       "count": 0,
       "items": [],
-      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た(親が手元に無い 1 件は判定していない)",
+      "note": "scripts/ci-generated-paths.txt に足す(次の巡回が上書きする観測結果なら)か、audit.py の _CI_CARRY_DATA に足す(失うと困るデータなら)。どちらにも無いと ci-push.sh が「運ぶべきデータ」と誤判定し、同時に走った回と衝突したときに daily ごと落ちる。直近の CI コミット 4 件を見た",
       "severity": "urgent"
     },
     "ci_job_no_timeout": {
@@ -1024,6 +1024,22 @@
       "items": [],
       "note": "各行の末尾が外れている所。名前が合わないなら該当イベントの aliases に他所での呼び名を足す(coverage-sweep.matches が name と aliases を照合する)。名前が当たるのに残るなら、照合(judge)の側を直す。記録を書くだけでは翌日も候補に出る",
       "severity": "urgent"
+    },
+    "coverage_hidden_by_match": {
+      "title": "載せていなければ、別の回や見送りの名前に当たって取りこぼしに出ない回",
+      "count": 8,
+      "items": [
+        "2026-12-11 vandaka plants CHRISTMAS POP-UP（恵比寿ガーデンプ ← 見送り 2nd BASE A SPECIAL CHRISTMAS DAY (2026-12)",
+        "2026-12-20 cham_plants 植物販売会（プロトリーフ ゆめが丘ソラトス店） ← 見送り プロトリーフ ゆめが丘ソラトス店 年末感謝祭 (2026-12-19〜31 神奈川県横浜市)",
+        "2026-12-27 SEEDLING LABORATORY 歳末セール × hm plan2 コラボ ← 見送り TaiShoDo 歳末セール (2026-12-12〜27 TaiShoDo 店舗)",
+        "2027-03-20 Lier.多肉フェスティバル in 米原 ← 見送り Lier.多肉フェスティバル 関西方面 (2027-03-21 府県未発表)",
+        "2027-03-22 Lier.多肉フェスティバル in 松本 信毎メディアガーデン ← 見送り Lier.多肉フェスティバル 関西方面 (2027-03-21 府県未発表)",
+        "2027-04-02 Lier.多肉フェスティバル in いわき ← 見送り Lier.多肉フェスティバル 宮城または岩手 (2027-04-03 県未発表)",
+        "2027-04-04 Lier.多肉フェスティバル in 八戸 ← 見送り Lier.多肉フェスティバル 宮城または岩手 (2027-04-03 県未発表)",
+        "2027-05-22 enjoy place outside 3rd ← 見送り TOKYO outside Festival × アウトドアフェスティバル (2026年10月下旬予定・国営昭和記念公園"
+      ],
+      "note": "照合の緩さの観測値。同じ日・同じ市の似た名前は分けられないので0にはならない。急に増えたら coverage-sweep.matches / judge か、広い別名を書いた見送りを直す",
+      "severity": "metric"
     },
     "coverage_gap_stale": {
       "title": "取りこぼし候補のうち、巡回の後に掲載済み・見送りになった回(次の巡回で消える)",
